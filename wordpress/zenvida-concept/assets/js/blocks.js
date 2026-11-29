@@ -302,6 +302,19 @@
         h('div', { className: 'cmp us' }, RT(p, 'rightTitle', 'h3', null, 'Title', true), RT(p, 'rightText', 'p', 'sub', 'Subtitle', true), list(a.rightItems))));
   });
 
+  reg('prose', function (p) {
+    const a = p.attributes;
+    const ip = useInnerBlocksProps({ className: 'prose' }, { allowedBlocks: ['core/paragraph'], template: [['core/paragraph', { placeholder: 'Write a paragraph…' }]] });
+    const items = (a.items || '').split('\n').filter(x => x.trim());
+    return h(Fragment, null,
+      Side('Text and list', F.area(p, 'items', 'List', 'One item per line. Empty = no list.'), F.area(p, 'note', 'Small note at the end', 'Optional, e.g. the health note.')),
+      h('div', useBlockProps({ className: 'prose-block' }),
+        h('div', ip),
+        items.length ? h('ul', { className: 'ticks' }, items.map((x, i) => h('li', { key: i }, x))) : null,
+        a.note ? h('p', { className: 'note' }, a.note) : null,
+        h('p', { className: 'zv-hint' }, 'Edit the list and the note in the sidebar.')));
+  }, true);
+
   reg('story', function (p) {
     const ip = useInnerBlocksProps({ className: 'prose' }, { allowedBlocks: ['core/paragraph'], template: [['core/paragraph', { placeholder: 'Write the story…' }]] });
     return h('div', useBlockProps({ className: 'story' }),

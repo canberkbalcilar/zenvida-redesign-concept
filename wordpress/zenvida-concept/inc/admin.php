@@ -132,6 +132,9 @@ function zv_details_box( $post ) {
 		</div>
 
 		<h3>3. Texts</h3>
+		<p><label class="zv-label" for="zv_h1">Page heading</label>
+			<input type="text" id="zv_h1" name="zv_h1" class="widefat" value="<?php echo esc_attr( $m( 'zv_h1' ) ); ?>" placeholder="<?php echo esc_attr( 'auto-draft' === $post->post_status ? 'e.g. Thai Massage in Madrid' : $post->post_title ); ?>">
+			<span class="description">The big title on this ritual's page. Put what people search for, e.g. "Thai Massage in Madrid". Empty = the ritual name.</span></p>
 		<p><label class="zv-label" for="zv_lead">Intro under the title</label>
 			<textarea id="zv_lead" name="zv_lead" rows="3" class="widefat"><?php echo esc_textarea( $lead ); ?></textarea></p>
 		<p><label class="zv-label" for="zv_desc">Short description on the rituals page (one sentence)</label>
@@ -215,6 +218,7 @@ add_action( 'save_post_ritual', function ( $post_id ) {
 
 	update_post_meta( $post_id, 'zv_desc', sanitize_textarea_field( $in['zv_desc'] ?? '' ) );
 	update_post_meta( $post_id, 'zv_lead', sanitize_textarea_field( $in['zv_lead'] ?? '' ) );
+	update_post_meta( $post_id, 'zv_h1', sanitize_text_field( $in['zv_h1'] ?? '' ) );
 	foreach ( array( 'zv_image', 'zv_gallery_1', 'zv_gallery_2' ) as $k ) {
 		update_post_meta( $post_id, $k, esc_url_raw( $in[ $k ] ?? '' ) );
 	}

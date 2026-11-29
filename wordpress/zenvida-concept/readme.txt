@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.21.0 =
+* Full pages for Thai, Couples, Swedish, Deep Tissue, Reflexology, Deluxe Reflexology and Foot Massage, in English and Spanish: what happens, who it suits, a comparison, what to know before booking with a health note, and questions about that ritual. Rituals you edited keep their text; a notice offers "Use the new text".
+* "Page heading" field on rituals, for a heading people search for (e.g. "Thai Massage in Madrid").
+* The price shows on the page for rituals with one length, also with the booking widget.
+* New "Text and list" block. Gentler wording on some ritual cards, area texts and the reflexology foot map, with no health promises.
+
 = 1.20.0 =
 * Google title and description for every page, ritual, area, event and journal post, in English and Spanish. They are stored in Rank Math's own fields, so Rank Math shows and keeps them once installed. Texts someone already typed are never replaced.
 * A "Google search: title & description" box under the editor and on the area screen, with a character counter (title up to 60, description 150 to 160).

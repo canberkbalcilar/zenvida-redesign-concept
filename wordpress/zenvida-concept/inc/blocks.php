@@ -138,13 +138,15 @@ add_action( 'init', function () {
 		'bookLabel' => 'Book a time', 'bookUrl' => '', 'waLabel' => 'WhatsApp us', 'showMap' => true,
 	), 'zv_render_visit', array( 'parent' => array( 'zv/section', 'zv/split' ) ) );
 	zv_register( 'foot-map', 'Foot map', 'location-alt', array(
-		'eyebrow' => 'How reflexology works', 'title' => 'Your feet are a map of your body',
-		'text' => 'Each zone of the foot corresponds to a different part of the body. By working these points, we support natural balance and encourage deep, whole-body relaxation. Tap a zone to explore.',
-		'z1t' => 'Head & mind', 'z1d' => 'Toes: tension headaches, mental clarity',
-		'z2t' => 'Lungs & chest', 'z2d' => 'Ball of the foot: breathing, calm',
-		'z3t' => 'Stomach & digestion', 'z3d' => 'Arch: digestion, inner balance',
-		'z4t' => 'Lower back', 'z4d' => 'Heel: lower back and leg soreness',
+		'eyebrow' => 'How reflexology works', 'title' => 'A map of your feet',
+		'text' => 'Reflexology follows a traditional map of the foot. Your therapist works set points on the toes, the ball of the foot, the arch and the heel with steady pressure. Tap an area to see what happens there.',
+		'z1t' => 'Toes', 'z1d' => 'Small, slow circles on each toe',
+		'z2t' => 'Ball of the foot', 'z2d' => 'Steady thumb pressure, then long strokes',
+		'z3t' => 'Arch', 'z3d' => 'Slow presses along the arch',
+		'z4t' => 'Heel and calves', 'z4d' => 'Deeper work on the heel, then the calves',
 	), 'zv_render_foot_map', $in_section );
+	// Paragraphs, an optional list and an optional small note (ritual pages: "Is it for you?", "Before you book").
+	zv_register( 'prose', 'Text and list', 'editor-paragraph', array( 'items' => '', 'note' => '' ), 'zv_render_prose', $in_section );
 	zv_register( 'benefits', 'Benefits', 'heart', array(), 'zv_render_wrap_inner', $in_section );
 	zv_register( 'benefit', 'Benefit', 'heart', array( 'icon' => 'wave', 'title' => '', 'text' => '' ), 'zv_render_benefit', array( 'parent' => array( 'zv/benefits' ) ) );
 	zv_register( 'compare', 'Comparison', 'image-flip-horizontal', array(
@@ -521,6 +523,13 @@ function zv_render_compare( $a ) {
 		return '<div class="cmp' . $cls . '"><h3>' . zv_e( $title ) . '</h3>' . ( $text ? '<p class="sub">' . zv_e( $text ) . '</p>' : '' ) . '<ul>' . $li . '</ul></div>';
 	};
 	return '<div class="compare">' . $col( $a['leftTitle'], $a['leftText'], $a['leftItems'], '' ) . $col( $a['rightTitle'], $a['rightText'], $a['rightItems'], ' us' ) . '</div>';
+}
+
+function zv_render_prose( $a, $content ) {
+	$li = implode( '', array_map( fn( $i ) => '<li>' . zv_e( $i ) . '</li>', array_filter( array_map( 'trim', explode( "\n", (string) $a['items'] ) ) ) ) );
+	return '<div class="prose-block"><div class="prose">' . $content . '</div>'
+		. ( $li ? '<ul class="ticks">' . $li . '</ul>' : '' )
+		. ( '' !== trim( (string) $a['note'] ) ? '<p class="note">' . zv_k( $a['note'] ) . '</p>' : '' ) . '</div>';
 }
 
 function zv_render_story( $a, $content ) {

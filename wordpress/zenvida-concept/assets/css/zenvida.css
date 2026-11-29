@@ -1483,3 +1483,12 @@ a.r-rate:hover .r-rate-n{text-decoration:underline}
 .mnav li.open>.sub-menu{display:block}
 .mnav .sub-menu a{font-size:19px;padding:10px 0;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){.sub-toggle svg{transition:none}}
+/* Ritual pages: text and list (zv/prose), price line in the booking widget */
+.prose-block{max-width:760px}
+.prose-block .prose p{margin:0 0 16px;color:var(--ink-2);font-size:17px}
+.prose-block .ticks{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px}
+.prose-block .ticks li{position:relative;padding-left:24px;color:var(--ink-2);font-size:16px}
+.prose-block .ticks li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:#C9A97A}
+.prose-block .note{margin:24px 0 0;padding:14px 16px;border-radius:var(--radius-sm);background:var(--paper);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.book-from{padding:18px 24px 0;font-size:15px;color:var(--ink-2)}
+.book-from b{font:500 28px/1 var(--serif);color:var(--ink);margin-right:6px}

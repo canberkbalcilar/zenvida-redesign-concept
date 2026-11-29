@@ -1,0 +1,951 @@
+{
+ "version": "1",
+ "pages": {
+  "thai-massage": {
+   "h1": "Thai Massage in Madrid",
+   "lead": "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for €90 or 90 minutes for €125, in a private room on Calle de la Cruz, a few minutes' walk from Puerta del Sol. Walk in or book a time.",
+   "highlights": [
+    "60 or 90 min | €90 or €125",
+    "No oil | You stay dressed in loose clothes we give you",
+    "Assisted stretches | Plus slow, rhythmic pressure along the body",
+    "Pressure | As firm as you like, never painful",
+    "Private room | With its own sitting area"
+   ],
+   "sections": [
+    {
+     "type": "steps",
+     "background": "cream",
+     "eyebrow": "Your 60 or 90 minutes",
+     "title": "What happens during a Thai massage",
+     "text": "Arrive 15 minutes early to fill in a short health form and change into the clothes we give you.",
+     "steps": [
+      [
+       "A short chat",
+       "You tell your therapist where you feel tight and how much pressure you like."
+      ],
+      [
+       "Pressure and rhythm",
+       "Slow, rhythmic pressure along the legs, back, arms and shoulders, in time with your breathing."
+      ],
+      [
+       "Assisted stretches",
+       "Your therapist moves you gently through each stretch. You don't need to do anything, just breathe."
+      ],
+      [
+       "A quiet finish",
+       "A few slow minutes to finish, then time to change in your room without rushing."
+      ]
+     ]
+    },
+    {
+     "type": "fit",
+     "eyebrow": "Is it for you?",
+     "title": "Who chooses Thai massage",
+     "paras": [
+      "Thai massage suits you if you like to stretch but rarely make time for it, or if you sit at a desk or in a car most of the day. It's also a good choice if you'd rather not have oil on your skin.",
+      "If you'd rather lie still and drift off, choose Swedish massage instead. For slow, firm work on one tight area, choose deep tissue."
+     ],
+     "items": [
+      "You want to feel loose and awake afterwards, not sleepy",
+      "You prefer to stay dressed",
+      "You like firm pressure but don't want it to hurt"
+     ]
+    },
+    {
+     "type": "compare",
+     "background": "cream",
+     "title": "Thai massage or Thai Andaluz?",
+     "left": {
+      "title": "Thai Massage",
+      "text": "60 or 90 minutes, from €90",
+      "items": [
+       "Stretches and rhythmic pressure",
+       "No oil, in loose clothes",
+       "Easy to fit into a weekday"
+      ]
+     },
+     "right": {
+      "title": "Thai Andaluz",
+      "text": "110 minutes, €145",
+      "items": [
+       "Starts with white tea and a foot spa",
+       "Thai massage with or without oil",
+       "Andalusian aromatherapy oils",
+       "One of our longer signature rituals"
+      ]
+     }
+    },
+    {
+     "type": "before",
+     "background": "cream",
+     "eyebrow": "Before you book",
+     "title": "Good to know before a Thai massage",
+     "paras": [
+      "Come as you are: we give you loose, comfortable clothes for the massage, and you change in your own room. It's best not to have a big meal just before.",
+      "Tell us before you book if any of these apply to you:"
+     ],
+     "items": [
+      "You have a fever or feel unwell",
+      "You have a recent injury, an operation or a skin problem in the area",
+      "You're pregnant (we don't give full-body massages in the first three months)",
+      "You have a heart or circulation condition, or take blood thinners"
+     ],
+     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
+    },
+    {
+     "type": "faq",
+     "eyebrow": "FAQ",
+     "title": "Thai massage questions",
+     "items": [
+      [
+       "Does Thai massage hurt?",
+       "It shouldn't. The pressure is firm but steady, and each stretch goes only as far as feels comfortable. Tell your therapist at any moment if you want it softer."
+      ],
+      [
+       "Do I need to undress?",
+       "No. You change into loose clothes we give you, and there's no oil. You don't need to bring anything."
+      ],
+      [
+       "Will I be walked on?",
+       "No, that's a myth. Your therapist works with the hands and gentle body weight, and guides each stretch for you."
+      ],
+      [
+       "60 or 90 minutes?",
+       "60 minutes covers the whole body at a steady pace. With 90 minutes there's time for longer stretches and extra work where you feel tight."
+      ],
+      [
+       "What is the difference with Thai Andaluz?",
+       "Thai Andaluz is our 110-minute signature ritual: white tea, a foot spa and a Thai massage with Andalusian aromatherapy oils. The classic Thai massage is shorter and has no oil."
+      ],
+      [
+       "Can two of us have a Thai massage at the same time?",
+       "Yes. Send us a WhatsApp and we'll find side-by-side times for you both."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Want something longer? Thai Andaluz lasts 110 minutes, with a foot spa and aromatherapy oils.",
+     "price": "€145",
+     "label": "See Thai Andaluz",
+     "ritual": "thai-andaluz"
+    }
+   ]
+  },
+  "couples-massage": {
+   "h1": "Couples Massage in Madrid",
+   "lead": "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for €220 or 120 minutes for €280, the price for two, on Calle de la Cruz near Puerta del Sol. For partners, friends or family.",
+   "highlights": [
+    "Price for two | €220 for 90 min, €280 for 120 min",
+    "Two therapists | Side by side, in the same room",
+    "Included | Facial massage or reflexology, both with 120 min",
+    "To finish | Cava, herbal tea, seasonal fruit and chocolates",
+    "Your own pressure | Each of you chooses how firm"
+   ],
+   "sections": [
+    {
+     "type": "steps",
+     "background": "cream",
+     "eyebrow": "Your 90 or 120 minutes",
+     "title": "How the couples ritual goes",
+     "text": "Come 15 minutes early so you can both fill in a short health form and change into a robe.",
+     "steps": [
+      [
+       "Arrive together",
+       "We show you to your room, with two massage tables and its own sitting area."
+      ],
+      [
+       "Each of you chooses",
+       "A quick chat with your therapists about the pressure you like, any sore spots and your add-on."
+      ],
+      [
+       "The massage",
+       "A full-body massage with Spanish aromatherapy oils, by candlelight, adapted to each of you."
+      ],
+      [
+       "Facial or reflexology",
+       "Your chosen add-on. With 120 minutes there is time for the facial massage and reflexology."
+      ],
+      [
+       "Cava and fruit",
+       "Stay a while with cava or herbal tea, seasonal fruit and chocolates for two."
+      ]
+     ]
+    },
+    {
+     "type": "fit",
+     "eyebrow": "Is it for you?",
+     "title": "Who books the couples massage",
+     "paras": [
+      "Most guests come as partners, for an anniversary, a birthday or a weekend in Madrid. It works just as well for two friends, a parent and a grown-up child, or anyone who'd rather not go alone. If it's your first massage, having someone you know in the room can make it easier.",
+      "Each of you can ask for a different pressure. If one likes it firm and the other gentle, just tell your therapists at the start."
+     ],
+     "items": []
+    },
+    {
+     "type": "compare",
+     "background": "cream",
+     "title": "90 or 120 minutes?",
+     "left": {
+      "title": "90 minutes",
+      "text": "€220 for two",
+      "items": [
+       "Full-body aromatherapy massage",
+       "Facial massage or reflexology",
+       "Cava, tea, fruit and chocolates"
+      ]
+     },
+     "right": {
+      "title": "120 minutes",
+      "text": "€280 for two",
+      "items": [
+       "Full-body aromatherapy massage",
+       "Facial massage and reflexology",
+       "Cava, tea, fruit and chocolates",
+       "More time, no rush"
+      ]
+     }
+    },
+    {
+     "type": "before",
+     "background": "cream",
+     "eyebrow": "Before you book",
+     "title": "Good to know before you come",
+     "paras": [
+      "We provide robes, slippers and disposable underwear. If it's a special date, tell us when you book.",
+      "You pay a deposit when you book online and the rest at the studio afterwards. To cancel or change your time, give us at least 4 hours' notice.",
+      "Tell us before you book if any of these apply to you:"
+     ],
+     "items": [
+      "You have a fever or feel unwell",
+      "You have a recent injury, an operation or a skin problem in the area",
+      "You're pregnant (we don't give full-body massages in the first three months)",
+      "You have a heart or circulation condition, or take blood thinners"
+     ],
+     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
+    },
+    {
+     "type": "faq",
+     "eyebrow": "FAQ",
+     "title": "Couples massage questions",
+     "items": [
+      [
+       "Is the price for one person or two?",
+       "For two. €220 for 90 minutes or €280 for 120 minutes covers both of you, with cava, tea, fruit and chocolates."
+      ],
+      [
+       "Can we choose different pressures?",
+       "Yes. You both have a full-body aromatherapy massage, and each of you tells your own therapist how firm you like it and where to focus."
+      ],
+      [
+       "Is it only for couples?",
+       "Not at all. Friends, sisters, a mother and daughter: anyone who wants to share the room. It is always for two people."
+      ],
+      [
+       "Can I give it as a gift?",
+       "Yes. Choose the Couples Massage as a gift card and we email it to you or straight to them. It is valid for 12 months."
+      ],
+      [
+       "Can we come with more people?",
+       "For three or more, our reception team plans side-by-side times in several rooms. Send us a WhatsApp and we'll arrange it."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Planning a present? The Couples Massage makes a gift card they can book any time in the next 12 months.",
+     "price": "",
+     "label": "Send a gift card",
+     "page": "gift-cards"
+    }
+   ]
+  },
+  "swedish-massage": {
+   "h1": "Relaxing Swedish Massage in Madrid",
+   "lead": "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for €80 or 90 minutes for €110, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+   "highlights": [
+    "60 or 90 min | €80 or €110",
+    "Also called | The relaxing massage",
+    "Pressure | Gentle to medium, your choice",
+    "With oil | Long, flowing strokes over the whole body",
+    "Private room | With its own sitting area"
+   ],
+   "sections": [
+    {
+     "type": "steps",
+     "background": "cream",
+     "eyebrow": "Your 60 or 90 minutes",
+     "title": "What happens during a Swedish massage",
+     "text": "Arrive 15 minutes early for the health form. You change in your room into the robe and disposable underwear we provide.",
+     "steps": [
+      [
+       "A short chat",
+       "Where you feel tired, any area to avoid and how much pressure you like."
+      ],
+      [
+       "The massage",
+       "Long, slow strokes with oil over the back, neck, shoulders, arms and legs, at the pressure you chose."
+      ],
+      [
+       "A slow finish",
+       "A few quiet minutes before you get up. Take your time to change."
+      ]
+     ]
+    },
+    {
+     "type": "fit",
+     "eyebrow": "Is it for you?",
+     "title": "Who chooses Swedish massage",
+     "paras": [
+      "Swedish massage is the one to choose if it's your first massage, if you've had a long week, or if you simply want an hour without your phone. The rhythm is slow and even, and most guests feel very relaxed by the end.",
+      "If one area feels knotted and you like firm pressure, deep tissue may suit you better. If you would rather stay dressed, try Thai massage."
+     ],
+     "items": []
+    },
+    {
+     "type": "compare",
+     "background": "cream",
+     "title": "Swedish or deep tissue?",
+     "left": {
+      "title": "Swedish Massage",
+      "text": "From €80",
+      "items": [
+       "Long, flowing strokes",
+       "Gentle to medium pressure",
+       "The whole body, evenly",
+       "A good first massage"
+      ]
+     },
+     "right": {
+      "title": "Deep Tissue Massage",
+      "text": "From €90",
+      "items": [
+       "Slow, firm pressure",
+       "Focus on tight areas",
+       "Deeper layers of muscle",
+       "For guests who like it strong"
+      ]
+     }
+    },
+    {
+     "type": "before",
+     "background": "cream",
+     "eyebrow": "Before you book",
+     "title": "Good to know before your massage",
+     "paras": [
+      "We provide a robe, slippers and disposable underwear, so you do not need to bring anything.",
+      "Tell us before you book if any of these apply to you:"
+     ],
+     "items": [
+      "You have a fever or feel unwell",
+      "You have a recent injury, an operation or a skin problem in the area",
+      "You're pregnant (we don't give full-body massages in the first three months)",
+      "You have a heart or circulation condition, or take blood thinners"
+     ],
+     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
+    },
+    {
+     "type": "faq",
+     "eyebrow": "FAQ",
+     "title": "Swedish massage questions",
+     "items": [
+      [
+       "Is Swedish massage the same as a relaxing massage?",
+       "In Spain a Swedish massage is often simply called masaje relajante. It's the same idea: long, flowing strokes with oil at a comfortable pressure."
+      ],
+      [
+       "Is it good for a first massage?",
+       "Yes. It's the gentlest of our body massages and the easiest way to find out what pressure you like."
+      ],
+      [
+       "Can I ask for firmer pressure?",
+       "Of course. Tell your therapist at the start or at any moment. If you want really firm work, deep tissue is the better choice."
+      ],
+      [
+       "60 or 90 minutes?",
+       "60 minutes is a full-body massage at an easy pace. 90 minutes gives extra time on the back, neck and shoulders, or wherever you ask."
+      ],
+      [
+       "Can two of us come together?",
+       "Yes. The Couples Massage has two therapists in the same room. For two Swedish massages at the same time, send us a WhatsApp."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Prefer to share the room? The Couples Massage has two therapists side by side.",
+     "price": "€220",
+     "label": "See Couples Massage",
+     "ritual": "couples-massage"
+    }
+   ]
+  },
+  "deep-tissue-massage": {
+   "h1": "Deep Tissue Massage in Madrid",
+   "lead": "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for €90 or 90 minutes for €130, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+   "highlights": [
+    "60 or 90 min | €90 or €130",
+    "Pressure | Firm and slow, always agreed with you",
+    "Focus | The areas you choose, often neck, shoulders and back",
+    "Also called | Masaje descontracturante",
+    "Private room | With its own sitting area"
+   ],
+   "sections": [
+    {
+     "type": "steps",
+     "background": "cream",
+     "eyebrow": "Your 60 or 90 minutes",
+     "title": "What happens during a deep tissue massage",
+     "text": "Arrive 15 minutes early for the health form, and note any injury or area to avoid.",
+     "steps": [
+      [
+       "Where it feels tight",
+       "Your therapist asks where you feel stiff and checks the pressure with you before going deeper."
+      ],
+      [
+       "Warming up",
+       "Broader strokes first, so the muscles are ready for firmer work."
+      ],
+      [
+       "Slow, firm work",
+       "Steady pressure on the tight areas, one at a time. You say if it's too much."
+      ],
+      [
+       "Easing off",
+       "Lighter strokes to finish, then a few quiet minutes before you get up."
+      ]
+     ]
+    },
+    {
+     "type": "fit",
+     "eyebrow": "Is it for you?",
+     "title": "Who chooses deep tissue",
+     "paras": [
+      "Deep tissue suits you if you like a strong massage and know where you carry tension: neck and shoulders after hours at a laptop, the lower back after a long day on your feet, or the legs after a lot of running.",
+      "It isn't a treatment for injuries. If you have pain that hasn't gone away, see a doctor or physiotherapist first. For a gentler hour, choose Swedish massage."
+     ],
+     "items": []
+    },
+    {
+     "type": "compare",
+     "background": "cream",
+     "title": "Deep tissue or sports massage?",
+     "left": {
+      "title": "Deep Tissue Massage",
+      "text": "From €90",
+      "items": [
+       "Slow, firm pressure",
+       "Focus on knots and tight areas",
+       "For anyone who likes it strong"
+      ]
+     },
+     "right": {
+      "title": "Sports Massage",
+      "text": "From €90",
+      "items": [
+       "Stretching and targeted work",
+       "Made for active bodies",
+       "Before or after training"
+      ]
+     }
+    },
+    {
+     "type": "before",
+     "background": "cream",
+     "eyebrow": "Before you book",
+     "title": "Good to know before a deep tissue massage",
+     "paras": [
+      "Expect firm pressure, but never more than you agree to. Some guests feel a little tender the next day, a bit like after a good workout.",
+      "Tell us before you book if any of these apply to you:"
+     ],
+     "items": [
+      "You have a fever or feel unwell",
+      "You have a recent injury, an operation or a skin problem in the area",
+      "You're pregnant (we don't give full-body massages in the first three months)",
+      "You have a heart or circulation condition, or take blood thinners"
+     ],
+     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
+    },
+    {
+     "type": "faq",
+     "eyebrow": "FAQ",
+     "title": "Deep tissue questions",
+     "items": [
+      [
+       "Does deep tissue massage hurt?",
+       "It's firm and you'll feel it, but it shouldn't hurt. Your therapist checks the pressure with you and adjusts it whenever you ask."
+      ],
+      [
+       "Is deep tissue the same as masaje descontracturante?",
+       "Very close. In Spain masaje descontracturante usually means firm work on knots and tight muscles, which is what our deep tissue massage does."
+      ],
+      [
+       "How often should I come?",
+       "That depends on you. Some guests book once a month, others only after a heavy week. Our packs make regular visits cheaper."
+      ],
+      [
+       "60 or 90 minutes?",
+       "60 minutes is enough for one or two areas plus the rest of the body. With 90 minutes there's time to work slowly on the back, neck and legs."
+      ],
+      [
+       "Can I come with a sports injury?",
+       "Please see a doctor or physiotherapist first. We're a wellbeing studio, not a clinic, and we don't treat injuries."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Prefer something softer? Swedish massage is slow and flowing, for 60 or 90 minutes.",
+     "price": "€80",
+     "label": "See Swedish Massage",
+     "ritual": "swedish-massage"
+    }
+   ]
+  },
+  "reflexology": {
+   "h1": "Foot Reflexology in Madrid",
+   "lead": "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for €40, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+   "highlights": [
+    "30 min | €40",
+    "Where | A reclining armchair, shoes and socks off",
+    "Feet and calves | Pressure points on the soles, then the calves",
+    "What to wear | Loose trousers from us, if you like",
+    "Want more? | Deluxe Reflexology adds a foot spa and a neck massage"
+   ],
+   "sections": [
+    {
+     "type": "steps",
+     "background": "cream",
+     "eyebrow": "Your 30 minutes",
+     "title": "What happens during reflexology",
+     "text": "Arrive a few minutes early to fill in a short health form. Then slip off your shoes and sit back.",
+     "steps": [
+      [
+       "Settle in",
+       "You sit back in a reclining armchair and your therapist asks how your feet feel today."
+      ],
+      [
+       "The soles",
+       "Gentle, steady pressure on set points of the soles, heels and toes, following a traditional foot map."
+      ],
+      [
+       "The calves",
+       "Firmer strokes along the calves to finish, where heavy legs feel it most."
+      ]
+     ]
+    },
+    {
+     "type": "map"
+    },
+    {
+     "type": "fit",
+     "eyebrow": "Is it for you?",
+     "title": "Who chooses reflexology",
+     "paras": [
+      "Reflexology is for you if your feet are tired after a day walking Madrid, a long shift standing or a flight, and you only have half an hour. You stay sitting up and dressed, so it's easy to fit between plans.",
+      "For a longer version, Deluxe Reflexology adds a herbal foot spa and a neck, shoulder and upper-back massage, in 60 minutes."
+     ],
+     "items": []
+    },
+    {
+     "type": "compare",
+     "background": "cream",
+     "title": "Reflexology or foot massage?",
+     "left": {
+      "title": "Foot Massage",
+      "text": "25 minutes, €25",
+      "items": [
+       "A relaxing massage of the feet",
+       "A quick walk-in break",
+       "Add neck and shoulders for €10"
+      ]
+     },
+     "right": {
+      "title": "Reflexology",
+      "text": "30 minutes, €40",
+      "items": [
+       "Pressure on set points of the feet",
+       "Calves included",
+       "Follows a traditional foot map"
+      ]
+     }
+    },
+    {
+     "type": "before",
+     "background": "cream",
+     "eyebrow": "Before you book",
+     "title": "Good to know before reflexology",
+     "paras": [
+      "Reflexology is a relaxation treatment, not a medical one. It doesn't diagnose or treat any condition.",
+      "Tell us before you book if any of these apply to you:"
+     ],
+     "items": [
+      "You have a fever or feel unwell",
+      "You have a cut, a blister or an infection on your feet",
+      "You have a recent injury to the ankle, foot or leg",
+      "You're pregnant",
+      "You have a circulation condition or take blood thinners"
+     ],
+     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
+    },
+    {
+     "type": "faq",
+     "eyebrow": "FAQ",
+     "title": "Reflexology questions",
+     "items": [
+      [
+       "What is foot reflexology?",
+       "Your therapist works set points on the feet with steady pressure, following a traditional map of the foot. At ZenVida it's a way to rest tired feet and switch off for half an hour."
+      ],
+      [
+       "Is reflexology a medical treatment?",
+       "No. It's a wellbeing treatment. It doesn't replace a diagnosis or medical care, and we don't make health promises about it."
+      ],
+      [
+       "Does it tickle or hurt?",
+       "Most guests find it relaxing. The pressure is steady, so it rarely tickles, and you can ask for softer or firmer at any time."
+      ],
+      [
+       "Reflexology or Deluxe Reflexology?",
+       "Reflexology takes 30 minutes, for the feet and calves. Deluxe Reflexology takes 60 minutes and adds a herbal foot spa and a neck, shoulder and upper-back massage."
+      ],
+      [
+       "Do I need to book?",
+       "No, you can walk in. Booking online guarantees your time."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Have an hour? Deluxe Reflexology adds a herbal foot spa and a neck and shoulder massage.",
+     "price": "€60",
+     "label": "See Deluxe Reflexology",
+     "ritual": "deluxe-reflexology"
+    }
+   ]
+  },
+  "deluxe-reflexology": {
+   "h1": "Deluxe Reflexology with Herbal Foot Spa",
+   "lead": "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. €60, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+   "highlights": [
+    "60 min | €60",
+    "Foot spa | Spanish aromatherapy herbal soak",
+    "Reflexology | Pressure-point work on feet and calves",
+    "Upper body | Neck, shoulders and upper back",
+    "Upgrade | Choose a scented foot bath when you book"
+   ],
+   "highlights_old": "Foot spa | Spanish aromatherapy herbal soak\nReflexology | Pressure-point work on feet & calves\nUpper body | Neck, shoulders & upper back",
+   "sections": [
+    {
+     "type": "steps",
+     "background": "cream",
+     "eyebrow": "Your 60 minutes",
+     "title": "What happens during the ritual",
+     "text": "Arrive 15 minutes early to fill in a short health form, slip off your shoes, and leave the rest to your therapist.",
+     "steps": [
+      [
+       "Welcome",
+       "A short chat about how you feel, any sore spots, and the pressure you prefer."
+      ],
+      [
+       "Herbal foot spa",
+       "A warm Spanish aromatherapy soak softens the skin and lets the muscles let go."
+      ],
+      [
+       "Reflexology",
+       "Gentle, steady pressure on set points of the feet, then the calves, following a traditional foot map."
+      ],
+      [
+       "Upper-body release",
+       "We finish with a neck, shoulder and upper-back massage, where city stress hides."
+      ]
+     ]
+    },
+    {
+     "type": "map"
+    },
+    {
+     "type": "benefits",
+     "background": "cream",
+     "eyebrow": "Why guests come back",
+     "title": "An hour that starts with your feet",
+     "items": [
+      [
+       "wave",
+       "Time to switch off",
+       "An hour in a reclining armchair, phone away, nothing to do."
+      ],
+      [
+       "leaf",
+       "A real foot spa",
+       "Warm water with Spanish herbs before any pressure starts."
+      ],
+      [
+       "walk",
+       "Lighter feet",
+       "Made for days of walking Madrid, long shifts or a flight."
+      ],
+      [
+       "hands",
+       "Head to toe",
+       "Neck, shoulders and upper back included, not just the feet."
+      ]
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Reflexology vs. a foot massage",
+     "left": {
+      "title": "Foot massage",
+      "text": "Relaxes the muscles of the foot itself.",
+      "items": [
+       "A relaxing massage of the feet",
+       "Soothes feet tired from walking",
+       "A quick 25-minute break"
+      ]
+     },
+     "right": {
+      "title": "Deluxe Reflexology",
+      "text": "Set points of the feet, a foot spa and an upper-body massage.",
+      "items": [
+       "Follows a traditional foot map",
+       "Herbal aromatherapy foot spa included",
+       "Neck, shoulder and upper-back massage",
+       "Calves included, a full 60 minutes"
+      ]
+     }
+    },
+    {
+     "type": "story",
+     "eyebrow": "An old practice",
+     "title": "Where reflexology comes from",
+     "quote": "Your feet carry you all day. This hour is for them.",
+     "paras": [
+      "Pressing points on the feet is an old idea, with traditions in China and India. Modern reflexology took shape in the twentieth century, when therapists drew the foot maps still used today.",
+      "At ZenVida we keep it simple. Reflexology is a way to rest your feet and switch off, especially after a long day walking a city like Madrid. We don't promise it treats anything, and it doesn't replace medical care."
+     ]
+    },
+    {
+     "type": "before",
+     "background": "cream",
+     "eyebrow": "Before you book",
+     "title": "Good to know before you come",
+     "paras": [
+      "We have comfortable loose trousers if you would like them, so you can come straight from work or sightseeing.",
+      "Tell us before you book if any of these apply to you:"
+     ],
+     "items": [
+      "You have a fever or feel unwell",
+      "You have a cut, a blister or an infection on your feet",
+      "You have a recent injury to the ankle, foot or leg",
+      "You're pregnant",
+      "You have a circulation condition or take blood thinners"
+     ],
+     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
+    },
+    {
+     "type": "faq",
+     "eyebrow": "FAQ",
+     "title": "Good to know",
+     "items": [
+      [
+       "What is foot reflexology?",
+       "Steady pressure on set points of the feet, following a traditional foot map. In this ritual it comes after a herbal foot spa and before a neck and shoulder massage."
+      ],
+      [
+       "How is it different from a foot massage?",
+       "A foot massage relaxes the muscles of the foot. Reflexology works set points of the sole, heel and toes with steady pressure, and Deluxe Reflexology adds a foot spa and an upper-body massage."
+      ],
+      [
+       "How does the deposit work?",
+       "You pay a €25 deposit per guest by card when you book. The rest, plus any foot bath upgrade, is paid at the studio after your treatment."
+      ],
+      [
+       "What is your cancellation policy?",
+       "Please give at least 4 hours' notice to cancel or reschedule. Appointments cancelled with less notice, or missed, are charged in full."
+      ],
+      [
+       "Can I book for a group?",
+       "Yes. For two or more people our reception team arranges side-by-side times. Send us a WhatsApp and we'll plan it."
+      ],
+      [
+       "How often should I come?",
+       "Whenever your feet need it. Guests who live in Madrid often come every two weeks or once a month, and our packs make that cheaper."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Short on time? Our Foot Massage takes 25 minutes, with neck and shoulders for €10 more.",
+     "price": "€25",
+     "label": "View ritual",
+     "ritual": "foot-massage"
+    }
+   ]
+  },
+  "foot-massage": {
+   "h1": "Foot Massage in Madrid, 25 Minutes",
+   "lead": "A 25-minute foot massage for €25, in a reclining armchair a few minutes' walk from Puerta del Sol. You only take off your shoes and socks, and you can add 10 minutes of neck and shoulders for €10. Walk in, no booking needed.",
+   "highlights": [
+    "25 min | €25",
+    "Add-on | 10 min of neck and shoulders, +€10",
+    "Where | A reclining armchair in your own curtained nook",
+    "Walk-in | Come by, no booking needed"
+   ],
+   "sections": [
+    {
+     "type": "steps",
+     "background": "cream",
+     "eyebrow": "Your 25 minutes",
+     "title": "What happens during the foot massage",
+     "text": "Slip off your shoes and socks and sit back. That's all the preparation it takes.",
+     "steps": [
+      [
+       "Settle in",
+       "A reclining armchair and a quick word about how your feet feel."
+      ],
+      [
+       "The massage",
+       "Relaxing strokes and gentle pressure on the soles, heels and toes."
+      ],
+      [
+       "Neck and shoulders",
+       "If you added it, 10 more minutes on the neck and shoulders before you go."
+      ]
+     ]
+    },
+    {
+     "type": "fit",
+     "eyebrow": "Is it for you?",
+     "title": "A break in the middle of the day",
+     "paras": [
+      "The foot massage is made for a short break: between museums, after shopping around Sol, or at lunch if you work nearby.",
+      "It's also a good first step if you've never had reflexology and want to see how it feels to have your feet worked on."
+     ],
+     "items": []
+    },
+    {
+     "type": "compare",
+     "background": "cream",
+     "title": "Foot massage or reflexology?",
+     "left": {
+      "title": "Foot Massage",
+      "text": "25 min, €25",
+      "items": [
+       "A relaxing massage of the whole foot",
+       "Neck and shoulders as an add-on",
+       "Walk-in and quick"
+      ]
+     },
+     "right": {
+      "title": "Reflexology",
+      "text": "30 min, €40",
+      "items": [
+       "Steady pressure on set points",
+       "Calves included",
+       "Follows a traditional foot map"
+      ]
+     }
+    },
+    {
+     "type": "before",
+     "eyebrow": "Before you book",
+     "title": "Good to know",
+     "background": "",
+     "paras": [
+      "Tell us before we start if you have a cut, a blister or an infection on your feet, or a recent injury to the ankle or leg."
+     ],
+     "items": [],
+     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
+    },
+    {
+     "type": "faq",
+     "eyebrow": "FAQ",
+     "title": "Foot massage questions",
+     "items": [
+      [
+       "Do I need to book a foot massage?",
+       "No. Walk in and we'll seat you as soon as an armchair is free. Booking online guarantees your time."
+      ],
+      [
+       "Do I need to undress?",
+       "No, just your shoes and socks."
+      ],
+      [
+       "Can I add neck and shoulders?",
+       "Yes, 10 minutes of neck and shoulders for €10 more. Ask when you arrive or add it when you book."
+      ],
+      [
+       "Is it the same as reflexology?",
+       "Not quite. The foot massage relaxes the muscles of the feet. Reflexology works set points of the feet with steady pressure and includes the calves."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Have an hour? Deluxe Reflexology adds a herbal foot spa and a neck and shoulder massage.",
+     "price": "€60",
+     "label": "See Deluxe Reflexology",
+     "ritual": "deluxe-reflexology"
+    }
+   ]
+  }
+ },
+ "cards": {
+  "swedish-massage": [
+   "Smooth, flowing full-body strokes to lower stress and improve sleep.",
+   "Smooth, flowing full-body strokes with oil, for a slow and quiet hour."
+  ],
+  "reflexology": [
+   "Targeted pressure points on feet and calves to restore balance and rest tired feet.",
+   "Focused reflexology on the feet, plus the calves, for tired feet and legs."
+  ],
+  "travel-recovery": [
+   "Made for arrival day: eases jet lag, swollen feet and flight stiffness.",
+   "Made for arrival day, when your feet and legs feel heavy after the flight."
+  ],
+  "lymphatic-drainage-massage": [
+   "A gentle, rhythmic technique to reduce fluid retention and feel lighter.",
+   "A gentle, rhythmic massage that leaves your legs feeling lighter."
+  ],
+  "pregnancy-massage": [
+   "Adapted for every trimester to ease back pain, swelling and tired legs.",
+   "A gentle full-body massage adapted to pregnancy, from the second trimester."
+  ],
+  "kobido-facial-massage": [
+   "The Japanese lifting technique for firmer, brighter skin: a natural facelift.",
+   "A fast, rhythmic Japanese facial massage, hands only, for a face that feels awake."
+  ],
+  "classic-facial-massage": [
+   "Soft, soothing face and neck massage to reduce puffiness and refresh your skin.",
+   "A soft, soothing face and neck massage that leaves you looking rested."
+  ]
+ },
+ "areas": {
+  "feet-legs": [
+   "Our treatments work pressure points along the soles and calves to ease heaviness, boost circulation and help your whole body recover. Ideal after a day exploring the city or on your feet at work.",
+   "Reflexology and foot massage in a reclining armchair, for the soles, heels and calves. Most guests come after a long day walking the city or on their feet at work."
+  ],
+  "massage": [
+   "Our therapists adapt every massage to your needs, to restore balance, release deep-seated tension, improve circulation and help you move more freely.",
+   "Your therapist adapts the pressure and the focus to you, from slow and gentle to firm and deep, in a private room with its own sitting area."
+  ],
+  "face": [
+   "Facial massage stimulates circulation, collagen and lymphatic flow to ease puffiness and jaw tension and bring back your skin's natural glow, with Spanish aromatherapy and organic creams.",
+   "Slow facial massage for the face, jaw, neck and shoulders, with Spanish aromatherapy and organic creams."
+  ]
+ },
+ "footmap": {
+  "eyebrow": "How reflexology works",
+  "title": "A map of your feet",
+  "text": "Reflexology follows a traditional map of the foot. Your therapist works set points on the toes, the ball of the foot, the arch and the heel with steady pressure. Tap an area to see what happens there.",
+  "z1t": "Toes",
+  "z1d": "Small, slow circles on each toe",
+  "z2t": "Ball of the foot",
+  "z2d": "Steady thumb pressure, then long strokes",
+  "z3t": "Arch",
+  "z3d": "Slow presses along the arch",
+  "z4t": "Heel and calves",
+  "z4d": "Deeper work on the heel, then the calves"
+ }
+}

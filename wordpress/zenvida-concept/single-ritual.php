@@ -45,7 +45,7 @@ get_header();
 
       <div class="intro">
         <span class="eyebrow"><?php echo esc_html( $zv_r['areaName'] ); ?></span>
-        <h1><?php the_title(); ?></h1>
+        <h1><?php echo esc_html( trim( (string) get_post_meta( get_the_ID(), 'zv_h1', true ) ) ?: get_the_title() ); ?></h1>
         <?php echo zv_ritual_rating_line(); // phpcs:ignore ?>
         <?php if ( $zv_lead ) : ?><p class="lead"><?php echo esc_html( $zv_lead ); ?></p><?php endif; ?>
         <div class="meta">
@@ -74,6 +74,8 @@ get_header();
           <?php endforeach; ?>
         </div>
       </div>
+      <?php else : // one length: the price still in the page text ?>
+      <p class="book-from"><b><?php echo esc_html( zv_eur( $zv_o[1] ) ); ?></b><?php echo esc_html( $zv_unit . ' · ' . $zv_o[0] . ' min' ); ?></p>
       <?php endif; ?>
       <div class="zvw-frame"><?php echo zv_widget_tag( array( 'service' => zv_widget_slug( get_the_ID(), $zv_o[0] ) ) ); // phpcs:ignore ?></div>
       <div class="book-foot">

@@ -1,10 +1,19 @@
 {
-  "version": "1.20.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.20.0",
+  "version": "1.21.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.21.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.21.0",
+      "items": [
+        "Full pages for Thai, Couples, Swedish, Deep Tissue, Reflexology, Deluxe Reflexology and Foot Massage, in English and Spanish: what happens, who it suits, a comparison, what to know before booking with a health note, and questions about that ritual. Rituals you edited keep their text; a notice offers \"Use the new text\".",
+        "\"Page heading\" field on rituals, for a heading people search for (e.g. \"Thai Massage in Madrid\").",
+        "The price shows on the page for rituals with one length, also with the booking widget.",
+        "New \"Text and list\" block. Gentler wording on some ritual cards, area texts and the reflexology foot map, with no health promises."
+      ]
+    },
     {
       "version": "1.20.0",
       "items": [
@@ -41,14 +50,6 @@
         "Siesta Club page, new editorial layout: a full-width photo cover, a large opening statement, Gold and Platinum as magazine spreads with prices set in large type, a details table, a full-width photo, \"the first forty\" perks, the terms in brief, the FAQ and a \"Reserve a place\" section with the calculator. Works on phones; Spanish on /es/.",
         "The page switches to the new layout by itself on update. If the page was edited by hand, it is kept as it is and the new layout is added as a draft page (\"Siesta Club, new layout\").",
         "Every section is its own block, editable from the block sidebar; the calculator takes its prices from the Gold and Platinum blocks."
-      ]
-    },
-    {
-      "version": "1.15.0",
-      "items": [
-        "New Siesta Club page (/siesta-club/), added automatically and linked in the footer Offers menu: the founding membership with Gold and Platinum plans (6 or 12 months), member benefits, Founding Member perks, how it works, ways to pay, key dates, FAQ, and a \"Reserve your place\" calculator that shows what is paid today and sends the choice on WhatsApp. In Spanish on /es/.",
-        "Every text, price and list is editable in the page's blocks; prices live in the plans block only. Places left: Appearance → ZenVida settings → Siesta Club.",
-        "The old address /membership now leads to the Siesta Club page."
       ]
     }
   ]
