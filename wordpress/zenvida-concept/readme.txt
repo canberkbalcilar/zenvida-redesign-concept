@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.21.1 =
+* Spanish page headings for Offers, Gift Cards, Contact, Group Appointments, Refer a Friend and Work with us (they stayed in English).
+* Couples Massage is "Masaje para parejas" everywhere in Spanish, including its heading, Google title and description. Spanish texts you changed yourself are kept.
+* A site named "Demo" is renamed "ZenVida" (the logo's alt text reads the site name).
+
 = 1.21.0 =
 * Full pages for Thai, Couples, Swedish, Deep Tissue, Reflexology, Deluxe Reflexology and Foot Massage, in English and Spanish: what happens, who it suits, a comparison, what to know before booking with a health note, and questions about that ritual. Rituals you edited keep their text; a notice offers "Use the new text".
 * "Page heading" field on rituals, for a heading people search for (e.g. "Thai Massage in Madrid").

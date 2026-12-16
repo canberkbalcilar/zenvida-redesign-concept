@@ -14,7 +14,8 @@ $zv_blocks = false !== strpos( get_post()->post_content, '<!-- wp:zv/' );
 	the_content();
 	$zv_html = ob_get_clean();
 	if ( false === stripos( $zv_html, '<h1' ) ) {
-		echo '<h1 class="screen-reader-text">' . esc_html( get_the_title() ) . '</h1>';
+		// TranslatePress leaves this hidden heading alone, so it is translated here.
+		echo '<h1 class="screen-reader-text">' . esc_html( zv_tr( get_the_title() ) ) . '</h1>';
 	}
 	echo $zv_html; // phpcs:ignore -- block output
 	?>

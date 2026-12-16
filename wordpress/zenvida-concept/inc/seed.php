@@ -647,3 +647,10 @@ add_action( 'init', function () {
 		flush_rewrite_rules();
 	}
 }, 99 );
+
+// The test site was named "Demo"; the logo alt text and link label read the site name.
+add_action( 'init', function () {
+	if ( 'Demo' === get_option( 'blogname' ) ) {
+		update_option( 'blogname', 'ZenVida' );
+	}
+} );

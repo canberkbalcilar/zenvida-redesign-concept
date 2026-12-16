@@ -267,6 +267,24 @@ function zv_es_import() {
 			$count += count( $rows );
 		}
 	}
+	// Wording we changed later (es-fix.json: English => [old Spanish, new Spanish]): replaced only
+	// where the translation still holds our old text, so the client's own edits are kept.
+	$f   = __DIR__ . '/data/es-fix.json';
+	$fix = file_exists( $f ) ? (array) json_decode( (string) file_get_contents( $f ), true ) : array(); // phpcs:ignore
+	if ( $fix ) {
+		$ids  = (array) $q->get_string_ids( array_keys( $fix ), ZV_ES );
+		$have = (array) $q->get_existing_translations( array_keys( $fix ), ZV_ES );
+		$rows = array();
+		foreach ( $ids as $orig => $row ) {
+			if ( isset( $fix[ $orig ], $have[ $orig ] ) && (string) $have[ $orig ]->translated === (string) $fix[ $orig ][0] ) {
+				$rows[] = array( 'id' => (int) $row->id, 'translated' => $fix[ $orig ][1], 'status' => 2 );
+			}
+		}
+		if ( $rows ) {
+			$q->update_strings( $rows, ZV_ES, array( 'id', 'translated', 'status' ) );
+			$count += count( $rows );
+		}
+	}
 	update_option( 'zv_es_imported', ZV_VERSION );
 	return $count;
 }
