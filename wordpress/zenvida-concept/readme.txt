@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.21.2 =
+* Ritual pages use the ritual's name as their heading again (e.g. "Deep Tissue Massage"); "in Madrid" stays in the Google title. Headings filled in by 1.21.0 are cleared, a heading you typed yourself is kept. The "Page heading" field stays for exceptions.
+* The ritual name in the heading is translated on the Spanish pages again.
+
 = 1.21.1 =
 * Spanish page headings for Offers, Gift Cards, Contact, Group Appointments, Refer a Friend and Work with us (they stayed in English).
 * Couples Massage is "Masaje para parejas" everywhere in Spanish, including its heading, Google title and description. Spanish texts you changed yourself are kept.

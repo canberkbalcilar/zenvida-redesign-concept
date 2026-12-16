@@ -2,7 +2,6 @@
  "version": "1",
  "pages": {
   "thai-massage": {
-   "h1": "Thai Massage in Madrid",
    "lead": "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for €90 or 90 minutes for €125, in a private room on Calle de la Cruz, a few minutes' walk from Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 or 90 min | €90 or €125",
@@ -130,10 +129,10 @@
      "label": "See Thai Andaluz",
      "ritual": "thai-andaluz"
     }
-   ]
+   ],
+   "h1_old": "Thai Massage in Madrid"
   },
   "couples-massage": {
-   "h1": "Couples Massage in Madrid",
    "lead": "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for €220 or 120 minutes for €280, the price for two, on Calle de la Cruz near Puerta del Sol. For partners, friends or family.",
    "highlights": [
     "Price for two | €220 for 90 min, €280 for 120 min",
@@ -258,10 +257,10 @@
      "label": "Send a gift card",
      "page": "gift-cards"
     }
-   ]
+   ],
+   "h1_old": "Couples Massage in Madrid"
   },
   "swedish-massage": {
-   "h1": "Relaxing Swedish Massage in Madrid",
    "lead": "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for €80 or 90 minutes for €110, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 or 90 min | €80 or €110",
@@ -378,10 +377,10 @@
      "label": "See Couples Massage",
      "ritual": "couples-massage"
     }
-   ]
+   ],
+   "h1_old": "Relaxing Swedish Massage in Madrid"
   },
   "deep-tissue-massage": {
-   "h1": "Deep Tissue Massage in Madrid",
    "lead": "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for €90 or 90 minutes for €130, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 or 90 min | €90 or €130",
@@ -500,10 +499,10 @@
      "label": "See Swedish Massage",
      "ritual": "swedish-massage"
     }
-   ]
+   ],
+   "h1_old": "Deep Tissue Massage in Madrid"
   },
   "reflexology": {
-   "h1": "Foot Reflexology in Madrid",
    "lead": "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for €40, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "30 min | €40",
@@ -622,10 +621,10 @@
      "label": "See Deluxe Reflexology",
      "ritual": "deluxe-reflexology"
     }
-   ]
+   ],
+   "h1_old": "Foot Reflexology in Madrid"
   },
   "deluxe-reflexology": {
-   "h1": "Deluxe Reflexology with Herbal Foot Spa",
    "lead": "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. €60, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 min | €60",
@@ -781,10 +780,10 @@
      "label": "View ritual",
      "ritual": "foot-massage"
     }
-   ]
+   ],
+   "h1_old": "Deluxe Reflexology with Herbal Foot Spa"
   },
   "foot-massage": {
-   "h1": "Foot Massage in Madrid, 25 Minutes",
    "lead": "A 25-minute foot massage for €25, in a reclining armchair a few minutes' walk from Puerta del Sol. You only take off your shoes and socks, and you can add 10 minutes of neck and shoulders for €10. Walk in, no booking needed.",
    "highlights": [
     "25 min | €25",
@@ -888,7 +887,8 @@
      "label": "See Deluxe Reflexology",
      "ritual": "deluxe-reflexology"
     }
-   ]
+   ],
+   "h1_old": "Foot Massage in Madrid, 25 Minutes"
   }
  },
  "cards": {

@@ -133,7 +133,7 @@ function zv_details_box( $post ) {
 
 		<h3>3. Texts</h3>
 		<p><label class="zv-label" for="zv_h1">Page heading</label>
-			<input type="text" id="zv_h1" name="zv_h1" class="widefat" value="<?php echo esc_attr( $m( 'zv_h1' ) ); ?>" placeholder="<?php echo esc_attr( 'auto-draft' === $post->post_status ? 'e.g. Thai Massage in Madrid' : $post->post_title ); ?>">
+			<input type="text" id="zv_h1" name="zv_h1" class="widefat" value="<?php echo esc_attr( $m( 'zv_h1' ) ); ?>" placeholder="<?php echo esc_attr( 'auto-draft' === $post->post_status ? 'Leave empty to use the ritual name' : $post->post_title ); ?>">
 			<span class="description">The big title on this ritual's page. Put what people search for, e.g. "Thai Massage in Madrid". Empty = the ritual name.</span></p>
 		<p><label class="zv-label" for="zv_lead">Intro under the title</label>
 			<textarea id="zv_lead" name="zv_lead" rows="3" class="widefat"><?php echo esc_textarea( $lead ); ?></textarea></p>

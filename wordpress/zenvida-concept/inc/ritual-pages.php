@@ -92,11 +92,8 @@ function zv_ritual_page_blocks( $slug ) {
 	return $blocks;
 }
 
-/** Fill the ritual's heading, intro and highlights where they are empty (or still the starter text). */
+/** Fill the ritual's intro and highlights where they are empty (or still the starter text). */
 function zv_ritual_page_meta( $id, $p ) {
-	if ( '' === trim( (string) get_post_meta( $id, 'zv_h1', true ) ) ) {
-		update_post_meta( $id, 'zv_h1', $p['h1'] );
-	}
 	if ( '' === trim( (string) get_post_meta( $id, 'zv_lead', true ) ) ) {
 		update_post_meta( $id, 'zv_lead', $p['lead'] );
 	}
@@ -186,3 +183,18 @@ add_action( 'admin_post_zv_ritual_pages', function () {
 	wp_safe_redirect( admin_url( 'edit.php?post_type=ritual' ) );
 	exit;
 } );
+
+// The ritual page heading is the ritual's name again ("Deep Tissue Massage"); "in Madrid" stays in the
+// Google title. Headings 1.21.0 filled in are cleared; a heading someone typed is kept.
+add_action( 'init', function () {
+	if ( wp_installing() || get_option( 'zv_ritual_h1_cleared' ) ) {
+		return;
+	}
+	update_option( 'zv_ritual_h1_cleared', 1, false );
+	foreach ( (array) ( zv_ritual_pages_data()['pages'] ?? array() ) as $slug => $p ) {
+		$post = get_page_by_path( $slug, OBJECT, 'ritual' );
+		if ( $post && isset( $p['h1_old'] ) && trim( (string) get_post_meta( $post->ID, 'zv_h1', true ) ) === $p['h1_old'] ) {
+			delete_post_meta( $post->ID, 'zv_h1' );
+		}
+	}
+}, 34 );

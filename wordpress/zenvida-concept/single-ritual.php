@@ -45,7 +45,8 @@ get_header();
 
       <div class="intro">
         <span class="eyebrow"><?php echo esc_html( $zv_r['areaName'] ); ?></span>
-        <h1><?php echo esc_html( trim( (string) get_post_meta( get_the_ID(), 'zv_h1', true ) ) ?: get_the_title() ); ?></h1>
+        <?php $zv_h1 = trim( (string) get_post_meta( get_the_ID(), 'zv_h1', true ) ); ?>
+        <h1><?php '' === $zv_h1 ? the_title() : print( esc_html( zv_tr( $zv_h1 ) ) ); ?></h1>
         <?php echo zv_ritual_rating_line(); // phpcs:ignore ?>
         <?php if ( $zv_lead ) : ?><p class="lead"><?php echo esc_html( $zv_lead ); ?></p><?php endif; ?>
         <div class="meta">
