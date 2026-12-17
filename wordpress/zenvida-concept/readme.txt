@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.21.3 =
+* Booking widget: the step bar no longer gets large empty gaps (the theme's section spacing was applied inside the widget).
+
 = 1.21.2 =
 * Ritual pages use the ritual's name as their heading again (e.g. "Deep Tissue Massage"); "in Madrid" stays in the Google title. Headings filled in by 1.21.0 are cleared, a heading you typed yourself is kept. The "Page heading" field stays for exceptions.
 * The ritual name in the heading is translated on the Spanish pages again.

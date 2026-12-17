@@ -66,7 +66,7 @@ footer.site .logo-brand{width:170px}
 .mnav .btn{display:flex;margin-top:16px;width:100%;font:600 15px var(--sans);border-bottom:0}
 
 /* ---------- Sections ---------- */
-.block{padding:96px 0}
+.block:not(zenvida-widget *){padding:96px 0}
 .block.pt0{padding-top:0}
 .block.bg-cream{background:var(--cream) url(../brand/bg-isotype.svg) center/cover no-repeat}   /* brand isotype texture, flat digital version (4 KB) */
 .block.bg-dark{background:var(--ink);color:#E8E7E1}
@@ -583,7 +583,7 @@ html:has(.mbar.show) .single-ritual .wa-float{opacity:1;pointer-events:auto;tran
 @media (max-width:760px){
   html{scroll-padding-top:200px}
   .wrap{padding:0 16px}
-  .block{padding:68px 0}
+  .block:not(zenvida-widget *){padding:68px 0}
   .nav{height:60px;gap:12px}
   .nav .right>.btn{display:none}
   .logo b{font-size:22px}
