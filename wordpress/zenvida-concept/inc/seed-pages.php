@@ -60,7 +60,7 @@ function zv_seed_policy_pages() {
 		array( 'ul', array( 'online on this website;', 'by email, phone or WhatsApp;', 'in person at the studio.' ) ),
 		array( 'h', '3. Deposits' ),
 		array( 'p', 'To secure your appointment we may ask for a booking confirmation payment. Depending on the service, its length, the size of your group and demand, this can be:' ),
-		array( 'ul', array( '€25 per person;', '€45 per person for services of €90 or more; or', 'the full price in advance.' ) ),
+		array( 'ul', array( '€25 per person;', '€45 per person for services of €80 or more; or', 'the full price in advance.' ) ),
 		array( 'p', 'We always tell you the amount when you book. The payment counts towards the price of your service and reserves your time and your therapist.' ),
 		array( 'p', 'It is not refunded for cancellations, changes or no-shows outside the cancellation period. Any exceptions follow the applicable consumer protection laws.' ),
 		array( 'h', '4. Arriving' ),

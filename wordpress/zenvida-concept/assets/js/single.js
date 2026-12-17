@@ -9,7 +9,7 @@
 
   const OPTS = Z.opts || [[60, 60]];
   // Reservations Policy: €25 per person, €45 for services of €90 or more (unless the ritual sets its own).
-  const dep = () => (Z.deposit != null ? Z.deposit : ((price() || 0) >= 90 ? 45 : 25));
+  const dep = () => (Z.deposit != null ? Z.deposit : ((price() || 0) >= 80 ? 45 : 25));
   const WA = 'https://wa.me/' + String((window.ZV_SITE && window.ZV_SITE.whatsapp) || '').replace(/\D/g, '');
   const TWO = (Z.flags || []).includes('two');
   const UNIT = TWO ? T('for two') : T('/ person');

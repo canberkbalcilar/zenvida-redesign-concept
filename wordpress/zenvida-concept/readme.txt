@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.22.0 =
+* Prices now match ZenVida's booking system (the booking widget), e.g. Reflexology €30, Deluxe Reflexology €50, Swedish €70 / €100, Deep Tissue, Thai and Sports €85 / €120, Couples €185 / €240, Ritual Levante €70. Updated once on existing sites: ritual prices that were still the old ones, and the price sentences in page texts, intros, Google titles and descriptions, home tiles and FAQs, in English and Spanish. Foot Massage, packs and events keep their prices.
+* Deposit rule as in the booking system: €45 for services from €80 (was €90), €25 below; also in the FAQ and the Reservations Policy.
+
 = 1.21.3 =
 * Booking widget: the step bar no longer gets large empty gaps (the theme's section spacing was applied inside the widget).
 

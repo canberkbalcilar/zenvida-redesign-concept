@@ -1,0 +1,319 @@
+{
+ "version": "1",
+ "options": {
+  "reflexology": [
+   "30:40",
+   "30:30"
+  ],
+  "deluxe-reflexology": [
+   "60:60",
+   "60:50"
+  ],
+  "swedish-massage": [
+   "60:80, 90:110",
+   "60:70, 90:100"
+  ],
+  "deep-tissue-massage": [
+   "60:90, 90:130",
+   "60:85, 90:120"
+  ],
+  "thai-massage": [
+   "60:90, 90:125",
+   "60:85, 90:120"
+  ],
+  "sports-massage": [
+   "60:90, 90:125",
+   "60:85, 90:120"
+  ],
+  "lomi-lomi-massage": [
+   "60:80, 90:110",
+   "60:70, 90:100"
+  ],
+  "lymphatic-drainage-massage": [
+   "60:80, 90:110",
+   "60:70, 90:100"
+  ],
+  "pregnancy-massage": [
+   "60:90",
+   "60:80"
+  ],
+  "travel-recovery": [
+   "80:120",
+   "80:110"
+  ],
+  "energy-balance": [
+   "100:130",
+   "100:120"
+  ],
+  "thai-andaluz": [
+   "110:145",
+   "110:135"
+  ],
+  "couples-massage": [
+   "90:220, 120:280",
+   "90:185, 120:240"
+  ],
+  "ritual-levante": [
+   "50:",
+   "50:70"
+  ]
+ },
+ "text": [
+  [
+   "Massage in Madrid Centro: Swedish, deep tissue, Thai, sports and more, in private rooms on Calle de la Cruz. 60 or 90 minutes from €80. Walk in or book today.",
+   "Massage in Madrid Centro: Swedish, deep tissue, Thai, sports and more, in private rooms on Calle de la Cruz. 60 or 90 minutes from €70. Walk in or book today."
+  ],
+  [
+   "Foot Reflexology in Madrid, 30 Min €40 | ZenVida",
+   "Foot Reflexology in Madrid, 30 Min €30 | ZenVida"
+  ],
+  [
+   "Foot reflexology in Madrid: pressure on the reflex points of your feet and calves to rest tired legs and quiet a busy head. 30 minutes for €40, by Sol.",
+   "Foot reflexology in Madrid: pressure on the reflex points of your feet and calves to rest tired legs and quiet a busy head. 30 minutes for €30, by Sol."
+  ],
+  [
+   "Our signature reflexology in Madrid: an aromatherapy foot bath, reflexology and calf work, then a neck and shoulder massage. 60 minutes for €60, close to Sol.",
+   "Our signature reflexology in Madrid: an aromatherapy foot bath, reflexology and calf work, then a neck and shoulder massage. 60 minutes for €50, close to Sol."
+  ],
+  [
+   "Just landed? A jet lag massage in Madrid made for arrival day: 80 minutes for swollen feet and legs stiff from the flight. €120, three minutes from Sol.",
+   "Just landed? A jet lag massage in Madrid made for arrival day: 80 minutes for swollen feet and legs stiff from the flight. €110, three minutes from Sol."
+  ],
+  [
+   "A Thai massage with oil in Madrid you will not find elsewhere: royal Thai technique, Andalusian aromatherapy oils and warm herbal compresses. 110 min for €145.",
+   "A Thai massage with oil in Madrid you will not find elsewhere: royal Thai technique, Andalusian aromatherapy oils and warm herbal compresses. 110 min for €135."
+  ],
+  [
+   "Couples massage in Madrid with two therapists in one shared room, for partners, friends or family. 90 minutes, €220 for the two of you, three minutes from Sol.",
+   "Couples massage in Madrid with two therapists in one shared room, for partners, friends or family. 90 minutes, €185 for the two of you, three minutes from Sol."
+  ],
+  [
+   "A Reiki massage in Madrid for days when you feel scattered: full-body massage, meridian work, Reiki and chakra balancing. 100 minutes for €130, close to Sol.",
+   "A Reiki massage in Madrid for days when you feel scattered: full-body massage, meridian work, Reiki and chakra balancing. 100 minutes for €120, close to Sol."
+  ],
+  [
+   "Deep Tissue Massage in Madrid, from €90 | ZenVida",
+   "Deep Tissue Massage in Madrid, from €85 | ZenVida"
+  ],
+  [
+   "Deep tissue massage in Madrid: firm, slow pressure for knots, stiff shoulders and the back pain of long days sitting. 60 minutes €90 or 90 minutes €130, by Sol.",
+   "Deep tissue massage in Madrid: firm, slow pressure for knots, stiff shoulders and the back pain of long days sitting. 60 minutes €85 or 90 minutes €120, by Sol."
+  ],
+  [
+   "Swedish Relaxing Massage in Madrid, from €80 | ZenVida",
+   "Swedish Relaxing Massage in Madrid, from €70 | ZenVida"
+  ],
+  [
+   "A Swedish relaxing massage in Madrid: long, flowing strokes from head to toe to lower stress and sleep better tonight. 60 minutes €80 or 90 minutes €110.",
+   "A Swedish relaxing massage in Madrid: long, flowing strokes from head to toe to lower stress and sleep better tonight. 60 minutes €70 or 90 minutes €100."
+  ],
+  [
+   "Thai Massage in Madrid Centro, from €90 | ZenVida",
+   "Thai Massage in Madrid Centro, from €85 | ZenVida"
+  ],
+  [
+   "Thai massage in Madrid: stretching and steady pressure to release the tension of screens and long hours sitting. 60 minutes €90 or 90 minutes €125, near Sol.",
+   "Thai massage in Madrid: stretching and steady pressure to release the tension of screens and long hours sitting. 60 minutes €85 or 90 minutes €120, near Sol."
+  ],
+  [
+   "Sports Massage in Madrid, from €90 | ZenVida",
+   "Sports Massage in Madrid, from €85 | ZenVida"
+  ],
+  [
+   "Sports massage in Madrid before or after training, a match or a race: firm work on legs, back and shoulders. 60 minutes €90 or 90 minutes €125, close to Sol.",
+   "Sports massage in Madrid before or after training, a match or a race: firm work on legs, back and shoulders. 60 minutes €85 or 90 minutes €120, close to Sol."
+  ],
+  [
+   "Lomi Lomi Massage in Madrid, from €80 | ZenVida",
+   "Lomi Lomi Massage in Madrid, from €70 | ZenVida"
+  ],
+  [
+   "Lomi Lomi massage in Madrid: Hawaiian forearm strokes with warm Spanish oils, slow like waves. 60 minutes €80 or 90 minutes €110, three minutes from Sol.",
+   "Lomi Lomi massage in Madrid: Hawaiian forearm strokes with warm Spanish oils, slow like waves. 60 minutes €70 or 90 minutes €100, three minutes from Sol."
+  ],
+  [
+   "Lymphatic drainage massage in Madrid: gentle, rhythmic work to reduce fluid retention and feel lighter. 60 minutes €80 or 90 minutes €110, close to Sol.",
+   "Lymphatic drainage massage in Madrid: gentle, rhythmic work to reduce fluid retention and feel lighter. 60 minutes €70 or 90 minutes €100, close to Sol."
+  ],
+  [
+   "Pregnancy massage in Madrid, adapted to each trimester to ease back pain, swollen ankles and tired legs, so you can rest for an hour. 60 minutes €90, near Sol.",
+   "Pregnancy massage in Madrid, adapted to each trimester to ease back pain, swollen ankles and tired legs, so you can rest for an hour. 60 minutes €80, near Sol."
+  ],
+  [
+   "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for €90 or 90 minutes for €125, in a private room on Calle de la Cruz, a few minutes' walk from Puerta del Sol. Walk in or book a time.",
+   "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for €85 or 90 minutes for €120, in a private room on Calle de la Cruz, a few minutes' walk from Puerta del Sol. Walk in or book a time."
+  ],
+  [
+   "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for €220 or 120 minutes for €280, the price for two, on Calle de la Cruz near Puerta del Sol. For partners, friends or family.",
+   "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for €185 or 120 minutes for €240, the price for two, on Calle de la Cruz near Puerta del Sol. For partners, friends or family."
+  ],
+  [
+   "Price for two | €220 for 90 min, €280 for 120 min",
+   "Price for two | €185 for 90 min, €240 for 120 min"
+  ],
+  [
+   "For two. €220 for 90 minutes or €280 for 120 minutes covers both of you, with cava, tea, fruit and chocolates.",
+   "For two. €185 for 90 minutes or €240 for 120 minutes covers both of you, with cava, tea, fruit and chocolates."
+  ],
+  [
+   "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for €80 or 90 minutes for €110, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+   "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for €70 or 90 minutes for €100, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time."
+  ],
+  [
+   "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for €90 or 90 minutes for €130, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+   "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for €85 or 90 minutes for €120, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time."
+  ],
+  [
+   "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for €40, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+   "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for €30, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time."
+  ],
+  [
+   "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. €60, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+   "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. €50, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time."
+  ],
+  [
+   "13 rituals · from €80",
+   "13 rituals · from €70"
+  ],
+  [
+   "Couples Massage · from €220",
+   "Couples Massage · from €185"
+  ],
+  [
+   "a €25 deposit per person (€45 for rituals from €90) secures it",
+   "a €25 deposit per person (€45 for rituals from €80) secures it"
+  ],
+  [
+   "€45 per person for services of €90 or more; or",
+   "€45 per person for services of €80 or more; or"
+  ]
+ ],
+ "ritual_text": {
+  "thai-massage": [
+   [
+    "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for €90 or 90 minutes for €125, in a private room on Calle de la Cruz, a few minutes' walk from Puerta del Sol. Walk in or book a time.",
+    "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for €85 or 90 minutes for €120, in a private room on Calle de la Cruz, a few minutes' walk from Puerta del Sol. Walk in or book a time."
+   ],
+   [
+    "60 or 90 min | €90 or €125",
+    "60 or 90 min | €85 or €120"
+   ],
+   [
+    "60 or 90 minutes, from €90",
+    "60 or 90 minutes, from €85"
+   ],
+   [
+    "110 minutes, €145",
+    "110 minutes, €135"
+   ],
+   [
+    "€145",
+    "€135"
+   ]
+  ],
+  "couples-massage": [
+   [
+    "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for €220 or 120 minutes for €280, the price for two, on Calle de la Cruz near Puerta del Sol. For partners, friends or family.",
+    "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for €185 or 120 minutes for €240, the price for two, on Calle de la Cruz near Puerta del Sol. For partners, friends or family."
+   ],
+   [
+    "Price for two | €220 for 90 min, €280 for 120 min",
+    "Price for two | €185 for 90 min, €240 for 120 min"
+   ],
+   [
+    "€220 for two",
+    "€185 for two"
+   ],
+   [
+    "€280 for two",
+    "€240 for two"
+   ],
+   [
+    "For two. €220 for 90 minutes or €280 for 120 minutes covers both of you, with cava, tea, fruit and chocolates.",
+    "For two. €185 for 90 minutes or €240 for 120 minutes covers both of you, with cava, tea, fruit and chocolates."
+   ]
+  ],
+  "swedish-massage": [
+   [
+    "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for €80 or 90 minutes for €110, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+    "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for €70 or 90 minutes for €100, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time."
+   ],
+   [
+    "60 or 90 min | €80 or €110",
+    "60 or 90 min | €70 or €100"
+   ],
+   [
+    "From €80",
+    "From €70"
+   ],
+   [
+    "From €90",
+    "From €85"
+   ],
+   [
+    "€220",
+    "€185"
+   ]
+  ],
+  "deep-tissue-massage": [
+   [
+    "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for €90 or 90 minutes for €130, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+    "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for €85 or 90 minutes for €120, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time."
+   ],
+   [
+    "60 or 90 min | €90 or €130",
+    "60 or 90 min | €85 or €120"
+   ],
+   [
+    "From €90",
+    "From €85"
+   ],
+   [
+    "From €90",
+    "From €85"
+   ],
+   [
+    "€80",
+    "€70"
+   ]
+  ],
+  "reflexology": [
+   [
+    "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for €40, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+    "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for €30, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time."
+   ],
+   [
+    "30 min | €40",
+    "30 min | €30"
+   ],
+   [
+    "30 minutes, €40",
+    "30 minutes, €30"
+   ],
+   [
+    "€60",
+    "€50"
+   ]
+  ],
+  "deluxe-reflexology": [
+   [
+    "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. €60, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+    "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. €50, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time."
+   ],
+   [
+    "60 min | €60",
+    "60 min | €50"
+   ]
+  ],
+  "foot-massage": [
+   [
+    "30 min, €40",
+    "30 min, €30"
+   ],
+   [
+    "€60",
+    "€50"
+   ]
+  ]
+ }
+}

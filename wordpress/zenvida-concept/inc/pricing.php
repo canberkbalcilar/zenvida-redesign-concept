@@ -360,3 +360,100 @@ function zv_prices_page() {
 	</script>
 	<?php
 }
+
+/* ------------------------------------------------- prices from the booking system */
+
+/**
+ * One-time update to the prices of ZenVida's booking system (inc/data/price-update.json):
+ * ritual durations & prices that still hold the old starter prices, and the old price
+ * sentences we wrote (page texts, intros, highlights, Google titles, FAQ, home tiles).
+ * Only our exact old wording is replaced, so other texts are left as they are.
+ */
+function zv_price_text_variants( $s ) {
+	$out = array();
+	foreach ( array( $s, esc_html( $s ) ) as $v ) {
+		$out[] = $v;
+		$out[] = substr( serialize_block_attributes( array( 'a' => $v ) ), 6, -2 ); // as saved in block attributes
+	}
+	return array_values( array_unique( $out ) );
+}
+
+function zv_price_replace( $text, $pairs ) {
+	if ( ! is_string( $text ) || '' === $text || false === strpos( $text, '€' ) && false === strpos( $text, '€' ) ) {
+		return $text;
+	}
+	foreach ( $pairs as $p ) {
+		$new = zv_price_text_variants( $p[1] );
+		foreach ( zv_price_text_variants( $p[0] ) as $i => $old ) {
+			$text = preg_replace( '/' . preg_quote( $old, '/' ) . '(?!\d)/u', str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $new[ $i ] ?? $p[1] ), $text );
+		}
+	}
+	return $text;
+}
+
+add_action( 'init', function () {
+	$f = __DIR__ . '/data/price-update.json';
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || ! file_exists( $f ) ) {
+		return;
+	}
+	$d = json_decode( (string) file_get_contents( $f ), true ); // phpcs:ignore
+	if ( ! is_array( $d ) || (string) get_option( 'zv_price_update_v' ) === (string) ( $d['version'] ?? '' ) ) {
+		return;
+	}
+	update_option( 'zv_price_update_v', (string) $d['version'], false );
+	global $wpdb;
+	foreach ( (array) ( $d['options'] ?? array() ) as $slug => $o ) {
+		$post = get_page_by_path( $slug, OBJECT, 'ritual' );
+		if ( $post && trim( (string) get_post_meta( $post->ID, 'zv_options', true ) ) === $o[0] ) {
+			update_post_meta( $post->ID, 'zv_options', $o[1] );
+		}
+	}
+	$global = (array) ( $d['text'] ?? array() );
+	$own    = array();
+	foreach ( (array) ( $d['ritual_text'] ?? array() ) as $slug => $pairs ) {
+		$post = get_page_by_path( $slug, OBJECT, 'ritual' );
+		if ( $post ) {
+			$own[ $post->ID ] = $pairs;
+		}
+	}
+	$ids = get_posts( array( 'post_type' => array( 'page', 'post', 'ritual', 'zv_event', 'zv_popup', 'wp_block' ), 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) );
+	foreach ( $ids as $id ) {
+		$pairs = array_merge( $own[ $id ] ?? array(), $global );
+		$p     = get_post( $id );
+		$row   = array();
+		foreach ( array( 'post_content', 'post_excerpt' ) as $col ) {
+			$new = zv_price_replace( $p->$col, $pairs );
+			if ( $new !== $p->$col ) {
+				$row[ $col ] = $new;
+			}
+		}
+		if ( $row ) { // straight to the table: "last edited" stays as it was
+			$wpdb->update( $wpdb->posts, $row, array( 'ID' => $id ) );
+			clean_post_cache( $id );
+		}
+		foreach ( array( 'zv_lead', 'zv_highlights', 'zv_desc', 'rank_math_title', 'rank_math_description' ) as $k ) {
+			$v = get_post_meta( $id, $k, true );
+			$n = zv_price_replace( $v, $pairs );
+			if ( $n !== $v ) {
+				update_post_meta( $id, $k, wp_slash( $n ) );
+			}
+		}
+	}
+	$terms = get_terms( array( 'taxonomy' => 'area', 'hide_empty' => false, 'fields' => 'ids' ) );
+	foreach ( is_array( $terms ) ? $terms : array() as $tid ) {
+		foreach ( array( 'rank_math_title', 'rank_math_description', 'zv_long' ) as $k ) {
+			$v = get_term_meta( $tid, $k, true );
+			$n = zv_price_replace( $v, $global );
+			if ( $n !== $v ) {
+				update_term_meta( $tid, $k, wp_slash( $n ) );
+			}
+		}
+	}
+	$opts = get_option( 'zv_settings', array() );
+	if ( is_array( $opts ) ) {
+		$new = array_map( fn( $v ) => zv_price_replace( $v, $global ), $opts );
+		if ( $new !== $opts ) {
+			update_option( 'zv_settings', $new );
+		}
+	}
+}, 35 );

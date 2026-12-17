@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.21.3' );
+define( 'ZV_VERSION', '1.22.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -101,7 +101,7 @@ add_action( 'wp_head', function () {
 /** Questions every ritual starts with (also used by the demo content). */
 function zv_basic_faq() {
 	return array(
-		array( 'Do I need to book?', 'No, walk-ins are welcome. Booking ahead guarantees your time, especially at weekends; a €25 deposit per person (€45 for rituals from €90) secures it and counts towards the price.', true ),
+		array( 'Do I need to book?', 'No, walk-ins are welcome. Booking ahead guarantees your time, especially at weekends; a €25 deposit per person (€45 for rituals from €80) secures it and counts towards the price.', true ),
 		array( 'What is your cancellation policy?', "Please give at least 4 hours' notice to cancel or reschedule. Appointments cancelled with less notice, or missed, are charged in full." ),
 		array( 'Can I come with a friend?', 'Yes, you can relax side by side. Groups of two or more are arranged by our reception team: send us a WhatsApp or call and we will find times for everyone.' ),
 	);
@@ -405,14 +405,14 @@ function zv_logo( $tone = 'dark' ) {
 }
 
 /**
- * Deposit per person (Reservations Policy): €25, or €45 for services of €90 or more.
+ * Deposit per person (Reservations Policy): €25, or €45 for services of €80 or more (as in the booking system).
  * A ritual can set its own amount in "Ritual details".
  */
 function zv_deposit( $price, $custom = null ) {
 	if ( null !== $custom ) {
 		return (int) $custom;
 	}
-	return ( null !== $price && (int) $price >= 90 ) ? 45 : 25;
+	return ( null !== $price && (int) $price >= 80 ) ? 45 : 25;
 }
 
 function zv_eur( $n ) {
