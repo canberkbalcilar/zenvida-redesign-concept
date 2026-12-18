@@ -24,9 +24,13 @@ add_action( 'init', function () {
 		'featured'  => false,
 	), 'zv_render_pack', array( 'parent' => array( 'zv/packs' ) ) );
 	zv_register( 'gift-builder', 'Gift card builder', 'buttons', array(
-		'amounts'   => '25, 50, 75, 100, 150',
+		'eyebrow'   => '',
+		'title'     => '',
+		'text'      => '',
+		'amounts'   => '50, 100, 150, 200, 250, 300',
 		'btnLabel'  => 'Request my gift card',
-		'note'      => 'We email you a secure payment link within the hour (10:00–21:00). The card is valid for 6 months.',
+		'note'      => 'We email you a secure payment link within the hour (10:00–21:00).',
+		'points'    => "Good for 6 months | From the day it is sent. The date is printed on the card.\nAny ritual they like | They can change to a different ritual of the same value, or pay the difference.\nPrefer a printed card? | Pick one up at reception, in a ZenVida envelope. Calle de la Cruz, 16.",
 	), 'zv_render_gift_builder', $in_section );
 }, 20 );
 
@@ -53,6 +57,7 @@ function zv_render_pack( $a ) {
 function zv_render_gift_builder( $a ) {
 	zv_forms_script();
 	$amounts = array_values( array_filter( array_map( 'absint', explode( ',', (string) $a['amounts'] ) ) ) );
+	$first   = in_array( 50, $amounts, true ) ? 50 : ( $amounts[0] ?? 50 );
 	$uid     = 'zg' . wp_rand( 100, 999 );
 	$options = '';
 	foreach ( zv_areas() as $slug => $ar ) {
@@ -60,7 +65,7 @@ function zv_render_gift_builder( $a ) {
 		if ( ! $group ) {
 			continue;
 		}
-		$options .= '<optgroup label="' . esc_attr( $ar['name'] ) . '">';
+		$options .= '<optgroup label="' . esc_attr( zv_tr( $ar['name'] ) ) . '">';
 		foreach ( $group as $r ) {
 			foreach ( $r['opts'] as $o ) {
 				if ( null === $o[1] ) {
@@ -68,14 +73,35 @@ function zv_render_gift_builder( $a ) {
 				}
 				$two      = in_array( 'two', $r['flags'], true );
 				$label    = $r['name'] . ' · ' . $o[0] . ' min' . ( $two ? ' · for two' : '' );
-				$options .= '<option value="' . esc_attr( $label ) . '" data-price="' . (int) $o[1] . '">' . esc_html( $label . ' · €' . $o[1] ) . '</option>';
+				$shown    = zv_tr( $r['name'] ) . ' · ' . $o[0] . "\u{00A0}min" . ( $two ? ' · ' . zv__( 'for two' ) : '' ); // the request itself stays in English
+				$options .= '<option value="' . esc_attr( $label ) . '" data-label="' . esc_attr( $shown ) . '" data-price="' . (int) $o[1] . '">' . esc_html( $shown . ' · €' . $o[1] ) . '</option>';
 			}
 		}
 		$options .= '</optgroup>';
 	}
-	$chips = implode( '', array_map( fn( $v, $i ) => '<button type="button" class="chip" data-amount="' . (int) $v . '" aria-pressed="' . ( 1 === $i ? 'true' : 'false' ) . '">€' . (int) $v . '</button>', $amounts, array_keys( $amounts ) ) );
+	$chips = implode( '', array_map( fn( $v ) => '<button type="button" class="chip" data-amount="' . (int) $v . '" aria-pressed="' . ( $v === $first ? 'true' : 'false' ) . '">€' . (int) $v . '</button>', $amounts ) );
 
-	return '<div class="gift">'
+	$head = ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
+		. ( $a['title'] ? zv_heading( zv_k( $a['title'] ) ) : '' )
+		. ( $a['text'] ? '<p class="lead">' . zv_k( $a['text'] ) . '</p>' : '' );
+	$points = '';
+	foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $a['points'] ) ) ) as $line ) {
+		$p       = array_map( 'trim', explode( '|', $line, 2 ) );
+		$points .= '<li><b>' . zv_e( $p[0] ) . '</b>' . ( isset( $p[1] ) ? '<span>' . zv_e( $p[1] ) . '</span>' : '' ) . '</li>';
+	}
+	$dir = get_template_directory_uri() . '/assets/';
+	// The studio's own card and envelope; what the visitor types is written on the card in the photo.
+	$card = '<div class="gift-preview"><div class="gift-photo"><div class="gift-scene">'
+		. '<img src="' . esc_url( $dir . 'img/gift-card.jpg' ) . '" width="1024" height="682" alt="' . esc_attr( zv__( 'ZenVida gift card with its cream envelope' ) ) . '" fetchpriority="high">'
+		. '<div class="gcard" aria-hidden="true">'
+		. '<div class="gc-top"><img src="' . esc_url( $dir . 'brand/logo-primary-dark.svg' ) . '" width="150" height="37" alt=""><span>Gift card</span></div>'
+		. '<div><p class="gc-what" data-gp="what">€' . (int) $first . '</p><p class="gc-msg" data-gp="msg">Your message appears here.</p></div>'
+		. '<div class="gc-foot"><span>For <b data-gp="to">…</b></span><span>From <b data-gp="from">…</b></span></div>'
+		. '</div></div></div><p class="gift-preview-note">Your card, as you write it</p></div>';
+
+	return '<div class="gift' . ( $head ? ' headed' : '' ) . '">'
+		. ( $head ? '<div class="gift-head">' . $head . '</div>' : '' )
+		. $card
 		. '<form class="zform gift-form" data-zv-form="gift" novalidate>'
 		. '<fieldset><legend><span>1</span>What would you like to give?</legend>'
 		. '<div class="seg gift-type" role="radiogroup"><button type="button" role="radio" aria-checked="true" data-type="amount">An amount</button><button type="button" role="radio" aria-checked="false" data-type="ritual">A ritual</button></div>'
@@ -93,16 +119,12 @@ function zv_render_gift_builder( $a ) {
 		. '<label>Phone or WhatsApp <small>(optional)</small><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>'
 		. zv_form_common( $uid . '-c' )
 		. '</fieldset>'
-		. '<div class="gift-total"><span>Gift card value</span><b data-gift-total>€' . (int) ( $amounts[1] ?? $amounts[0] ?? 50 ) . '</b></div>'
-		. '<div class="zf-foot"><button class="btn btn-dark" type="submit">' . zv_e( $a['btnLabel'] ) . '</button><a class="gift-wa" href="#" data-gift-wa target="_blank" rel="noopener">or ask on WhatsApp</a><p class="zf-status" role="status" aria-live="polite"></p></div>'
-		. ( $a['note'] ? '<p class="gift-note">' . zv_e( $a['note'] ) . '</p>' : '' )
+		. '<div class="gift-end"><p class="gift-total"><span>Gift card value</span><b data-gift-total>€' . (int) $first . '</b></p>'
+		. '<button class="btn btn-dark" type="submit">' . zv_e( $a['btnLabel'] ) . '</button></div>'
+		. '<p class="zf-status" role="status" aria-live="polite"></p>'
+		. '<p class="gift-note">' . ( $a['note'] ? '<span>' . zv_e( $a['note'] ) . '</span> ' : '' ) . '<a class="gift-wa" href="#" data-gift-wa target="_blank" rel="noopener">Or ask on WhatsApp</a></p>'
 		. '</form>'
-		. '<div class="gift-preview" aria-hidden="true"><div class="gcard">'
-		. '<div class="gc-top"><span class="gc-logo">ZENVIDA<small>FOOT &amp; BODY</small></span><span class="gc-k">Gift card</span></div>'
-		. '<div class="gc-what" data-gp="what">€' . (int) ( $amounts[1] ?? $amounts[0] ?? 50 ) . '</div>'
-		. '<p class="gc-msg" data-gp="msg">Your message appears here.</p>'
-		. '<div class="gc-foot"><span>For <b data-gp="to">…</b></span><span>From <b data-gp="from">…</b></span></div>'
-		. '</div><p class="gift-preview-note">Preview of the card we email.</p></div>'
+		. ( $points ? '<ul class="gift-points">' . $points . '</ul>' : '' )
 		. '</div>';
 }
 

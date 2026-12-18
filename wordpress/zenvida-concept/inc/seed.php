@@ -239,19 +239,20 @@ function zv_seed( $mode = 'demo' ) {
 	$pack = fn( $a ) => zv_b( 'zv/pack', $a );
 	$step = fn( $t, $x ) => zv_b( 'zv/step', array( 'title' => $t, 'text' => $x ) );
 	$gift_page = $page( 'Gift Cards', 'gift-cards', array(
-		zv_sec( array( 'eyebrow' => 'Gift cards', 'title' => 'Give an hour of <em>calm</em>', 'text' => 'Any ritual or any amount, emailed in minutes. Valid for 6 months at our studio in Madrid Centro.' ), array( zv_b( 'zv/gift-builder' ) ) ),
-		zv_sec( array( 'background' => 'cream', 'eyebrow' => 'How it works', 'title' => 'Simple for you, lovely to receive' ), array( zv_b( 'zv/steps', array(), array(
+		zv_sec( array(), array( zv_b( 'zv/gift-builder', array( 'eyebrow' => 'Gift cards', 'title' => 'Give an hour of <em>calm</em>', 'text' => 'Any ritual or any amount, emailed in minutes. Valid for 6 months at our studio in Madrid Centro.' ) ) ) ),
+		zv_gift_photos_section(),
+		zv_sec( array( 'title' => 'Simple for you, lovely to receive' ), array( zv_b( 'zv/steps', array(), array(
 			$step( 'Choose', 'An amount, or a specific ritual like Deluxe Reflexology or the Couples Massage.' ),
-			$step( 'Personalise', 'Add their name and a few words. We print nothing: it is all digital.' ),
+			$step( 'Personalise', 'Add their name and a few words for the card.' ),
 			$step( 'We email it', 'To you, or straight to them on the day you choose: birthdays, anniversaries, Christmas morning.' ),
 			$step( 'They book', 'Online, on WhatsApp or by walking in. Valid for 6 months.' ),
 		) ) ) ),
-		zv_sec( array(), array( zv_faq( array(
+		zv_sec( array( 'padTop' => false ), array( zv_faq( array(
 			array( 'How long is a gift card valid?', '6 months from the day it is sent. The date is printed on the card.', true ),
 			array( 'Can they choose a different ritual?', 'Yes. A ritual card can be used for any ritual of the same value; if the new one costs more, they simply pay the difference at the studio.' ),
 			array( 'Can I get a printed card?', 'Gift cards are emailed as a PDF you can print. If you prefer, pick one up at the studio in a ZenVida envelope.' ),
 			array( 'Can a gift card be refunded?', 'You can cancel a gift card purchase within 14 days, as long as it has not been used. After that it cannot be exchanged for cash, but write to us if they could not come in time.' ),
-		), array( 'eyebrow' => 'Questions', 'title' => 'Good to know' ) ) ) ),
+		), array( 'title' => 'Good to know', 'layout' => 'side' ) ) ) ),
 	) );
 	$offers_page = $page( 'Offers & Packs', 'offers', array(
 		zv_sec( array( 'anchor' => 'packs', 'eyebrow' => 'Packs', 'title' => 'Come back for <em>less</em>', 'text' => 'Buy several sessions at once and save. Every pack can be shared with family and friends and used for any ritual of the same length.' ), array( zv_b( 'zv/packs', array(), array(
@@ -307,6 +308,9 @@ function zv_seed( $mode = 'demo' ) {
 	$extra  = zv_seed_group_and_jobs_pages();
 	$refer  = zv_seed_referral_pages();
 	$space  = zv_seed_space_page();
+	if ( $live ) {
+		wp_schedule_single_event( time() + 60, 'zv_gift_photos' ); // copies the Gift Cards photos, see inc/gift-page.php
+	}
 	$plink  = fn( $slug ) => get_permalink( $legal[ $slug ] );
 
 	/* ---------- Menus ---------- */

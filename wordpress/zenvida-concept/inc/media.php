@@ -101,3 +101,40 @@ function zv_thumb_url( $url ) {
 define( 'ZV_SIZES_CARD', '(max-width: 760px) calc(100vw - 32px), (max-width: 1040px) 50vw, 380px' );
 define( 'ZV_SIZES_HALF', '(max-width: 1040px) 100vw, 50vw' );
 define( 'ZV_SIZES_MAIN', '(max-width: 1040px) 100vw, 60vw' );
+
+/**
+ * Copy the next photo of a page from Wix into the media library and use that copy on the page.
+ * One photo per run; books the next run itself. $photos: key => [Wix id, file name, alt text, address in the page].
+ */
+function zv_copy_next_photo( $page, $photos, $hook, $option ) {
+	$tries = (array) get_option( $option, array() );
+	foreach ( $photos as $key => $p ) {
+		list( $wix, $name, $alt, $url ) = $p;
+		if ( false === strpos( $page->post_content, $url ) || ( $tries[ $key ] ?? 0 ) >= 3 ) {
+			continue; // copied already, replaced by the editor, or not reachable
+		}
+		$tries[ $key ] = ( $tries[ $key ] ?? 0 ) + 1;
+		update_option( $option, $tries, false );
+		wp_schedule_single_event( time() + 10, $hook );
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		// Some originals are heavy PNGs; Wix hands them over as JPG.
+		$tmp = download_url( 'https://static.wixstatic.com/media/' . $wix . '/v1/fit/w_2000,h_2000,q_88,enc_jpg/' . $name . '.jpg', 30 );
+		if ( is_wp_error( $tmp ) ) {
+			return;
+		}
+		$att = media_handle_sideload( array( 'name' => $name . '.jpg', 'tmp_name' => $tmp ), $page->ID, $page->post_title );
+		if ( is_wp_error( $att ) ) {
+			wp_delete_file( $tmp );
+			return;
+		}
+		update_post_meta( $att, '_wp_attachment_image_alt', $alt );
+		clean_post_cache( $page->ID );
+		$content = str_replace( $url, wp_get_attachment_url( $att ), get_post( $page->ID )->post_content );
+		kses_remove_filters();
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $content ) ) );
+		kses_init();
+		return;
+	}
+}

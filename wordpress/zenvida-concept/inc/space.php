@@ -210,44 +210,12 @@ add_action( 'init', function () {
 // The photos start on Wix and are copied into the media library in the background, one per run,
 // so no visitor waits for them and the page does not depend on the old site.
 add_action( 'zv_space_photos', function () {
-	$tries = (array) get_option( 'zv_space_photo_tries', array() );
-	$page  = get_page_by_path( ZV_SPACE_SLUG );
-	if ( ! $page ) {
-		return;
-	}
-	foreach ( array_keys( zv_space_photos() ) as $key ) {
-		if ( false === strpos( $page->post_content, zv_space_wix( $key ) ) || ( $tries[ $key ] ?? 0 ) >= 3 ) {
-			continue; // copied already, replaced by the editor, or not reachable
+	$page = get_page_by_path( ZV_SPACE_SLUG );
+	if ( $page ) {
+		$list = array();
+		foreach ( zv_space_photos() as $key => $p ) {
+			$list[ $key ] = array( $p[0], $p[1], $p[2], zv_space_wix( $key ) );
 		}
-		$tries[ $key ] = ( $tries[ $key ] ?? 0 ) + 1;
-		update_option( 'zv_space_photo_tries', $tries, false );
-		wp_schedule_single_event( time() + 10, 'zv_space_photos' );
-		zv_space_copy_photo( $page->ID, $key );
-		return;
+		zv_copy_next_photo( $page, $list, 'zv_space_photos', 'zv_space_photo_tries' );
 	}
 } );
-
-/** Copy one photo into the media library and use that copy on the page. */
-function zv_space_copy_photo( $page_id, $key ) {
-	list( $wix, $name, $alt ) = zv_space_photos()[ $key ];
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/media.php';
-	require_once ABSPATH . 'wp-admin/includes/image.php';
-	// The originals are heavy PNGs; Wix hands them over as JPG.
-	$tmp = download_url( 'https://static.wixstatic.com/media/' . $wix . '/v1/fit/w_2000,h_2000,q_88,enc_jpg/' . $name . '.jpg', 30 );
-	if ( is_wp_error( $tmp ) ) {
-		return false;
-	}
-	$att = media_handle_sideload( array( 'name' => $name . '.jpg', 'tmp_name' => $tmp ), $page_id, 'Space Rental' );
-	if ( is_wp_error( $att ) ) {
-		wp_delete_file( $tmp );
-		return false;
-	}
-	update_post_meta( $att, '_wp_attachment_image_alt', $alt );
-	clean_post_cache( $page_id );
-	$content = str_replace( zv_space_wix( $key ), wp_get_attachment_url( $att ), get_post( $page_id )->post_content );
-	kses_remove_filters();
-	wp_update_post( wp_slash( array( 'ID' => $page_id, 'post_content' => $content ) ) );
-	kses_init();
-	return true;
-}

@@ -26,6 +26,13 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.24.0 =
+* Gift Cards page in the new design: the visitor's words appear on a real ZenVida card and envelope while they type, with amounts from €50 to €300 and the things people ask about beside the form.
+* New "Photo carousel" block with nine photos of the studio and the massages on the Gift Cards page. It works in any section of any page: add, change, reorder or remove photos in the editor.
+* An existing Gift Cards page is updated once. Texts, questions and sections you changed yourself stay as they are, and the old version stays under Revisions. The photos are copied into the media library in the background.
+* FAQ block: the title can sit beside the questions.
+* Spanish site: the card preview no longer goes blank while typing, what visitors write on the card is no longer passed to the translation plugin, and the list of rituals is in Spanish.
+
 = 1.23.2 =
 * Gift cards are valid for 6 months (was 12) everywhere: Gift Cards page and its Google description, the Couples Massage page, the Christmas gift card event and the gift card popup, in English and Spanish. Existing sites are updated once; packs and Siesta Club plans are not changed. Click "Install Spanish translations" after the update.
 

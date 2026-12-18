@@ -34,3 +34,8 @@
 /* Reviews: in the editor the typed reviews stay in a simple grid */
 .editor-styles-wrapper .rev-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
 .editor-styles-wrapper .rev-list .rev{flex:none}
+
+/* Photo carousel: the strip scrolls inside the editor */
+.editor-styles-wrapper .shots-list{height:260px;margin:0;padding:0}
+.editor-styles-wrapper .shots-list .shot{flex:none;height:100%;margin:0;border-radius:var(--radius);overflow:hidden}
+.editor-styles-wrapper .shots-list .shot img{width:auto;height:100%;max-width:none}

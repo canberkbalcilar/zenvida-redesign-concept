@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.23.2' );
+define( 'ZV_VERSION', '1.24.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -42,6 +42,7 @@ require_once __DIR__ . '/inc/siesta-editorial.php';
 require_once __DIR__ . '/inc/seo-meta.php';
 require_once __DIR__ . '/inc/ritual-pages.php';
 require_once __DIR__ . '/inc/space.php';
+require_once __DIR__ . '/inc/gift-page.php';
 
 /* -------------------------------------------------------------------------
  * Theme setup

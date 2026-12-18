@@ -203,7 +203,10 @@
 
   ssrBlock('contact-form', 'Contact form', p => [F.area(p, 'topics', 'Topics', 'Comma separated. Leave empty to hide the "About" menu.'), F.text(p, 'buttonLabel', 'Button text'), F.toggle(p, 'showPhone', 'Ask for a phone number'), F.text(p, 'codeLabel', 'Extra field (optional)', 'e.g. "Gift card code". Leave empty for none.'),
     F.text(p, 'topicsLabel', 'Name of the topics menu'), F.toggle(p, 'showEvent', 'Ask for a date and number of people'), F.text(p, 'request', 'Note for the studio (optional)', 'Not shown to visitors. Added to each message as "Request".')], 'Messages arrive under Messages in the admin and by email (Site settings → Contact form).');
-  ssrBlock('gift-builder', 'Gift card builder', p => [F.text(p, 'amounts', 'Amounts (€)', 'Comma separated, e.g. 25, 50, 75, 100'), F.text(p, 'btnLabel', 'Button text'), F.area(p, 'note', 'Small print under the button')], 'Rituals and prices come from Rituals automatically. Requests arrive under Messages.');
+  ssrBlock('gift-builder', 'Gift card builder', p => [
+    F.text(p, 'eyebrow', 'Small line above the title'), F.text(p, 'title', 'Title', 'Put <em> and </em> around a word for italics.'), F.area(p, 'text', 'Intro text'),
+    F.text(p, 'amounts', 'Amounts (€)', 'Comma separated, e.g. 50, 100, 150'), F.text(p, 'btnLabel', 'Button text'), F.area(p, 'note', 'Small print under the button'),
+    F.area(p, 'points', 'Good to know, under the card', 'One per line: title | text')], 'Rituals and prices come from Rituals automatically. Requests arrive under Messages.');
   container('packs', 'packs', 'zv/pack', 3);
   reg('pack', function (p) {
     const a = p.attributes;
@@ -258,14 +261,15 @@
   }, true);
 
   reg('faq', function (p) {
-    const a = p.attributes, bp = useBlockProps({ className: 'faq' });
+    const a = p.attributes, bp = useBlockProps({ className: 'faq' + (a.layout === 'side' ? ' side' : '') });
     const ip = useInnerBlocksProps({ className: 'zv-faq-items' }, {
       allowedBlocks: ['zv/faq-item'], template: [['zv/faq-item'], ['zv/faq-item']],
       renderAppender: () => h(InnerBlocks.ButtonBlockAppender),
     });
-    return h('div', bp,
-      (a.eyebrow || a.title || p.isSelected) && h(Fragment, null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Eyebrow (optional)', true), RT(p, 'title', 'h2', null, 'Title (optional)')),
-      h('div', ip));
+    return h(Fragment, null, Side('FAQ', F.select(p, 'layout', 'Title', [['stack', 'Above the questions'], ['side', 'Beside the questions']])),
+      h('div', bp,
+        (a.eyebrow || a.title || p.isSelected) && h(a.layout === 'side' ? 'div' : Fragment, null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Eyebrow (optional)', true), RT(p, 'title', 'h2', null, 'Title (optional)')),
+        h('div', ip)));
   }, true);
   reg('faq-item', function (p) {
     return h(Fragment, null, Side('Question', F.toggle(p, 'open', 'Open by default')),
@@ -447,4 +451,22 @@
     F.area(p, 'topics', 'Types of event', 'Comma separated'), F.text(p, 'buttonLabel', 'Form button'),
     F.text(p, 'request', 'Note for the studio', 'Not shown to visitors. Added to each message as "Request".'),
   ], 'Address, phone, email and WhatsApp come from Site settings. Requests arrive under Messages.');
+
+  /* ---------- Photo carousel (inc/gift-page.php) ---------- */
+  reg('photos', function (p) {
+    const ip = useInnerBlocksProps({ className: 'shots-list' }, { allowedBlocks: ['zv/photo'], orientation: 'horizontal', renderAppender: false });
+    const add = ms => wp.data.dispatch('core/block-editor').insertBlocks(
+      ms.map(m => wp.blocks.createBlock('zv/photo', { photo: m.url, alt: m.alt || '' })), undefined, p.clientId);
+    return h(Fragment, null,
+      Side('Photo carousel', F.note('Click a photo to change it. Select a photo and use the arrows in its toolbar to move it, or the menu (⋮) to delete it.')),
+      h('div', useBlockProps({ className: 'shots' }),
+        h('div', { className: 'shots-head' }, h('div', null, RT(p, 'title', 'h2', null, 'Title (optional)'), RT(p, 'text', 'p', 'lead', 'Text (optional)')),
+          h(MediaUploadCheck, null, h(MediaUpload, { onSelect: add, allowedTypes: ['image'], multiple: true, render: ({ open }) => h(Button, { variant: 'secondary', onClick: open }, 'Add photos') }))),
+        h('div', ip)));
+  }, true);
+  reg('photo', function (p) {
+    return h(Fragment, null,
+      Side('Photo', F.img(p, 'photo', 'Photo'), F.text(p, 'alt', 'Description', 'For Google and screen readers. Used when the photo has no description in the media library.')),
+      h('div', useBlockProps({ className: 'shot' }), Img(p, 'photo')));
+  });
 })(window.wp);

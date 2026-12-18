@@ -142,7 +142,7 @@ add_filter( 'document_title_parts', function ( $parts ) {
 
 // Scripts write these parts of the page themselves, already in the right language.
 add_filter( 'trp_skip_selectors_from_dynamic_translation', function ( $sel ) {
-	return array_merge( (array) $sel, array( '#book', '#quiz', '#results', '#zvListing', '#lgrid', '[data-bodymap]', '[data-open-now]', '[data-hours-table]', '[data-hours-today]', '[data-qb-when]', '.zform', '.zf-done', '#toast', '.read-more', '.story .more' ) );
+	return array_merge( (array) $sel, array( '#book', '#quiz', '#results', '#zvListing', '#lgrid', '[data-bodymap]', '[data-open-now]', '[data-hours-table]', '[data-hours-today]', '[data-qb-when]', '.zform', '.gcard', '.zf-done', '#toast', '.read-more', '.story .more' ) );
 } );
 
 /* --------------------------------------------------------- language switch */

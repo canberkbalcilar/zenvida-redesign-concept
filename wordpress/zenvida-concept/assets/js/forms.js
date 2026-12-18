@@ -11,12 +11,12 @@
     if (ts) ts.value = Date.now();
 
     /* ---------- gift card builder ---------- */
-    const gift = { type: 'amount', amount: 0, ritual: '', price: 0, send: 'me' };
+    const gift = { type: 'amount', amount: 0, ritual: '', label: '', price: 0, send: 'me' };
     const root = form.closest('.gift');
     const $ = s => (root || form).querySelector(s);
     const radio = (group, btn) => group.querySelectorAll('[role=radio]').forEach(b => b.setAttribute('aria-checked', b === btn));
     const detail = k => { const el = form.querySelector(`[data-k="${k}"]`); return el ? el.value.trim() : ''; };
-    const what = () => gift.type === 'amount' ? eur(gift.amount || 0) : gift.ritual;
+    const what = () => gift.type === 'amount' ? eur(gift.amount || 0) : gift.label;   // as the visitor sees it
     const value = () => gift.type === 'amount' ? gift.amount : gift.price;
 
     function paint() {
@@ -38,7 +38,7 @@
       const sel = form.querySelector('.gift-ritual select');
       const pressed = chips.find(c => c.getAttribute('aria-pressed') === 'true') || chips[0];
       gift.amount = pressed ? +pressed.dataset.amount : 50;
-      const pickRitual = () => { const o = sel.selectedOptions[0]; gift.ritual = o ? o.value : ''; gift.price = o ? +o.dataset.price : 0; };
+      const pickRitual = () => { const o = sel.selectedOptions[0]; gift.ritual = o ? o.value : ''; gift.label = o ? o.dataset.label || o.value : ''; gift.price = o ? +o.dataset.price : 0; };
       if (sel) pickRitual();
 
       chips.forEach(c => c.addEventListener('click', () => {
@@ -120,7 +120,7 @@
       if (kind === 'referral') fd.append('topic', 'Referral: ' + detail("Friend's name"));
       if (kind === 'gift') {
         fd.append('topic', 'Gift card');
-        fd.append('details[Gift]', what());
+        fd.append('details[Gift]', gift.type === 'ritual' ? gift.ritual : what());   // in English for the studio
         fd.append('details[Value]', eur(value()));
         ['To', 'From', 'Card message'].forEach(k => detail(k) && fd.append(`details[${k}]`, detail(k)));
         fd.append('details[Delivery]', gift.send === 'them' ? 'Email to the recipient' : 'Email to the buyer');
