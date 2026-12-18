@@ -64,7 +64,7 @@ function zv_seo_fields( $title, $desc, $name_t, $name_d ) {
 		<input type="text" class="widefat" name="<?php echo esc_attr( $name_t ); ?>" value="<?php echo esc_attr( $title ); ?>" placeholder="Focus keyword first, then a detail, then | ZenVida (up to 60 characters)"></p>
 	<p><label class="zv-label" style="display:block;font-weight:600;margin-bottom:4px">Description in Google <span class="zv-count" data-for="<?php echo esc_attr( $name_d ); ?>" data-min="150" data-max="160"></span></label>
 		<textarea class="widefat" rows="3" name="<?php echo esc_attr( $name_d ); ?>" placeholder="150 to 160 characters: the focus keyword, what happens, minutes and price, Sol, a soft call to action."><?php echo esc_textarea( $desc ); ?></textarea></p>
-	<p class="description">Empty = the theme writes them from the page. Spanish versions: TranslatePress → Translate Site.</p>
+	<p class="description">Empty = the theme writes them from the page. Spanish versions: Translations, in the menu on the left.</p>
 	<script>
 	document.querySelectorAll('.zv-count').forEach(function (c) {
 		var f = document.querySelector('[name="' + c.dataset.for + '"]'); if (!f) return;

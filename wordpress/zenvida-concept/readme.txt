@@ -26,6 +26,13 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.27.0 =
+* New screen "Translations" in the menu on the left: every text of the site, English and Spanish side by side. Menu and footer, buttons and forms, pages, rituals, events and journal, with search, missing texts first and one Save button. Works for Editors too.
+* Names of rituals, events and articles, menu names, the header button, the promo bar and the texts of buttons and forms can be changed there in English as well. The Spanish stays attached, and a new ritual name also changes in the booking lists and buttons.
+* "Mark as reviewed" shows who checked a page and when.
+* A new price no longer leaves an English text on the Spanish page: the words around the number are taken from the existing translation.
+* Photo descriptions of rituals are in Spanish on the Spanish pages, and a few last texts got their Spanish. Click "Install Spanish translations" after the update.
+
 = 1.26.0 =
 * Gift Cards: visitors can pay online on the page. They choose an amount, write the card, and the Gift Up checkout opens with everything filled in (delivery by email or print, quantity, card payment). Switch it on with the Gift Up ID under Site settings → Contact form & gift cards; without it the request form stays.
 * The checkout opens in the language of the page and reports the same events to Tag Manager as the old site (zv_gc_add_to_cart, zv_gc_begin_checkout, zv_gc_payment).

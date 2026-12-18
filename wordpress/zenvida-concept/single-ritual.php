@@ -35,7 +35,7 @@ get_header();
     <div>
       <div class="gallery">
         <figure>
-          <?php echo zv_image( $zv_img, array( 'sizes' => ZV_SIZES_MAIN, 'eager' => true, 'alt' => get_the_title() . ' at ZenVida' ) ); // phpcs:ignore ?>
+          <?php echo zv_image( $zv_img, array( 'sizes' => ZV_SIZES_MAIN, 'eager' => true, 'alt' => zv__( '{name} at ZenVida', array( 'name' => zv_tr( get_the_title() ) ) ) ) ); // phpcs:ignore ?>
           <span class="tag"><?php echo $zv_sig ? 'Signature ritual' : esc_html( $zv_r['areaName'] ); ?></span>
         </figure>
         <?php foreach ( $zv_extra as $zv_x ) : ?>

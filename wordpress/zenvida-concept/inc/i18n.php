@@ -3,7 +3,8 @@
  * Spanish version, with the TranslatePress plugin (free).
  *
  * - Pages, rituals, posts, menus: TranslatePress translates them; the client edits a Spanish
- *   text by clicking it on the page ("Translate Site" in the top bar).
+ *   text under Translations in wp-admin (inc/translations.php) or on the page itself
+ *   ("Translate Page" in the top bar).
  * - Ready-made Spanish for all starter content is in inc/data/es.json and is loaded into
  *   TranslatePress automatically (or with the "Install Spanish translations" button).
  * - Texts written by the theme's scripts (booking card, quiz, opening hours, forms) come from
@@ -37,7 +38,8 @@ function zv_lang() {
 
 /* ------------------------------------------------------------------ UI texts */
 
-function zv_ui_strings() {
+/** The theme's own Spanish for its short texts: English => Spanish. */
+function zv_ui_defaults() {
 	static $map = null;
 	if ( null === $map ) {
 		$f   = __DIR__ . '/data/es-ui.json';
@@ -46,9 +48,24 @@ function zv_ui_strings() {
 	return $map;
 }
 
+/** Short texts in one language, with the changes made under Translations: English => text to show. */
+function zv_ui_strings( $lang = 'es' ) {
+	static $out = array();
+	if ( ! isset( $out[ $lang ] ) ) {
+		$out[ $lang ] = 'es' === $lang ? zv_ui_defaults() : array(); // English: only what was changed
+		foreach ( (array) get_option( 'zv_ui_texts', array() ) as $key => $t ) {
+			if ( isset( $t[ $lang ] ) && '' !== $t[ $lang ] ) {
+				$out[ $lang ][ $key ] = $t[ $lang ];
+			}
+		}
+	}
+	return $out[ $lang ];
+}
+
 /** A theme text in the visitor's language. {name} placeholders are filled from $vars. */
 function zv__( $en, $vars = array() ) {
-	$t = ( 'es' === zv_lang() && ! empty( zv_ui_strings()[ $en ] ) ) ? zv_ui_strings()[ $en ] : $en;
+	$t = zv_ui_strings( zv_lang() )[ $en ] ?? '';
+	$t = '' !== $t ? $t : $en;
 	foreach ( $vars as $k => $v ) {
 		$t = str_replace( '{' . $k . '}', (string) $v, $t );
 	}
@@ -90,6 +107,7 @@ function zv_tr( $s ) {
 	if ( 'es' !== zv_lang() || '' === trim( (string) $s ) ) {
 		return $s;
 	}
+	do_action( 'zv_tr_used', $s );
 	return zv_tr_dictionary()[ zv_tr_norm( $s ) ] ?? $s;
 }
 
@@ -305,7 +323,7 @@ add_action( 'admin_notices', function () {
 	}
 	if ( isset( $_GET['zv_es'] ) ) { // phpcs:ignore
 		$n = (int) $_GET['zv_es']; // phpcs:ignore
-		echo '<div class="notice notice-success is-dismissible"><p><b>Spanish version ready.</b> ' . ( $n ? $n . ' texts were added.' : 'All Spanish texts were already in place; nothing was overwritten.' ) . ' Visit the site and use <b>ES</b> at the top to see it. To change a Spanish text, click <b>Translate Site</b> in the black bar on any page.</p></div>';
+		echo '<div class="notice notice-success is-dismissible"><p><b>Spanish version ready.</b> ' . ( $n ? $n . ' texts were added.' : 'All Spanish texts were already in place; nothing was overwritten.' ) . ' Visit the site and use <b>ES</b> at the top to see it. To change a Spanish text, open <b>Translations</b> in the menu on the left.</p></div>';
 		return;
 	}
 	if ( zv_trp() && version_compare( (string) get_option( 'zv_es_imported', '0' ), ZV_VERSION, '<' ) && get_option( 'zv_seeded' ) ) {

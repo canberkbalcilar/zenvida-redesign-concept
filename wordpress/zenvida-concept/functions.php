@@ -14,12 +14,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.26.0' );
+define( 'ZV_VERSION', '1.27.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/brand.php';
 require_once __DIR__ . '/inc/i18n.php';
+require_once __DIR__ . '/inc/translations.php';
 require_once __DIR__ . '/inc/media.php';
 require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/seed.php';
@@ -270,7 +271,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_style( 'zv-site', "$uri/css/zenvida.css", array(), $ver( 'css/zenvida.css' ) );
 	wp_enqueue_script( 'zv-site', "$uri/js/site.js", array(), $ver( 'js/site.js' ), true );
-	wp_add_inline_script( 'zv-site', 'window.ZV_SITE = ' . wp_json_encode( array( 'hours' => zv_hours(), 'tz' => zv_tz(), 'whatsapp' => preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ), 'lang' => zv_lang(), 'i18n' => 'es' === zv_lang() ? zv_ui_strings() : new stdClass() ) ) . ';', 'before' );
+	wp_add_inline_script( 'zv-site', 'window.ZV_SITE = ' . wp_json_encode( array( 'hours' => zv_hours(), 'tz' => zv_tz(), 'whatsapp' => preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ), 'lang' => zv_lang(), 'i18n' => (object) zv_ui_strings( zv_lang() ) ) ) . ';', 'before' );
 	if ( is_singular( 'ritual' ) ) {
 		wp_enqueue_script( 'zv-single', "$uri/js/single.js", array( 'zv-site' ), $ver( 'js/single.js' ), true );
 		wp_add_inline_script( 'zv-single', 'window.ZV_SINGLE = ' . wp_json_encode( zv_tr_row( zv_ritual_data( get_queried_object() ), array( 'name', 'areaName', 'desc' ) ) ) . ';', 'before' );

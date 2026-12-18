@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$screen = get_current_screen();
 	$ours   = ( $screen && ( in_array( $screen->post_type, array( 'ritual', 'zv_popup', 'zv_event', 'zv_message', 'zv_press' ), true ) || in_array( $screen->taxonomy, array( 'area', 'need' ), true ) ) )
-		|| false !== strpos( $hook, 'zv-settings' ) || 'index.php' === $hook;
+		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-translations' ) || 'index.php' === $hook;
 	if ( ! $ours ) {
 		return;
 	}
@@ -461,7 +461,7 @@ function zv_dashboard_guide() {
 		array_splice( $tasks, 6, 0, array( array( 'filter', 'Change the rituals page texts', 'The intro, tiles and FAQ on /rituals/.', get_edit_post_link( $rit ), 'Edit rituals page' ) ) );
 	}
 	if ( function_exists( 'zv_es_ready' ) && zv_es_ready() ) {
-		$tasks[] = array( 'translation', 'Change a Spanish text', 'Opens the site in Spanish with the translation editor: click any text on the page, type the Spanish, then Save. Prices, photos and on/off switches are shared by both languages.', home_url( '/es/?trp-edit-translation=true' ), 'Translate' );
+		$tasks[] = array( 'translation', 'Change a Spanish text, a menu name or a button', 'Every text of the site in one list, English and Spanish side by side. Search, type, Save.', admin_url( 'admin.php?page=zv-translations' ), 'Translations' );
 	}
 	echo '<ul class="zv-guide">';
 	foreach ( $tasks as $t ) {

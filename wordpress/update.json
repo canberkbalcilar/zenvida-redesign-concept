@@ -1,10 +1,20 @@
 {
-  "version": "1.26.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.26.0",
+  "version": "1.27.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.27.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.27.0",
+      "items": [
+        "New screen \"Translations\" in the menu on the left: every text of the site, English and Spanish side by side. Menu and footer, buttons and forms, pages, rituals, events and journal, with search, missing texts first and one Save button. Works for Editors too.",
+        "Names of rituals, events and articles, menu names, the header button, the promo bar and the texts of buttons and forms can be changed there in English as well. The Spanish stays attached, and a new ritual name also changes in the booking lists and buttons.",
+        "\"Mark as reviewed\" shows who checked a page and when.",
+        "A new price no longer leaves an English text on the Spanish page: the words around the number are taken from the existing translation.",
+        "Photo descriptions of rituals are in Spanish on the Spanish pages, and a few last texts got their Spanish. Click \"Install Spanish translations\" after the update."
+      ]
+    },
     {
       "version": "1.26.0",
       "items": [
@@ -46,12 +56,6 @@
         "An existing Gift Cards page is updated once. Texts, questions and sections you changed yourself stay as they are, and the old version stays under Revisions. The photos are copied into the media library in the background.",
         "FAQ block: the title can sit beside the questions.",
         "Spanish site: the card preview no longer goes blank while typing, what visitors write on the card is no longer passed to the translation plugin, and the list of rituals is in Spanish."
-      ]
-    },
-    {
-      "version": "1.23.2",
-      "items": [
-        "Gift cards are valid for 6 months (was 12) everywhere: Gift Cards page and its Google description, the Couples Massage page, the Christmas gift card event and the gift card popup, in English and Spanish. Existing sites are updated once; packs and Siesta Club plans are not changed. Click \"Install Spanish translations\" after the update."
       ]
     }
   ]

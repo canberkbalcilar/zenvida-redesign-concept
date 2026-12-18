@@ -267,7 +267,7 @@ function zv_render_signature( $a ) {
 		$o     = $r['opts'][0];
 		$img   = (string) get_post_meta( $r['id'], 'zv_image', true );
 		$out  .= '<a class="sig-card" href="' . esc_url( $r['url'] ) . '"><div class="img">'
-			. zv_image( $img, array( 'sizes' => ZV_SIZES_CARD, 'alt' => $r['name'] . ' at ZenVida' ) )
+			. zv_image( $img, array( 'sizes' => ZV_SIZES_CARD, 'alt' => zv__( '{name} at ZenVida', array( 'name' => zv_tr( $r['name'] ) ) ) ) )
 			. '<span class="tag">' . zv_e( $two ? 'For two' : $r['areaName'] ) . '</span></div>'
 			. '<div class="body"><h3>' . zv_e( $r['name'] ) . '</h3><p>' . zv_e( $r['desc'] ) . '</p>'
 			. '<div class="foot"><span>' . (int) $o[0] . ' min · <b>' . zv_e( zv_eur( $o[1] ) . ( $two ? ' for two' : '' ) ) . '</b></span><span>' . zv_e( $a['cta'] ) . '</span></div></div></a>';
