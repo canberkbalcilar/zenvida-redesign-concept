@@ -1,10 +1,16 @@
 {
-  "version": "1.23.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.23.0",
+  "version": "1.23.1",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.23.1",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.23.1",
+      "items": [
+        "Spanish: \"Space Rental\" in the main menu is now \"Alquiler\". Click \"Install Spanish translations\" after the update."
+      ]
+    },
     {
       "version": "1.23.0",
       "items": [
@@ -38,15 +44,6 @@
         "Spanish page headings for Offers, Gift Cards, Contact, Group Appointments, Refer a Friend and Work with us (they stayed in English).",
         "Couples Massage is \"Masaje para parejas\" everywhere in Spanish, including its heading, Google title and description. Spanish texts you changed yourself are kept.",
         "A site named \"Demo\" is renamed \"ZenVida\" (the logo's alt text reads the site name)."
-      ]
-    },
-    {
-      "version": "1.21.0",
-      "items": [
-        "Full pages for Thai, Couples, Swedish, Deep Tissue, Reflexology, Deluxe Reflexology and Foot Massage, in English and Spanish: what happens, who it suits, a comparison, what to know before booking with a health note, and questions about that ritual. Rituals you edited keep their text; a notice offers \"Use the new text\".",
-        "\"Page heading\" field on rituals, for a heading people search for (e.g. \"Thai Massage in Madrid\").",
-        "The price shows on the page for rituals with one length, also with the booking widget.",
-        "New \"Text and list\" block. Gentler wording on some ritual cards, area texts and the reflexology foot map, with no health promises."
       ]
     }
   ]

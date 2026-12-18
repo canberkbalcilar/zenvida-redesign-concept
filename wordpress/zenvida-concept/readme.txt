@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.23.1 =
+* Spanish: "Space Rental" in the main menu is now "Alquiler". Click "Install Spanish translations" after the update.
+
 = 1.23.0 =
 * New page: Space Rental (/space-rental-centro-madrid/, the same address as on the current site), in English and Spanish. Photo header, key facts, four ways to use the space with photos, and a quote form with event type, date and number of people. Requests arrive under Messages, marked "Space rental". Added once to existing sites, with a link in the footer under "Group appointments". The photos are copied into the media library in the background.
 * New blocks for any page: Facts bar, Title beside text, Uses with photos, Quote request. The contact form block can also ask for a date and number of people.
