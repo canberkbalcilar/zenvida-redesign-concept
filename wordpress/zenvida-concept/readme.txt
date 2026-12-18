@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.25.1 =
+* Press page: articles from Elle and Condé Nast Traveler, with their logos. They are added once by themselves, unless an article with the same link is there already.
+
 = 1.25.0 =
 * New Press page (/press/) in English and Spanish, with a link in the footer: articles about ZenVida as cards with the newspaper's logo, a line from an article and an invitation to book.
 * New "Press" menu in the admin: add an article with the newspaper, logo, photo, date, summary and link. The newest two to six are large cards, the rest a list, sorted by date. A switch shows or hides each one, and a newspaper used before brings its logo along.

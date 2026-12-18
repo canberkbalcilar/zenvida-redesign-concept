@@ -323,6 +323,8 @@ function zv_press_photos() {
 		'room'   => array( 'b84849_517a2c8c7d6a457bb147c3b85ec8b9e1~mv2.png', 'zenvida-massage-room', 'Massage room at ZenVida with warm light and fresh towels', 1400, 798 ),
 		'feet'   => array( 'b84849_c712222e195e4824ace186914dd055df~mv2.jpg', 'zenvida-foot-massage-candlelight', 'Foot massage by candlelight', 1200, 900 ),
 		'chairs' => array( 'b84849_d6df3e1797cb47fab1544f5338100162~mv2.jpg', 'zenvida-reflexology-armchairs', 'Reflexology armchairs in the ZenVida studio', 700, 900 ),
+		'above'  => array( 'b84849_93ad4375ecea4ce9b270cdfe4824a3de~mv2.jpg', 'zenvida-foot-massage', 'Foot massage seen from above', 1200, 1800 ),
+		'oil'    => array( 'b84849_d93d7ba1b1174176a6c24478a36f335d~mv2.png', 'zenvida-massage-with-oil', 'Back massage with oil', 1400, 1120 ),
 	);
 }
 
@@ -332,9 +334,17 @@ function zv_press_photo( $key ) {
 	return zv_library_file( $name ) ?: 'https://static.wixstatic.com/media/' . $id . '/v1/fill/w_' . $w . ',h_' . $h . ',al_c,q_85,enc_auto/' . $id;
 }
 
-/** Madrid Metropolitan's logo: comes with the theme, then lives in the media library to be picked again. */
-function zv_press_logo_file() {
-	return get_template_directory_uri() . '/assets/img/press-madrid-metropolitan.png';
+/** Logos that come with the theme, then live in the media library to be picked again: key => [newspaper, name in the media library, file]. */
+function zv_press_logos() {
+	return array(
+		'logo'     => array( 'Madrid Metropolitan', 'madrid-metropolitan-logo', 'press-madrid-metropolitan.png' ),
+		'elle'     => array( 'Elle', 'elle-logo', 'press-elle.png' ),
+		'traveler' => array( 'Condé Nast Traveler', 'conde-nast-traveler-logo', 'press-conde-nast-traveler.png' ),
+	);
+}
+
+function zv_press_logo_file( $key ) {
+	return get_template_directory_uri() . '/assets/img/' . zv_press_logos()[ $key ][2];
 }
 
 function zv_press_blocks() {
@@ -353,8 +363,18 @@ function zv_press_blocks() {
 
 function zv_press_first_articles() {
 	return array(
+		array( 'La reflexología no se limita a masajear los pies cansados', array(
+			'paper' => 'Elle', 'logo' => zv_press_logo_file( 'elle' ), 'image' => zv_press_photo( 'above' ), 'date' => '2026-10-04',
+			'summary' => 'Sara on how reflexology differs from a foot massage, and why we ask you to put your phone away.',
+			'url'     => 'https://www.elle.com/es/belleza/salud-fitness/a73821418/sara-del-popolo-experta-en-reflexologia-podal-la-reflexologia-no-se-limita-a-masajear-los-pies-cansados/',
+		) ),
+		array( 'El neceser necesario: del relax por los pies al brillo de la vitamina C en el rostro', array(
+			'paper' => 'Condé Nast Traveler', 'logo' => zv_press_logo_file( 'traveler' ), 'image' => zv_press_photo( 'oil' ), 'date' => '2026-06-10',
+			'summary' => 'A beauty column that found a studio full of Spain: almond oil, lavender from Alicante and soft guitar.',
+			'url'     => 'https://www.traveler.es/articulos/el-neceser-de-junio-2026',
+		) ),
 		array( 'At Your Feet: Real Reflexology Arrives in Madrid!', array(
-			'paper' => 'Madrid Metropolitan', 'logo' => zv_press_logo_file(), 'image' => zv_press_photo( 'feet' ), 'date' => '2026-04-03',
+			'paper' => 'Madrid Metropolitan', 'logo' => zv_press_logo_file( 'logo' ), 'image' => zv_press_photo( 'feet' ), 'date' => '2026-04-03',
 			'summary' => 'An hour with us, and the story of the ritual Sara and Scott missed when they left Sydney.',
 			'url'     => 'https://www.madridmetropolitan.com/at-your-feet-real-reflexology-arrives-in-madrid/',
 		) ),
@@ -367,6 +387,22 @@ function zv_press_first_articles() {
 }
 
 /** Create the page and its first two articles (only when there is no Press page yet). Returns the page's id. */
+/** Add the articles we know, except those whose link is there already. */
+function zv_press_add_first() {
+	$posts = get_posts( array( 'post_type' => 'zv_press', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ), 'numberposts' => 200 ) );
+	$have  = array_map( fn( $p ) => zv_press( $p->ID )['url'], $posts );
+	foreach ( zv_press_first_articles() as list( $title, $e ) ) {
+		if ( in_array( $e['url'], $have, true ) ) {
+			continue;
+		}
+		$pid = wp_insert_post( wp_slash( array( 'post_type' => 'zv_press', 'post_status' => 'publish', 'post_title' => $title ) ) );
+		if ( $pid && ! is_wp_error( $pid ) ) {
+			update_post_meta( $pid, 'zv_press', wp_slash( array_merge( zv_press_defaults(), $e ) ) );
+			update_post_meta( $pid, 'zv_press_date', $e['date'] );
+		}
+	}
+}
+
 function zv_seed_press_page() {
 	$have = get_page_by_path( ZV_PRESS_SLUG );
 	if ( $have ) {
@@ -385,15 +421,9 @@ function zv_seed_press_page() {
 		return 0;
 	}
 	update_post_meta( $id, 'rank_math_title', 'ZenVida in the Press | Foot & Body Massage Madrid' );
-	update_post_meta( $id, 'rank_math_description', 'What newspapers write about ZenVida Foot & Body, the reflexology and massage studio on Calle de la Cruz, 3 minutes from Puerta del Sol in Madrid.' );
+	update_post_meta( $id, 'rank_math_description', 'What newspapers and magazines write about ZenVida Foot & Body, the reflexology and massage studio on Calle de la Cruz, 3 minutes from Puerta del Sol in Madrid.' );
 	if ( ! get_posts( array( 'post_type' => 'zv_press', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
-		foreach ( zv_press_first_articles() as list( $title, $e ) ) {
-			$pid = wp_insert_post( wp_slash( array( 'post_type' => 'zv_press', 'post_status' => 'publish', 'post_title' => $title ) ) );
-			if ( $pid && ! is_wp_error( $pid ) ) {
-				update_post_meta( $pid, 'zv_press', wp_slash( array_merge( zv_press_defaults(), $e ) ) );
-				update_post_meta( $pid, 'zv_press_date', $e['date'] );
-			}
-		}
+		zv_press_add_first();
 	}
 	if ( 'demo' !== get_option( 'zv_seeded' ) ) {
 		wp_schedule_single_event( time() + 5, 'zv_press_photos' );
@@ -403,10 +433,16 @@ function zv_seed_press_page() {
 
 // Add the page once, on the first request after the update. A fresh install gets it from zv_seed().
 add_action( 'init', function () {
-	if ( get_option( 'zv_press_setup' ) || ! get_option( 'zv_seeded' ) || wp_installing() ) {
+	$done = (int) get_option( 'zv_press_setup' );
+	if ( $done >= 2 || ! get_option( 'zv_seeded' ) || wp_installing() ) {
 		return;
 	}
-	update_option( 'zv_press_setup', '1' );
+	update_option( 'zv_press_setup', '2' );
+	if ( 1 === $done ) { // has the page already (1.25.0): add the Elle and Condé Nast Traveler articles
+		zv_press_add_first();
+		wp_schedule_single_event( time() + 5, 'zv_press_photos' );
+		return;
+	}
 	zv_footer_info_link( zv_seed_press_page(), 'Press', ZV_PRESS_SLUG, ZV_SPACE_SLUG );
 }, 38 );
 
@@ -417,12 +453,16 @@ add_action( 'zv_press_photos', function () {
 		return;
 	}
 	$posts = get_posts( array( 'post_type' => 'zv_press', 'post_status' => 'any', 'numberposts' => 200 ) );
-	$files = array( 'logo' => array( '', 'madrid-metropolitan-logo', 'Madrid Metropolitan', zv_press_logo_file() ) );
+	$files = array();
+	foreach ( zv_press_logos() as $key => list( $paper, $name, $file ) ) {
+		$files[ $key ] = array( '', $name, $paper, zv_press_logo_file( $key ), $file );
+	}
 	foreach ( zv_press_photos() as $key => $p ) {
 		$files[ $key ] = array( $p[0], $p[1], $p[2], 'https://static.wixstatic.com/media/' . $p[0] . '/v1/fill/w_' . $p[3] . ',h_' . $p[4] . ',al_c,q_85,enc_auto/' . $p[0] );
 	}
 	$tries = (array) get_option( 'zv_press_photo_tries', array() );
-	foreach ( $files as $key => list( $wix, $name, $alt, $url ) ) {
+	foreach ( $files as $key => $f ) {
+		list( $wix, $name, $alt, $url ) = $f;
 		$in    = fn( $p ) => array_filter( array( 'logo', 'image' ), fn( $k ) => zv_press( $p->ID )[ $k ] === $url );
 		$using = array_filter( $posts, $in );
 		if ( ( ! $using && false === strpos( $page->post_content, $url ) ) || ( $tries[ $key ] ?? 0 ) >= 3 ) {
@@ -431,7 +471,7 @@ add_action( 'zv_press_photos', function () {
 		$tries[ $key ] = ( $tries[ $key ] ?? 0 ) + 1;
 		update_option( 'zv_press_photo_tries', $tries, false );
 		wp_schedule_single_event( time() + 10, 'zv_press_photos' );
-		$new = zv_library_file( $name ) ?: ( $wix ? zv_library_add_wix( $wix, $name, $alt, $page ) : zv_library_add_file( get_template_directory() . '/assets/img/press-madrid-metropolitan.png', $name, $alt, $page ) );
+		$new = zv_library_file( $name ) ?: ( $wix ? zv_library_add_wix( $wix, $name, $alt, $page ) : zv_library_add_file( get_template_directory() . '/assets/img/' . $f[4], $name, $alt, $page ) );
 		if ( '' === $new ) {
 			return;
 		}

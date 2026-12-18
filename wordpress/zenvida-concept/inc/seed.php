@@ -89,7 +89,7 @@ function zv_seed( $mode = 'demo' ) {
 	}
 	$live = 'live' === $mode;
 	update_option( 'zv_space_setup', '1' ); // the Space Rental page is made below, not by its own update step
-	update_option( 'zv_press_setup', '1' ); // same for the Press page
+	update_option( 'zv_press_setup', '2' ); // same for the Press page
 	update_option( 'zv_seeded', $live ? 'live' : 'demo' );
 	update_option( 'timezone_string', 'Europe/Madrid' );
 	kses_remove_filters();
