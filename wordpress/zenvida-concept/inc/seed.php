@@ -90,6 +90,7 @@ function zv_seed( $mode = 'demo' ) {
 	$live = 'live' === $mode;
 	update_option( 'zv_space_setup', '1' ); // the Space Rental page is made below, not by its own update step
 	update_option( 'zv_press_setup', '2' ); // same for the Press page
+	update_option( 'zv_press_home', '1' ); // and its section on the home page
 	update_option( 'zv_seeded', $live ? 'live' : 'demo' );
 	update_option( 'timezone_string', 'Europe/Madrid' );
 	kses_remove_filters();
@@ -484,6 +485,7 @@ function zv_home_blocks( $rituals_url, $term_url ) {
 			'Booked the Couples Massage for our anniversary. Calm, beautiful room and two wonderful therapists.',
 			"I walked in on a Tuesday afternoon and was on the recliner ten minutes later. Now it's my monthly ritual.",
 		) ) ) ),
+		zv_press_home_section(),
 		zv_sec( array( 'anchor' => 'offers', 'padTop' => false, 'eyebrow' => 'Come back for less', 'title' => 'Make it a ritual' ), array( zv_offers_block() ) ),
 		zv_sec( array( 'padTop' => false, 'eyebrow' => 'Coming up', 'title' => 'Workshops & special weeks', 'linkLabel' => 'All events', 'linkUrl' => get_post_type_archive_link( 'zv_event' ) ), array( zv_b( 'zv/events', array( 'count' => 3 ) ) ) ),
 		zv_sec( array( 'padTop' => false ), array( zv_b( 'zv/newsletter' ) ) ),

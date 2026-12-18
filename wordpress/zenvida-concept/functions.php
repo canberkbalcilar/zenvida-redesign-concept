@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.25.1' );
+define( 'ZV_VERSION', '1.25.2' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -55,7 +55,7 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'custom-logo', array( 'height' => 120, 'width' => 400, 'flex-height' => true, 'flex-width' => true ) );
 	add_theme_support( 'editor-styles' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
-	add_editor_style( array( 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600&display=swap', 'assets/css/zenvida.css', 'assets/css/editor.css' ) );
+	add_editor_style( array_values( array_filter( array( zv_google_fonts_url(), 'assets/css/zenvida.css', 'assets/css/editor.css' ) ) ) );
 	register_nav_menus( array(
 		'primary'  => 'Main menu',
 		'footer-1' => 'Footer column 1',
@@ -264,7 +264,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	$uri = get_template_directory_uri() . '/assets';
 	$ver = fn( $f ) => ZV_VERSION . '.' . filemtime( get_template_directory() . '/assets/' . $f ); // new file = new URL, no stale cache
-	wp_enqueue_style( 'zv-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600&display=swap', array(), null );
+	if ( zv_google_fonts_url() ) {
+		wp_enqueue_style( 'zv-fonts', zv_google_fonts_url(), array(), null );
+	}
 	wp_enqueue_style( 'zv-site', "$uri/css/zenvida.css", array(), $ver( 'css/zenvida.css' ) );
 	wp_enqueue_script( 'zv-site', "$uri/js/site.js", array(), $ver( 'js/site.js' ), true );
 	wp_add_inline_script( 'zv-site', 'window.ZV_SITE = ' . wp_json_encode( array( 'hours' => zv_hours(), 'tz' => zv_tz(), 'whatsapp' => preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ), 'lang' => zv_lang(), 'i18n' => 'es' === zv_lang() ? zv_ui_strings() : new stdClass() ) ) . ';', 'before' );

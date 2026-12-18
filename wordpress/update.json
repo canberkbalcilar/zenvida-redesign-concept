@@ -1,10 +1,20 @@
 {
-  "version": "1.25.1",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.25.1",
+  "version": "1.25.2",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.25.2",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.25.2",
+      "items": [
+        "Home page: a new section under the guest reviews with the logos of the newspapers that wrote about ZenVida and a link to the Press page. The logos come from the articles under Press. Added once to an existing home page. Click \"Install Spanish translations\" after the update.",
+        "Brand fonts: titles in Riccione and text in Averta PE, as in the Brand Guidelines. Upload the files once under Site settings → Brand fonts; until then the site keeps the current fonts. The block editor uses them too.",
+        "Riccione has no italic, so highlighted words in titles are upright.",
+        "Contact page on phones and tablets: the directions steps no longer squeeze into four narrow columns.",
+        "Ritual cards: the price and \"Book now\" line uses the full width of the card."
+      ]
+    },
     {
       "version": "1.25.1",
       "items": [
@@ -40,13 +50,6 @@
       "version": "1.23.1",
       "items": [
         "Spanish: \"Space Rental\" in the main menu is now \"Alquiler\". Click \"Install Spanish translations\" after the update."
-      ]
-    },
-    {
-      "version": "1.23.0",
-      "items": [
-        "New page: Space Rental (/space-rental-centro-madrid/, the same address as on the current site), in English and Spanish. Photo header, key facts, four ways to use the space with photos, and a quote form with event type, date and number of people. Requests arrive under Messages, marked \"Space rental\". Added once to existing sites, with a link in the footer under \"Group appointments\". The photos are copied into the media library in the background.",
-        "New blocks for any page: Facts bar, Title beside text, Uses with photos, Quote request. The contact form block can also ask for a date and number of people."
       ]
     }
   ]

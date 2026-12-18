@@ -484,6 +484,9 @@
     F.select(p, 'big', 'Large cards', [['2', 'The newest 2'], ['4', 'The newest 4'], ['6', 'The newest 6']]),
     F.text(p, 'linkLabel', 'Link text'), F.text(p, 'moreTitle', 'Title above the other articles'), F.text(p, 'empty', 'Text when there are no articles'),
   ], 'Articles are added under Press in the menu on the left. They appear here by themselves, newest first.');
+  ssrBlock('press-logos', 'Press logos', p => [
+    F.text(p, 'title', 'Title'), F.text(p, 'text', 'Text'), F.text(p, 'linkLabel', 'Link text', 'Goes to the Press page'),
+  ], 'The logos come from the articles under Press in the menu on the left: each newspaper once, at most six.');
   reg('press-quote', function (p) {
     return h('figure', useBlockProps({ className: 'press-quote' }), h('div', { className: 'wrap' }, Mark(),
       h('blockquote', null, RT(p, 'text', 'p', null, 'One sentence from an article', true)), RT(p, 'source', 'figcaption', null, 'Newspaper', true)));

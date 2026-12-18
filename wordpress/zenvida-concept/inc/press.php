@@ -6,7 +6,8 @@
  * the kind of link for Google). Articles have no page of their own: they link to the newspaper.
  * Site: the "Press articles" block lists them by date, the newest as large cards and the rest
  * as a compact list, so the page works with two articles or fifty.
- * Blocks: press hero, press articles, press quote, invitation (photo beside text and buttons).
+ * Blocks: press hero, press articles, press quote, invitation (photo beside text and buttons),
+ *         press logos (the newspapers' logos with a link to the Press page, on the home page).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -99,6 +100,11 @@ add_action( 'init', function () {
 		'moreTitle' => 'More articles',
 		'empty'     => 'The first articles are on their way.',
 	), 'zv_render_press', $in_section );
+	zv_register( 'press-logos', 'Press logos', 'awards', array(
+		'title'     => 'ZenVida in the press',
+		'text'      => 'Newspapers and magazines have walked in too. Here is what they wrote.',
+		'linkLabel' => 'Read the articles',
+	), 'zv_render_press_logos', $in_section );
 	zv_register( 'press-quote', 'Press quote', 'format-quote', array( 'text' => '', 'source' => '' ), 'zv_render_press_quote' );
 	zv_register( 'invite', 'Invitation with photo', 'align-pull-left', array(
 		'image'     => '',
@@ -168,6 +174,23 @@ function zv_render_press( $a ) {
 	}
 	return '<div class="press-cards n' . $big . '">' . $cards . '</div>'
 		. ( $list ? '<div class="press-more">' . ( $a['moreTitle'] ? zv_heading( zv_k( $a['moreTitle'] ) ) : '' ) . '<ul>' . $list . '</ul></div>' : '' );
+}
+
+/** Each newspaper once, newest article first, with a link to the Press page. Nothing without articles or page. */
+function zv_render_press_logos( $a ) {
+	$url   = zv_press_url();
+	$logos = array();
+	foreach ( zv_press_articles() as list( , $e ) ) {
+		if ( '' !== $e['paper'] && ! isset( $logos[ $e['paper'] ] ) ) {
+			$logos[ $e['paper'] ] = '<li>' . zv_press_logo( $e ) . '</li>';
+		}
+	}
+	if ( ! $logos || ! $url ) {
+		return '';
+	}
+	return '<div class="press-strip">' . ( $a['title'] ? zv_heading( zv_k( $a['title'] ) ) : '' ) . ( $a['text'] ? '<p>' . zv_k( $a['text'] ) . '</p>' : '' )
+		. '<ul>' . implode( '', array_slice( $logos, 0, 6 ) ) . '</ul>'
+		. ( $a['linkLabel'] ? '<a class="press-strip-link" href="' . esc_url( $url ) . '">' . zv_e( $a['linkLabel'] ) . '</a>' : '' ) . '</div>';
 }
 
 function zv_render_press_quote( $a ) {
@@ -445,6 +468,41 @@ add_action( 'init', function () {
 	}
 	zv_footer_info_link( zv_seed_press_page(), 'Press', ZV_PRESS_SLUG, ZV_SPACE_SLUG );
 }, 38 );
+
+/** The home page section: newspaper logos and a link to the Press page. */
+function zv_press_home_section() {
+	return zv_sec( array( 'padTop' => false ), array( zv_b( 'zv/press-logos' ) ) );
+}
+
+// Add it to an existing home page once, under the guest reviews. A fresh install gets it from zv_home_blocks().
+add_action( 'init', function () {
+	if ( get_option( 'zv_press_home' ) || ! get_option( 'zv_seeded' ) || wp_installing() ) {
+		return;
+	}
+	update_option( 'zv_press_home', '1' );
+	$home = get_post( (int) get_option( 'page_on_front' ) );
+	if ( ! $home || 'page' !== $home->post_type || false !== strpos( $home->post_content, 'wp:zv/press-logos' ) ) {
+		return;
+	}
+	$has = function ( $b ) use ( &$has ) {
+		return 'zv/reviews' === $b['blockName'] || array_filter( $b['innerBlocks'], $has );
+	};
+	$out  = array();
+	$done = false;
+	foreach ( parse_blocks( $home->post_content ) as $b ) {
+		$out[] = $b;
+		if ( ! $done && $has( $b ) ) {
+			$out[] = zv_press_home_section();
+			$done  = true;
+		}
+	}
+	if ( ! $done ) {
+		$out[] = zv_press_home_section();
+	}
+	kses_remove_filters();
+	wp_update_post( wp_slash( array( 'ID' => $home->ID, 'post_content' => serialize_blocks( $out ) ) ) );
+	kses_init();
+}, 39 );
 
 // Copy the logo and the photos into the media library in the background, one per run.
 add_action( 'zv_press_photos', function () {

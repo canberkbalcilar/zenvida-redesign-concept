@@ -26,6 +26,13 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.25.2 =
+* Home page: a new section under the guest reviews with the logos of the newspapers that wrote about ZenVida and a link to the Press page. The logos come from the articles under Press. Added once to an existing home page. Click "Install Spanish translations" after the update.
+* Brand fonts: titles in Riccione and text in Averta PE, as in the Brand Guidelines. Upload the files once under Site settings → Brand fonts; until then the site keeps the current fonts. The block editor uses them too.
+* Riccione has no italic, so highlighted words in titles are upright.
+* Contact page on phones and tablets: the directions steps no longer squeeze into four narrow columns.
+* Ritual cards: the price and "Book now" line uses the full width of the card.
+
 = 1.25.1 =
 * Press page: articles from Elle and Condé Nast Traveler, with their logos. They are added once by themselves, unless an article with the same link is there already.
 
