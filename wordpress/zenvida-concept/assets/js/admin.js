@@ -28,6 +28,17 @@ jQuery(function ($) {
     $(this).prop('hidden', true);
     box.find('[data-zv-pick]').text('Choose photo');
   });
+  // Press: a newspaper used before brings its logo along.
+  $(document).on('change', '[data-zv-paper]', function () {
+    const opt = $('#zv-press-papers option').filter((i, o) => o.value === this.value).get(0);
+    const box = $('[name="zv_press[logo]"]').closest('[data-zv-media]');
+    if (!opt || !opt.dataset.logo || box.find('input[type=hidden]').val()) return;
+    box.find('input[type=hidden]').val(opt.dataset.logo);
+    box.find('.zv-media-preview').prop('hidden', false).find('img').attr('src', opt.dataset.logo);
+    box.find('.zv-media-empty').prop('hidden', true);
+    box.find('[data-zv-clear]').prop('hidden', false);
+    box.find('[data-zv-pick]').text('Change photo');
+  });
   // Term "Add new" form is submitted by AJAX: reset the photo field afterwards.
   $(document).ajaxComplete((e, xhr, s) => {
     if (s && typeof s.data === 'string' && s.data.indexOf('action=add-tag') === 0) $('#addtag [data-zv-clear]').trigger('click');

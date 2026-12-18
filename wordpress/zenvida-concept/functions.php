@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.24.0' );
+define( 'ZV_VERSION', '1.25.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -43,6 +43,7 @@ require_once __DIR__ . '/inc/seo-meta.php';
 require_once __DIR__ . '/inc/ritual-pages.php';
 require_once __DIR__ . '/inc/space.php';
 require_once __DIR__ . '/inc/gift-page.php';
+require_once __DIR__ . '/inc/press.php';
 
 /* -------------------------------------------------------------------------
  * Theme setup
@@ -281,6 +282,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 		'rating'      => zv_opt( 'rating' ),
 		'ratingCount' => zv_opt( 'rating_count' ),
 		'footSvg'     => zv_foot_svg(),
+		'isotype'     => get_template_directory_uri() . '/assets/brand/isotype.svg',
 		'icons'       => array_merge(
 			array_combine( $n = array( 'home', 'heart', 'leaf', 'wave', 'moon', 'walk', 'star', 'pin', 'clock', 'award', 'users', 'check', 'arrow' ), array_map( 'zv_icon', $n ) ),
 			array_combine( $b = array_keys( zv_brand_icons() ), array_map( fn( $k ) => zv_brand_svg( 'icon-' . $k ), $b ) )

@@ -469,4 +469,32 @@
       Side('Photo', F.img(p, 'photo', 'Photo'), F.text(p, 'alt', 'Description', 'For Google and screen readers. Used when the photo has no description in the media library.')),
       h('div', useBlockProps({ className: 'shot' }), Img(p, 'photo')));
   });
+
+  /* ---------- Press (inc/press.php) ---------- */
+  const Mark = () => h('img', { className: 'iso-mark', src: E.isotype, alt: '' });
+  const ALT = 'For Google and screen readers. Used when the photo has no description in the media library.';
+  reg('press-hero', function (p) {
+    return h(Fragment, null,
+      Side('Title and photo', F.img(p, 'image', 'Photo'), F.text(p, 'alt', 'Photo description', ALT)),
+      h('section', useBlockProps({ className: 'press-hero' + (p.attributes.image ? '' : ' no-photo') }),
+        h('div', { className: 'press-intro' }, h('div', { className: 'wrap' }, Mark(), RT(p, 'title', 'h1', null, 'Title'), RT(p, 'text', 'p', 'lead', 'Intro text'))),
+        h('div', { className: 'wrap' }, h('div', { className: p.attributes.image ? 'press-photo' : '' }, Img(p, 'image')))));
+  });
+  ssrBlock('press', 'Press articles', p => [
+    F.select(p, 'big', 'Large cards', [['2', 'The newest 2'], ['4', 'The newest 4'], ['6', 'The newest 6']]),
+    F.text(p, 'linkLabel', 'Link text'), F.text(p, 'moreTitle', 'Title above the other articles'), F.text(p, 'empty', 'Text when there are no articles'),
+  ], 'Articles are added under Press in the menu on the left. They appear here by themselves, newest first.');
+  reg('press-quote', function (p) {
+    return h('figure', useBlockProps({ className: 'press-quote' }), h('div', { className: 'wrap' }, Mark(),
+      h('blockquote', null, RT(p, 'text', 'p', null, 'One sentence from an article', true)), RT(p, 'source', 'figcaption', null, 'Newspaper', true)));
+  });
+  reg('invite', function (p) {
+    return h(Fragment, null,
+      Side('Invitation', F.img(p, 'image', 'Photo'), F.text(p, 'alt', 'Photo description', ALT),
+        F.text(p, 'btn1Url', 'Button 1 link', 'Empty = the same as "Book now" in the header'), F.text(p, 'btn2Url', 'Button 2 link', 'Empty = rituals page')),
+      h('div', useBlockProps({ className: 'invite' }), h('div', { className: 'invite-photo' }, Img(p, 'image')),
+        h('div', null, RT(p, 'title', 'h2', null, 'Title'), RT(p, 'text', 'p', 'lead', 'Text'),
+          h('div', { className: 'invite-btns' }, RT(p, 'btn1Label', 'span', 'btn btn-dark', 'Button', true), RT(p, 'btn2Label', 'span', 'btn btn-ghost', 'Button', true)),
+          RT(p, 'note', 'p', 'invite-note', 'Small note (optional)'))));
+  });
 })(window.wp);

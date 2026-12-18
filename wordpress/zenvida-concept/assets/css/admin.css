@@ -143,13 +143,18 @@
 .zv-event-box{margin:16px 0 20px}
 .zv-event-box .inside{padding:6px 16px 4px}
 .zv-event-box .zv-inline input[type=text],.zv-event-box .zv-inline input[type=datetime-local]{margin-left:6px}
-.post-type-zv_event .column-zv_thumb{width:72px}
-.post-type-zv_event .column-zv_visible{width:96px}
+.post-type-zv_event .column-zv_thumb,.post-type-zv_press .column-zv_thumb{width:72px}
+.post-type-zv_event .column-zv_visible,.post-type-zv_press .column-zv_visible{width:96px}
 @media (max-width:782px){
   .zv-event-box .zv-inline input{margin:4px 0 0!important;width:100%}
-  .post-type-zv_event .wp-list-table td.column-zv_visible{display:block!important;padding:4px 10px 10px 35%!important}
-  .post-type-zv_event td.column-zv_thumb::before{display:none}
+  .post-type-zv_event .wp-list-table td.column-zv_visible,.post-type-zv_press .wp-list-table td.column-zv_visible{display:block!important;padding:4px 10px 10px 35%!important}
+  .post-type-zv_event td.column-zv_thumb::before,.post-type-zv_press td.column-zv_thumb::before{display:none}
 }
+
+/* Press: the whole logo, not a crop */
+.zv-logo-field .zv-media-preview{background:#fffef8}
+.zv-logo-field .zv-media-preview img{object-fit:contain;padding:16px;box-sizing:border-box}
+.zv-logo-field .zv-alt-tip{display:none}
 
 /* Messages inbox */
 .post-type-zv_message tr.zvm-unread .row-title{font-weight:700}

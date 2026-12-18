@@ -89,6 +89,7 @@ function zv_seed( $mode = 'demo' ) {
 	}
 	$live = 'live' === $mode;
 	update_option( 'zv_space_setup', '1' ); // the Space Rental page is made below, not by its own update step
+	update_option( 'zv_press_setup', '1' ); // same for the Press page
 	update_option( 'zv_seeded', $live ? 'live' : 'demo' );
 	update_option( 'timezone_string', 'Europe/Madrid' );
 	kses_remove_filters();
@@ -308,6 +309,7 @@ function zv_seed( $mode = 'demo' ) {
 	$extra  = zv_seed_group_and_jobs_pages();
 	$refer  = zv_seed_referral_pages();
 	$space  = zv_seed_space_page();
+	$press  = zv_seed_press_page();
 	if ( $live ) {
 		wp_schedule_single_event( time() + 60, 'zv_gift_photos' ); // copies the Gift Cards photos, see inc/gift-page.php
 	}
@@ -331,6 +333,7 @@ function zv_seed( $mode = 'demo' ) {
 		array( 'How to find us', get_permalink( $contact_page ) . '#find-us' ),
 		array( 'Group appointments', get_permalink( $extra['group'] ) ),
 		array( 'Space rental', get_permalink( $space ) ),
+		array( 'Press', get_permalink( $press ) ),
 		array( 'Reservations policy', $plink( 'reservations-policy' ) ),
 		array( 'Spa rules', $plink( 'spa-rules-and-customer-information' ) ),
 		array( 'Code of conduct', $plink( 'code-of-conduct' ) ),

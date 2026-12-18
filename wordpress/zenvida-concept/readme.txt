@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.25.0 =
+* New Press page (/press/) in English and Spanish, with a link in the footer: articles about ZenVida as cards with the newspaper's logo, a line from an article and an invitation to book.
+* New "Press" menu in the admin: add an article with the newspaper, logo, photo, date, summary and link. The newest two to six are large cards, the rest a list, sorted by date. A switch shows or hides each one, and a newspaper used before brings its logo along.
+* Each article's link can be no-follow (the default), sponsored or a normal link.
+* An existing site gets the page, its first two articles and the footer link once, on the first visit after the update.
+
 = 1.24.0 =
 * Gift Cards page in the new design: the visitor's words appear on a real ZenVida card and envelope while they type, with amounts from €50 to €300 and the things people ask about beside the form.
 * New "Photo carousel" block with nine photos of the studio and the massages on the Gift Cards page. It works in any section of any page: add, change, reorder or remove photos in the editor.

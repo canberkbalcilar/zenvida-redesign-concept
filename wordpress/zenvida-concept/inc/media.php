@@ -102,6 +102,50 @@ define( 'ZV_SIZES_CARD', '(max-width: 760px) calc(100vw - 32px), (max-width: 104
 define( 'ZV_SIZES_HALF', '(max-width: 1040px) 100vw, 50vw' );
 define( 'ZV_SIZES_MAIN', '(max-width: 1040px) 100vw, 60vw' );
 
+/** Address of a picture in the media library by its file name (without extension), or ''. */
+function zv_library_file( $name ) {
+	$ids = get_posts( array(
+		'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => 20, 'fields' => 'ids',
+		'meta_query' => array( array( 'key' => '_wp_attached_file', 'value' => $name, 'compare' => 'LIKE' ) ), // phpcs:ignore
+	) );
+	foreach ( $ids as $id ) {
+		if ( preg_match( '/^' . preg_quote( $name, '/' ) . '(-\d+)?(-scaled)?$/', pathinfo( (string) get_attached_file( $id ), PATHINFO_FILENAME ) ) ) {
+			return (string) wp_get_attachment_url( $id );
+		}
+	}
+	return '';
+}
+
+/** Put a temporary file into the media library. Returns its address, or '' when it fails. */
+function zv_library_add_tmp( $tmp, $file, $alt, $page ) {
+	$att = media_handle_sideload( array( 'name' => $file, 'tmp_name' => $tmp ), $page->ID, $page->post_title );
+	if ( is_wp_error( $att ) ) {
+		wp_delete_file( $tmp );
+		return '';
+	}
+	update_post_meta( $att, '_wp_attachment_image_alt', $alt );
+	return (string) wp_get_attachment_url( $att );
+}
+
+/** Download a photo from Wix into the media library. Some originals are heavy PNGs; Wix hands them over as JPG. */
+function zv_library_add_wix( $wix, $name, $alt, $page ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = download_url( 'https://static.wixstatic.com/media/' . $wix . '/v1/fit/w_2000,h_2000,q_88,enc_jpg/' . $name . '.jpg', 30 );
+	return is_wp_error( $tmp ) ? '' : zv_library_add_tmp( $tmp, $name . '.jpg', $alt, $page );
+}
+
+/** Copy a picture that comes with the theme into the media library. */
+function zv_library_add_file( $path, $name, $alt, $page ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$file = $name . '.' . pathinfo( $path, PATHINFO_EXTENSION );
+	$tmp  = wp_tempnam( $file );
+	return $tmp && copy( $path, $tmp ) ? zv_library_add_tmp( $tmp, $file, $alt, $page ) : '';
+}
+
 /**
  * Copy the next photo of a page from Wix into the media library and use that copy on the page.
  * One photo per run; books the next run itself. $photos: key => [Wix id, file name, alt text, address in the page].
@@ -116,22 +160,12 @@ function zv_copy_next_photo( $page, $photos, $hook, $option ) {
 		$tries[ $key ] = ( $tries[ $key ] ?? 0 ) + 1;
 		update_option( $option, $tries, false );
 		wp_schedule_single_event( time() + 10, $hook );
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-		// Some originals are heavy PNGs; Wix hands them over as JPG.
-		$tmp = download_url( 'https://static.wixstatic.com/media/' . $wix . '/v1/fit/w_2000,h_2000,q_88,enc_jpg/' . $name . '.jpg', 30 );
-		if ( is_wp_error( $tmp ) ) {
+		$new = zv_library_add_wix( $wix, $name, $alt, $page );
+		if ( '' === $new ) {
 			return;
 		}
-		$att = media_handle_sideload( array( 'name' => $name . '.jpg', 'tmp_name' => $tmp ), $page->ID, $page->post_title );
-		if ( is_wp_error( $att ) ) {
-			wp_delete_file( $tmp );
-			return;
-		}
-		update_post_meta( $att, '_wp_attachment_image_alt', $alt );
 		clean_post_cache( $page->ID );
-		$content = str_replace( $url, wp_get_attachment_url( $att ), get_post( $page->ID )->post_content );
+		$content = str_replace( $url, $new, get_post( $page->ID )->post_content );
 		kses_remove_filters();
 		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $content ) ) );
 		kses_init();

@@ -1,10 +1,19 @@
 {
-  "version": "1.24.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.24.0",
+  "version": "1.25.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.25.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.25.0",
+      "items": [
+        "New Press page (/press/) in English and Spanish, with a link in the footer: articles about ZenVida as cards with the newspaper's logo, a line from an article and an invitation to book.",
+        "New \"Press\" menu in the admin: add an article with the newspaper, logo, photo, date, summary and link. The newest two to six are large cards, the rest a list, sorted by date. A switch shows or hides each one, and a newspaper used before brings its logo along.",
+        "Each article's link can be no-follow (the default), sponsored or a normal link.",
+        "An existing site gets the page, its first two articles and the footer link once, on the first visit after the update."
+      ]
+    },
     {
       "version": "1.24.0",
       "items": [
@@ -39,12 +48,6 @@
       "items": [
         "Prices now match ZenVida's booking system (the booking widget), e.g. Reflexology €30, Deluxe Reflexology €50, Swedish €70 / €100, Deep Tissue, Thai and Sports €85 / €120, Couples €185 / €240, Ritual Levante €70. Updated once on existing sites: ritual prices that were still the old ones, and the price sentences in page texts, intros, Google titles and descriptions, home tiles and FAQs, in English and Spanish. Foot Massage, packs and events keep their prices.",
         "Deposit rule as in the booking system: €45 for services from €80 (was €90), €25 below; also in the FAQ and the Reservations Policy."
-      ]
-    },
-    {
-      "version": "1.21.3",
-      "items": [
-        "Booking widget: the step bar no longer gets large empty gaps (the theme's section spacing was applied inside the widget)."
       ]
     }
   ]

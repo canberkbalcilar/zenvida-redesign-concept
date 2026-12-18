@@ -171,8 +171,8 @@ function zv_seed_space_page() {
 	return (int) $id;
 }
 
-/** Add "Space rental" to the footer, after "Group appointments", once. */
-function zv_space_menu_link( $page_id ) {
+/** Add a page to the footer's "Customer info" list, after the link whose address contains $after, once. */
+function zv_footer_info_link( $page_id, $label, $slug, $after_slug ) {
 	$menu = get_nav_menu_locations()['footer-3'] ?? 0;
 	if ( ! $menu || ! $page_id ) {
 		return;
@@ -180,10 +180,10 @@ function zv_space_menu_link( $page_id ) {
 	$items = (array) wp_get_nav_menu_items( $menu );
 	$after = 0;
 	foreach ( $items as $it ) {
-		if ( (int) $it->object_id === (int) $page_id || false !== strpos( (string) $it->url, ZV_SPACE_SLUG ) ) {
+		if ( (int) $it->object_id === (int) $page_id || false !== strpos( (string) $it->url, '/' . $slug ) ) {
 			return;
 		}
-		if ( false !== strpos( (string) $it->url, 'group-appointments' ) ) {
+		if ( false !== strpos( (string) $it->url, $after_slug ) ) {
 			$after = (int) $it->menu_order;
 		}
 	}
@@ -193,7 +193,7 @@ function zv_space_menu_link( $page_id ) {
 			wp_update_post( array( 'ID' => $it->ID, 'menu_order' => $it->menu_order + 1 ) );
 		}
 	}
-	wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'Space rental', 'menu-item-object' => 'page', 'menu-item-object-id' => $page_id, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-position' => $pos ) );
+	wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => $label, 'menu-item-object' => 'page', 'menu-item-object-id' => $page_id, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-position' => $pos ) );
 }
 
 // Add the page once, on the first request after the update. A fresh install gets it from zv_seed().
@@ -202,7 +202,7 @@ add_action( 'init', function () {
 		return;
 	}
 	update_option( 'zv_space_setup', '1' );
-	zv_space_menu_link( zv_seed_space_page() );
+	zv_footer_info_link( zv_seed_space_page(), 'Space rental', ZV_SPACE_SLUG, 'group-appointments' );
 }, 32 );
 
 /* ----------------------------------------------------------------- photos */

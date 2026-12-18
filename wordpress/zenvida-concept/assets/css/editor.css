@@ -39,3 +39,7 @@
 .editor-styles-wrapper .shots-list{height:260px;margin:0;padding:0}
 .editor-styles-wrapper .shots-list .shot{flex:none;height:100%;margin:0;border-radius:var(--radius);overflow:hidden}
 .editor-styles-wrapper .shots-list .shot img{width:auto;height:100%;max-width:none}
+
+/* Press blocks */
+.editor-styles-wrapper .press-link::after{content:none}
+.editor-styles-wrapper .press-photo>img,.editor-styles-wrapper .invite-photo>img{width:100%;height:100%}
