@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.27.1 =
+* Photos of rituals are described by the ritual's name, in the language of the page, instead of the same general text on every photo. Your own photo descriptions are kept.
+* Spanish pages: the menu's arrow button is fully in Spanish for screen readers.
+
 = 1.27.0 =
 * New screen "Translations" in the menu on the left: every text of the site, English and Spanish side by side. Menu and footer, buttons and forms, pages, rituals, events and journal, with search, missing texts first and one Save button. Works for Editors too.
 * Names of rituals, events and articles, menu names, the header button, the promo bar and the texts of buttons and forms can be changed there in English as well. The Spanish stays attached, and a new ritual name also changes in the booking lists and buttons.

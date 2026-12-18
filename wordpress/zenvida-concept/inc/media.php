@@ -71,7 +71,9 @@ function zv_image( $url, $args = array() ) {
 	$a    = wp_parse_args( $args, array( 'sizes' => '100vw', 'class' => '', 'alt' => '', 'eager' => false, 'extra' => '' ) );
 	$id   = zv_image_id( $url );
 	$alt  = $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '';
-	$alt  = '' !== trim( $alt ) ? $alt : $a['alt'];
+	if ( '' === trim( $alt ) || ( 'ZenVida Foot & Body, Madrid' === $alt && '' !== $a['alt'] ) ) { // the general text every imported photo got
+		$alt = $a['alt'];
+	}
 	list( $src, $srcset ) = zv_image_set( $url );
 	$dims = '';
 	if ( $id ) {
