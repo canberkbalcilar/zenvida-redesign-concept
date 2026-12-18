@@ -56,11 +56,23 @@ function zv_render_pack( $a ) {
 
 function zv_render_gift_builder( $a ) {
 	zv_forms_script();
+	$online  = (bool) zv_giftup_id(); // paid on the page through Gift Up, see inc/giftup.php
+	if ( $online ) {
+		// Our own default texts are about a request; what the studio wrote in the block stays.
+		$ours = array(
+			'btnLabel' => array( 'Request my gift card' => 'Continue to payment' ),
+			'note'     => array( 'We email you a secure payment link within the hour (10:00–21:00).' => 'Secure online payment. The card is emailed straight away, or on the day you choose.' ),
+			'points'   => array( 'They can change to a different ritual of the same value, or pay the difference.' => 'The card works for every ritual. If it costs more, they pay the difference.' ),
+		);
+		foreach ( $ours as $k => $swap ) {
+			$a[ $k ] = strtr( (string) $a[ $k ], $swap );
+		}
+	}
 	$amounts = array_values( array_filter( array_map( 'absint', explode( ',', (string) $a['amounts'] ) ) ) );
 	$first   = in_array( 50, $amounts, true ) ? 50 : ( $amounts[0] ?? 50 );
 	$uid     = 'zg' . wp_rand( 100, 999 );
 	$options = '';
-	foreach ( zv_areas() as $slug => $ar ) {
+	foreach ( $online ? array() : zv_areas() as $slug => $ar ) {
 		$group = array_filter( zv_all_rituals(), fn( $r ) => $r['area'] === $slug );
 		if ( ! $group ) {
 			continue;
@@ -104,21 +116,22 @@ function zv_render_gift_builder( $a ) {
 		. $card
 		. '<form class="zform gift-form" data-zv-form="gift" novalidate>'
 		. '<fieldset><legend><span>1</span>What would you like to give?</legend>'
-		. '<div class="seg gift-type" role="radiogroup"><button type="button" role="radio" aria-checked="true" data-type="amount">An amount</button><button type="button" role="radio" aria-checked="false" data-type="ritual">A ritual</button></div>'
+		. ( $online ? '' : '<div class="seg gift-type" role="radiogroup"><button type="button" role="radio" aria-checked="true" data-type="amount">An amount</button><button type="button" role="radio" aria-checked="false" data-type="ritual">A ritual</button></div>' )
 		. '<div class="gift-amount"><div class="chips">' . $chips . '<label class="gift-other">Other €<input type="number" min="10" max="1000" step="5" inputmode="numeric" aria-label="Other amount in euros"></label></div></div>'
-		. '<label class="gift-ritual" hidden>Ritual<select>' . $options . '</select></label>'
+		. ( $online ? '' : '<label class="gift-ritual" hidden>Ritual<select>' . $options . '</select></label>' )
 		. '</fieldset>'
 		. '<fieldset><legend><span>2</span>Make it personal</legend>'
 		. '<div class="zf-row"><label>For<input type="text" data-k="To" maxlength="60" placeholder="Their name"></label><label>From<input type="text" data-k="From" maxlength="60" placeholder="Your name"></label></div>'
 		. '<label>Message on the card <small>(optional)</small><textarea data-k="Card message" rows="3" maxlength="200" placeholder="Happy birthday! Time for you."></textarea></label>'
-		. '<div class="seg gift-send" role="radiogroup"><button type="button" role="radio" aria-checked="true" data-send="me">Email it to me</button><button type="button" role="radio" aria-checked="false" data-send="them">Email it to them</button></div>'
-		. '<div class="zf-row gift-them" hidden><label>Their email<input type="email" data-k="Recipient email" maxlength="120"></label><label>Send on<input type="date" data-k="Send on"></label></div>'
+		// Gift Up asks for the delivery and the buyer's details itself.
+		. ( $online ? '' : '<div class="seg gift-send" role="radiogroup"><button type="button" role="radio" aria-checked="true" data-send="me">Email it to me</button><button type="button" role="radio" aria-checked="false" data-send="them">Email it to them</button></div>'
+		. '<div class="zf-row gift-them" hidden><label>Their email<input type="email" data-k="Recipient email" maxlength="120"></label><label>Send on<input type="date" data-k="Send on"></label></div>' )
 		. '</fieldset>'
-		. '<fieldset><legend><span>3</span>Your details</legend>'
+		. ( $online ? '' : '<fieldset><legend><span>3</span>Your details</legend>'
 		. '<div class="zf-row"><label>Your name<input type="text" name="name" required autocomplete="name" maxlength="100"></label><label>Your email<input type="email" name="email" required autocomplete="email" maxlength="120"></label></div>'
 		. '<label>Phone or WhatsApp <small>(optional)</small><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>'
 		. zv_form_common( $uid . '-c' )
-		. '</fieldset>'
+		. '</fieldset>' )
 		. '<div class="gift-end"><p class="gift-total"><span>Gift card value</span><b data-gift-total>€' . (int) $first . '</b></p>'
 		. '<button class="btn btn-dark" type="submit">' . zv_e( $a['btnLabel'] ) . '</button></div>'
 		. '<p class="zf-status" role="status" aria-live="polite"></p>'

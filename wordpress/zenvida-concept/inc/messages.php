@@ -179,6 +179,7 @@ function zv_forms_script() {
 	wp_localize_script( 'zv-forms', 'ZV_FORMS', array(
 		'ajax'     => admin_url( 'admin-ajax.php' ),
 		'whatsapp' => preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ),
+		'giftup'   => zv_giftup_config(),
 	) );
 }
 

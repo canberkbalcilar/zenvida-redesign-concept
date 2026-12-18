@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.26.0 =
+* Gift Cards: visitors can pay online on the page. They choose an amount, write the card, and the Gift Up checkout opens with everything filled in (delivery by email or print, quantity, card payment). Switch it on with the Gift Up ID under Site settings → Contact form & gift cards; without it the request form stays.
+* The checkout opens in the language of the page and reports the same events to Tag Manager as the old site (zv_gc_add_to_cart, zv_gc_begin_checkout, zv_gc_payment).
+* With Gift Up on, gift cards are for an amount, and our starter texts about ritual cards change to match. Click "Install Spanish translations" after the update.
+
 = 1.25.2 =
 * Home page: a new section under the guest reviews with the logos of the newspapers that wrote about ZenVida and a link to the Press page. The logos come from the articles under Press. Added once to an existing home page. Click "Install Spanish translations" after the update.
 * Brand fonts: titles in Riccione and text in Averta PE, as in the Brand Guidelines. Upload the files once under Site settings → Brand fonts; until then the site keeps the current fonts. The block editor uses them too.

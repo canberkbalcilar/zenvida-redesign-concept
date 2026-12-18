@@ -71,6 +71,8 @@ function zv_defaults() {
 		'contact_success' => "Thank you! We'll reply within a day, usually much sooner.",
 		'gift_success' => "Thank you! We'll email you a secure payment link within the hour (10:00–21:00). Once paid, the gift card is emailed straight away.",
 		'gift_url'     => '',
+		'giftup_id'    => '', // empty = gift cards by request, see inc/giftup.php
+		'giftup_items' => "50 | 483e8109-b0e8-4c28-1b4a-08df520e6f7f | c86cdeab-d755-4093-1b51-08df520e6f7f\n100 | d70fde49-1643-4766-1b4b-08df520e6f7f | e276ea14-0888-48ee-1b52-08df520e6f7f\n150 | bef04488-9b46-4fb0-1b4c-08df520e6f7f | 105ac418-0187-42cc-1b53-08df520e6f7f\n200 | cf5b375c-f425-4b5b-1b4d-08df520e6f7f | 813a75d0-1752-411a-1b54-08df520e6f7f\n250 | 3eb004fc-1807-4c58-1b4e-08df520e6f7f | 6b32d029-bf19-4b7b-1b55-08df520e6f7f\n300 | f59bd7bf-16b5-4ae1-1b4f-08df520e6f7f | dbcd58ac-7fea-42a4-1b56-08df520e6f7f\nother | 3395f179-cbc0-47ec-d673-08de3d7ae36f | 943f0131-bbec-490b-2767-08df468325ec",
 		'job_success'  => "Thank you for applying! We read every application and reply within a week if there is a good fit.",
 		'referral_success' => "Thank you for recommending us! One of our membership advisors will contact your friend soon.",
 		'events_title' => 'Workshops, open days & special weeks',
@@ -253,6 +255,14 @@ add_action( 'admin_init', function () {
 						$fmt       = fn( $m ) => sprintf( '%02d:%02d', intdiv( $m % 1440, 60 ), $m % 60 );
 						$out[ $k ] = array( 0, 0 ) === $parsed ? 'Closed' : $fmt( $parsed[0] ) . '-' . $fmt( $parsed[1] );
 					}
+				} elseif ( 'giftup_id' === $k ) {
+					$v         = strtolower( trim( (string) ( $in[ $k ] ?? '' ) ) );
+					$out[ $k ] = preg_match( '/' . ZV_UUID . '/', $v, $m ) ? $m[0] : ''; // also from their whole installation code
+					if ( '' !== $v && '' === $out[ $k ] ) {
+						add_settings_error( 'zv_settings', 'zv_giftup', 'The Gift Up ID was not saved: it looks like 12345678-90ab-cdef-1234-567890abcdef. Your other changes were saved.' );
+					}
+				} elseif ( 'giftup_items' === $k ) {
+					$out[ $k ] = trim( sanitize_textarea_field( $in[ $k ] ?? '' ) ) ?: $d;
 				} elseif ( 'gtm_id' === $k ) {
 					$v         = strtoupper( sanitize_text_field( $in[ $k ] ?? '' ) );
 					$out[ $k ] = preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $v ) ? $v : '';
@@ -396,6 +406,8 @@ function zv_settings_page() {
 				$row( 'gift_success', 'Thank-you text (gift card request)', '', 'textarea' );
 				$row( 'job_success', 'Thank-you text (job application)', '', 'textarea' );
 				$row( 'referral_success', 'Thank-you text (refer a friend)', '', 'textarea' );
+				$row( 'giftup_id', 'Gift Up ID', 'Sells gift cards online on the Gift Cards page. In Gift Up: Checkout code/link → All other websites → the code after data-site-id. Empty = visitors send a request and you reply with a payment link.' );
+				$row( 'giftup_items', 'Gift cards in Gift Up', 'One per line: amount | item ID in English | item ID in Spanish. "other" is the item with a free amount, used for every amount without its own line. Empty = the list this theme came with.', 'textarea' );
 				$row( 'gift_url', 'Gift card payment page (optional)', 'If your booking system sells gift cards online, paste its link: visitors see a "Continue to payment" button after sending the request.' );
 				?>
 			</table>

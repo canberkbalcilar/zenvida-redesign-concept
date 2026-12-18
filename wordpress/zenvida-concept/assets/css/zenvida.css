@@ -921,6 +921,14 @@ img{height:auto}
 .gift-total span{color:var(--muted);font-weight:600;font-size:14px}
 .gift-total b{font:500 38px/1 var(--serif)}
 .gift-form>.zf-status:not(:empty){margin-top:14px}
+.gift-form[hidden]{display:none!important}
+/* Gift Up checkout in place of the form (pay() in assets/js/forms.js) */
+.gift-pay{grid-column:1;grid-row:1/4;min-width:0;min-height:620px;scroll-margin-top:110px}
+.gift.headed>.gift-pay{grid-row:2/4}
+.gift-back{border:0;background:none;padding:10px 0;margin:0 0 10px;min-height:44px;font:600 15px/1.3 var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.gift-back:hover{text-decoration:underline;text-underline-offset:4px}
+.gift-wait{margin:0 0 16px;color:var(--muted)}
+.gift-wait a{color:var(--ink)}
 .gift-note{margin:16px 0 0;color:var(--muted);font-size:14px}
 .gift-wa{color:var(--ink)}
 .gift-photo{position:relative;aspect-ratio:490/636;border-radius:22px;overflow:hidden;background:#8B8B6A;container-type:inline-size}

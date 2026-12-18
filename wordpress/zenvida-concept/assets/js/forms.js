@@ -4,6 +4,79 @@
   const T = (s, v) => (window.zvT ? zvT(s, v) : s);
   const eur = n => T('€{n}', { n });
 
+  /* ---------- paying online with Gift Up (inc/giftup.php) ---------- */
+  const track = (() => {   // the same events as on the old site, each once per page view, for Tag Manager
+    const sent = new Set();
+    return name => { if (!sent.has(name)) { sent.add(name); (window.dataLayer = window.dataLayer || []).push({ event: name }); } };
+  })();
+  let checkout;   // their script, loaded when a visitor first goes to pay
+  const loadCheckout = () => checkout = checkout || new Promise((ok, fail) => {
+    window.giftup = window.giftup || function () { (window.giftup.q = window.giftup.q || []).push(arguments); };
+    window.giftup('page', p => String(p).toLowerCase() === 'payment' && track('zv_gc_payment'));
+    const s = document.createElement('script');
+    s.src = 'https://cdn.yourgift.cards/dist/gift-up.js';
+    s.onload = ok;
+    s.onerror = () => { checkout = null; s.remove(); fail(); };
+    document.head.appendChild(s);
+  });
+
+  /** The form makes room for the checkout, opened with what the visitor already chose and wrote. */
+  function pay(form, amount, detail) {
+    const G = C.giftup;
+    const item = G.items[amount] || G.items.other;
+    const free = item && !G.items[amount];   // the item with a free amount
+    const es = window.ZV_SITE && ZV_SITE.lang === 'es';
+    const el = (tag, cls, text) => { const x = document.createElement(tag); x.className = cls; if (text) x.textContent = text; return x; };
+    const box = el('div', 'gift-pay');
+    const back = el('button', 'gift-back', '← ' + T('Change the amount or message'));
+    back.type = 'button';
+    const wait = el('p', 'gift-wait', T('Opening the secure checkout…'));
+    wait.setAttribute('role', 'status');
+    const target = el('div', 'gift-up-target');
+    const set = (k, v) => v && target.setAttribute('data-' + k, v);
+    set('site-id', G.id);
+    set('platform', 'WordPress');
+    set('language', es ? 'es-ES' : 'en-GB');
+    set('product-id', item);
+    if (free) set('custom-value-amount', amount);
+    set('who-for', 'someoneelse');
+    set('recipient-name', detail('To'));
+    set('purchaser-name', detail('From'));
+    set('optional-message', detail('Card message'));
+    set('hide-artwork', 'true');   // our own preview of the card is next to it
+    set('hide-language-selector', 'true');   // it follows the language of the page
+    if (item) set('step', 'details');   // without an item they show the list of gift cards first
+    box.append(back, wait, target);
+
+    // Their frame gets its real height once it has something to show.
+    const ready = () => { const f = target.querySelector('iframe'); return !!f && parseInt(f.style.height, 10) > 200 && f.style.height !== '2000px'; };
+    const help = () => {
+      wait.textContent = T('The checkout did not open here.') + ' ';
+      const a = el('a', '', T('Open it in a new tab'));
+      a.href = 'https://checkout.yourgift.cards/' + G.id + '?language=' + (es ? 'es-ES' : 'en-GB')
+        + (item ? '&productid=' + item : '') + (free ? '&customvalueamount=' + amount : '');
+      a.target = '_blank'; a.rel = 'noopener';
+      wait.append(a);
+    };
+    let n = 0;
+    const timer = setInterval(() => {
+      if (ready()) { clearInterval(timer); wait.remove(); } else if (++n === 60) help();   // after 15 seconds
+    }, 250);
+
+    back.addEventListener('click', () => {
+      clearInterval(timer); box.remove(); form.hidden = false;
+      form.querySelector('button[type=submit]').focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'start' });
+    });
+    form.hidden = true;
+    form.after(box);
+    box.scrollIntoView({ block: 'start' });
+    back.focus({ preventScroll: true });
+    track('zv_gc_add_to_cart');
+    track('zv_gc_begin_checkout');
+    loadCheckout().catch(() => { n = 60; help(); });
+  }
+
   document.querySelectorAll('form[data-zv-form]').forEach(form => {
     const kind = form.dataset.zvForm;
     const status = form.querySelector('.zf-status');
@@ -81,11 +154,19 @@
     const say = (msg, ok) => { status.textContent = msg; status.className = 'zf-status ' + (ok ? 'ok' : 'err'); };
     const bad = (el, msg) => { if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } say(msg, false); return false; };
 
+    function validAmount() {
+      const el = form.querySelector('.gift-other input');
+      if (gift.type === 'amount' && (!gift.amount || gift.amount < 10)) return bad(el, T('Please choose an amount (at least €10).'));
+      if (el) el.removeAttribute('aria-invalid');
+      say('', true);
+      return true;
+    }
+
     function valid() {
       form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
       const f = n => form.querySelector(`[name="${n}"]`);
       if (kind === 'gift') {
-        if (gift.type === 'amount' && (!gift.amount || gift.amount < 10)) return bad(form.querySelector('.gift-other input'), T('Please choose an amount (at least €10).'));
+        if (!validAmount()) return false;
         if (gift.send === 'them' && !/^\S+@\S+\.\S+$/.test(detail('Recipient email'))) return bad(form.querySelector('[data-k="Recipient email"]'), T('Please add their email address.'));
       }
       if (!f('name').value.trim()) return bad(f('name'), T('Please add your name.'));
@@ -108,6 +189,7 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (kind === 'gift' && C.giftup) { if (validAmount()) pay(form, gift.amount, detail); return; }
       if (!valid()) return;
       const btn = form.querySelector('button[type=submit]');
       const fd = new FormData(form);

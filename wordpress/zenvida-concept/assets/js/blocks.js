@@ -206,7 +206,7 @@
   ssrBlock('gift-builder', 'Gift card builder', p => [
     F.text(p, 'eyebrow', 'Small line above the title'), F.text(p, 'title', 'Title', 'Put <em> and </em> around a word for italics.'), F.area(p, 'text', 'Intro text'),
     F.text(p, 'amounts', 'Amounts (€)', 'Comma separated, e.g. 50, 100, 150'), F.text(p, 'btnLabel', 'Button text'), F.area(p, 'note', 'Small print under the button'),
-    F.area(p, 'points', 'Good to know, under the card', 'One per line: title | text')], 'Rituals and prices come from Rituals automatically. Requests arrive under Messages.');
+    F.area(p, 'points', 'Good to know, under the card', 'One per line: title | text')], 'Rituals and prices come from Rituals automatically. Requests arrive under Messages. With a Gift Up ID (Site settings → Contact form & gift cards) visitors choose an amount and pay online instead.');
   container('packs', 'packs', 'zv/pack', 3);
   reg('pack', function (p) {
     const a = p.attributes;

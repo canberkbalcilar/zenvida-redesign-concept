@@ -1,10 +1,18 @@
 {
-  "version": "1.25.2",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.25.2",
+  "version": "1.26.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.26.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.26.0",
+      "items": [
+        "Gift Cards: visitors can pay online on the page. They choose an amount, write the card, and the Gift Up checkout opens with everything filled in (delivery by email or print, quantity, card payment). Switch it on with the Gift Up ID under Site settings → Contact form & gift cards; without it the request form stays.",
+        "The checkout opens in the language of the page and reports the same events to Tag Manager as the old site (zv_gc_add_to_cart, zv_gc_begin_checkout, zv_gc_payment).",
+        "With Gift Up on, gift cards are for an amount, and our starter texts about ritual cards change to match. Click \"Install Spanish translations\" after the update."
+      ]
+    },
     {
       "version": "1.25.2",
       "items": [
@@ -44,12 +52,6 @@
       "version": "1.23.2",
       "items": [
         "Gift cards are valid for 6 months (was 12) everywhere: Gift Cards page and its Google description, the Couples Massage page, the Christmas gift card event and the gift card popup, in English and Spanish. Existing sites are updated once; packs and Siesta Club plans are not changed. Click \"Install Spanish translations\" after the update."
-      ]
-    },
-    {
-      "version": "1.23.1",
-      "items": [
-        "Spanish: \"Space Rental\" in the main menu is now \"Alquiler\". Click \"Install Spanish translations\" after the update."
       ]
     }
   ]
