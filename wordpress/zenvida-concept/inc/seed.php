@@ -239,15 +239,15 @@ function zv_seed( $mode = 'demo' ) {
 	$pack = fn( $a ) => zv_b( 'zv/pack', $a );
 	$step = fn( $t, $x ) => zv_b( 'zv/step', array( 'title' => $t, 'text' => $x ) );
 	$gift_page = $page( 'Gift Cards', 'gift-cards', array(
-		zv_sec( array( 'eyebrow' => 'Gift cards', 'title' => 'Give an hour of <em>calm</em>', 'text' => 'Any ritual or any amount, emailed in minutes. Valid for 12 months at our studio in Madrid Centro.' ), array( zv_b( 'zv/gift-builder' ) ) ),
+		zv_sec( array( 'eyebrow' => 'Gift cards', 'title' => 'Give an hour of <em>calm</em>', 'text' => 'Any ritual or any amount, emailed in minutes. Valid for 6 months at our studio in Madrid Centro.' ), array( zv_b( 'zv/gift-builder' ) ) ),
 		zv_sec( array( 'background' => 'cream', 'eyebrow' => 'How it works', 'title' => 'Simple for you, lovely to receive' ), array( zv_b( 'zv/steps', array(), array(
 			$step( 'Choose', 'An amount, or a specific ritual like Deluxe Reflexology or the Couples Massage.' ),
 			$step( 'Personalise', 'Add their name and a few words. We print nothing: it is all digital.' ),
 			$step( 'We email it', 'To you, or straight to them on the day you choose: birthdays, anniversaries, Christmas morning.' ),
-			$step( 'They book', 'Online, on WhatsApp or by walking in. Valid for 12 months.' ),
+			$step( 'They book', 'Online, on WhatsApp or by walking in. Valid for 6 months.' ),
 		) ) ) ),
 		zv_sec( array(), array( zv_faq( array(
-			array( 'How long is a gift card valid?', '12 months from the day it is sent. The date is printed on the card.', true ),
+			array( 'How long is a gift card valid?', '6 months from the day it is sent. The date is printed on the card.', true ),
 			array( 'Can they choose a different ritual?', 'Yes. A ritual card can be used for any ritual of the same value; if the new one costs more, they simply pay the difference at the studio.' ),
 			array( 'Can I get a printed card?', 'Gift cards are emailed as a PDF you can print. If you prefer, pick one up at the studio in a ZenVida envelope.' ),
 			array( 'Can a gift card be refunded?', 'You can cancel a gift card purchase within 14 days, as long as it has not been used. After that it cannot be exchanged for cash, but write to us if they could not come in time.' ),
@@ -343,7 +343,7 @@ function zv_seed( $mode = 'demo' ) {
 			"<p>A relaxed, hands-on evening with our senior therapist. You will learn how the zones of the foot relate to the rest of the body and practise three simple techniques you can use at home.</p><h3>What happens</h3><ul><li>A short introduction to reflexology and the foot map</li><li>Hands-on practice in pairs, with herbal foot baths</li><li>Tea and a printed foot map to take home</li></ul><h3>Good to know</h3><p>No experience needed. Come in comfortable clothes; we provide towels and oils. Places are limited so everyone gets attention.</p>" ),
 		array( 'Christmas gift card week', 'christmas-gift-card-week', 'Special week', $at( 8, '10:00' ), $at( 21, '21:30' ), 'Gift cards from €25', '', '', 'b84849_9e0380cb868c40ad91407065069912cc~mv2.jpg',
 			'Buy any gift card and we add a free foot-bath upgrade for the person you give it to.',
-			'<p>Looking for a calm gift? During gift card week every card comes with a free aromatherapy foot-bath upgrade (Relax, Revive or Recover). Cards are sent by email in minutes and are valid for 12 months.</p><p>Buy online or at the studio, Calle de la Cruz 16.</p>' ),
+			'<p>Looking for a calm gift? During gift card week every card comes with a free aromatherapy foot-bath upgrade (Relax, Revive or Recover). Cards are sent by email in minutes and are valid for 6 months.</p><p>Buy online or at the studio, Calle de la Cruz 16.</p>' ),
 		array( 'Couples evening', 'couples-evening', 'Couples evening', $at( 26, '19:00' ), $at( 26, '21:30' ), '€190 for two', '4 couples', '1', 'b84849_c9b0f029c3b049788e35b0fcc213cf7b~mv2.jpg',
 			'A side-by-side massage after hours, with cava and a quiet studio just for you.',
 			'<p>We open the studio after hours for four couples only: a 60-minute side-by-side massage, a herbal foot ritual and a glass of cava in our relaxation corner.</p>' ),
@@ -368,7 +368,7 @@ function zv_seed( $mode = 'demo' ) {
 		'image'   => zv_img( 'b84849_9e0380cb868c40ad91407065069912cc~mv2.jpg', 960, 600 ),
 		'eyebrow' => 'Christmas · until 6 January',
 		'heading' => 'Gift a ritual this Christmas',
-		'text'    => 'Gift cards for any ritual, sent by email in minutes. Valid for 12 months.',
+		'text'    => 'Gift cards for any ritual, sent by email in minutes. Valid for 6 months.',
 		'btn'     => 'Choose a ritual',
 		'url'     => $rituals_url,
 		'start'   => $today->format( 'Y-m-d\TH:i' ),

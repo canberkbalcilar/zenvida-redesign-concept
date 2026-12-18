@@ -242,7 +242,7 @@
       ],
       [
        "Can I give it as a gift?",
-       "Yes. Choose the Couples Massage as a gift card and we email it to you or straight to them. It is valid for 12 months."
+       "Yes. Choose the Couples Massage as a gift card and we email it to you or straight to them. It is valid for 6 months."
       ],
       [
        "Can we come with more people?",
@@ -252,7 +252,7 @@
     },
     {
      "type": "callout",
-     "text": "Planning a present? The Couples Massage makes a gift card they can book any time in the next 12 months.",
+     "text": "Planning a present? The Couples Massage makes a gift card they can book any time in the next 6 months.",
      "price": "",
      "label": "Send a gift card",
      "page": "gift-cards"

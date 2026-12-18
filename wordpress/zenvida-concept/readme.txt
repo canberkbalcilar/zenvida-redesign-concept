@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.23.2 =
+* Gift cards are valid for 6 months (was 12) everywhere: Gift Cards page and its Google description, the Couples Massage page, the Christmas gift card event and the gift card popup, in English and Spanish. Existing sites are updated once; packs and Siesta Club plans are not changed. Click "Install Spanish translations" after the update.
+
 = 1.23.1 =
 * Spanish: "Space Rental" in the main menu is now "Alquiler". Click "Install Spanish translations" after the update.
 

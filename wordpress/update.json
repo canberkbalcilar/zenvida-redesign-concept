@@ -1,10 +1,16 @@
 {
-  "version": "1.23.1",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.23.1",
+  "version": "1.23.2",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.23.2",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.23.2",
+      "items": [
+        "Gift cards are valid for 6 months (was 12) everywhere: Gift Cards page and its Google description, the Couples Massage page, the Christmas gift card event and the gift card popup, in English and Spanish. Existing sites are updated once; packs and Siesta Club plans are not changed. Click \"Install Spanish translations\" after the update."
+      ]
+    },
     {
       "version": "1.23.1",
       "items": [
@@ -36,14 +42,6 @@
       "items": [
         "Ritual pages use the ritual's name as their heading again (e.g. \"Deep Tissue Massage\"); \"in Madrid\" stays in the Google title. Headings filled in by 1.21.0 are cleared, a heading you typed yourself is kept. The \"Page heading\" field stays for exceptions.",
         "The ritual name in the heading is translated on the Spanish pages again."
-      ]
-    },
-    {
-      "version": "1.21.1",
-      "items": [
-        "Spanish page headings for Offers, Gift Cards, Contact, Group Appointments, Refer a Friend and Work with us (they stayed in English).",
-        "Couples Massage is \"Masaje para parejas\" everywhere in Spanish, including its heading, Google title and description. Spanish texts you changed yourself are kept.",
-        "A site named \"Demo\" is renamed \"ZenVida\" (the logo's alt text reads the site name)."
       ]
     }
   ]

@@ -26,7 +26,7 @@ add_action( 'init', function () {
 	zv_register( 'gift-builder', 'Gift card builder', 'buttons', array(
 		'amounts'   => '25, 50, 75, 100, 150',
 		'btnLabel'  => 'Request my gift card',
-		'note'      => 'We email you a secure payment link within the hour (10:00–21:00). The card is valid for 12 months.',
+		'note'      => 'We email you a secure payment link within the hour (10:00–21:00). The card is valid for 6 months.',
 	), 'zv_render_gift_builder', $in_section );
 }, 20 );
 
@@ -105,3 +105,47 @@ function zv_render_gift_builder( $a ) {
 		. '</div><p class="gift-preview-note">Preview of the card we email.</p></div>'
 		. '</div>';
 }
+
+/* Gift cards are valid for 6 months (was 12): replace our old wording once on existing sites.
+ * Only these gift card phrases change; packs and Siesta Club plans keep their own periods. */
+add_action( 'init', function () {
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || get_option( 'zv_gift_6_months' ) ) {
+		return;
+	}
+	update_option( 'zv_gift_6_months', '1' );
+	$old = array(
+		'Valid for 12 months at our studio in Madrid Centro.',
+		'or by walking in. Valid for 12 months.',
+		'12 months from the day it is sent.',
+		'sent by email in minutes and are valid for 12 months.',
+		'sent by email in minutes. Valid for 12 months.',
+		'The card is valid for 12 months.',
+		'or a facial, valid for 12 months, close to Sol.',
+		'straight to them. It is valid for 12 months.',
+		'book any time in the next 12 months.',
+	);
+	$new = str_replace( '12 months', '6 months', $old );
+	$fix = fn( $v ) => is_string( $v ) ? str_replace( $old, $new, $v ) : $v;
+	global $wpdb;
+	$ids = get_posts( array( 'post_type' => array( 'page', 'post', 'ritual', 'zv_event', 'zv_popup', 'wp_block' ), 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) );
+	foreach ( $ids as $id ) {
+		$p   = get_post( $id );
+		$row = array();
+		foreach ( array( 'post_content', 'post_excerpt' ) as $col ) {
+			if ( $fix( $p->$col ) !== $p->$col ) {
+				$row[ $col ] = $fix( $p->$col );
+			}
+		}
+		if ( $row ) { // straight to the table: "last edited" stays as it was
+			$wpdb->update( $wpdb->posts, $row, array( 'ID' => $id ) );
+			clean_post_cache( $id );
+		}
+		foreach ( array( 'zv_popup', 'zv_lead', 'zv_highlights', 'zv_desc', 'rank_math_description' ) as $k ) {
+			$v = get_post_meta( $id, $k, true );
+			$n = is_array( $v ) ? array_map( $fix, $v ) : $fix( $v );
+			if ( $n !== $v ) {
+				update_post_meta( $id, $k, wp_slash( $n ) );
+			}
+		}
+	}
+}, 36 );
