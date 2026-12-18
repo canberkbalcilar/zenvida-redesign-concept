@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.23.0 =
+* New page: Space Rental (/space-rental-centro-madrid/, the same address as on the current site), in English and Spanish. Photo header, key facts, four ways to use the space with photos, and a quote form with event type, date and number of people. Requests arrive under Messages, marked "Space rental". Added once to existing sites, with a link in the footer under "Group appointments". The photos are copied into the media library in the background.
+* New blocks for any page: Facts bar, Title beside text, Uses with photos, Quote request. The contact form block can also ask for a date and number of people.
+
 = 1.22.0 =
 * Prices now match ZenVida's booking system (the booking widget), e.g. Reflexology €30, Deluxe Reflexology €50, Swedish €70 / €100, Deep Tissue, Thai and Sports €85 / €120, Couples €185 / €240, Ritual Levante €70. Updated once on existing sites: ritual prices that were still the old ones, and the price sentences in page texts, intros, Google titles and descriptions, home tiles and FAQs, in English and Spanish. Foot Massage, packs and events keep their prices.
 * Deposit rule as in the booking system: €45 for services from €80 (was €90), €25 below; also in the FAQ and the Reservations Policy.

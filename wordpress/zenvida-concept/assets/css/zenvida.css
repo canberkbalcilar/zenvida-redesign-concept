@@ -1492,3 +1492,44 @@ a.r-rate:hover .r-rate-n{text-decoration:underline}
 .prose-block .note{margin:24px 0 0;padding:14px 16px;border-radius:var(--radius-sm);background:var(--paper);border:1px solid var(--line);font-size:14px;color:var(--muted)}
 .book-from{padding:18px 24px 0;font-size:15px;color:var(--ink-2)}
 .book-from b{font:500 28px/1 var(--serif);color:var(--ink);margin-right:6px}
+
+/* ---------- Space Rental (inc/space.php) ---------- */
+.facts-wrap{position:relative;z-index:5;margin-top:-58px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(25,25,25,.14)}
+.facts li{background:#fff;padding:20px clamp(14px,1.8vw,22px)}
+.facts b{display:block;font:500 clamp(24px,2.4vw,30px)/1.15 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.facts span{font-size:14.5px;color:var(--ink-2)}
+.lede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px}
+.lede h2{text-wrap:balance}
+.lede p{margin:0}
+.lede p+p{margin-top:16px}
+.uses{display:grid;gap:clamp(56px,6vw,80px);padding-top:16px}
+.use{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px 64px;align-items:center}
+.use.flip{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.use.flip .use-text{order:1}
+.use h3{font-size:clamp(28px,2.8vw,36px);line-height:1.1;margin-bottom:12px}
+.use p{margin:0;max-width:440px;font-size:17px;color:var(--ink-2)}
+.use-photos{display:grid;gap:14px;height:clamp(250px,34vw,430px)}
+.use-photos.n2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.use:nth-child(3n) .use-photos.n2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.use-photos.n3{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);height:clamp(320px,38vw,480px)}
+.use-photos.n3 figure:first-child{grid-row:1/3}
+.use-photos figure{position:relative;margin:0;min-width:0;min-height:0;border-radius:var(--radius);overflow:hidden;background:var(--line)}
+.use-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.use-photos figcaption{position:absolute;left:12px;bottom:12px;background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1.3;font-weight:600}
+.rfq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 64px;align-items:start}
+.rfq-info .lead{margin:14px 0 28px;max-width:440px}
+.rfq-info address{font-style:normal;display:grid;justify-items:start;color:var(--ink-2);margin-top:32px;padding-top:24px;border-top:1px solid var(--line);max-width:440px}
+.rfq-info address b{font:500 26px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+.rfq-info address span{margin-bottom:10px}
+.rfq-info address a{text-decoration:none}
+.rfq-info address a:hover{text-decoration:underline}
+.rfq-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);box-shadow:var(--shadow)}
+/* "(optional)" stays on the label's line, so fields side by side line up */
+.rfq .zf-row label,.rfq .zform>label:not(.zf-consent){display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:6px}
+.rfq .zf-row :is(input,select),.rfq textarea{flex:1 0 100%;min-height:48px}
+@media (max-width:900px){
+  .lede,.use,.use.flip,.rfq{grid-template-columns:minmax(0,1fr)}
+  .use.flip .use-text{order:0}
+}
+@media (max-width:760px){.facts-wrap{margin-top:-48px}}

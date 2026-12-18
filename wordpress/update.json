@@ -1,10 +1,17 @@
 {
-  "version": "1.22.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.22.0",
+  "version": "1.23.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.23.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.23.0",
+      "items": [
+        "New page: Space Rental (/space-rental-centro-madrid/, the same address as on the current site), in English and Spanish. Photo header, key facts, four ways to use the space with photos, and a quote form with event type, date and number of people. Requests arrive under Messages, marked \"Space rental\". Added once to existing sites, with a link in the footer under \"Group appointments\". The photos are copied into the media library in the background.",
+        "New blocks for any page: Facts bar, Title beside text, Uses with photos, Quote request. The contact form block can also ask for a date and number of people."
+      ]
+    },
     {
       "version": "1.22.0",
       "items": [
@@ -40,14 +47,6 @@
         "\"Page heading\" field on rituals, for a heading people search for (e.g. \"Thai Massage in Madrid\").",
         "The price shows on the page for rituals with one length, also with the booking widget.",
         "New \"Text and list\" block. Gentler wording on some ritual cards, area texts and the reflexology foot map, with no health promises."
-      ]
-    },
-    {
-      "version": "1.20.0",
-      "items": [
-        "Google title and description for every page, ritual, area, event and journal post, in English and Spanish. They are stored in Rank Math's own fields, so Rank Math shows and keeps them once installed. Texts someone already typed are never replaced.",
-        "A \"Google search: title & description\" box under the editor and on the area screen, with a character counter (title up to 60, description 150 to 160).",
-        "Rituals and Events page titles and descriptions in Appearance → ZenVida settings → Google."
       ]
     }
   ]

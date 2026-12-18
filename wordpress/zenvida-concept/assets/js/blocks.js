@@ -201,7 +201,8 @@
         h('div', { className: 'consent' }, h('input', { type: 'checkbox', disabled: true }), RT(p, 'consent', 'span', null, 'Consent text'))));
   });
 
-  ssrBlock('contact-form', 'Contact form', p => [F.area(p, 'topics', 'Topics', 'Comma separated. Leave empty to hide the "About" menu.'), F.text(p, 'buttonLabel', 'Button text'), F.toggle(p, 'showPhone', 'Ask for a phone number'), F.text(p, 'codeLabel', 'Extra field (optional)', 'e.g. "Gift card code". Leave empty for none.')], 'Messages arrive under Messages in the admin and by email (Site settings → Contact form).');
+  ssrBlock('contact-form', 'Contact form', p => [F.area(p, 'topics', 'Topics', 'Comma separated. Leave empty to hide the "About" menu.'), F.text(p, 'buttonLabel', 'Button text'), F.toggle(p, 'showPhone', 'Ask for a phone number'), F.text(p, 'codeLabel', 'Extra field (optional)', 'e.g. "Gift card code". Leave empty for none.'),
+    F.text(p, 'topicsLabel', 'Name of the topics menu'), F.toggle(p, 'showEvent', 'Ask for a date and number of people'), F.text(p, 'request', 'Note for the studio (optional)', 'Not shown to visitors. Added to each message as "Request".')], 'Messages arrive under Messages in the admin and by email (Site settings → Contact form).');
   ssrBlock('gift-builder', 'Gift card builder', p => [F.text(p, 'amounts', 'Amounts (€)', 'Comma separated, e.g. 25, 50, 75, 100'), F.text(p, 'btnLabel', 'Button text'), F.area(p, 'note', 'Small print under the button')], 'Rituals and prices come from Rituals automatically. Requests arrive under Messages.');
   container('packs', 'packs', 'zv/pack', 3);
   reg('pack', function (p) {
@@ -422,4 +423,28 @@
     F.text(p, 'twoLimit', 'Note for two payments'), F.text(p, 'threeLimit', 'Note for three payments'),
     F.text(p, 'btnLabel', 'Button'), F.text(p, 'fine', 'Under the button'), F.text(p, 'termsLabel', 'Terms link text'), F.text(p, 'termsUrl', 'Terms link'),
   ], 'Memberships and prices come from the Membership blocks on this page. Places left: Appearance → ZenVida settings → Siesta Club.');
+
+  /* ---------- Space Rental (inc/space.php) ---------- */
+  ssrBlock('facts', 'Facts bar', p => [F.area(p, 'items', 'Facts', 'One per line: large text | small text')]);
+  reg('lede', function (p) {
+    return h('div', useBlockProps({ className: 'lede' }), RT(p, 'title', 'h2', null, 'Title'),
+      h('div', null, RT(p, 'text', 'p', 'lead', 'Text'), RT(p, 'text2', 'p', 'lead', 'Second paragraph (optional)')));
+  });
+  container('uses', 'uses', 'zv/use', 2);
+  reg('use', function (p) {
+    const a = p.attributes, shots = [1, 2, 3].filter(i => a['photo' + i]);
+    return h(Fragment, null,
+      Side('Photos', F.select(p, 'side', 'Photos on the', [['right', 'Right'], ['left', 'Left']]),
+        ...[1, 2, 3].flatMap(i => [F.img(p, 'photo' + i, 'Photo ' + i), F.text(p, 'label' + i, 'Label on photo ' + i)])),
+      h('article', useBlockProps({ className: 'use' + (a.side === 'left' ? ' flip' : '') }),
+        h('div', { className: 'use-text' }, RT(p, 'title', 'h3', null, 'Title', true), RT(p, 'text', 'p', null, 'Text')),
+        shots.length
+          ? h('div', { className: 'use-photos n' + shots.length }, shots.map(i => h('figure', { key: i }, Img(p, 'photo' + i), a['label' + i] ? h('figcaption', null, a['label' + i]) : null)))
+          : h('p', { className: 'zv-hint' }, 'Choose up to three photos in the panel on the right.')));
+  });
+  ssrBlock('quote', 'Quote request', p => [
+    F.text(p, 'title', 'Title'), F.area(p, 'text', 'Text'), F.text(p, 'waLabel', 'WhatsApp button'),
+    F.area(p, 'topics', 'Types of event', 'Comma separated'), F.text(p, 'buttonLabel', 'Form button'),
+    F.text(p, 'request', 'Note for the studio', 'Not shown to visitors. Added to each message as "Request".'),
+  ], 'Address, phone, email and WhatsApp come from Site settings. Requests arrive under Messages.');
 })(window.wp);

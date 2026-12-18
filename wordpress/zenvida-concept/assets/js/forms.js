@@ -66,6 +66,9 @@
       paint();
     }
 
+    const day = kind === 'contact' && form.querySelector('[data-k="Preferred date"]');
+    if (day) day.min = new Date().toISOString().slice(0, 10);
+
     if (kind === 'job') {
       document.querySelectorAll('[data-apply-role]').forEach(a => a.addEventListener('click', () => {
         const sel = form.querySelector('[name=topic]');

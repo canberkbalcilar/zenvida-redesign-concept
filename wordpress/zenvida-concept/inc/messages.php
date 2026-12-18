@@ -159,6 +159,9 @@ add_action( 'init', function () {
 		'buttonLabel' => 'Send message',
 		'showPhone'   => true,
 		'codeLabel'   => '',
+		'topicsLabel' => 'About',
+		'showEvent'   => false,
+		'request'     => '',
 	), 'zv_render_contact_form', array( 'parent' => array( 'zv/section', 'zv/split' ) ) );
 }, 20 );
 
@@ -181,6 +184,7 @@ function zv_forms_script() {
 
 function zv_render_contact_form( $a ) {
 	zv_forms_script();
+	$a      = wp_parse_args( $a, array( 'topicsLabel' => 'About', 'showEvent' => false, 'request' => '' ) );
 	$uid    = 'zc' . wp_rand( 100, 999 );
 	$topics = array_filter( array_map( 'trim', explode( ',', (string) $a['topics'] ) ) );
 	$out    = '<form class="zform" data-zv-form="contact" novalidate>'
@@ -192,8 +196,15 @@ function zv_render_contact_form( $a ) {
 	if ( $a['showPhone'] || $topics ) {
 		$out .= '<div class="zf-row">'
 			. ( $a['showPhone'] ? '<label>Phone or WhatsApp <small>(optional)</small><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>' : '' )
-			. ( $topics ? '<label>About<select name="topic">' . implode( '', array_map( fn( $t ) => '<option>' . zv_e( $t ) . '</option>', $topics ) ) . '</select></label>' : '' )
+			. ( $topics ? '<label>' . zv_e( $a['topicsLabel'] ?: 'About' ) . '<select name="topic">' . implode( '', array_map( fn( $t ) => '<option>' . zv_e( $t ) . '</option>', $topics ) ) . '</select></label>' : '' )
 			. '</div>';
+	}
+	if ( $a['showEvent'] ) {
+		$out .= '<div class="zf-row"><label>Preferred date <small>(optional)</small><input type="date" data-k="Preferred date"></label>'
+			. '<label>Number of people <small>(optional)</small><input type="number" data-k="Number of people" min="1" max="200" inputmode="numeric"></label></div>';
+	}
+	if ( '' !== trim( (string) $a['request'] ) ) { // tells the studio which page the message is about
+		$out .= '<input type="hidden" data-k="Request" value="' . esc_attr( $a['request'] ) . '">';
 	}
 	return $out . '<label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>'
 		. zv_form_common( $uid . '-c' )

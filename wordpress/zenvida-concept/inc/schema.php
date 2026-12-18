@@ -11,7 +11,7 @@
  * /rituals/, area: CollectionPage + ItemList
  * Ritual:          ItemPage + Service (an Offer per duration, foot baths as add-ons) + FAQPage
  * Rituals & Prices + OfferCatalog · Offers & Packs + OfferCatalog (packs, memberships)
- * Gift Cards:      + Product · Group appointments: + Service · Contact: ContactPage
+ * Gift Cards:      + Product · Group appointments and Space rental: + Service · Contact: ContactPage
  * Events:          CollectionPage + ItemList · event: Event
  * Journal:         CollectionPage + ItemList · post: BlogPosting
  *
@@ -539,12 +539,12 @@ function zv_sd_graph() {
 		) );
 	} elseif ( 'rituals-and-prices' === $slug ) {
 		$main = array( '@id' => zv_sd_id( 'catalog' ) );
-	} elseif ( 'group-appointments' === $slug ) {
+	} elseif ( in_array( $slug, array( 'group-appointments', ZV_SPACE_SLUG ), true ) ) {
 		$main = array(
 			'@type'            => 'Service',
 			'@id'              => $url . '#service',
 			'name'             => zv_sd_text( get_the_title( $obj ) ),
-			'serviceType'      => 'Group massage',
+			'serviceType'      => 'group-appointments' === $slug ? 'Group massage' : 'Event space rental',
 			'url'              => $url,
 			'provider'         => $biz,
 			'areaServed'       => array( '@type' => 'City', 'name' => 'Madrid' ),
