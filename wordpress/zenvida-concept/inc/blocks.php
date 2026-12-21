@@ -310,13 +310,14 @@ function zv_render_steps( $a, $content ) {
 }
 
 function zv_render_page_head( $a ) {
-	$title = $a['title'] ?: get_the_title();
+	// The page name is translated here: TranslatePress does not match the title once WordPress has encoded its "&".
+	$title = $a['title'] ? zv_k( $a['title'] ) : esc_html( zv_tr( get_the_title() ) );
 	$links = '';
 	foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $a['links'] ) ) ) as $line ) {
 		$p      = array_map( 'trim', explode( '|', $line, 2 ) );
 		$links .= '<a class="chip" href="' . esc_url( $p[1] ?? '#' ) . '">' . zv_e( $p[0] ) . '</a>';
 	}
-	return '<div class="block page-head"><div class="wrap"><div><h1>' . zv_k( $title ) . '</h1>'
+	return '<div class="block page-head"><div class="wrap"><div><h1>' . $title . '</h1>'
 		. ( $a['text'] ? '<p class="lead">' . zv_k( $a['text'] ) . '</p>' : '' ) . '</div>'
 		. ( $links ? '<nav class="jump" aria-label="' . esc_attr( zv__( 'On this page' ) ) . '">' . $links . '</nav>' : '' )
 		. '</div></div>';

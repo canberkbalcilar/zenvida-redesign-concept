@@ -1,10 +1,17 @@
 {
-  "version": "1.32.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.32.0",
+  "version": "1.32.1",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.32.1",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.32.1",
+      "items": [
+        "Offers & Packs: the gift card photo beside the questions keeps a normal size on tablets (it grew very tall between 900 and 1040 pixels wide).",
+        "Offers & Packs: the page title is translated on the Spanish site (\"Ofertas y bonos\")."
+      ]
+    },
     {
       "version": "1.32.0",
       "items": [
@@ -42,13 +49,6 @@
         "Work with us: a \"No open positions right now\" notice above the roles, with the line \"Fluent English and relevant professional qualifications are required for every role\". While \"We are hiring right now\" is off (Job openings block, panel on the right) every role shows \"Not hiring right now\" and the apply links are hidden; switch it on when you hire again. The notice and the requirements line are editable in the same panel.",
         "Job application form: applicants must tick \"I speak fluent English and hold the professional qualifications for the role I am applying for\" before sending. The application shows it as confirmed. Change or remove the text in the form block's panel.",
         "Spanish texts for the new notice, the tick box and the \"Not hiring right now\" label (Install Spanish translations)."
-      ]
-    },
-    {
-      "version": "1.28.0",
-      "items": [
-        "Christmas snow: light snow falls over the top photo of the home page, every year from 1 December to 6 January. Switch it off under Site settings → Promo bar & header. Visitors who prefer less motion on their device do not see it.",
-        "About us page at the old address (/about/): the story of the studio, the Alhambra and Córdoba inspiration, the space, guest reviews, opening hours and a closing invitation. Every part is a block you can edit under Pages → About us. Updated sites get the page once by themselves, with \"About us\" first under Customer info in the footer. Spanish texts are included (Install Spanish translations)."
       ]
     }
   ]

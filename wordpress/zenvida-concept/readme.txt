@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.32.1 =
+* Offers & Packs: the gift card photo beside the questions keeps a normal size on tablets (it grew very tall between 900 and 1040 pixels wide).
+* Offers & Packs: the page title is translated on the Spanish site ("Ofertas y bonos").
+
 = 1.32.0 =
 * Offers & Packs is shorter and easier to scan. On top: the page title, one line and shortcuts to Membership, Packs, Loyalty card and Questions.
 * Membership is one card: a photo beside a dark panel, with a "Just me / For two" switch that shows one plan (and its photo) at a time.
