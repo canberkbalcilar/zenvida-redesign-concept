@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.33.1 =
+* Design demo: /?zv_demo=memberships now opens on design D, made from the parts the team picked: the three cards (B), the benefits with a filter (C), the comparison table (A), then questions and contact. A, B and C are still in the switcher.
+
 = 1.33.0 =
 * Events can sell tickets on the website. In the event editor, "Price and booking" now asks: "Sell tickets on the website" or "Just a button" (WhatsApp or a link, as before). Existing events keep their button.
 * Tickets: one or more ticket types per event (name, price with IVA, places, when sales close), IVA per event (21 %, 10 % or none), the most tickets in one order, and what we ask guests (phone or WhatsApp, a name on each ticket, one extra question).

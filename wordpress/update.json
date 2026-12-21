@@ -1,10 +1,16 @@
 {
-  "version": "1.33.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.33.0",
+  "version": "1.33.1",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.33.1",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.33.1",
+      "items": [
+        "Design demo: /?zv_demo=memberships now opens on design D, made from the parts the team picked: the three cards (B), the benefits with a filter (C), the comparison table (A), then questions and contact. A, B and C are still in the switcher."
+      ]
+    },
     {
       "version": "1.33.0",
       "items": [
@@ -45,13 +51,6 @@
       "items": [
         "Breadcrumbs on every page except the homepage, search and \"page not found\": a small \"Home / … / this page\" line under the header. It is built by itself from where the page sits (journal posts and categories under Journal, rituals under Rituals and their area, events under Events, sub-pages under their parent), so new pages, posts and rituals get theirs automatically. It follows the same trail Google is given. On phones a long last step is shortened with \"…\".",
         "Rituals and events use the same breadcrumb as the rest of the site (the old one on those pages is gone)."
-      ]
-    },
-    {
-      "version": "1.30.1",
-      "items": [
-        "Journal page: \"Respiro Journal\" is now the large title, with \"Slow living in Madrid\" as a smaller line under it.",
-        "Journal posts show their date, for example \"Wednesday Dec 16, 2026\" (in Spanish \"miércoles, 16 de diciembre de 2026\"), on the cards and under the title of each post."
       ]
     }
   ]
