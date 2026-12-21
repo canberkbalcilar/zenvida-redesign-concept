@@ -285,6 +285,7 @@ function zv_tx_ui_where() {
 		'Rituals list'  => array( 'assets/js/listing.js' ),
 		'Body map'      => array( 'assets/js/bodymap.js' ),
 		'Siesta Club'   => array( 'inc/siesta.php', 'inc/siesta-editorial.php', 'assets/js/club.js' ),
+		'Memberships'   => array( 'inc/memberships.php' ),
 		'Reviews'       => array( 'inc/greviews.php' ),
 		'Search'        => array( 'search.php' ),
 		'Every page'    => array( 'assets/js/site.js', 'inc/i18n.php', 'functions.php', 'inc/findus.php' ),

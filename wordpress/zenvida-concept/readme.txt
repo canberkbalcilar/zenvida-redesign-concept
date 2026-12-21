@@ -26,6 +26,13 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.34.0 =
+* New page: Memberships, at /member-ship/. Barefoot Club, Siesta Club Gold and Siesta Club Platinum side by side, with their benefits (filter by club), a comparison table, questions and a closing invitation. The page is made by itself on the first visit after the update.
+* Everything on it can be edited under Pages > Memberships: click a text to change it; prices, lists, photos and links are on the right.
+* The "Contact us" buttons open WhatsApp with a message that already names the club.
+* Questions block: an optional short text under the title. Closing invitation block: write "whatsapp" as a button link to open a chat.
+* Spanish texts for the page are included (click "Install Spanish translations" after the update).
+
 = 1.33.1 =
 * Design demo: /?zv_demo=memberships now opens on design D, made from the parts the team picked: the three cards (B), the benefits with a filter (C), the comparison table (A), then questions and contact. A, B and C are still in the switcher.
 

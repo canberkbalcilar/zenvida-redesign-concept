@@ -135,7 +135,7 @@ add_action( 'init', function () {
 	), 'zv_render_newsletter', $in_section );
 	zv_register( 'journal', 'Latest journal posts', 'admin-post', array( 'count' => 3 ), 'zv_render_journal', $in_section );
 	zv_register( 'split', 'Two columns', 'columns', array(), 'zv_render_wrap_inner', $in_section );
-	zv_register( 'faq', 'FAQ', 'editor-help', array( 'eyebrow' => '', 'title' => '', 'layout' => 'stack' ), 'zv_render_faq', array( 'parent' => array( 'zv/section', 'zv/split' ) ) );
+	zv_register( 'faq', 'FAQ', 'editor-help', array( 'eyebrow' => '', 'title' => '', 'text' => '', 'layout' => 'stack' ), 'zv_render_faq', array( 'parent' => array( 'zv/section', 'zv/split' ) ) );
 	zv_register( 'faq-item', 'Question', 'editor-help', array( 'question' => '', 'answer' => '', 'open' => false ), 'zv_render_faq_item', array( 'parent' => array( 'zv/faq' ) ) );
 	zv_register( 'visit', 'Visit us', 'location', array(
 		'eyebrow' => 'Visit us', 'title' => '', 'layout' => 'card',
@@ -416,7 +416,7 @@ function zv_render_journal( $a ) {
 function zv_render_faq( $a, $content ) {
 	$side = 'side' === $a['layout']; // the title beside the questions
 	return '<div class="faq' . ( $side ? ' side' : '' ) . '">' . ( $side ? '<div>' : '' ) . ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
-		. ( $a['title'] ? '<h2>' . zv_k( $a['title'] ) . '</h2>' : '' ) . ( $side ? '</div><div>' . $content . '</div>' : $content ) . '</div>';
+		. ( $a['title'] ? '<h2>' . zv_k( $a['title'] ) . '</h2>' : '' ) . ( $side && $a['text'] ? '<p class="lead">' . zv_k( $a['text'] ) . '</p>' : '' ) . ( $side ? '</div><div>' . $content . '</div>' : $content ) . '</div>';
 }
 
 function zv_render_faq_item( $a ) {

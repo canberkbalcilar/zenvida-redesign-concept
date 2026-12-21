@@ -313,7 +313,7 @@
     });
     return h(Fragment, null, Side('FAQ', F.select(p, 'layout', 'Title', [['stack', 'Above the questions'], ['side', 'Beside the questions']])),
       h('div', bp,
-        (a.eyebrow || a.title || p.isSelected) && h(a.layout === 'side' ? 'div' : Fragment, null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Eyebrow (optional)', true), RT(p, 'title', 'h2', null, 'Title (optional)')),
+        (a.eyebrow || a.title || p.isSelected) && h(a.layout === 'side' ? 'div' : Fragment, null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Eyebrow (optional)', true), RT(p, 'title', 'h2', null, 'Title (optional)'), a.layout === 'side' ? RT(p, 'text', 'p', 'lead', 'Short text (optional)') : null),
         h('div', ip)));
   }, true);
   reg('faq-item', function (p) {
@@ -592,8 +592,52 @@
   });
   reg('cta', function (p) {
     return h(Fragment, null,
-      Side('Closing invitation', F.text(p, 'btn1Url', 'Button 1 link', 'Empty = rituals page'), F.text(p, 'btn2Url', 'Button 2 link', 'Empty = Gift Cards page')),
+      Side('Closing invitation', F.text(p, 'btn1Url', 'Button 1 link', 'Empty = rituals page. Write whatsapp to open a WhatsApp chat.'), F.text(p, 'btn2Url', 'Button 2 link', 'Empty = Gift Cards page. Write whatsapp to open a WhatsApp chat.')),
       h('div', useBlockProps({ className: 'cta' }), RT(p, 'title', 'h2', null, 'Title'), RT(p, 'text', 'p', 'lead', 'Text'),
         h('div', { className: 'hero-ctas' }, RT(p, 'btn1Label', 'span', 'btn btn-dark', 'Button', true), RT(p, 'btn2Label', 'span', 'btn btn-ghost', 'Button', true))));
   });
+
+  /* ---------- Memberships (inc/memberships.php) ---------- */
+  const CLUBS = [['barefoot', 'Barefoot'], ['gold', 'Gold'], ['platinum', 'Platinum']];
+  const CICONS = E.clubIcons || [];
+  const CIcon = name => { const f = CICONS.find(i => i[0] === name); return h('span', { className: 'ic', dangerouslySetInnerHTML: { __html: f ? f[2] : '' } }); };
+  reg('mship', function (p) {
+    const ip = useInnerBlocksProps({ className: 'mship-list' }, { allowedBlocks: ['zv/mship-card'], template: [['zv/mship-card'], ['zv/mship-card'], ['zv/mship-card']], renderAppender: false });
+    return h('section', useBlockProps({ className: 'block mship' }), h('div', { className: 'wrap' },
+      h('div', { className: 'mship-head' }, RT(p, 'title', 'h1', null, 'Title'), RT(p, 'text', 'p', 'lead', 'One line under the title')),
+      h('div', { className: 'mship-labels' }, RT(p, 'label1', 'p', null, 'Above the first card', true),
+        h('p', null, RT(p, 'label2', 'span', null, 'Above the other cards', true), RT(p, 'note', 'span', 'n', 'Small note', true))),
+      h('div', ip)));
+  }, true);
+  reg('mship-card', function (p) {
+    const a = p.attributes;
+    return h(Fragment, null,
+      Side('Membership card', F.area(p, 'items', 'What is included', 'One per line'), F.text(p, 'price', 'Price', 'The amount first, e.g. "€58 / month"'),
+        F.select(p, 'look', 'Colour', [['white', 'White'], ['cream', 'Cream'], ['dark', 'Black']]),
+        F.select(p, 'club', '"Learn more" shows the benefits of', CLUBS), F.text(p, 'btn1Url', 'Button 1 link', 'Empty = WhatsApp, already asking about this club'),
+        F.img(p, 'image', 'Photo'), F.text(p, 'alt', 'Photo description', ALT)),
+      h('article', useBlockProps({ className: 'mship-card ' + a.look }),
+        h('div', { className: 'mship-card-img' }, Img(p, 'image')),
+        h('div', { className: 'mship-card-body' }, RT(p, 'name', 'p', 'k', 'Name, e.g. Barefoot Club', true), RT(p, 'title', 'h2', null, 'Short line'),
+          h('p', { className: 'mship-price' }, h('b', null, (a.price || '€').split(' ')[0]), h('span', { className: 'per' }, (a.price || '').split(' ').slice(1).join(' '))),
+          RT(p, 'note', 'p', 'mship-note', 'How it is paid', true),
+          h('ul', null, (a.items || '').split('\n').filter(s => s.trim()).map((s, i) => h('li', { key: i }, Icon('check'), h('span', null, s)))),
+          h('div', { className: 'mship-btns' }, RT(p, 'btn1Label', 'span', 'btn ' + (a.look === 'dark' ? 'btn-light' : 'btn-dark'), 'Button', true), RT(p, 'btn2Label', 'span', 'btn btn-ghost', 'Button', true)))));
+  });
+  reg('mship-benefits', function (p) {
+    const ip = useInnerBlocksProps({ className: 'mship-benefits-list' }, { allowedBlocks: ['zv/mship-benefit'], template: [['zv/mship-benefit'], ['zv/mship-benefit'], ['zv/mship-benefit']], renderAppender: () => h(InnerBlocks.ButtonBlockAppender) });
+    return h(Fragment, null, Side('Membership benefits', F.note('Visitors can filter these by club. Click a benefit and choose, on the right, which clubs include it.')),
+      h('div', useBlockProps({ className: 'mship-benefits' }), h('div', { className: 'mship-benefits-head' }, h('div', null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Small line (optional)', true), RT(p, 'title', 'h2', null, 'Title'))), h('div', ip)));
+  }, true);
+  reg('mship-benefit', function (p) {
+    return h(Fragment, null,
+      Side('Benefit', h('p', { key: 't' }, 'Included in:'), ...CLUBS.map(c => F.toggle(p, c[0], c[1])), F.select(p, 'icon', 'Icon', CICONS.map(i => [i[0], i[1]]))),
+      h('div', useBlockProps({ className: 'mship-benefit' }), CIcon(p.attributes.icon), RT(p, 'title', 'h3', null, 'Title', true), RT(p, 'text', 'p', null, 'Short text'),
+        h('ul', { className: 'mship-tags' }, CLUBS.filter(c => p.attributes[c[0]]).map(c => h('li', { key: c[0], className: c[0] }, c[1])))));
+  });
+  ssrBlock('mship-table', 'Compare memberships', p => [
+    F.text(p, 'eyebrow', 'Small line above the title'), F.text(p, 'title', 'Title'),
+    F.area(p, 'clubs', 'Clubs', 'One per line: Name | short line'),
+    F.area(p, 'rows', 'Rows', 'One per line: What | club 1 | club 2 | club 3. Write // for a new line inside a cell, <b> and </b> for bold.'),
+    F.text(p, 'btnLabel', 'Button text', 'Opens WhatsApp about that club. Empty = no buttons.')]);
 })(window.wp);

@@ -288,5 +288,12 @@
 "{n} off": "{n} de descuento",
 "{n} places left": "Quedan {n} plazas",
 "{n}% off": "{n} % de descuento",
-"From {price}": "Desde {price}"
+"From {price}": "Desde {price}",
+"Hi ZenVida! I would like to know more about {club}.": "¡Hola ZenVida! Me gustaría saber más sobre {club}.",
+"All {n} benefits, and which club includes each.": "Las {n} ventajas, y qué club incluye cada una.",
+"{n} benefits come with {club}.": "{n} ventajas vienen con {club}.",
+"Show benefits for": "Mostrar las ventajas de",
+"Included in": "Incluido en",
+"Learn more": "Más información",
+"Contact us": "Contáctanos"
 }

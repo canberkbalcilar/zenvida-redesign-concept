@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.33.1' );
+define( 'ZV_VERSION', '1.34.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -54,6 +54,7 @@ require_once __DIR__ . '/inc/giftup.php';
 require_once __DIR__ . '/inc/press.php';
 require_once __DIR__ . '/inc/demo.php';
 require_once __DIR__ . '/inc/about.php';
+require_once __DIR__ . '/inc/memberships.php';
 
 /* -------------------------------------------------------------------------
  * Theme setup
@@ -309,6 +310,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 			array_combine( $b = array_keys( zv_brand_icons() ), array_map( fn( $k ) => zv_brand_svg( 'icon-' . $k ), $b ) )
 		),
 		'jobsUrl'     => admin_url( 'admin.php?page=zv-jobs' ),
+		'clubIcons'   => array_map( fn( $k ) => array( $k, zv_mship_icons()[ $k ][0], zv_mship_icon( $k ) ), array_keys( zv_mship_icons() ) ),
 		'aboutIcons'  => array_map( fn( $k ) => array( $k, zv_about_icons()[ $k ][0], zv_about_icon( $k ) ), array_keys( zv_about_icons() ) ),
 		'img'         => array(
 			'hero'     => zv_img( 'b84849_1f76460dcaab4a9d9b293ecf6b206bf4~mv2.jpg', 2000, 1200 ),

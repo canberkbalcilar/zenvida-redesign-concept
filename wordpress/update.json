@@ -1,10 +1,20 @@
 {
-  "version": "1.33.1",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.33.1",
+  "version": "1.34.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.34.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.34.0",
+      "items": [
+        "New page: Memberships, at /member-ship/. Barefoot Club, Siesta Club Gold and Siesta Club Platinum side by side, with their benefits (filter by club), a comparison table, questions and a closing invitation. The page is made by itself on the first visit after the update.",
+        "Everything on it can be edited under Pages > Memberships: click a text to change it; prices, lists, photos and links are on the right.",
+        "The \"Contact us\" buttons open WhatsApp with a message that already names the club.",
+        "Questions block: an optional short text under the title. Closing invitation block: write \"whatsapp\" as a button link to open a chat.",
+        "Spanish texts for the page are included (click \"Install Spanish translations\" after the update)."
+      ]
+    },
     {
       "version": "1.33.1",
       "items": [
@@ -44,13 +54,6 @@
         "Membership is one card: a photo beside a dark panel, with a \"Just me / For two\" switch that shows one plan (and its photo) at a time.",
         "Packs are shown as one compact row each, the loyalty card as one low band, and the questions sit beside a small gift card box with a photo.",
         "The page moves to the new layout by itself once. Texts and prices stay as they were written. In the editor, \"Pricing cards\" has a new Look setting (cards, rows, or one photo card with a switch); the switch label and photo of each plan are set on the card itself. \"Steps\" can be a low band, and a \"Callout\" with a photo becomes a small card."
-      ]
-    },
-    {
-      "version": "1.31.0",
-      "items": [
-        "Breadcrumbs on every page except the homepage, search and \"page not found\": a small \"Home / … / this page\" line under the header. It is built by itself from where the page sits (journal posts and categories under Journal, rituals under Rituals and their area, events under Events, sub-pages under their parent), so new pages, posts and rituals get theirs automatically. It follows the same trail Google is given. On phones a long last step is shortened with \"…\".",
-        "Rituals and events use the same breadcrumb as the rest of the site (the old one on those pages is gone)."
       ]
     }
   ]

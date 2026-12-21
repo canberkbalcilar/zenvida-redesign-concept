@@ -91,6 +91,7 @@ function zv_seed( $mode = 'demo' ) {
 	update_option( 'zv_space_setup', '1' ); // the Space Rental page is made below, not by its own update step
 	update_option( 'zv_press_setup', '2' ); // same for the Press page
 	update_option( 'zv_about_setup', '1' ); // and the About page
+	update_option( 'zv_memberships_setup', '1' ); // and the Memberships page
 	update_option( 'zv_jobs_setup', '1' );   // jobs live under Jobs in wp-admin
 	update_option( 'zv_offers_compact', '1' ); // the Offers page below is already compact
 	update_option( 'zv_jobs', zv_jobs_defaults() );
@@ -316,6 +317,7 @@ function zv_seed( $mode = 'demo' ) {
 	$space  = zv_seed_space_page();
 	$press  = zv_seed_press_page();
 	$about  = zv_seed_about_page();
+	zv_seed_memberships_page();
 	if ( $live ) {
 		wp_schedule_single_event( time() + 60, 'zv_gift_photos' ); // copies the Gift Cards photos, see inc/gift-page.php
 	}

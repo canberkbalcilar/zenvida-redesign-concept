@@ -112,6 +112,11 @@ function zv_render_space_point( $a ) {
 
 function zv_render_cta( $a ) {
 	$gift = get_page_by_path( 'gift-cards' );
+	foreach ( array( 'btn1Url', 'btn2Url' ) as $k ) {
+		if ( 'whatsapp' === strtolower( trim( (string) $a[ $k ] ) ) ) {
+			$a[ $k ] = 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) );
+		}
+	}
 	return '<div class="cta">' . ( $a['title'] ? zv_heading( zv_k( $a['title'] ) ) : '' ) . ( $a['text'] ? '<p class="lead">' . zv_k( $a['text'] ) . '</p>' : '' )
 		. '<div class="hero-ctas">' . zv_btn( $a['btn1Label'], $a['btn1Url'] ?: zv_rituals_url() )
 		. zv_btn( $a['btn2Label'], $a['btn2Url'] ?: ( $gift ? get_permalink( $gift ) : home_url( '/' ) ), 'ghost' ) . '</div></div>';
