@@ -1,10 +1,18 @@
 {
-  "version": "1.28.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.28.0",
+  "version": "1.29.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.29.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.29.0",
+      "items": [
+        "Work with us: a \"No open positions right now\" notice above the roles, with the line \"Fluent English and relevant professional qualifications are required for every role\". While \"We are hiring right now\" is off (Job openings block, panel on the right) every role shows \"Not hiring right now\" and the apply links are hidden; switch it on when you hire again. The notice and the requirements line are editable in the same panel.",
+        "Job application form: applicants must tick \"I speak fluent English and hold the professional qualifications for the role I am applying for\" before sending. The application shows it as confirmed. Change or remove the text in the form block's panel.",
+        "Spanish texts for the new notice, the tick box and the \"Not hiring right now\" label (Install Spanish translations)."
+      ]
+    },
     {
       "version": "1.28.0",
       "items": [
@@ -45,12 +53,6 @@
         "Riccione has no italic, so highlighted words in titles are upright.",
         "Contact page on phones and tablets: the directions steps no longer squeeze into four narrow columns.",
         "Ritual cards: the price and \"Book now\" line uses the full width of the card."
-      ]
-    },
-    {
-      "version": "1.25.1",
-      "items": [
-        "Press page: articles from Elle and Condé Nast Traveler, with their logos. They are added once by themselves, unless an article with the same link is there already."
       ]
     }
   ]

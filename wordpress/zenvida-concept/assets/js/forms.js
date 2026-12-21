@@ -182,6 +182,7 @@
         if (cv && cv.size > 5 * 1024 * 1024) return bad(f('cv'), T('The CV is larger than 5 MB. Please send a smaller file.'));
         if (cv && !/\.(pdf|docx?)$/i.test(cv.name)) return bad(f('cv'), T('Please send your CV as a PDF or Word file.'));
         if (!f('message').value.trim() && !cv) return bad(f('message'), T('Tell us a little about yourself, or attach your CV.'));
+        if (f('qualified') && !f('qualified').checked) return bad(f('qualified'), T('Please confirm that you speak English and hold the qualifications for the role.'));
       }
       if (!f('consent').checked) return bad(f('consent'), T('Please tick the box so we may keep your message to reply to you.'));
       return true;
@@ -198,6 +199,7 @@
       fd.append('page', location.href);
       fd.append('zv_lang', (window.ZV_SITE && ZV_SITE.lang) || 'en');
       if (kind === 'job') ['Experience', 'Availability', 'Languages'].forEach(k => detail(k) && fd.append(`details[${k}]`, detail(k)));
+      if (kind === 'job' && form.querySelector('[name=qualified]')) fd.append('details[English & qualifications]', 'Confirmed by the applicant');
       if (kind === 'contact' || kind === 'referral') form.querySelectorAll('[data-k]').forEach(el => el.value.trim() && fd.append(`details[${el.dataset.k}]`, el.value.trim()));
       if (kind === 'referral') fd.append('topic', 'Referral: ' + detail("Friend's name"));
       if (kind === 'gift') {

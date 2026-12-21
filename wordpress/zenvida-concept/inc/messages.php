@@ -75,6 +75,9 @@ function zv_receive_message() {
 	if ( 'referral' === $kind ) {
 		zv_referral_check( $in, $fail );
 	}
+	if ( 'job' === $kind && ! empty( $in['ask_qualified'] ) && empty( $in['qualified'] ) ) {
+		$fail( zv__( 'Please confirm that you speak English and hold the qualifications for the role.' ), 'qualified' );
+	}
 	if ( empty( $in['consent'] ) ) {
 		$fail( zv__( 'Please tick the box so we may keep your message to reply to you.' ), 'consent' );
 	}

@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.29.0 =
+* Work with us: a "No open positions right now" notice above the roles, with the line "Fluent English and relevant professional qualifications are required for every role". While "We are hiring right now" is off (Job openings block, panel on the right) every role shows "Not hiring right now" and the apply links are hidden; switch it on when you hire again. The notice and the requirements line are editable in the same panel.
+* Job application form: applicants must tick "I speak fluent English and hold the professional qualifications for the role I am applying for" before sending. The application shows it as confirmed. Change or remove the text in the form block's panel.
+* Spanish texts for the new notice, the tick box and the "Not hiring right now" label (Install Spanish translations).
+
 = 1.28.0 =
 * Christmas snow: light snow falls over the top photo of the home page, every year from 1 December to 6 January. Switch it off under Site settings → Promo bar & header. Visitors who prefer less motion on their device do not see it.
 * About us page at the old address (/about/): the story of the studio, the Alhambra and Córdoba inspiration, the space, guest reviews, opening hours and a closing invitation. Every part is a block you can edit under Pages → About us. Updated sites get the page once by themselves, with "About us" first under Customer info in the footer. Spanish texts are included (Install Spanish translations).

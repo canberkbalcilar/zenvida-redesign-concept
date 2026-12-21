@@ -14,27 +14,54 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', function () {
 	$in_section = array( 'parent' => array( 'zv/section' ) );
-	zv_register( 'jobs', 'Job openings', 'groups', array(), 'zv_render_jobs', $in_section );
+	zv_register( 'jobs', 'Job openings', 'groups', array(
+		'hiring'       => false,
+		'noticeTitle'  => 'No open positions right now',
+		'notice'       => 'We are not hiring at the moment, but you are welcome to send an open application below.',
+		'requirements' => 'Fluent English and relevant professional qualifications are required for every role.',
+	), 'zv_render_jobs', $in_section + array( 'provides_context' => array( 'zv/hiring' => 'hiring' ) ) );
 	zv_register( 'job', 'Job', 'id-alt', array(
 		'title'    => '',
 		'meta'     => '',
 		'text'     => '',
 		'needs'    => '',
 		'open'     => true,
-	), 'zv_render_job', array( 'parent' => array( 'zv/jobs' ) ) );
+	), 'zv_render_job', array( 'parent' => array( 'zv/jobs' ), 'uses_context' => array( 'zv/hiring' ) ) );
 	zv_register( 'job-form', 'Job application form', 'portfolio', array(
 		'roles'       => 'Massage therapist, Reflexologist, Reception & guest care, Other / open application',
 		'buttonLabel' => 'Send application',
+		'confirmLabel' => 'I speak fluent English and hold the professional qualifications for the role I am applying for.',
 	), 'zv_render_job_form', $in_section );
 }, 20 );
 
+/**
+ * Job cards. "We are hiring right now" off (the default) shows a notice above the cards
+ * and marks every card "Not hiring right now", whatever the card's own switch says.
+ * The requirements line shows either way.
+ */
 function zv_render_jobs( $a, $content ) {
-	return '<div class="jobs">' . $content . '</div>';
+	$title = trim( (string) $a['noticeTitle'] );
+	$text  = trim( (string) $a['notice'] );
+	$req   = trim( (string) $a['requirements'] );
+	$box   = '';
+	if ( ! $a['hiring'] && ( '' !== $title || '' !== $text ) ) {
+		$box .= '<div class="jobs-closed">' . zv_icon( 'clock' ) . '<div>'
+			. ( '' !== $title ? '<b>' . zv_e( $title ) . '</b>' : '' )
+			. ( '' !== $text ? '<p>' . zv_k( $text ) . '</p>' : '' )
+			. '</div></div>';
+	}
+	if ( '' !== $req ) {
+		$box .= '<p class="jobs-req">' . zv_icon( 'award' ) . '<span>' . zv_k( $req ) . '</span></p>';
+	}
+	return ( $box ? '<div class="jobs-notice" role="note">' . $box . '</div>' : '' ) . '<div class="jobs">' . $content . '</div>';
 }
 
-function zv_render_job( $a ) {
+function zv_render_job( $a, $content = '', $block = null ) {
 	if ( '' === trim( wp_strip_all_tags( $a['title'] ) ) ) {
 		return '';
+	}
+	if ( $block && isset( $block->context['zv/hiring'] ) && ! $block->context['zv/hiring'] ) {
+		$a['open'] = false;
 	}
 	$needs = array_filter( array_map( 'trim', explode( "\n", (string) $a['needs'] ) ) );
 	return '<article class="job' . ( $a['open'] ? '' : ' closed' ) . '">'
@@ -61,6 +88,7 @@ function zv_render_job_form( $a ) {
 		. '<label>Languages you speak<input type="text" data-k="Languages" maxlength="120" placeholder="e.g. Spanish, English"></label>'
 		. '<label>Tell us about yourself<textarea name="message" rows="5" maxlength="5000" placeholder="Techniques you master, where you have worked, what you love about this work."></textarea></label>'
 		. '<label class="zf-file">CV <small>(optional · PDF or Word, max 5 MB)</small><input type="file" name="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>'
+		. ( '' !== trim( (string) $a['confirmLabel'] ) ? '<label class="zf-consent" for="' . $uid . '-q"><input type="checkbox" id="' . $uid . '-q" name="qualified" value="1" required> <span>' . zv_e( $a['confirmLabel'] ) . '</span></label><input type="hidden" name="ask_qualified" value="1">' : '' )
 		. zv_form_common( $uid . '-c' )
 		. '<div class="zf-foot"><button class="btn btn-dark" type="submit">' . zv_e( $a['buttonLabel'] ) . '</button><p class="zf-status" role="status" aria-live="polite"></p></div>'
 		. '</form>';
