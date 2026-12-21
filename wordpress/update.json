@@ -1,10 +1,18 @@
 {
-  "version": "1.29.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.29.0",
+  "version": "1.30.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.30.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.30.0",
+      "items": [
+        "New \"Jobs\" page in the left menu: choose \"Yes, we are hiring\" or \"No, not right now\", add, change, move or delete jobs in simple boxes, and press Save changes. Deleting can be undone until you save. The Work with us page and the list of roles in the application form update by themselves.",
+        "The requirements line and the required tick box of the application form are also changed on the Jobs page.",
+        "Updated sites: the jobs that were on the Work with us page are moved to the Jobs page once, by themselves. In the page editor, the jobs part now shows an \"Open Jobs\" button."
+      ]
+    },
     {
       "version": "1.29.0",
       "items": [
@@ -43,16 +51,6 @@
         "Gift Cards: visitors can pay online on the page. They choose an amount, write the card, and the Gift Up checkout opens with everything filled in (delivery by email or print, quantity, card payment). Switch it on with the Gift Up ID under Site settings → Contact form & gift cards; without it the request form stays.",
         "The checkout opens in the language of the page and reports the same events to Tag Manager as the old site (zv_gc_add_to_cart, zv_gc_begin_checkout, zv_gc_payment).",
         "With Gift Up on, gift cards are for an amount, and our starter texts about ritual cards change to match. Click \"Install Spanish translations\" after the update."
-      ]
-    },
-    {
-      "version": "1.25.2",
-      "items": [
-        "Home page: a new section under the guest reviews with the logos of the newspapers that wrote about ZenVida and a link to the Press page. The logos come from the articles under Press. Added once to an existing home page. Click \"Install Spanish translations\" after the update.",
-        "Brand fonts: titles in Riccione and text in Averta PE, as in the Brand Guidelines. Upload the files once under Site settings → Brand fonts; until then the site keeps the current fonts. The block editor uses them too.",
-        "Riccione has no italic, so highlighted words in titles are upright.",
-        "Contact page on phones and tablets: the directions steps no longer squeeze into four narrow columns.",
-        "Ritual cards: the price and \"Book now\" line uses the full width of the card."
       ]
     }
   ]

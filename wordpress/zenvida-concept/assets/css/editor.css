@@ -43,3 +43,7 @@
 /* Press blocks */
 .editor-styles-wrapper .press-link::after{content:none}
 .editor-styles-wrapper .press-photo>img,.editor-styles-wrapper .invite-photo>img{width:100%;height:100%}
+
+/* Job openings: jobs are edited under Jobs in wp-admin */
+.editor-styles-wrapper .zv-jobs-link{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#f0f6fc;border:2px dashed #72aee6;border-radius:12px;padding:14px 18px;margin-bottom:16px;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d2327}
+.editor-styles-wrapper .zv-jobs-link a{text-decoration:none}

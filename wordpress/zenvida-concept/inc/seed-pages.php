@@ -240,7 +240,6 @@ function zv_seed_group_and_jobs_pages() {
 		) ),
 	) ) ) ) );
 
-	$job = fn( $t, $m, $x, $n ) => zv_b( 'zv/job', array( 'title' => $t, 'meta' => $m, 'text' => $x, 'needs' => $n ) );
 	$benefit = fn( $i, $t, $x ) => zv_b( 'zv/benefit', array( 'icon' => $i, 'title' => $t, 'text' => $x ) );
 	$jobs = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Work with us', 'post_name' => 'work-with-us', 'post_content' => wp_slash( serialize_blocks( array(
 		zv_sec( array( 'eyebrow' => 'Work with us', 'title' => 'Join the ZenVida <em>team</em>', 'text' => 'We are always happy to meet therapists and hosts who love what they do and want to work in a calm, respectful place in the heart of Madrid.', 'linkLabel' => 'Apply now', 'linkUrl' => '#apply', 'linkStyle' => 'button' ), array(
@@ -251,11 +250,7 @@ function zv_seed_group_and_jobs_pages() {
 				$benefit( 'heart', 'Respect comes first', 'Our Code of Conduct protects our team as much as our guests.' ),
 			) ),
 		) ),
-		zv_sec( array( 'background' => 'cream', 'eyebrow' => 'Open roles', 'title' => 'Who we are looking for' ), array( zv_b( 'zv/jobs', array(), array(
-			$job( 'Massage therapist', 'Full or part time · Madrid Centro', 'Swedish, deep tissue and Thai massage for locals and travellers.', "Certified massage training\nExperience with full-body massage\nSpanish and English" ),
-			$job( 'Reflexologist', 'Full or part time · Madrid Centro', 'Foot reflexology and our Deluxe Reflexology ritual, our speciality.', "Reflexology training\nCalm, warm way with guests\nSpanish and English" ),
-			$job( 'Reception & guest care', 'Part time · weekends', 'The first smile our guests see: bookings, WhatsApp, welcomes and gift cards.', "Spanish and English\nOrganised and friendly\nBooking software experience is a plus" ),
-		) ) ) ),
+		zv_sec( array( 'background' => 'cream', 'eyebrow' => 'Open roles', 'title' => 'Who we are looking for' ), array( zv_b( 'zv/jobs' ) ) ), // jobs: Jobs in wp-admin
 		zv_sec( array( 'anchor' => 'apply', 'eyebrow' => 'Apply', 'title' => 'Send your application', 'text' => 'Tell us a little about yourself. We read every application and reply if there is a good fit.' ), array( zv_b( 'zv/job-form' ) ) ),
 	) ) ) ) );
 

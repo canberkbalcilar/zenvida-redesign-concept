@@ -91,6 +91,8 @@ function zv_seed( $mode = 'demo' ) {
 	update_option( 'zv_space_setup', '1' ); // the Space Rental page is made below, not by its own update step
 	update_option( 'zv_press_setup', '2' ); // same for the Press page
 	update_option( 'zv_about_setup', '1' ); // and the About page
+	update_option( 'zv_jobs_setup', '1' );   // jobs live under Jobs in wp-admin
+	update_option( 'zv_jobs', zv_jobs_defaults() );
 	update_option( 'zv_press_home', '1' ); // and its section on the home page
 	update_option( 'zv_seeded', $live ? 'live' : 'demo' );
 	update_option( 'timezone_string', 'Europe/Madrid' );

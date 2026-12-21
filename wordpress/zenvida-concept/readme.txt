@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.30.0 =
+* New "Jobs" page in the left menu: choose "Yes, we are hiring" or "No, not right now", add, change, move or delete jobs in simple boxes, and press Save changes. Deleting can be undone until you save. The Work with us page and the list of roles in the application form update by themselves.
+* The requirements line and the required tick box of the application form are also changed on the Jobs page.
+* Updated sites: the jobs that were on the Work with us page are moved to the Jobs page once, by themselves. In the page editor, the jobs part now shows an "Open Jobs" button.
+
 = 1.29.0 =
 * Work with us: a "No open positions right now" notice above the roles, with the line "Fluent English and relevant professional qualifications are required for every role". While "We are hiring right now" is off (Job openings block, panel on the right) every role shows "Not hiring right now" and the apply links are hidden; switch it on when you hire again. The notice and the requirements line are editable in the same panel.
 * Job application form: applicants must tick "I speak fluent English and hold the professional qualifications for the role I am applying for" before sending. The application shows it as confirmed. Change or remove the text in the form block's panel.

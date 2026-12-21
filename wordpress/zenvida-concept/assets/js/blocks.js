@@ -225,34 +225,20 @@
         RT(p, 'btnLabel', 'span', 'btn ' + (a.featured ? 'btn-sand' : 'btn-dark'), 'Button', true),
         RT(p, 'note', 'small', null, 'Small print (optional)', true)));
   });
+  // Jobs are edited under Jobs in wp-admin; the page shows a preview and a button to go there.
+  const JobsLink = () => h('div', { className: 'zv-jobs-link' },
+    h('span', null, 'To add, change or remove jobs, or to say you are not hiring, use the Jobs page in the left menu.'),
+    h('a', { className: 'components-button is-primary', href: E.jobsUrl }, 'Open Jobs'));
   reg('jobs', function (p) {
-    const a = p.attributes;
-    const ip = useInnerBlocksProps({ className: 'jobs' }, { allowedBlocks: ['zv/job'], template: [['zv/job'], ['zv/job']], renderAppender: () => h(InnerBlocks.ButtonBlockAppender) });
     return h(Fragment, null,
-      Side('Job openings', F.toggle(p, 'hiring', 'We are hiring right now'),
-        F.note(a.hiring ? 'Each role uses its own "We are hiring for this role" switch.' : 'Off: the notice below shows and every role says "Not hiring right now".'),
-        F.text(p, 'noticeTitle', 'Notice title'), F.area(p, 'notice', 'Notice text'),
-        F.area(p, 'requirements', 'Requirements line', 'Always shown. Leave empty to hide it.')),
-      h('div', useBlockProps(),
-        (!a.hiring || a.requirements) && h('div', { className: 'jobs-notice' },
-          !a.hiring && h('div', { className: 'jobs-closed' }, Icon('clock'), h('div', null, h('b', null, a.noticeTitle), h('p', null, a.notice))),
-          a.requirements && h('p', { className: 'jobs-req' }, Icon('award'), h('span', null, a.requirements))),
-        h('div', ip)));
+      Side('Job openings', F.note('The jobs, the "not hiring" notice and the requirements line are changed under Jobs in the left menu.'), h('p', null, h('a', { className: 'components-button is-primary', href: E.jobsUrl }, 'Open Jobs'))),
+      h('div', useBlockProps(), JobsLink(), h(SSR, { block: 'zv/jobs', attributes: {} })));
   }, true);
   reg('job', function (p) {
-    const a = Object.assign({}, p.attributes);
-    if (p.context && p.context['zv/hiring'] === false) a.open = false;
-    const needs = (a.needs || '').split('\n').filter(s => s.trim());
-    return h(Fragment, null,
-      Side('Job', p.context && p.context['zv/hiring'] === false ? F.note('"We are hiring right now" is off in Job openings, so this role shows "Not hiring right now".') : F.toggle(p, 'open', 'We are hiring for this role'), F.area(p, 'needs', 'What we look for', 'One line each')),
-      h('article', useBlockProps({ className: 'job' + (a.open ? '' : ' closed') }),
-        h('div', { className: 'job-head' }, RT(p, 'title', 'h3', null, 'Role, e.g. Massage therapist', true), h('span', { className: 'job-badge' }, a.open ? 'Hiring' : 'Not hiring right now')),
-        RT(p, 'meta', 'p', 'job-meta', 'e.g. Full time · Madrid Centro', true),
-        RT(p, 'text', 'p', null, 'A few words about the role'),
-        needs.length ? h('ul', null, needs.map((t, i) => h('li', { key: i }, Icon('check'), h('span', null, t)))) : F.note('Add "What we look for" in the panel on the right →')));
+    return h('div', useBlockProps(), F.note('Old job box: jobs are now changed under Jobs in the left menu.'));
   });
+  ssrBlock('job-form', 'Job application form', p => [F.text(p, 'buttonLabel', 'Button text'), F.note('The list of roles and the required tick box come from Jobs in the left menu.')], 'Applications (with CV) arrive under Messages and by email.');
   ssrBlock('referral-form', 'Refer a friend form', p => [F.text(p, 'buttonLabel', 'Button text'), F.text(p, 'termsLabel', 'Terms link text', 'Leave empty to hide the link.'), F.text(p, 'termsUrl', 'Terms page address', 'Empty = the "Refer a Friend: Terms & Conditions" page.')], 'Referrals arrive under Messages and by email.');
-  ssrBlock('job-form', 'Job application form', p => [F.area(p, 'roles', 'Roles to choose from', 'Comma separated'), F.text(p, 'buttonLabel', 'Button text'), F.area(p, 'confirmLabel', 'Required tick box', 'Applicants must tick it to send. Leave empty to remove it.')], 'Applications (with CV) arrive under Messages and by email.');
   ssrBlock('directions', 'Directions & maps', p => [F.area(p, 'transport', 'How to get here', 'One per line, e.g. "Metro: Sol (lines 1, 2 and 3)"')], 'The address and map links come from Site settings.');
   container('route', 'route', 'zv/route-step', 4);
   reg('route-step', function (p) {

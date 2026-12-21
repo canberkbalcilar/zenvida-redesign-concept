@@ -213,13 +213,14 @@ function zv_tx_sections() {
 
 	$pages = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) );
 	usort( $pages, fn( $a, $b ) => ( $b->ID === $front ) <=> ( $a->ID === $front ) ?: strcasecmp( $a->post_title, $b->post_title ) );
-	$rit = (int) zv_opt( 'rituals_page' );
+	$rit  = (int) zv_opt( 'rituals_page' );
+	$jobs = function_exists( 'zv_jobs_page_id' ) ? zv_jobs_page_id() : 0; // its jobs come from Jobs in wp-admin
 	foreach ( $pages as $p ) {
 		if ( $p->ID === $rit || post_password_required( $p ) ) {
 			continue; // shown on /rituals/
 		}
 		$home = $p->ID === $front;
-		$add( 'p' . $p->ID, 'Pages', $home ? 'Home' : $p->post_title, $home ? home_url( '/' ) : get_permalink( $p ), get_edit_post_link( $p->ID, 'raw' ), $p->post_modified_gmt . ( $home ? $opts . $menus : '' ) . ( $p->ID === $blog ? 'blog' : '' ), $seo( $p->ID, 'get_post_meta' ) );
+		$add( 'p' . $p->ID, 'Pages', $home ? 'Home' : $p->post_title, $home ? home_url( '/' ) : get_permalink( $p ), get_edit_post_link( $p->ID, 'raw' ), $p->post_modified_gmt . ( $home ? $opts . $menus : '' ) . ( $p->ID === $blog ? 'blog' : '' ) . ( $p->ID === $jobs ? md5( wp_json_encode( get_option( 'zv_jobs' ) ) ) : '' ), $seo( $p->ID, 'get_post_meta' ) );
 	}
 
 	$rp = $rit ? get_post( $rit ) : null;
