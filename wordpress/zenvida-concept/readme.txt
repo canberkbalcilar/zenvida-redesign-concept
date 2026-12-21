@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.32.2 =
+* Design demo: /?zv_demo=memberships shows the three Memberships page designs (A, B, C) with a switcher, to share with the team before one is built. Not linked from the site and sent as noindex.
+
 = 1.32.1 =
 * Offers & Packs: the gift card photo beside the questions keeps a normal size on tablets (it grew very tall between 900 and 1040 pixels wide).
 * Offers & Packs: the page title is translated on the Spanish site ("Ofertas y bonos").
