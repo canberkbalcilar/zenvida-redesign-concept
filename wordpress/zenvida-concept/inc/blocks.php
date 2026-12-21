@@ -344,6 +344,26 @@ function zv_post_image( $id, $w = 800, $h = 533 ) {
 	return $img ?: (string) get_post_meta( $id, 'zv_image', true );
 }
 
+/**
+ * Date of a journal post: "Wednesday Dec 16, 2026", in Spanish "miércoles, 16 de diciembre de 2026".
+ */
+function zv_post_date( $post ) {
+	$t = get_post_timestamp( $post );
+	if ( ! $t ) {
+		return '';
+	}
+	$tz = wp_timezone();
+	if ( 'es' === zv_lang() ) {
+		$days   = array( 'domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado' );
+		$months = array( 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre' );
+		$d      = ( new DateTime( '@' . $t ) )->setTimezone( $tz );
+		$label  = $days[ (int) $d->format( 'w' ) ] . ', ' . $d->format( 'j' ) . ' de ' . $months[ (int) $d->format( 'n' ) - 1 ] . ' de ' . $d->format( 'Y' );
+	} else {
+		$label = wp_date( 'l M j, Y', $t, $tz );
+	}
+	return '<time class="post-date" datetime="' . esc_attr( wp_date( 'c', $t, $tz ) ) . '">' . esc_html( $label ) . '</time>';
+}
+
 function zv_journal_cards( $posts, $tag = 'h3' ) {
 	$out = '';
 	foreach ( $posts as $p ) {
@@ -352,7 +372,7 @@ function zv_journal_cards( $posts, $tag = 'h3' ) {
 		$out .= '<a class="post" href="' . esc_url( get_permalink( $p ) ) . '"><div class="img">'
 			. zv_image( $img, array( 'sizes' => ZV_SIZES_CARD ) ) . '</div>'
 			. ( $cat ? '<span class="k">' . zv_e( $cat[0]->name ) . '</span>' : '' )
-			. '<' . $tag . ' class="jc-title">' . zv_e( get_the_title( $p ) ) . '</' . $tag . '><p>' . zv_e( wp_trim_words( get_the_excerpt( $p ), 18 ) ) . '</p></a>';
+			. '<' . $tag . ' class="jc-title">' . zv_e( get_the_title( $p ) ) . '</' . $tag . '>' . zv_post_date( $p ) . '<p>' . zv_e( wp_trim_words( get_the_excerpt( $p ), 18 ) ) . '</p></a>';
 	}
 	return '<div class="journal">' . $out . '</div>';
 }

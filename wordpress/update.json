@@ -1,10 +1,17 @@
 {
-  "version": "1.30.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.30.0",
+  "version": "1.30.1",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.30.1",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.30.1",
+      "items": [
+        "Journal page: \"Respiro Journal\" is now the large title, with \"Slow living in Madrid\" as a smaller line under it.",
+        "Journal posts show their date, for example \"Wednesday Dec 16, 2026\" (in Spanish \"miércoles, 16 de diciembre de 2026\"), on the cards and under the title of each post."
+      ]
+    },
     {
       "version": "1.30.0",
       "items": [
@@ -43,14 +50,6 @@
         "\"Mark as reviewed\" shows who checked a page and when.",
         "A new price no longer leaves an English text on the Spanish page: the words around the number are taken from the existing translation.",
         "Photo descriptions of rituals are in Spanish on the Spanish pages, and a few last texts got their Spanish. Click \"Install Spanish translations\" after the update."
-      ]
-    },
-    {
-      "version": "1.26.0",
-      "items": [
-        "Gift Cards: visitors can pay online on the page. They choose an amount, write the card, and the Gift Up checkout opens with everything filled in (delivery by email or print, quantity, card payment). Switch it on with the Gift Up ID under Site settings → Contact form & gift cards; without it the request form stays.",
-        "The checkout opens in the language of the page and reports the same events to Tag Manager as the old site (zv_gc_add_to_cart, zv_gc_begin_checkout, zv_gc_payment).",
-        "With Gift Up on, gift cards are for an amount, and our starter texts about ritual cards change to match. Click \"Install Spanish translations\" after the update."
       ]
     }
   ]

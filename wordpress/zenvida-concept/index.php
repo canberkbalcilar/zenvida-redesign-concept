@@ -8,7 +8,13 @@ global $wp_query;
 <main id="main">
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Respiro Journal</span><h1><?php echo is_category() ? esc_html( single_cat_title( '', false ) ) : 'Slow living in Madrid'; ?></h1></div></div>
+    <div class="sec-head journal-head"><div>
+      <?php if ( is_category() ) : ?>
+        <h1><?php echo esc_html( single_cat_title( '', false ) ); ?></h1><p class="journal-sub">Respiro Journal</p>
+      <?php else : ?>
+        <h1>Respiro Journal</h1><p class="journal-sub">Slow living in Madrid</p>
+      <?php endif; ?>
+    </div></div>
     <?php echo have_posts() ? zv_journal_cards( $wp_query->posts, 'h2' ) : '<p>No posts yet.</p>'; // phpcs:ignore ?>
     <div style="margin-top:40px"><?php the_posts_pagination(); ?></div>
   </div>

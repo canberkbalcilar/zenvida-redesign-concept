@@ -11,6 +11,7 @@ $zv_img = zv_post_image( get_the_ID() );
 <article <?php post_class( 'prose-page' ); ?>>
 	<?php if ( $zv_cat ) : ?><span class="eyebrow"><?php echo esc_html( $zv_cat[0]->name ); ?></span><?php endif; ?>
 	<h1><?php the_title(); ?></h1>
+	<?php echo zv_post_date( get_post() ); // phpcs:ignore ?>
 	<?php echo zv_image( $zv_img, array( 'class' => 'post-img', 'sizes' => '(max-width: 800px) 100vw, 760px', 'eager' => true ) ); // phpcs:ignore ?>
 	<?php the_content(); ?>
 	<?php wp_link_pages(); ?>

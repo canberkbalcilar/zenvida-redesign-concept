@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.30.1 =
+* Journal page: "Respiro Journal" is now the large title, with "Slow living in Madrid" as a smaller line under it.
+* Journal posts show their date, for example "Wednesday Dec 16, 2026" (in Spanish "miércoles, 16 de diciembre de 2026"), on the cards and under the title of each post.
+
 = 1.30.0 =
 * New "Jobs" page in the left menu: choose "Yes, we are hiring" or "No, not right now", add, change, move or delete jobs in simple boxes, and press Save changes. Deleting can be undone until you save. The Work with us page and the list of roles in the application form update by themselves.
 * The requirements line and the required tick box of the application form are also changed on the Jobs page.
