@@ -1,10 +1,17 @@
 {
-  "version": "1.27.1",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.27.1",
+  "version": "1.28.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.28.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.28.0",
+      "items": [
+        "Christmas snow: light snow falls over the top photo of the home page, every year from 1 December to 6 January. Switch it off under Site settings → Promo bar & header. Visitors who prefer less motion on their device do not see it.",
+        "About us page at the old address (/about/): the story of the studio, the Alhambra and Córdoba inspiration, the space, guest reviews, opening hours and a closing invitation. Every part is a block you can edit under Pages → About us. Updated sites get the page once by themselves, with \"About us\" first under Customer info in the footer. Spanish texts are included (Install Spanish translations)."
+      ]
+    },
     {
       "version": "1.27.1",
       "items": [
@@ -44,15 +51,6 @@
       "version": "1.25.1",
       "items": [
         "Press page: articles from Elle and Condé Nast Traveler, with their logos. They are added once by themselves, unless an article with the same link is there already."
-      ]
-    },
-    {
-      "version": "1.25.0",
-      "items": [
-        "New Press page (/press/) in English and Spanish, with a link in the footer: articles about ZenVida as cards with the newspaper's logo, a line from an article and an invitation to book.",
-        "New \"Press\" menu in the admin: add an article with the newspaper, logo, photo, date, summary and link. The newest two to six are large cards, the rest a list, sorted by date. A switch shows or hides each one, and a newspaper used before brings its logo along.",
-        "Each article's link can be no-follow (the default), sponsored or a normal link.",
-        "An existing site gets the page, its first two articles and the footer link once, on the first visit after the update."
       ]
     }
   ]

@@ -28,7 +28,7 @@ function zv_brand_svg( $name, $class = '', $label = '' ) {
 
 /** Storytelling icons from the brand set (pillars: Sanctuary, Ritual, Culture…). */
 function zv_brand_icons() {
-	return array( 'sanctuary' => 'Sanctuary', 'ritual' => 'Ritual', 'culture' => 'Culture', 'herbal' => 'Herbal spring', 'hands' => 'Hands massage', 'sun' => 'Sun' );
+	return array( 'sanctuary' => 'Sanctuary', 'ritual' => 'Ritual', 'culture' => 'Culture', 'herbal' => 'Herbal spring', 'hands' => 'Hands massage', 'sun' => 'Sun', 'bag' => 'Shopping bag' );
 }
 
 // Browser tab and home-screen icon: the isotype, unless one is set in Customize → Site Identity.

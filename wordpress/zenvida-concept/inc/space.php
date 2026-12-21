@@ -171,7 +171,7 @@ function zv_seed_space_page() {
 	return (int) $id;
 }
 
-/** Add a page to the footer's "Customer info" list, after the link whose address contains $after, once. */
+/** Add a page to the footer's "Customer info" list, after the link whose address contains $after_slug ('' = first), once. */
 function zv_footer_info_link( $page_id, $label, $slug, $after_slug ) {
 	$menu = get_nav_menu_locations()['footer-3'] ?? 0;
 	if ( ! $menu || ! $page_id ) {
@@ -183,11 +183,11 @@ function zv_footer_info_link( $page_id, $label, $slug, $after_slug ) {
 		if ( (int) $it->object_id === (int) $page_id || false !== strpos( (string) $it->url, '/' . $slug ) ) {
 			return;
 		}
-		if ( false !== strpos( (string) $it->url, $after_slug ) ) {
+		if ( '' !== $after_slug && false !== strpos( (string) $it->url, $after_slug ) ) {
 			$after = (int) $it->menu_order;
 		}
 	}
-	$pos = $after ? $after + 1 : count( $items ) + 1;
+	$pos = $after ? $after + 1 : ( '' === $after_slug ? 1 : count( $items ) + 1 );
 	foreach ( $items as $it ) {
 		if ( (int) $it->menu_order >= $pos ) {
 			wp_update_post( array( 'ID' => $it->ID, 'menu_order' => $it->menu_order + 1 ) );

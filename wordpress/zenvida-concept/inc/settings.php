@@ -90,6 +90,7 @@ function zv_defaults() {
 		'widget_js'    => 'https://storage.googleapis.com/zenvida-widget-staging/zenvida-widget.js',
 		'widget_api'   => 'https://zenvida-api-gateway-daa7d74i.ew.gateway.dev',
 		'gtm_id'       => '',
+		'snow'         => '1', // only falls from 1 December to 6 January, see zv_snow_on()
 		'rituals_page' => '',
 		'club_left'    => '',
 		'club_total'   => '40',
@@ -239,7 +240,7 @@ add_action( 'admin_init', function () {
 						}
 					}
 					$out['baths'] = $rows;
-				} elseif ( in_array( $k, array( 'promo_show', 'demo_mode', 'wa_float', 'widget_on' ), true ) ) {
+				} elseif ( in_array( $k, array( 'promo_show', 'demo_mode', 'wa_float', 'widget_on', 'snow' ), true ) ) {
 					$out[ $k ] = empty( $in[ $k ] ) ? '0' : '1';
 				} elseif ( 'contact_to' === $k ) {
 					$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
@@ -324,6 +325,7 @@ function zv_settings_page() {
 				$row( 'promo_link_url', 'Promo link goes to', 'Copy the address of a page from your browser, e.g. ' . home_url( '/rituals/' ) . '. Empty = rituals page' );
 				$row( 'header_label', 'Header button label' );
 				$row( 'header_url', 'Header button link', 'Empty = the Rituals & Prices booking page (or the rituals page when online booking is off)' );
+				$row( 'snow', 'Christmas snow', 'Show light snow over the top photo of the home page, every year from 1 December to 6 January', 'checkbox' );
 				?>
 			</table>
 			<h2 class="title">Contact</h2>

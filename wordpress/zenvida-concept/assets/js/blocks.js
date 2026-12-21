@@ -39,7 +39,7 @@
   const Side = (title, ...fields) => h(InspectorControls, null, h(PanelBody, { title, initialOpen: true }, ...fields.filter(Boolean)));
 
   const BTN = [['dark', 'Dark'], ['light', 'Light'], ['glass', 'Glass (on photos)'], ['ghost', 'Outline'], ['sand', 'Sand']];
-  const ICONS = [['sanctuary', 'Brand: Sanctuary'], ['ritual', 'Brand: Ritual'], ['culture', 'Brand: Culture'], ['herbal', 'Brand: Herbal spring'], ['hands', 'Brand: Hands massage'], ['sun', 'Brand: Sun'], ['home', 'House'], ['heart', 'Heart'], ['leaf', 'Leaf'], ['wave', 'Waves'], ['moon', 'Moon'], ['walk', 'Walking'], ['star', 'Star'], ['pin', 'Location'], ['clock', 'Clock'], ['award', 'Award'], ['users', 'People'], ['check', 'Check']];
+  const ICONS = [['sanctuary', 'Brand: Sanctuary'], ['ritual', 'Brand: Ritual'], ['culture', 'Brand: Culture'], ['herbal', 'Brand: Herbal spring'], ['hands', 'Brand: Hands massage'], ['sun', 'Brand: Sun'], ['bag', 'Brand: Shopping bag'], ['home', 'House'], ['heart', 'Heart'], ['leaf', 'Leaf'], ['wave', 'Waves'], ['moon', 'Moon'], ['walk', 'Walking'], ['star', 'Star'], ['pin', 'Location'], ['clock', 'Clock'], ['award', 'Award'], ['users', 'People'], ['check', 'Check']];
   const COLORS = [['#C9A97A', 'Sand'], ['#8E9A82', 'Sage'], ['#C79A8E', 'Rose'], ['#8d4a58', 'Plum'], ['#8FA3B0', 'Sky'], ['#4A443B', 'Ink']];
 
   const reg = (name, edit, inner) => registerBlockType('zv/' + name, {
@@ -281,6 +281,7 @@
     F.select(p, 'layout', 'Layout', [['card', 'Card (for two columns)'], ['wide', 'Wide']]),
     F.text(p, 'bookLabel', 'Book button'), F.text(p, 'bookUrl', 'Book link', 'Empty = rituals page'), F.text(p, 'waLabel', 'WhatsApp button'),
     F.toggle(p, 'showMap', 'Show the map'),
+    F.img(p, 'image', 'Photo (shown in place of the map)'), F.text(p, 'alt', 'Photo description', 'For Google and screen readers.'),
   ], 'Address, phone, email, WhatsApp and opening hours are edited once in Site settings.');
 
   reg('foot-map', function (p) {
@@ -499,5 +500,55 @@
         h('div', null, RT(p, 'title', 'h2', null, 'Title'), RT(p, 'text', 'p', 'lead', 'Text'),
           h('div', { className: 'invite-btns' }, RT(p, 'btn1Label', 'span', 'btn btn-dark', 'Button', true), RT(p, 'btn2Label', 'span', 'btn btn-ghost', 'Button', true)),
           RT(p, 'note', 'p', 'invite-note', 'Small note (optional)'))));
+  });
+  /* ---------- About (inc/about.php) ---------- */
+  const BRAND = ICONS.filter(i => i[1].indexOf('Brand: ') === 0).map(i => [i[0], i[1].slice(7)]);
+  const AICONS = (E.aboutIcons || []).map(i => [i[0], i[1]]);
+  const AIcon = name => { const f = (E.aboutIcons || []).find(i => i[0] === name); return h('span', { className: 'ic', dangerouslySetInnerHTML: { __html: f ? f[2] : '' } }); };
+  const LINKS = 'A page address, or #space / #visit to jump down this page.';
+  reg('about-hero', function (p) {
+    const a = p.attributes;
+    return h(Fragment, null,
+      Side('Title and photo', F.img(p, 'image', 'Photo'), F.text(p, 'alt', 'Photo description', ALT),
+        F.text(p, 'btn1Url', 'Button 1 link', LINKS), F.text(p, 'btn2Url', 'Button 2 link', LINKS)),
+      h('div', useBlockProps({ className: 'wrap' }), h('section', { className: 'about-hero' },
+        h('div', null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Eyebrow', true), RT(p, 'title', 'h1', null, 'Title'), RT(p, 'text', 'p', 'lead', 'Intro text'),
+          h('div', { className: 'hero-ctas' }, RT(p, 'btn1Label', 'span', 'btn btn-dark', 'Button', true), RT(p, 'btn2Label', 'span', 'btn btn-ghost', 'Button', true))),
+        h('div', { className: 'about-hero-img' }, Img(p, 'image')))));
+  });
+  reg('statement', function (p) {
+    return h('div', useBlockProps({ className: 'statement' }), Mark(), RT(p, 'text', 'p', null, 'One sentence about you'));
+  });
+  reg('photo-story', function (p) {
+    const a = p.attributes;
+    return h(Fragment, null,
+      Side('Story with photo', F.img(p, 'image', 'Photo'), F.text(p, 'alt', 'Photo description', ALT), F.select(p, 'side', 'Photo on the', [['left', 'Left'], ['right', 'Right']])),
+      h('div', useBlockProps({ className: 'photo-story' + (a.side === 'right' ? ' flip' : '') }),
+        h('div', { className: 'photo-story-img' }, Img(p, 'image')),
+        h('div', null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Eyebrow (optional)', true), RT(p, 'title', 'h2', null, 'Title'), RT(p, 'text', 'p', null, 'Paragraph'), RT(p, 'text2', 'p', null, 'Second paragraph (optional)'))));
+  });
+  container('brand-cards', 'brand-cards', 'zv/brand-card', 3);
+  reg('brand-card', function (p) {
+    return h(Fragment, null, Side('Card', F.select(p, 'icon', 'Brand icon', BRAND)),
+      h('div', useBlockProps({ className: 'brand-card' }), Icon(p.attributes.icon), RT(p, 'title', 'h3', null, 'Title', true), RT(p, 'text', 'p', null, 'Short text')));
+  });
+  reg('space-list', function (p) {
+    const ip = useInnerBlocksProps({ className: 'space-points' }, { allowedBlocks: ['zv/space-point'], template: [['zv/space-point'], ['zv/space-point'], ['zv/space-point']], renderAppender: () => h(InnerBlocks.ButtonBlockAppender) });
+    const fig = k => p.attributes[k] ? h('figure', null, Img(p, k)) : null;
+    return h(Fragment, null,
+      Side('Photos', F.img(p, 'photo1', 'Large photo'), F.text(p, 'alt1', 'Description', ALT), F.img(p, 'photo2', 'Small photo 1'), F.text(p, 'alt2', 'Description', ALT), F.img(p, 'photo3', 'Small photo 2'), F.text(p, 'alt3', 'Description', ALT)),
+      h('div', useBlockProps({ className: 'space-list' }),
+        h('div', null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Eyebrow (optional)', true), RT(p, 'title', 'h2', null, 'Title'), h('ul', ip)),
+        h('div', { className: 'mosaic' }, fig('photo1'), fig('photo2'), fig('photo3'))));
+  }, true);
+  reg('space-point', function (p) {
+    return h(Fragment, null, Side('Feature', F.select(p, 'icon', 'Icon', AICONS)),
+      h('li', useBlockProps(), AIcon(p.attributes.icon), h('span', null, RT(p, 'title', 'b', null, 'Title', true), RT(p, 'text', 'span', null, 'Short text'))));
+  });
+  reg('cta', function (p) {
+    return h(Fragment, null,
+      Side('Closing invitation', F.text(p, 'btn1Url', 'Button 1 link', 'Empty = rituals page'), F.text(p, 'btn2Url', 'Button 2 link', 'Empty = Gift Cards page')),
+      h('div', useBlockProps({ className: 'cta' }), RT(p, 'title', 'h2', null, 'Title'), RT(p, 'text', 'p', 'lead', 'Text'),
+        h('div', { className: 'hero-ctas' }, RT(p, 'btn1Label', 'span', 'btn btn-dark', 'Button', true), RT(p, 'btn2Label', 'span', 'btn btn-ghost', 'Button', true))));
   });
 })(window.wp);

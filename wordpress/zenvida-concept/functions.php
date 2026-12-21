@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.27.1' );
+define( 'ZV_VERSION', '1.28.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -46,6 +46,7 @@ require_once __DIR__ . '/inc/space.php';
 require_once __DIR__ . '/inc/gift-page.php';
 require_once __DIR__ . '/inc/giftup.php';
 require_once __DIR__ . '/inc/press.php';
+require_once __DIR__ . '/inc/about.php';
 
 /* -------------------------------------------------------------------------
  * Theme setup
@@ -260,6 +261,12 @@ add_filter( 'walker_nav_menu_start_el', function ( $html, $item, $depth, $args )
 /* -------------------------------------------------------------------------
  * Front-end assets
  * ---------------------------------------------------------------------- */
+/** Snow on the home page: switched on in Site settings and only from 1 December to 6 January. */
+function zv_snow_on() {
+	$day = wp_date( 'md', null, new DateTimeZone( zv_tz() ) );
+	return '1' === (string) zv_opt( 'snow' ) && ( $day >= '1201' || $day <= '0106' );
+}
+
 add_action( 'wp_enqueue_scripts', function () {
 	foreach ( array( 'wp-block-library-theme', 'global-styles', 'classic-theme-styles' ) as $h ) {
 		wp_dequeue_style( $h );
@@ -272,6 +279,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'zv-site', "$uri/css/zenvida.css", array(), $ver( 'css/zenvida.css' ) );
 	wp_enqueue_script( 'zv-site', "$uri/js/site.js", array(), $ver( 'js/site.js' ), true );
 	wp_add_inline_script( 'zv-site', 'window.ZV_SITE = ' . wp_json_encode( array( 'hours' => zv_hours(), 'tz' => zv_tz(), 'whatsapp' => preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ), 'lang' => zv_lang(), 'i18n' => (object) zv_ui_strings( zv_lang() ) ) ) . ';', 'before' );
+	if ( is_front_page() && zv_snow_on() ) {
+		wp_enqueue_script( 'zv-snow', "$uri/js/snow.js", array(), $ver( 'js/snow.js' ), true );
+	}
 	if ( is_singular( 'ritual' ) ) {
 		wp_enqueue_script( 'zv-single', "$uri/js/single.js", array( 'zv-site' ), $ver( 'js/single.js' ), true );
 		wp_add_inline_script( 'zv-single', 'window.ZV_SINGLE = ' . wp_json_encode( zv_tr_row( zv_ritual_data( get_queried_object() ), array( 'name', 'areaName', 'desc' ) ) ) . ';', 'before' );
@@ -291,6 +301,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 			array_combine( $n = array( 'home', 'heart', 'leaf', 'wave', 'moon', 'walk', 'star', 'pin', 'clock', 'award', 'users', 'check', 'arrow' ), array_map( 'zv_icon', $n ) ),
 			array_combine( $b = array_keys( zv_brand_icons() ), array_map( fn( $k ) => zv_brand_svg( 'icon-' . $k ), $b ) )
 		),
+		'aboutIcons'  => array_map( fn( $k ) => array( $k, zv_about_icons()[ $k ][0], zv_about_icon( $k ) ), array_keys( zv_about_icons() ) ),
 		'img'         => array(
 			'hero'     => zv_img( 'b84849_1f76460dcaab4a9d9b293ecf6b206bf4~mv2.jpg', 2000, 1200 ),
 			'room'     => zv_img( 'b84849_f89b8ba73adb4a0f9025817ccebf6178~mv2.jpg', 1200, 960 ),

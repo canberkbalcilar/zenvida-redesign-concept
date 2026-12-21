@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.28.0 =
+* Christmas snow: light snow falls over the top photo of the home page, every year from 1 December to 6 January. Switch it off under Site settings → Promo bar & header. Visitors who prefer less motion on their device do not see it.
+* About us page at the old address (/about/): the story of the studio, the Alhambra and Córdoba inspiration, the space, guest reviews, opening hours and a closing invitation. Every part is a block you can edit under Pages → About us. Updated sites get the page once by themselves, with "About us" first under Customer info in the footer. Spanish texts are included (Install Spanish translations).
+
 = 1.27.1 =
 * Photos of rituals are described by the ritual's name, in the language of the page, instead of the same general text on every photo. Your own photo descriptions are kept.
 * Spanish pages: the menu's arrow button is fully in Spanish for screen readers.
