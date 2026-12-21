@@ -1,0 +1,943 @@
+<?php
+/**
+ * Event tickets: sold on the event page, paid with Stripe Checkout, sent by email.
+ *
+ * - An event sells tickets when "Sell tickets on the site" is chosen in its editor and
+ *   Stripe is set up (Events → Ticket settings). Until then the page keeps its button.
+ * - Flow: the ticket card holds the places (an order "held" for 30 minutes), the guest
+ *   fills in their details, pays on Stripe's page, comes back to the confirmation.
+ *   Stripe also tells us by webhook, so a closed tab still ends in a paid order.
+ * - Orders are private posts (zv_order). Event codes are one option (zv_tk_codes).
+ * - Emails, QR codes and invoices: inc/tickets-mail.php. Admin screens: inc/tickets-admin.php.
+ *   Event page parts: inc/tickets-front.php.
+ * Money is kept in cents.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+const ZV_TK_HOLD = 30 * MINUTE_IN_SECONDS; // places are held this long (Stripe's shortest checkout is also 30 minutes)
+const ZV_TK_CAP  = 'edit_others_posts';      // who sees guests, codes and sales
+
+/* --------------------------------------------------------------- settings */
+
+function zv_tk_defaults() {
+	return array(
+		'on'        => '',
+		'types'     => array(),
+		'iva'       => 21,
+		'max'       => 8,
+		'ask_wa'    => '1',
+		'ask_names' => '1',
+		'question'  => '',
+		'reminder'  => '1d',
+		'note_en'   => '',
+		'note_es'   => '',
+		'mailchimp' => '1',
+		'cancelled' => '',
+		'waitlist'  => array(),
+	);
+}
+
+/** One event's ticket settings. */
+function zv_tk_cfg( $event_id ) {
+	$c = get_post_meta( $event_id, 'zv_tickets', true );
+	return wp_parse_args( is_array( $c ) ? $c : array(), zv_tk_defaults() );
+}
+
+/** Events → Ticket settings: Stripe, invoice details, Mailchimp, team email, refund rules. */
+function zv_tk_pay() {
+	return wp_parse_args( (array) get_option( 'zv_pay', array() ), array(
+		'sk'            => '',
+		'whsec'         => '',
+		'legal_name'    => '',
+		'nif'           => '',
+		'legal_address' => '',
+		'notify'        => '',
+		'mc_key'        => '',
+		'mc_list'       => '',
+		'policy_en'     => '',
+		'policy_es'     => '',
+	) );
+}
+
+function zv_tk_ready() {
+	return (bool) preg_match( '/^(sk|rk)_(test|live)_\w+$/', (string) zv_tk_pay()['sk'] );
+}
+
+function zv_tk_test_mode() {
+	return false !== strpos( (string) zv_tk_pay()['sk'], '_test_' );
+}
+
+/** Tickets are on sale for this event right now (or would be, but for dates and places). */
+function zv_tk_selling( $event_id ) {
+	$c = zv_tk_cfg( $event_id );
+	return $c['on'] && $c['types'] && ! $c['cancelled'] && zv_tk_ready();
+}
+
+/* ------------------------------------------------------------- language */
+
+/** Run $fn with the site in one language (emails are sent outside the guest's page). */
+function zv_tk_in( $lang, $fn ) {
+	$old                       = $GLOBALS['zv_lang_force'] ?? '';
+	$GLOBALS['zv_lang_force'] = 'es' === $lang ? 'es' : 'en';
+	$sw                        = 'es' === $lang && switch_to_locale( ZV_ES ); // Spanish month and day names
+	$es                        = 'es' === $lang ? 'zv_tk_es_date' : null;      // …also without WordPress's Spanish language files
+	if ( $es ) {
+		add_filter( 'wp_date', $es );
+	}
+	try {
+		return $fn();
+	} finally {
+		$GLOBALS['zv_lang_force'] = $old;
+		if ( $es ) {
+			remove_filter( 'wp_date', $es );
+		}
+		if ( $sw ) {
+			restore_previous_locale();
+		}
+	}
+}
+
+/** English day and month names in a date → Spanish. */
+function zv_tk_es_date( $d ) {
+	static $map = null;
+	if ( null === $map ) {
+		$en  = array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' );
+		$es  = array( 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre' );
+		$map = array_combine( $en, $es );
+		foreach ( $en as $i => $w ) {
+			$map[ substr( $w, 0, 3 ) ] = mb_substr( $es[ $i ], 0, 3 ); // Mon → lun, Dec → dic
+		}
+	}
+	return preg_replace_callback( '/\b[A-Z][a-z]+\b/', fn( $m ) => $map[ $m[0] ] ?? $m[0], (string) $d );
+}
+
+/** A theme text in a given language. */
+function zv_tk__( $en, $lang, $vars = array() ) {
+	return zv_tk_in( $lang, fn() => zv__( $en, $vars ) );
+}
+
+/** A link on this site in a language (TranslatePress puts Spanish under /es/). */
+function zv_tk_url( $url, $lang ) {
+	if ( 'es' === $lang && zv_trp() ) {
+		$conv = zv_trp()->get_component( 'url_converter' );
+		if ( $conv ) {
+			return $conv->get_url_for_language( ZV_ES, $url, '' );
+		}
+	}
+	return $url;
+}
+
+/** €30.00 / 30,00 €. $short drops ".00" on whole euros. */
+function zv_tk_money( $cents, $lang = null, $short = false ) {
+	$lang = $lang ?: zv_lang();
+	$neg  = $cents < 0;
+	$c    = abs( (int) $cents );
+	$dec  = ( $short && 0 === $c % 100 ) ? 0 : 2;
+	$n    = 'es' === $lang ? number_format( $c / 100, $dec, ',', '.' ) . ' €' : '€' . number_format( $c / 100, $dec, '.', ',' );
+	return ( $neg ? '−' : '' ) . $n;
+}
+
+/** VAT included in a price. */
+function zv_tk_iva( $cents, $rate ) {
+	return $rate > 0 ? (int) round( $cents - $cents / ( 1 + $rate / 100 ) ) : 0;
+}
+
+/** On the website, an event that sells tickets shows its real price and places (cards, schema). */
+add_filter( 'zv_event', function ( $e, $id ) {
+	if ( is_admin() || ! zv_tk_selling( $id ) ) {
+		return $e;
+	}
+	$cfg    = zv_tk_cfg( $id );
+	$prices = array_map( fn( $t ) => (int) $t['price'], $cfg['types'] );
+	$min    = min( $prices );
+	$left   = zv_tk_left( $id, $cfg );
+	$open   = array_filter( $cfg['types'], fn( $t ) => zv_tk_type_open( $t, $e ) );
+	$n      = array_sum( array_map( fn( $t ) => $left[ $t['id'] ] ?? 0, $open ) );
+	$money        = zv_tk_money( $min, zv_lang(), true );
+	$e['price']   = $min <= 0 && 1 === count( array_unique( $prices ) ) ? zv__( 'Free' ) : ( count( array_unique( $prices ) ) > 1 ? zv__( 'From {price}', array( 'price' => $money ) ) : $money );
+	$e['places']  = $open && $n > 0 && $n <= 5 ? ( 1 === $n ? zv__( 'Only 1 place left' ) : zv__( 'Only {n} places left', array( 'n' => $n ) ) ) : '';
+	$e['soldout'] = $open && $n < 1 ? '1' : '';
+	return $e;
+}, 10, 2 );
+
+/* ----------------------------------------------------------------- orders */
+
+add_action( 'init', function () {
+	register_post_type( 'zv_order', array(
+		'labels'   => array( 'name' => 'Ticket orders', 'singular_name' => 'Ticket order' ),
+		'public'   => false,
+		'show_ui'  => false,
+		'rewrite'  => false,
+		'supports' => array( 'title' ),
+	) );
+} );
+
+function zv_tk_order( $id ) {
+	$id = (int) $id;
+	$o  = $id && 'zv_order' === get_post_type( $id ) ? get_post_meta( $id, 'zv_order', true ) : null;
+	if ( ! is_array( $o ) ) {
+		return null;
+	}
+	$o['id']     = $id;
+	$o['number'] = get_the_title( $id );
+	return $o;
+}
+
+function zv_tk_save_order( $o ) {
+	$id = (int) $o['id'];
+	unset( $o['id'], $o['number'] );
+	update_post_meta( $id, 'zv_order', $o );
+	update_post_meta( $id, 'zv_order_status', $o['status'] );
+	update_post_meta( $id, 'zv_order_event', (int) $o['event'] );
+}
+
+/** Orders of an event. $status: list of statuses, or 'live' = paid + held that still hold places. */
+function zv_tk_orders( $event_id, $status = array( 'paid' ) ) {
+	$live = 'live' === $status;
+	$q    = array(
+		'post_type'   => 'zv_order',
+		'post_status' => 'any',
+		'numberposts' => -1,
+		'orderby'     => 'ID',
+		'order'       => 'DESC',
+		'meta_query'  => array(
+			array( 'key' => 'zv_order_event', 'value' => (int) $event_id ),
+			array( 'key' => 'zv_order_status', 'value' => $live ? array( 'paid', 'held' ) : (array) $status, 'compare' => 'IN' ),
+		),
+	);
+	$out = array();
+	foreach ( get_posts( $q ) as $p ) {
+		$o = zv_tk_order( $p->ID );
+		if ( $o && ( ! $live || 'paid' === $o['status'] || (int) $o['held_until'] > time() ) ) {
+			$out[] = $o;
+		}
+	}
+	return $out;
+}
+
+/** Places taken per ticket type: paid orders and holds that have not run out. */
+function zv_tk_taken( $event_id ) {
+	$t = array();
+	foreach ( zv_tk_orders( $event_id, 'live' ) as $o ) {
+		foreach ( $o['lines'] as $l ) {
+			$t[ $l['t'] ] = ( $t[ $l['t'] ] ?? 0 ) + (int) $l['qty'];
+		}
+	}
+	return $t;
+}
+
+/** Places left per ticket type (0 or more). */
+function zv_tk_left( $event_id, $cfg = null ) {
+	$cfg   = $cfg ?: zv_tk_cfg( $event_id );
+	$taken = zv_tk_taken( $event_id );
+	$left  = array();
+	foreach ( $cfg['types'] as $ty ) {
+		$left[ $ty['id'] ] = max( 0, (int) $ty['places'] - ( $taken[ $ty['id'] ] ?? 0 ) );
+	}
+	return $left;
+}
+
+/** Sales of a ticket type are still open (by the "Sales close" rule). */
+function zv_tk_type_open( $ty, $e ) {
+	$start = zv_event_times( $e )[0];
+	if ( ! $start ) {
+		return true;
+	}
+	$close = array( 'after30' => $start + 30 * MINUTE_IN_SECONDS, 'start' => $start, 'day' => $start - DAY_IN_SECONDS )[ $ty['close'] ?? 'after30' ] ?? $start;
+	return time() < $close;
+}
+
+/** The ticket card's state: on sale, few left, fully booked, closed. Plus places left per type. */
+function zv_tk_state( $event_id ) {
+	$e    = zv_event( $event_id );
+	$cfg  = zv_tk_cfg( $event_id );
+	$left = zv_tk_left( $event_id, $cfg );
+	$open = array_filter( $cfg['types'], fn( $ty ) => zv_tk_type_open( $ty, $e ) );
+	$sum  = array_sum( array_map( fn( $ty ) => $left[ $ty['id'] ] ?? 0, $open ) );
+	$all  = array_sum( array_map( fn( $ty ) => (int) $ty['places'], $cfg['types'] ) );
+	if ( $cfg['cancelled'] ) {
+		$st = 'cancelled';
+	} elseif ( ! $open ) {
+		$st = 'closed';
+	} elseif ( $sum < 1 ) {
+		$st = 'full';
+	} else {
+		$st = 'open';
+	}
+	return array( 'state' => $st, 'left' => $left, 'left_total' => $sum, 'places' => $all, 'cfg' => $cfg, 'e' => $e );
+}
+
+/** Next order number: ZV-1001, ZV-1002… */
+function zv_tk_next_number() {
+	$n = (int) get_option( 'zv_tk_seq', 1000 ) + 1;
+	update_option( 'zv_tk_seq', $n, false );
+	return 'ZV-' . $n;
+}
+
+function zv_tk_new_order( $event_id, $lines, $code, $discount, $lang ) {
+	$cfg   = zv_tk_cfg( $event_id );
+	$sub   = array_sum( array_map( fn( $l ) => $l['unit'] * $l['qty'], $lines ) );
+	$total = max( 0, $sub - $discount );
+	$id    = wp_insert_post( array( 'post_type' => 'zv_order', 'post_status' => 'publish', 'post_title' => zv_tk_next_number() ) );
+	if ( ! $id || is_wp_error( $id ) ) {
+		return null;
+	}
+	$o = array(
+		'id'         => $id,
+		'event'      => (int) $event_id,
+		'status'     => 'held',
+		'token'      => wp_generate_password( 24, false ),
+		'lines'      => $lines,
+		'code'       => $code,
+		'discount'   => min( $discount, $sub ),
+		'subtotal'   => $sub,
+		'total'      => $total,
+		'iva_rate'   => (int) $cfg['iva'],
+		'buyer'      => array( 'first' => '', 'last' => '', 'email' => '', 'phone' => '' ),
+		'guests'     => array(),
+		'news'       => false,
+		'answer'     => '',
+		'lang'       => 'es' === $lang ? 'es' : 'en',
+		'created'    => time(),
+		'held_until' => time() + ZV_TK_HOLD,
+		'paid_at'    => 0,
+		'method'     => '',
+		'session'    => '',
+		'pi'         => '',
+		'invoice'    => '',
+		'reminded'   => false,
+		'by_team'    => false,
+		'log'        => array(),
+	);
+	zv_tk_save_order( $o );
+	return zv_tk_order( $id );
+}
+
+function zv_tk_log( &$o, $text ) {
+	$o['log'][] = array( time(), $text );
+}
+
+/** The guest's private link to their order (details step, then confirmation). */
+function zv_tk_link( $o, $args = array() ) {
+	$url = zv_tk_url( get_permalink( $o['event'] ), $o['lang'] );
+	return add_query_arg( array_merge( array( 'order' => $o['id'], 'k' => $o['token'] ), $args ), $url );
+}
+
+/** The order the page was opened for (?order=…&k=…), or null. */
+function zv_tk_request_order() {
+	$id = absint( $_GET['order'] ?? 0 ); // phpcs:ignore
+	$k  = sanitize_text_field( wp_unslash( $_GET['k'] ?? '' ) ); // phpcs:ignore
+	$o  = $id ? zv_tk_order( $id ) : null;
+	return ( $o && $k && hash_equals( $o['token'], $k ) && (int) $o['event'] === get_queried_object_id() ) ? $o : null;
+}
+
+/** Ticket numbers: ZV-1042-1, ZV-1042-2… with the guest names (empty = "Guest of …"). */
+function zv_tk_make_guests( $o, $names ) {
+	$out = array();
+	$i   = 0;
+	foreach ( $o['lines'] as $l ) {
+		for ( $q = 0; $q < (int) $l['qty']; $q++ ) {
+			$name  = trim( (string) ( $names[ $i ] ?? '' ) );
+			$out[] = array( 'n' => $o['number'] . '-' . ( $i + 1 ), 't' => $l['t'], 'tname' => $l['name'], 'name' => $name, 'in' => 0 );
+			$i++;
+		}
+	}
+	return $out;
+}
+
+function zv_tk_guest_name( $g, $o ) {
+	if ( '' !== $g['name'] ) {
+		return $g['name'];
+	}
+	return zv_tk__( 'Guest of {name}', $o['lang'], array( 'name' => trim( $o['buyer']['first'] . ' ' . $o['buyer']['last'] ) ) );
+}
+
+/** Secret part of a ticket's QR code, so ticket numbers cannot be guessed. */
+function zv_tk_ticket_code( $n ) {
+	return $n . '.' . substr( hash_hmac( 'sha256', $n, wp_salt( 'auth' ) . 'zv-ticket' ), 0, 10 );
+}
+
+/** What the QR code opens: the check-in screen for the team. */
+function zv_tk_checkin_url( $n ) {
+	return add_query_arg( 'zvci', zv_tk_ticket_code( $n ), home_url( '/' ) );
+}
+
+/* ---------------------------------------------------------------- codes */
+
+/** Event codes: code, type (amount|percent|free), value (cents or %), event (0 = all), partner, max, ends (Y-m-d), used, on. */
+function zv_tk_codes() {
+	$c = get_option( 'zv_tk_codes', array() );
+	return is_array( $c ) ? $c : array();
+}
+
+/** A code for this event, or WP_Error with a message for the guest. */
+function zv_tk_find_code( $code, $event_id, $lang = null ) {
+	$code = strtoupper( preg_replace( '/\s+/', '', (string) $code ) );
+	foreach ( zv_tk_codes() as $i => $c ) {
+		if ( strtoupper( $c['code'] ) !== $code ) {
+			continue;
+		}
+		if ( empty( $c['on'] ) || ( $c['ends'] && wp_date( 'Y-m-d' ) > $c['ends'] ) || ( (int) $c['max'] > 0 && (int) $c['used'] >= (int) $c['max'] ) ) {
+			return new WP_Error( 'ended', zv_tk__( 'This code has ended.', $lang ?: zv_lang() ) );
+		}
+		if ( (int) $c['event'] && (int) $c['event'] !== (int) $event_id ) {
+			return new WP_Error( 'other', zv_tk__( 'This code is for another event.', $lang ?: zv_lang() ) );
+		}
+		$c['index'] = $i;
+		return $c;
+	}
+	return new WP_Error( 'none', zv_tk__( 'We could not find this code.', $lang ?: zv_lang() ) );
+}
+
+function zv_tk_code_off( $c, $subtotal ) {
+	if ( 'free' === $c['type'] ) {
+		return $subtotal;
+	}
+	if ( 'percent' === $c['type'] ) {
+		return (int) min( $subtotal, round( $subtotal * min( 100, (int) $c['value'] ) / 100 ) );
+	}
+	return (int) min( $subtotal, (int) $c['value'] );
+}
+
+function zv_tk_code_label( $c, $lang ) {
+	if ( 'free' === $c['type'] ) {
+		return zv_tk__( 'Free ticket', $lang );
+	}
+	return 'percent' === $c['type'] ? zv_tk__( '{n}% off', $lang, array( 'n' => (int) $c['value'] ) ) : zv_tk__( '{n} off', $lang, array( 'n' => zv_tk_money( (int) $c['value'], $lang, true ) ) );
+}
+
+function zv_tk_code_used( $code, $delta = 1 ) {
+	$all = zv_tk_codes();
+	foreach ( $all as $i => $c ) {
+		if ( strtoupper( $c['code'] ) === strtoupper( (string) $code ) ) {
+			$all[ $i ]['used'] = max( 0, (int) $c['used'] + $delta );
+			update_option( 'zv_tk_codes', $all, false );
+			return;
+		}
+	}
+}
+
+/* --------------------------------------------------------------- Stripe */
+
+/**
+ * One call to Stripe's API. Tests can answer instead of Stripe with the
+ * zv_tk_stripe_pre filter (return an array or WP_Error).
+ */
+function zv_tk_stripe( $method, $path, $params = array() ) {
+	$pre = apply_filters( 'zv_tk_stripe_pre', null, $method, $path, $params );
+	if ( null !== $pre ) {
+		return $pre;
+	}
+	if ( ! zv_tk_ready() ) {
+		return new WP_Error( 'stripe', 'Stripe is not set up.' );
+	}
+	$url  = 'https://api.stripe.com/v1/' . ltrim( $path, '/' );
+	$args = array(
+		'timeout' => 25,
+		'headers' => array( 'Authorization' => 'Bearer ' . zv_tk_pay()['sk'], 'Stripe-Version' => '2024-06-20' ),
+	);
+	if ( 'GET' === $method ) {
+		$r = wp_remote_get( $params ? $url . '?' . http_build_query( $params ) : $url, $args );
+	} else {
+		$args['body'] = http_build_query( $params );
+		$r            = wp_remote_post( $url, $args );
+	}
+	if ( is_wp_error( $r ) ) {
+		return $r;
+	}
+	$data = json_decode( (string) wp_remote_retrieve_body( $r ), true );
+	if ( wp_remote_retrieve_response_code( $r ) >= 400 || ! is_array( $data ) ) {
+		return new WP_Error( 'stripe', (string) ( $data['error']['message'] ?? 'Stripe did not answer.' ) );
+	}
+	return $data;
+}
+
+/** A Stripe Checkout page for a held order. Returns its URL or WP_Error. */
+function zv_tk_checkout( &$o ) {
+	$post  = get_post( $o['event'] );
+	$e     = zv_event( $o['event'] );
+	$what  = implode( ', ', array_map( fn( $l ) => $l['qty'] . ' × ' . $l['name'], $o['lines'] ) );
+	$exp   = time() + ZV_TK_HOLD + MINUTE_IN_SECONDS; // a minute more than Stripe's shortest
+	$s     = zv_tk_stripe( 'POST', 'checkout/sessions', array(
+		'mode'                => 'payment',
+		'customer_email'      => $o['buyer']['email'],
+		'locale'              => 'es' === $o['lang'] ? 'es' : 'en',
+		'client_reference_id' => $o['id'],
+		'expires_at'          => $exp,
+		'success_url'         => zv_tk_link( $o ) . '&paid={CHECKOUT_SESSION_ID}',
+		'cancel_url'          => zv_tk_link( $o ),
+		'line_items'          => array( array(
+			'quantity'   => 1,
+			'price_data' => array(
+				'currency'     => 'eur',
+				'unit_amount'  => (int) $o['total'],
+				'product_data' => array( 'name' => zv_event_name( $post ), 'description' => $what . ' · ' . zv_event_when( $e, true ) . ( $o['code'] ? ' · ' . $o['code'] : '' ) ),
+			),
+		) ),
+		'metadata'            => array( 'order' => $o['id'], 'number' => $o['number'] ),
+		'payment_intent_data' => array( 'description' => $o['number'] . ' · ' . zv_event_name( $post ), 'metadata' => array( 'order' => $o['id'], 'number' => $o['number'] ) ),
+	) );
+	if ( is_wp_error( $s ) ) {
+		return $s;
+	}
+	$o['session']    = (string) $s['id'];
+	$o['held_until'] = max( (int) $o['held_until'], $exp );
+	zv_tk_log( $o, 'Sent to Stripe to pay' );
+	zv_tk_save_order( $o );
+	return (string) $s['url'];
+}
+
+/** Ask Stripe about a checkout and mark the order paid when it is. Safe to call many times. */
+function zv_tk_sync_session( $session_id ) {
+	$s = zv_tk_stripe( 'GET', 'checkout/sessions/' . rawurlencode( $session_id ), array( 'expand' => array( 'payment_intent.latest_charge' ) ) );
+	if ( is_wp_error( $s ) ) {
+		return $s;
+	}
+	$o = zv_tk_order( (int) ( $s['metadata']['order'] ?? 0 ) );
+	if ( ! $o ) {
+		return new WP_Error( 'order', 'No order for this payment.' );
+	}
+	if ( 'paid' === ( $s['payment_status'] ?? '' ) && 'paid' !== $o['status'] ) {
+		$pi     = $s['payment_intent'] ?? array();
+		$ch     = is_array( $pi ) ? ( $pi['latest_charge'] ?? array() ) : array();
+		$pm     = is_array( $ch ) ? ( $ch['payment_method_details'] ?? array() ) : array();
+		$wallet = $pm['card']['wallet']['type'] ?? '';
+		$method = array( 'apple_pay' => 'Apple Pay', 'google_pay' => 'Google Pay', 'link' => 'Link' )[ $wallet ] ?? ( 'card' === ( $pm['type'] ?? 'card' ) ? 'Card' : ucfirst( str_replace( '_', ' ', (string) $pm['type'] ) ) );
+		if ( 'Card' === $method && ! empty( $pm['card']['brand'] ) ) {
+			$method = ucfirst( $pm['card']['brand'] ) . ' ···· ' . ( $pm['card']['last4'] ?? '' );
+		}
+		zv_tk_mark_paid( $o['id'], $method, is_array( $pi ) ? (string) ( $pi['id'] ?? '' ) : (string) $pi );
+	} elseif ( 'expired' === ( $s['status'] ?? '' ) && 'held' === $o['status'] ) {
+		$o['status'] = 'expired';
+		zv_tk_log( $o, 'Payment page expired' );
+		zv_tk_save_order( $o );
+	}
+	return zv_tk_order( $o['id'] );
+}
+
+/** The order is paid: tickets, invoice, emails, Mailchimp. Runs once. */
+function zv_tk_mark_paid( $id, $method, $pi = '' ) {
+	$o = zv_tk_order( $id );
+	if ( ! $o || 'paid' === $o['status'] ) {
+		return $o;
+	}
+	$o['status']  = 'paid';
+	$o['paid_at'] = time();
+	$o['method']  = $method;
+	$o['pi']      = $pi;
+	if ( ! $o['guests'] ) {
+		$o['guests'] = zv_tk_make_guests( $o, array() );
+	}
+	if ( $o['total'] > 0 ) {
+		$o['invoice'] = zv_tk_invoice_number();
+	}
+	zv_tk_log( $o, 'Paid' . ( $method ? ' · ' . $method : '' ) );
+	zv_tk_save_order( $o );
+	if ( $o['code'] ) {
+		zv_tk_code_used( $o['code'] );
+	}
+	$o = zv_tk_order( $id );
+	zv_tk_send_tickets( $o );
+	zv_tk_notify_team( $o );
+	zv_tk_mailchimp( $o );
+	return $o;
+}
+
+/** Invoice numbers per year: 2027-0001… (simplified invoices, "factura simplificada"). */
+function zv_tk_invoice_number() {
+	$y   = wp_date( 'Y' );
+	$seq = (array) get_option( 'zv_tk_invoice_seq', array() );
+	$n   = (int) ( $seq[ $y ] ?? 0 ) + 1;
+	$seq[ $y ] = $n;
+	update_option( 'zv_tk_invoice_seq', $seq, false );
+	return 'E' . $y . '-' . str_pad( (string) $n, 4, '0', STR_PAD_LEFT );
+}
+
+/** Give the money back through Stripe (all of it). $notify: email the guest about the refund. */
+function zv_tk_refund( $id, $notify = true ) {
+	$o = zv_tk_order( $id );
+	if ( ! $o || 'paid' !== $o['status'] ) {
+		return new WP_Error( 'state', 'Only paid orders can be refunded.' );
+	}
+	if ( $o['total'] > 0 ) {
+		if ( ! $o['pi'] ) {
+			return new WP_Error( 'pi', 'This order has no Stripe payment to refund.' );
+		}
+		$r = zv_tk_stripe( 'POST', 'refunds', array( 'payment_intent' => $o['pi'], 'metadata' => array( 'order' => $o['id'] ) ) );
+		if ( is_wp_error( $r ) ) {
+			return $r;
+		}
+	}
+	$o['status'] = 'refunded';
+	zv_tk_log( $o, 'Refunded' . ( $o['total'] ? ' · ' . zv_tk_money( $o['total'], 'en' ) : '' ) );
+	zv_tk_save_order( $o );
+	if ( $o['code'] ) {
+		zv_tk_code_used( $o['code'], -1 );
+	}
+	if ( $notify ) {
+		zv_tk_send_refund( zv_tk_order( $id ) );
+	}
+	return true;
+}
+
+/* ------------------------------------------------------- Stripe webhook */
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'zv/v1', '/stripe', array(
+		'methods'             => 'POST',
+		'permission_callback' => '__return_true', // checked by Stripe's signature
+		'callback'            => 'zv_tk_webhook',
+	) );
+	register_rest_route( 'zv/v1', '/tk-code', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function ( WP_REST_Request $r ) {
+			$lang = 'es' === $r['lang'] ? 'es' : 'en';
+			$c    = zv_tk_find_code( (string) $r['code'], (int) $r['event'], $lang );
+			if ( is_wp_error( $c ) ) {
+				return array( 'ok' => false, 'message' => $c->get_error_message() );
+			}
+			return array( 'ok' => true, 'code' => strtoupper( $c['code'] ), 'type' => $c['type'], 'value' => (int) $c['value'], 'label' => zv_tk_code_label( $c, $lang ) );
+		},
+	) );
+} );
+
+function zv_tk_webhook( WP_REST_Request $req ) {
+	$secret = (string) zv_tk_pay()['whsec'];
+	$body   = $req->get_body();
+	$sig    = (string) $req->get_header( 'stripe-signature' );
+	$parts  = array();
+	foreach ( explode( ',', $sig ) as $kv ) {
+		$kv = explode( '=', $kv, 2 );
+		if ( 2 === count( $kv ) ) {
+			$parts[ trim( $kv[0] ) ][] = trim( $kv[1] );
+		}
+	}
+	$t  = (int) ( $parts['t'][0] ?? 0 );
+	$ok = false;
+	if ( $secret && $t && abs( time() - $t ) < 600 ) {
+		$want = hash_hmac( 'sha256', $t . '.' . $body, $secret );
+		foreach ( $parts['v1'] ?? array() as $v ) {
+			$ok = $ok || hash_equals( $want, $v );
+		}
+	}
+	if ( ! $ok ) {
+		return new WP_REST_Response( array( 'error' => 'bad signature' ), 400 );
+	}
+	$ev   = json_decode( $body, true );
+	$type = (string) ( $ev['type'] ?? '' );
+	$obj  = $ev['data']['object'] ?? array();
+	if ( in_array( $type, array( 'checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.expired' ), true ) && ! empty( $obj['id'] ) && ! empty( $obj['metadata']['order'] ) ) { // only our ticket payments
+		$r = zv_tk_sync_session( (string) $obj['id'] );
+		if ( is_wp_error( $r ) && 'order' !== $r->get_error_code() ) {
+			return new WP_REST_Response( array( 'error' => $r->get_error_message() ), 500 ); // Stripe tries again later
+		}
+	}
+	return array( 'received' => true );
+}
+
+/* ------------------------------------------------- guest steps (forms) */
+
+/** Back to the event page with a message for the guest. */
+function zv_tk_back( $event_id, $msg, $lang, $order = null ) {
+	$url = $order ? zv_tk_link( $order ) : zv_tk_url( get_permalink( $event_id ), $lang );
+	set_transient( 'zv_tk_msg_' . md5( zv_tk_ip() ), $msg, 120 );
+	wp_safe_redirect( $url . '#book' );
+	exit;
+}
+
+function zv_tk_ip() {
+	return (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ); // phpcs:ignore
+}
+
+/** A message left for this visitor by the last form (shown once). */
+function zv_tk_flash() {
+	$k = 'zv_tk_msg_' . md5( zv_tk_ip() );
+	$m = get_transient( $k );
+	if ( $m ) {
+		delete_transient( $k );
+	}
+	return (string) $m;
+}
+
+/** Step 1: the ticket card. Holds the places and opens the details step. */
+function zv_tk_post_hold() {
+	$in       = wp_unslash( $_POST ); // phpcs:ignore -- public form, checked below
+	$event_id = absint( $in['event'] ?? 0 );
+	$lang     = 'es' === ( $in['lang'] ?? '' ) ? 'es' : 'en';
+	if ( ! $event_id || 'zv_event' !== get_post_type( $event_id ) || ! zv_tk_selling( $event_id ) ) {
+		wp_safe_redirect( home_url( '/' ) );
+		exit;
+	}
+	$rate = 'zv_tk_rate_' . md5( zv_tk_ip() );
+	$n    = (int) get_transient( $rate );
+	if ( $n > 30 ) {
+		zv_tk_back( $event_id, zv_tk__( 'Too many tries. Please wait a few minutes.', $lang ), $lang );
+	}
+	set_transient( $rate, $n + 1, HOUR_IN_SECONDS );
+
+	$st    = zv_tk_state( $event_id );
+	$cfg   = $st['cfg'];
+	$qty   = (array) ( $in['qty'] ?? array() );
+	$lines = array();
+	$count = 0;
+	foreach ( $cfg['types'] as $ty ) {
+		$q = max( 0, min( 50, (int) ( $qty[ $ty['id'] ] ?? 0 ) ) );
+		if ( ! $q ) {
+			continue;
+		}
+		if ( ! zv_tk_type_open( $ty, $st['e'] ) || $q > ( $st['left'][ $ty['id'] ] ?? 0 ) ) {
+			zv_tk_back( $event_id, zv_tk__( 'Sorry, there are not enough places left for {name}.', $lang, array( 'name' => $ty['name'] ) ), $lang );
+		}
+		$lines[] = array( 't' => $ty['id'], 'name' => $ty['name'], 'qty' => $q, 'unit' => (int) $ty['price'] );
+		$count  += $q;
+	}
+	if ( ! $count ) {
+		zv_tk_back( $event_id, zv_tk__( 'Choose at least one ticket.', $lang ), $lang );
+	}
+	if ( $count > (int) $cfg['max'] ) {
+		zv_tk_back( $event_id, zv_tk__( 'You can book up to {n} tickets at a time.', $lang, array( 'n' => (int) $cfg['max'] ) ), $lang );
+	}
+	$code = strtoupper( trim( sanitize_text_field( (string) ( $in['code'] ?? '' ) ) ) );
+	$off  = 0;
+	if ( '' !== $code ) {
+		$c = zv_tk_find_code( $code, $event_id, $lang );
+		if ( is_wp_error( $c ) ) {
+			zv_tk_back( $event_id, $c->get_error_message(), $lang );
+		}
+		$off = zv_tk_code_off( $c, array_sum( array_map( fn( $l ) => $l['unit'] * $l['qty'], $lines ) ) );
+	}
+	$o = zv_tk_new_order( $event_id, $lines, $code, $off, $lang );
+	if ( ! $o ) {
+		zv_tk_back( $event_id, zv_tk__( 'Something went wrong. Please try again.', $lang ), $lang );
+	}
+	wp_safe_redirect( zv_tk_link( $o ) . '#top' );
+	exit;
+}
+add_action( 'admin_post_nopriv_zv_tk_hold', 'zv_tk_post_hold' );
+add_action( 'admin_post_zv_tk_hold', 'zv_tk_post_hold' );
+
+/** Step 2: the details form. Saves the guest's details and opens Stripe (or ends here when free). */
+function zv_tk_post_pay() {
+	$in = wp_unslash( $_POST ); // phpcs:ignore
+	$o  = zv_tk_order( absint( $in['order'] ?? 0 ) );
+	if ( ! $o || ! hash_equals( $o['token'], (string) ( $in['k'] ?? '' ) ) ) {
+		wp_safe_redirect( home_url( '/' ) );
+		exit;
+	}
+	$lang = $o['lang'];
+	if ( 'paid' === $o['status'] ) {
+		wp_safe_redirect( zv_tk_link( $o ) );
+		exit;
+	}
+	if ( 'held' !== $o['status'] || (int) $o['held_until'] < time() ) {
+		zv_tk_back( $o['event'], zv_tk__( 'Your time to book ran out and the places were released. Please choose your tickets again.', $lang ), $lang );
+	}
+	$cfg   = zv_tk_cfg( $o['event'] );
+	$first = trim( sanitize_text_field( (string) ( $in['first'] ?? '' ) ) );
+	$last  = trim( sanitize_text_field( (string) ( $in['last'] ?? '' ) ) );
+	$email = sanitize_email( (string) ( $in['email'] ?? '' ) );
+	$phone = trim( preg_replace( '/[^\d+ ]/', '', (string) ( $in['cc'] ?? '' ) . ' ' . (string) ( $in['phone'] ?? '' ) ) );
+	$need  = $cfg['ask_wa'] ? strlen( preg_replace( '/\D/', '', (string) ( $in['phone'] ?? '' ) ) ) >= 6 : true;
+	if ( '' === $first || '' === $last || ! is_email( $email ) || ! $need || empty( $in['terms'] ) ) {
+		zv_tk_back( $o['event'], zv_tk__( 'Please fill in all the fields marked as required.', $lang ), $lang, $o );
+	}
+	$names = array( $first . ' ' . $last );
+	foreach ( (array) ( $in['names'] ?? array() ) as $nm ) {
+		$names[] = trim( sanitize_text_field( (string) $nm ) );
+	}
+	$o['buyer']  = array( 'first' => $first, 'last' => $last, 'email' => $email, 'phone' => $cfg['ask_wa'] ? $phone : '' );
+	$o['news']   = ! empty( $in['news'] );
+	$o['answer'] = $cfg['question'] ? trim( sanitize_text_field( (string) ( $in['answer'] ?? '' ) ) ) : '';
+	$o['guests'] = zv_tk_make_guests( $o, $names );
+	zv_tk_log( $o, 'Details filled in' );
+	zv_tk_save_order( $o );
+
+	if ( (int) $o['total'] <= 0 ) {
+		zv_tk_mark_paid( $o['id'], $o['code'] ? 'Code ' . $o['code'] : 'Free' );
+		wp_safe_redirect( zv_tk_link( $o ) . '#top' );
+		exit;
+	}
+	$url = zv_tk_checkout( $o );
+	if ( is_wp_error( $url ) ) {
+		zv_tk_back( $o['event'], zv_tk__( 'We could not open the payment page. Please try again in a moment.', $lang ), $lang, $o );
+	}
+	wp_redirect( $url ); // phpcs:ignore -- Stripe's own page
+	exit;
+}
+add_action( 'admin_post_nopriv_zv_tk_pay', 'zv_tk_post_pay' );
+add_action( 'admin_post_zv_tk_pay', 'zv_tk_post_pay' );
+
+/** Fully booked: leave an email for the waiting list. */
+function zv_tk_post_wait() {
+	$in       = wp_unslash( $_POST ); // phpcs:ignore
+	$event_id = absint( $in['event'] ?? 0 );
+	$lang     = 'es' === ( $in['lang'] ?? '' ) ? 'es' : 'en';
+	$email    = sanitize_email( (string) ( $in['email'] ?? '' ) );
+	if ( ! $event_id || 'zv_event' !== get_post_type( $event_id ) ) {
+		wp_safe_redirect( home_url( '/' ) );
+		exit;
+	}
+	if ( ! is_email( $email ) || ! empty( $in['website'] ) ) {
+		zv_tk_back( $event_id, zv_tk__( 'Please enter a valid email.', $lang ), $lang );
+	}
+	$cfg  = zv_tk_cfg( $event_id );
+	$list = (array) $cfg['waitlist'];
+	if ( ! in_array( strtolower( $email ), array_map( fn( $w ) => strtolower( $w['email'] ), $list ), true ) && count( $list ) < 500 ) {
+		$list[] = array( 'email' => $email, 'at' => time(), 'lang' => $lang );
+	}
+	$cfg['waitlist'] = $list;
+	update_post_meta( $event_id, 'zv_tickets', $cfg );
+	zv_tk_back( $event_id, zv_tk__( 'You are on the waiting list. We will email you if a place opens up.', $lang ), $lang );
+}
+add_action( 'admin_post_nopriv_zv_tk_wait', 'zv_tk_post_wait' );
+add_action( 'admin_post_zv_tk_wait', 'zv_tk_post_wait' );
+
+/* ------------------------------------------------- QR images, check-in */
+
+add_action( 'template_redirect', function () {
+	// QR image for emails: /?zv_qr=ZV-1042-1.abcdef1234
+	if ( isset( $_GET['zv_qr'] ) ) { // phpcs:ignore
+		$code = sanitize_text_field( wp_unslash( $_GET['zv_qr'] ) ); // phpcs:ignore
+		$n    = explode( '.', $code )[0];
+		if ( ! hash_equals( zv_tk_ticket_code( $n ), $code ) ) {
+			status_header( 404 );
+			exit;
+		}
+		header( 'Content-Type: image/png' );
+		header( 'Cache-Control: public, max-age=31536000, immutable' );
+		echo zv_qr_png( zv_tk_checkin_url( $n ), 8 ); // phpcs:ignore
+		exit;
+	}
+	// The team scans a ticket: /?zvci=ZV-1042-1.abcdef1234
+	if ( isset( $_GET['zvci'] ) ) { // phpcs:ignore
+		$code = sanitize_text_field( wp_unslash( $_GET['zvci'] ) ); // phpcs:ignore
+		if ( ! is_user_logged_in() ) {
+			auth_redirect();
+		}
+		zv_tk_checkin_screen( $code );
+		exit;
+	}
+}, 1 );
+
+/** Find a ticket by its number: [order, guest index] or null. */
+function zv_tk_find_ticket( $n ) {
+	if ( ! preg_match( '/^(ZV-\d+)-(\d+)$/', $n, $m ) ) {
+		return null;
+	}
+	$p = get_posts( array( 'post_type' => 'zv_order', 'post_status' => 'any', 'title' => $m[1], 'numberposts' => 1 ) );
+	$o = $p ? zv_tk_order( $p[0]->ID ) : null;
+	$i = (int) $m[2] - 1;
+	return ( $o && isset( $o['guests'][ $i ] ) ) ? array( $o, $i ) : null;
+}
+
+function zv_tk_set_checkin( $order_id, $i, $on ) {
+	$o = zv_tk_order( $order_id );
+	if ( ! $o || ! isset( $o['guests'][ $i ] ) ) {
+		return null;
+	}
+	$o['guests'][ $i ]['in'] = $on ? time() : 0;
+	zv_tk_save_order( $o );
+	return $o;
+}
+
+function zv_tk_checkin_screen( $code ) {
+	$n  = explode( '.', $code )[0];
+	$ok = hash_equals( zv_tk_ticket_code( $n ), $code );
+	$f  = $ok ? zv_tk_find_ticket( $n ) : null;
+	$st = 'bad';
+	$msg = 'This QR code is not a ZenVida ticket.';
+	$sub = '';
+	if ( ! current_user_can( ZV_TK_CAP ) ) {
+		$msg = 'Your account cannot check guests in.';
+	} elseif ( $f ) {
+		list( $o, $i ) = $f;
+		$g    = $o['guests'][ $i ];
+		$name = zv_tk_guest_name( $g, $o );
+		$sub  = get_the_title( $o['event'] ) . ' · ' . $g['tname'] . ' · ' . $g['n'];
+		if ( 'paid' !== $o['status'] ) {
+			$msg = $name . ': this ticket is ' . ( 'refunded' === $o['status'] ? 'refunded' : 'not paid' ) . '.';
+		} elseif ( $g['in'] ) {
+			$st  = 'again';
+			$msg = $name . ' was already checked in at ' . wp_date( 'H:i', $g['in'] ) . '.';
+		} else {
+			zv_tk_set_checkin( $o['id'], $i, true );
+			$st  = 'ok';
+			$msg = $name . ' is checked in.';
+		}
+	}
+	$colors = array( 'ok' => '#191919', 'again' => '#8a5a00', 'bad' => '#9a3b2c' );
+	nocache_headers();
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Check-in · ZenVida</title>'
+		. '<style>body{margin:0;font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#FFFEF8;color:#191919;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box;text-align:center}'
+		. '.c{max-width:420px}.i{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#fff;font-size:44px;background:' . esc_attr( $colors[ $st ] ) . '}h1{font-size:24px;margin:0 0 6px}p{margin:0 0 22px;color:#474746}a{display:inline-block;padding:14px 22px;border-radius:999px;background:#191919;color:#fff;text-decoration:none;font-weight:600}</style></head><body><div class="c">'
+		. '<div class="i" aria-hidden="true">' . ( 'ok' === $st ? '✓' : '!' ) . '</div><h1>' . esc_html( $msg ) . '</h1><p>' . esc_html( $sub ) . '</p>'
+		. ( $f ? '<a href="' . esc_url( admin_url( 'admin.php?page=zv-guests&event=' . (int) $f[0]['event'] ) ) . '">Open the guest list</a>' : '' )
+		. '</div></body></html>'; // phpcs:ignore
+}
+
+/* ---------------------------------------------------- reminders, tidy */
+
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'zv_tk_hourly' ) ) {
+		wp_schedule_event( time() + 300, 'hourly', 'zv_tk_hourly' );
+	}
+} );
+
+add_action( 'zv_tk_hourly', 'zv_tk_cron' );
+
+/** Reminder emails, and held orders that ran out become "expired". */
+function zv_tk_cron() {
+	$before = array( '1d' => DAY_IN_SECONDS, '2h' => 2 * HOUR_IN_SECONDS, '3d' => 3 * DAY_IN_SECONDS );
+	foreach ( get_posts( array( 'post_type' => 'zv_event', 'post_status' => 'publish', 'numberposts' => 100, 'meta_key' => 'zv_event_start', 'meta_value' => time() - DAY_IN_SECONDS, 'meta_compare' => '>', 'meta_type' => 'NUMERIC' ) ) as $p ) {
+		$cfg   = zv_tk_cfg( $p->ID );
+		$start = zv_event_times( zv_event( $p->ID ) )[0];
+		if ( ! $cfg['on'] || $cfg['cancelled'] || ! $start || ! isset( $before[ $cfg['reminder'] ] ) ) {
+			continue;
+		}
+		if ( time() < $start - $before[ $cfg['reminder'] ] || time() > $start ) {
+			continue;
+		}
+		foreach ( zv_tk_orders( $p->ID ) as $o ) {
+			if ( empty( $o['reminded'] ) && $o['paid_at'] < $start - $before[ $cfg['reminder'] ] ) {
+				zv_tk_send_reminder( $o );
+				$o['reminded'] = true;
+				zv_tk_save_order( $o );
+			}
+		}
+	}
+	foreach ( get_posts( array( 'post_type' => 'zv_order', 'post_status' => 'any', 'numberposts' => 200, 'meta_key' => 'zv_order_status', 'meta_value' => 'held' ) ) as $p ) {
+		$o = zv_tk_order( $p->ID );
+		if ( $o && (int) $o['held_until'] < time() - HOUR_IN_SECONDS ) {
+			$o['status'] = 'expired';
+			zv_tk_save_order( $o );
+		}
+	}
+}
+
+/* ------------------------------------------------------- Mailchimp */
+
+/** Guests who ticked "Email me about new events": into the audience, tagged with the event. */
+function zv_tk_mailchimp( $o ) {
+	$p   = zv_tk_pay();
+	$cfg = zv_tk_cfg( $o['event'] );
+	if ( empty( $o['news'] ) || ! $cfg['mailchimp'] || ! $p['mc_key'] || ! $p['mc_list'] || ! preg_match( '/-(\w+)$/', $p['mc_key'], $dc ) ) {
+		return;
+	}
+	$hash = md5( strtolower( $o['buyer']['email'] ) );
+	$base = 'https://' . $dc[1] . '.api.mailchimp.com/3.0/lists/' . rawurlencode( $p['mc_list'] ) . '/members/' . $hash;
+	$auth = array( 'Authorization' => 'Basic ' . base64_encode( 'zv:' . $p['mc_key'] ), 'Content-Type' => 'application/json' ); // phpcs:ignore
+	$r    = wp_remote_request( $base, array( 'method' => 'PUT', 'timeout' => 15, 'headers' => $auth, 'body' => wp_json_encode( array(
+		'email_address' => $o['buyer']['email'],
+		'status_if_new' => 'subscribed',
+		'language'      => $o['lang'],
+		'merge_fields'  => array( 'FNAME' => $o['buyer']['first'], 'LNAME' => $o['buyer']['last'] ),
+	) ) ) );
+	if ( ! is_wp_error( $r ) && wp_remote_retrieve_response_code( $r ) < 300 ) {
+		wp_remote_post( $base . '/tags', array( 'timeout' => 15, 'headers' => $auth, 'body' => wp_json_encode( array( 'tags' => array( array( 'name' => 'Event: ' . zv_event_name( get_post( $o['event'] ) ), 'status' => 'active' ) ) ) ) ) );
+	}
+}

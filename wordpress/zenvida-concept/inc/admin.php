@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$screen = get_current_screen();
 	$ours   = ( $screen && ( in_array( $screen->post_type, array( 'ritual', 'zv_popup', 'zv_event', 'zv_message', 'zv_press' ), true ) || in_array( $screen->taxonomy, array( 'area', 'need' ), true ) ) )
-		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || 'index.php' === $hook;
+		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || 'index.php' === $hook;
 	if ( ! $ours ) {
 		return;
 	}

@@ -45,7 +45,7 @@ function zv_event_defaults() {
 
 function zv_event( $id ) {
 	$m = get_post_meta( $id, 'zv_event', true );
-	return wp_parse_args( is_array( $m ) ? $m : array(), zv_event_defaults() );
+	return apply_filters( 'zv_event', wp_parse_args( is_array( $m ) ? $m : array(), zv_event_defaults() ), $id ); // tickets fill in price and places (inc/tickets.php)
 }
 
 /** [start, end] as Unix time. No end = the start day until 23:59. */
@@ -280,6 +280,8 @@ add_action( 'edit_form_after_title', function ( $post ) {
 		</div>
 
 		<h3>3. Price and booking</h3>
+		<?php zv_tk_editor( $post ); // tickets sold on the site (inc/tickets-admin.php) ?>
+		<div class="zv-tk-button-mode">
 		<p class="zv-inline">
 			<label>Price <input type="text" name="<?php echo esc_attr( $n( 'price' ) ); ?>" value="<?php echo esc_attr( $e['price'] ); ?>" placeholder="e.g. €35 or Free"></label>
 			<label>Places <input type="text" name="<?php echo esc_attr( $n( 'places' ) ); ?>" value="<?php echo esc_attr( $e['places'] ); ?>" placeholder="e.g. 8 places"></label>
@@ -290,6 +292,7 @@ add_action( 'edit_form_after_title', function ( $post ) {
 			<label>Button goes to <input type="text" name="<?php echo esc_attr( $n( 'url' ) ); ?>" value="<?php echo esc_attr( $e['url'] ); ?>" placeholder="Empty = WhatsApp message" style="min-width:280px"></label>
 		</p>
 		<p class="description">Leave the link empty and the button opens WhatsApp with a ready message: event name and date.</p>
+		</div>
 
 		<h3>4. Description</h3>
 		<p class="description" style="margin-top:-4px">Everything about the event, in the editor below: what happens, what to bring, who it is for. You can add photos and lists.</p>

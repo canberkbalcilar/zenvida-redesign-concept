@@ -280,3 +280,58 @@ form:not(.is-hiring) .zvj-open{opacity:.55}
 .zvj-bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:12px 20px;margin:18px 0 30px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
 .zvj-dirty{color:#b32d2e;font-weight:600}
 @media (max-width:782px){.zvj-choice{grid-template-columns:1fr}.zvj-card{padding:18px 16px}.zvj-bar{padding:10px 14px;gap:6px 14px}.zvj-bar .button-hero{min-height:44px;padding:0 20px}}
+
+/* ---------- Event tickets (inc/tickets-admin.php) ---------- */
+.zvt-mode{margin:4px 0 16px}
+.zv-event-box .zvt-tickets{display:none}
+.zv-event-box.zvt-selling .zvt-tickets{display:block}
+.zv-event-box.zvt-selling .zv-tk-button-mode{display:none}
+.zvt-tickets h4{font-size:14px;margin:22px 0 8px}
+.zvt-scroll{overflow-x:auto;max-width:860px}
+.zvt-types{min-width:620px;border-radius:6px}
+.zvt-types td:first-child{min-width:170px}
+.zvt-types td,.zvt-types th{vertical-align:middle}
+.zvt-types th{font-weight:600}
+.zvt-del{color:#b32d2e!important}
+.zvt-del:disabled{color:#a7aaad!important;cursor:not-allowed}
+.zvt-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px}
+.zvt-warn{background:#fcf0f1;border-left:4px solid #d63638;padding:10px 14px;margin:8px 0 14px;font-size:14px}
+.zvt-note{background:#fcf9e8;border-left:4px solid #dba617;padding:10px 14px;margin:8px 0 14px;font-size:14px}
+.zvt-sales{background:#f0f6fc;border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.zvt-sales .button{margin-left:auto}
+.zvt{max-width:1200px}
+.zvt-pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.zvt-pick select{min-width:320px;max-width:100%;font-size:15px}
+.zvt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.zvt-stats div{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:14px 16px}
+.zvt-stats small{display:block;color:#646970;font-size:12.5px;margin-bottom:4px}
+.zvt-stats b{font-size:24px;font-weight:600}
+.zvt-stats b span{font-size:14px;font-weight:400;color:#646970}
+.zvt-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
+.zvt-bar input[type=search]{min-width:280px;font-size:14px}
+.zvt-filters{display:flex;gap:4px}
+.zvt-filters .is-on{background:#1d2327;border-color:#1d2327;color:#fff}
+.zvt-bar-end{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.zvt-panel{max-width:860px}
+.zvt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 18px}
+.zvt-grid input[type=email],.zvt-grid input[type=number],.zvt-grid input[type=date],.zvt-grid select{width:100%;font-size:15px;padding:6px 10px;border-radius:6px}
+.zvt-list td{vertical-align:middle}
+.zvt-list tr.is-refunded td{opacity:.55}
+.zvt-refunded{color:#b32d2e}
+.zvt-acts form{display:inline-block;margin:2px}
+.zvt-wait{margin:0 0 0 20px}
+.zvt-danger summary{cursor:pointer;font-weight:600;color:#b32d2e}
+.zvt-danger[open] summary{margin-bottom:12px}
+.zvt-codes{margin:14px 0}
+.zvt-codes tr.is-off td{opacity:.55}
+.zvt-codes form{margin:0}
+.zvt-status{font-size:14px;padding:10px 14px;border-radius:8px;background:#fcf0f1}
+.zvt-status.is-ok{background:#edfaef}
+.zvt-copy{user-select:all;display:inline-block;margin:4px 0}
+.zvt .zvj-field input[type=password],.zvt .zvj-field input[type=email]{width:100%;font-size:15px;padding:8px 12px;border-radius:6px}
+@media (max-width:782px){
+  .zvt-stats{grid-template-columns:1fr 1fr}
+  .zvt-two{grid-template-columns:1fr}
+  .zvt-bar-end{margin-left:0}
+  .zvt-bar input[type=search]{min-width:0;width:100%}
+}

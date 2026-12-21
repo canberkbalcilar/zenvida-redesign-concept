@@ -26,6 +26,16 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.33.0 =
+* Events can sell tickets on the website. In the event editor, "Price and booking" now asks: "Sell tickets on the website" or "Just a button" (WhatsApp or a link, as before). Existing events keep their button.
+* Tickets: one or more ticket types per event (name, price with IVA, places, when sales close), IVA per event (21 %, 10 % or none), the most tickets in one order, and what we ask guests (phone or WhatsApp, a name on each ticket, one extra question).
+* The event page shows a ticket card: number of tickets, places left, discount code, total with IVA, and "Fully booked" with a waiting list when it is full. Guests then fill in their details (places are held for 30 minutes), pay on Stripe's secure page (card, Apple Pay, Google Pay) and come back to a confirmation with a QR code per ticket.
+* Emails in the language the guest booked in: tickets with QR codes and the invoice (factura simplificada, PDF), a reminder before the event, refunds, and a short "new booking" note to the team.
+* Events → Guests: who is coming, check-in switches (or scan the QR code with a phone), resend tickets, refund, download CSV, email all guests, add a guest, the waiting list, and "Cancel this event" (refunds and emails everyone).
+* Events → Event codes: € off, % off or free ticket codes, for all events or one, with a partner name, a most-uses limit and an end date.
+* Events → Ticket settings: Stripe keys and webhook, invoice details (company name, NIF, address), team email, cancellation text, Mailchimp (guests who tick "Email me about new events" are added and tagged with the event).
+* Event cards show the real price ("From €25") and "Fully booked" for events that sell tickets.
+
 = 1.32.2 =
 * Design demo: /?zv_demo=memberships shows the three Memberships page designs (A, B, C) with a switcher, to share with the team before one is built. Not linked from the site and sent as noindex.
 

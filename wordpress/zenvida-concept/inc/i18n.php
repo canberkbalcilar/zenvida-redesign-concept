@@ -25,6 +25,9 @@ function zv_trp() {
 
 /** 'es' on the Spanish version of the site, otherwise 'en'. */
 function zv_lang() {
+	if ( ! empty( $GLOBALS['zv_lang_force'] ) ) { // emails, sent in the guest's language (inc/tickets-mail.php)
+		return $GLOBALS['zv_lang_force'];
+	}
 	if ( wp_doing_ajax() && isset( $_REQUEST['zv_lang'] ) ) { // phpcs:ignore -- language of the page that sent the form
 		return 'es' === $_REQUEST['zv_lang'] ? 'es' : 'en'; // phpcs:ignore
 	}

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.32.2' );
+define( 'ZV_VERSION', '1.33.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -27,6 +27,11 @@ require_once __DIR__ . '/inc/seed.php';
 require_once __DIR__ . '/inc/admin.php';
 require_once __DIR__ . '/inc/popups.php';
 require_once __DIR__ . '/inc/events.php';
+require_once __DIR__ . '/inc/qr.php';
+require_once __DIR__ . '/inc/tickets.php';
+require_once __DIR__ . '/inc/tickets-front.php';
+require_once __DIR__ . '/inc/tickets-mail.php';
+require_once __DIR__ . '/inc/tickets-admin.php';
 require_once __DIR__ . '/inc/messages.php';
 require_once __DIR__ . '/inc/offers.php';
 require_once __DIR__ . '/inc/careers.php';
