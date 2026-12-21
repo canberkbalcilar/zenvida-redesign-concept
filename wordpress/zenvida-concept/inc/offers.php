@@ -10,8 +10,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', function () {
 	$in_section = array( 'parent' => array( 'zv/section' ) );
-	zv_register( 'packs', 'Pricing cards', 'money-alt', array(), 'zv_render_packs', $in_section );
+	// layout: cards (side by side), rows (one compact row each) or plans (one photo card, with a switch between the plans).
+	zv_register( 'packs', 'Pricing cards', 'money-alt', array(
+		'layout'  => 'cards',
+		'eyebrow' => '', // plans only: the heading sits inside the card
+		'title'   => '',
+		'text'    => '',
+	), 'zv_render_packs', $in_section );
 	zv_register( 'pack', 'Pricing card', 'tickets-alt', array(
+		'tab'       => '', // plans: the switch label, e.g. "Just me" (empty = the name)
+		'image'     => '', // plans: the photo shown with this plan
+		'alt'       => '',
 		'kicker'    => '',
 		'title'     => '',
 		'price'     => '',
@@ -34,8 +43,40 @@ add_action( 'init', function () {
 	), 'zv_render_gift_builder', $in_section );
 }, 20 );
 
-function zv_render_packs( $a, $content ) {
-	return '<div class="packs">' . $content . '</div>';
+function zv_render_packs( $a, $content, $block = null ) {
+	if ( 'rows' === $a['layout'] ) {
+		return '<div class="packs rows">' . $content . '</div>';
+	}
+	if ( 'plans' !== $a['layout'] ) {
+		return '<div class="packs">' . $content . '</div>';
+	}
+	// One card: a photo beside a dark panel; a switch shows one plan at a time (all of them without JavaScript).
+	$uid    = 'pl' . wp_rand( 100, 999 );
+	$photos = array( zv_img( 'b84849_c712222e195e4824ace186914dd055df~mv2.jpg', 1000, 1000 ), zv_img( 'b84849_517a2c8c7d6a457bb147c3b85ec8b9e1~mv2.png', 1000, 1000 ) );
+	$alts   = array( 'Foot reflexology by candlelight', 'A private massage room for two with its own sitting area' );
+	$tabs   = '';
+	$imgs   = '';
+	foreach ( $block ? $block->parsed_block['innerBlocks'] : array() as $i => $b ) {
+		$p     = $b['attrs'] ?? array();
+		$label = trim( wp_strip_all_tags( ( $p['tab'] ?? '' ) ?: ( $p['kicker'] ?? '' ) ?: ( $p['title'] ?? '' ) ) );
+		$tabs .= '<button type="button" role="tab" id="' . $uid . '-t' . $i . '" aria-controls="' . $uid . '-p' . $i . '" aria-selected="' . ( $i ? 'false' : 'true' ) . '"' . ( $i ? ' tabindex="-1"' : '' ) . '>' . zv_e( $label ) . '</button>';
+		$img   = ( $p['image'] ?? '' ) ?: ( $photos[ $i ] ?? $photos[0] );
+		$imgs .= zv_image( $img, array( 'sizes' => ZV_SIZES_HALF, 'alt' => ( $p['alt'] ?? '' ) ?: ( $p['image'] ?? '' ? '' : ( $alts[ $i ] ?? $alts[0] ) ), 'extra' => ' data-plan="' . $i . '"' . ( $i ? ' hidden' : '' ) ) );
+	}
+	$i     = 0; // tie each rendered plan to its switch
+	$panes = preg_replace_callback( '/<div class="pack( featured)?">/', function () use ( &$i, $uid ) {
+		$n = $i++;
+		return '<div class="pack" role="tabpanel" id="' . $uid . '-p' . $n . '" aria-labelledby="' . $uid . '-t' . $n . '">';
+	}, $content );
+	return '<div class="plans" data-plans>'
+		. '<div class="plans-photo">' . $imgs . '</div>'
+		. '<div class="plans-body">'
+		. ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
+		. ( $a['title'] ? zv_heading( zv_k( $a['title'] ) ) : '' )
+		. ( $a['text'] ? '<p class="lead">' . zv_k( $a['text'] ) . '</p>' : '' )
+		. ( $i > 1 ? '<div class="plans-tabs" role="tablist" aria-label="' . esc_attr( zv__( 'Choose a plan' ) ) . '" hidden>' . $tabs . '</div>' : '' )
+		. '<div class="plans-list">' . $panes . '</div>'
+		. '</div></div>';
 }
 
 function zv_render_pack( $a ) {
@@ -47,11 +88,20 @@ function zv_render_pack( $a ) {
 		. ( $a['save'] ? '<span class="pack-save">' . zv_e( $a['save'] ) . '</span>' : '' )
 		. ( $a['kicker'] ? '<span class="k">' . zv_e( $a['kicker'] ) . '</span>' : '' )
 		. ( $a['title'] ? '<h3>' . zv_e( $a['title'] ) . '</h3>' : '' )
-		. '<div class="pack-price"><b>' . zv_e( $a['price'] ) . '</b>' . ( $a['was'] ? '<s>' . zv_e( $a['was'] ) . '</s>' : '' ) . '</div>'
+		. '<div class="pack-price">' . zv_pack_price( $a['price'] ) . ( $a['was'] ? '<s>' . zv_e( $a['was'] ) . '</s>' : '' ) . '</div>'
 		. ( $items ? '<ul>' . implode( '', array_map( fn( $i ) => '<li>' . zv_icon( 'check' ) . '<span>' . zv_e( $i ) . '</span></li>', $items ) ) . '</ul>' : '' )
 		. zv_btn( $a['btnLabel'], $url, $a['featured'] ? 'sand' : 'dark', $ext )
 		. ( $a['note'] ? '<small>' . zv_e( $a['note'] ) . '</small>' : '' )
 		. '</div>';
+}
+
+/** "€55 / month": the amount large, the rest small. */
+function zv_pack_price( $price ) {
+	$price = trim( (string) $price );
+	if ( preg_match( '/^(\S+)\s+(.+)$/u', $price, $m ) ) {
+		return '<b>' . zv_e( $m[1] ) . '</b><span class="per">' . zv_e( $m[2] ) . '</span>';
+	}
+	return '<b>' . zv_e( $price ) . '</b>';
 }
 
 function zv_render_gift_builder( $a ) {
@@ -184,3 +234,141 @@ add_action( 'init', function () {
 		}
 	}
 }, 36 );
+
+/* ------------------------------------------------- compact Offers page (1.32.0)
+ * Once per site: the page title with shortcuts on top, membership as one photo card with a switch,
+ * packs as rows, the loyalty card as one band, and the questions beside a gift card.
+ * Only the layout changes; every text and price stays as the studio wrote it. */
+
+/** The page title, the line under it and the shortcuts (also used by the seed). */
+function zv_offers_head_block() {
+	return zv_b( 'zv/page-head', array(
+		'text'  => 'A monthly ritual, packs that save, and a loyalty card for every visit.',
+		'links' => "Membership | #membership\nPacks | #packs\nLoyalty card | #loyalty\nQuestions | #faq",
+	) );
+}
+
+/** The gift card beside the questions (also used by the seed). */
+function zv_offers_gift_callout( $attrs = array() ) {
+	return zv_b( 'zv/callout', array_merge( array( 'icon' => '', 'text' => '<strong>Looking for a present?</strong> Gift cards for any ritual or amount, emailed in minutes.', 'price' => '', 'linkLabel' => 'Send a gift card', 'linkUrl' => '' ), $attrs, array(
+		'image' => zv_img( 'b84849_9e0380cb868c40ad91407065069912cc~mv2.jpg', 1000, 560 ),
+		'alt'   => 'A foot bath with rose petals',
+	) ) );
+}
+
+/** Returns the new blocks, or null when the page is not the one we know (then it is left alone). */
+function zv_offers_compact( $blocks ) {
+	$blocks = array_values( array_filter( $blocks, fn( $b ) => ! empty( $b['blockName'] ) ) );
+	$find   = array();
+	foreach ( $blocks as $i => $b ) {
+		if ( 'zv/page-head' === $b['blockName'] ) {
+			return null; // already compact
+		}
+		if ( 'zv/section' !== $b['blockName'] ) {
+			continue;
+		}
+		$inner = array_column( $b['innerBlocks'], 'blockName' );
+		$anch  = $b['attrs']['anchor'] ?? '';
+		if ( in_array( $anch, array( 'membership', 'packs', 'loyalty' ), true ) ) {
+			$find[ $anch ] = $i;
+		} elseif ( array( 'zv/callout' ) === $inner ) {
+			$find['gift'] = $i;
+		} elseif ( array( 'zv/faq' ) === $inner ) {
+			$find['faq'] = $i;
+		}
+	}
+	if ( ! isset( $find['membership'], $find['packs'] ) ) {
+		return null;
+	}
+	$head_of = fn( $b ) => array_intersect_key( $b['attrs'], array_flip( array( 'eyebrow', 'title', 'text' ) ) );
+
+	// Membership: the heading moves into the card.
+	$m     = $blocks[ $find['membership'] ];
+	$plans = null;
+	foreach ( $m['innerBlocks'] as $b ) {
+		if ( 'zv/packs' === $b['blockName'] ) {
+			$plans = $b;
+		}
+	}
+	if ( ! $plans ) {
+		return null;
+	}
+	$tabs  = array( 'Monthly' => 'Just me', 'Monthly for two' => 'For two' );
+	$packs = array();
+	foreach ( $plans['innerBlocks'] as $p ) {
+		$k = trim( wp_strip_all_tags( $p['attrs']['kicker'] ?? '' ) );
+		if ( isset( $tabs[ $k ] ) && empty( $p['attrs']['tab'] ) ) {
+			$p['attrs']['tab'] = $tabs[ $k ];
+		}
+		$packs[] = zv_b( 'zv/pack', $p['attrs'] );
+	}
+	$out   = array( zv_offers_head_block() );
+	$out[] = zv_sec( array( 'anchor' => 'membership' ), array( zv_b( 'zv/packs', array_merge( $plans['attrs'], array( 'layout' => 'plans' ), $head_of( $m ) ), $packs ) ) );
+
+	// Packs: one row each.
+	$p = $blocks[ $find['packs'] ];
+	foreach ( $p['innerBlocks'] as &$b ) {
+		if ( 'zv/packs' === $b['blockName'] ) {
+			$b['attrs']['layout'] = 'rows';
+		}
+	}
+	unset( $b );
+	unset( $p['attrs']['background'] );
+	$out[] = $p;
+
+	// Loyalty card: one band, its heading inside.
+	if ( isset( $find['loyalty'] ) ) {
+		$l     = $blocks[ $find['loyalty'] ];
+		$inner = array();
+		foreach ( $l['innerBlocks'] as $b ) {
+			if ( 'zv/steps' === $b['blockName'] ) {
+				$b = zv_b( 'zv/steps', array_merge( $b['attrs'], array( 'layout' => 'strip' ), array_intersect_key( $l['attrs'], array_flip( array( 'eyebrow', 'title' ) ) ) ), $b['innerBlocks'] );
+			}
+			$inner[] = $b;
+		}
+		$keep  = array_diff_key( $l['attrs'], array_flip( array( 'eyebrow', 'title', 'background' ) ) );
+		$out[] = zv_sec( $keep, $inner );
+	}
+
+	// Questions with the gift card beside them.
+	if ( isset( $find['faq'] ) ) {
+		$f     = $blocks[ $find['faq'] ];
+		$side  = array();
+		if ( isset( $find['gift'] ) ) {
+			$c    = $blocks[ $find['gift'] ]['innerBlocks'][0]['attrs'];
+			$side = array( zv_offers_gift_callout( array_intersect_key( $c, array_flip( array( 'text', 'linkLabel', 'linkUrl' ) ) ) ) );
+		}
+		$faq   = $f['innerBlocks'][0];
+		$faq   = zv_b( 'zv/faq', array_diff_key( $faq['attrs'], array( 'layout' => 1 ) ), $faq['innerBlocks'] );
+		$out[] = zv_sec( array( 'anchor' => ( $f['attrs']['anchor'] ?? '' ) ?: 'faq' ), array( $side ? zv_b( 'zv/split', array(), array_merge( array( $faq ), $side ) ) : $faq ) );
+	} elseif ( isset( $find['gift'] ) ) {
+		$out[] = $blocks[ $find['gift'] ];
+	}
+
+	// Anything else the studio added stays, after these.
+	$used = array_flip( $find );
+	foreach ( $blocks as $i => $b ) {
+		if ( ! isset( $used[ $i ] ) ) {
+			$out[] = $b;
+		}
+	}
+	return $out;
+}
+
+add_action( 'init', function () {
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || get_option( 'zv_offers_compact' ) ) {
+		return;
+	}
+	update_option( 'zv_offers_compact', '1' );
+	$page = get_page_by_path( 'offers' );
+	$new  = $page ? zv_offers_compact( parse_blocks( $page->post_content ) ) : null;
+	if ( null === $new ) {
+		return;
+	}
+	$kses = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+	kses_remove_filters();
+	wp_update_post( array( 'ID' => $page->ID, 'post_content' => wp_slash( serialize_blocks( $new ) ) ) );
+	if ( $kses ) {
+		kses_init_filters();
+	}
+}, 37 );

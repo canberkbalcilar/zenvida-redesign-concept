@@ -116,9 +116,13 @@ add_action( 'init', function () {
 		'image' => '', 'badgeTitle' => '3 min', 'badgeText' => "from Puerta del Sol, in Madrid's historic centre", 'eyebrow' => 'Why ZenVida', 'title' => '',
 	), 'zv_render_pillars', $in_section );
 	zv_register( 'pillar', 'Feature', 'yes', array( 'icon' => 'home', 'title' => '', 'text' => '' ), 'zv_render_pillar', array( 'parent' => array( 'zv/pillars' ) ) );
-	zv_register( 'steps', 'Steps', 'editor-ol', array(), 'zv_render_wrap_inner', $in_section );
+	// layout "strip": one low band with its own small heading beside the steps (Offers: loyalty card).
+	zv_register( 'steps', 'Steps', 'editor-ol', array( 'layout' => 'grid', 'eyebrow' => '', 'title' => '' ), 'zv_render_steps', $in_section );
 	zv_register( 'step', 'Step', 'marker', array( 'title' => '', 'text' => '' ), 'zv_render_step', array( 'parent' => array( 'zv/steps' ) ) );
-	zv_register( 'callout', 'Callout', 'megaphone', array( 'icon' => '✈︎', 'text' => '', 'price' => '', 'linkLabel' => '', 'linkUrl' => '' ), 'zv_render_callout', $in_section );
+	// With a photo it becomes a small card (Offers: gift cards beside the questions).
+	zv_register( 'callout', 'Callout', 'megaphone', array( 'icon' => '✈︎', 'text' => '', 'price' => '', 'linkLabel' => '', 'linkUrl' => '', 'image' => '', 'alt' => '' ), 'zv_render_callout', array( 'parent' => array( 'zv/section', 'zv/split' ) ) );
+	// A visible page title with a short line and links to the sections below (Offers & Packs).
+	zv_register( 'page-head', 'Page title and shortcuts', 'heading', array( 'title' => '', 'text' => '', 'links' => '' ), 'zv_render_page_head' );
 	zv_register( 'reviews', 'Reviews', 'format-quote', array( 'eyebrow' => 'Guest reviews', 'showSample' => true, 'google' => true, 'count' => 10 ), 'zv_render_reviews', $in_section );
 	zv_register( 'review', 'Review', 'testimonial', array( 'text' => '', 'author' => 'Guest name', 'source' => 'Google', 'stars' => 5 ), 'zv_render_review', array( 'parent' => array( 'zv/reviews' ) ) );
 	zv_register( 'offers', 'Offer cards', 'money-alt', array(), 'zv_render_wrap_inner', $in_section );
@@ -297,7 +301,33 @@ function zv_render_step( $a ) {
 	return '<div class="step"><h3>' . zv_e( $a['title'] ) . '</h3><p>' . zv_k( $a['text'] ) . '</p></div>';
 }
 
+function zv_render_steps( $a, $content ) {
+	if ( 'strip' !== $a['layout'] ) {
+		return '<div class="steps">' . $content . '</div>';
+	}
+	return '<div class="steps-strip"><div class="ss-head">' . ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
+		. ( $a['title'] ? zv_heading( zv_k( $a['title'] ) ) : '' ) . '</div><div class="steps strip">' . $content . '</div></div>';
+}
+
+function zv_render_page_head( $a ) {
+	$title = $a['title'] ?: get_the_title();
+	$links = '';
+	foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $a['links'] ) ) ) as $line ) {
+		$p      = array_map( 'trim', explode( '|', $line, 2 ) );
+		$links .= '<a class="chip" href="' . esc_url( $p[1] ?? '#' ) . '">' . zv_e( $p[0] ) . '</a>';
+	}
+	return '<div class="block page-head"><div class="wrap"><div><h1>' . zv_k( $title ) . '</h1>'
+		. ( $a['text'] ? '<p class="lead">' . zv_k( $a['text'] ) . '</p>' : '' ) . '</div>'
+		. ( $links ? '<nav class="jump" aria-label="' . esc_attr( zv__( 'On this page' ) ) . '">' . $links . '</nav>' : '' )
+		. '</div></div>';
+}
+
 function zv_render_callout( $a ) {
+	if ( $a['image'] ) {
+		return '<aside class="callout card">' . zv_image( $a['image'], array( 'sizes' => '(max-width: 900px) 100vw, 480px', 'alt' => $a['alt'] ) )
+			. '<div><p>' . zv_k( $a['text'] ) . '</p>'
+			. ( $a['linkLabel'] ? zv_btn( $a['linkLabel'], $a['linkUrl'] ) : '' ) . '</div></aside>';
+	}
 	return '<div class="callout">' . ( $a['icon'] ? '<span class="ic" aria-hidden="true">' . zv_e( $a['icon'] ) . '</span>' : '' )
 		. '<p>' . zv_k( $a['text'] ) . '</p>'
 		. ( $a['price'] ? '<strong class="price">' . zv_e( $a['price'] ) . '</strong>' : '' )

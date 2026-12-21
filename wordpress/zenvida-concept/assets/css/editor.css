@@ -47,3 +47,10 @@
 /* Job openings: jobs are edited under Jobs in wp-admin */
 .editor-styles-wrapper .zv-jobs-link{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#f0f6fc;border:2px dashed #72aee6;border-radius:12px;padding:14px 18px;margin-bottom:16px;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d2327}
 .editor-styles-wrapper .zv-jobs-link a{text-decoration:none}
+/* Offers: membership card, page title with shortcuts */
+.editor-styles-wrapper .zv-plans-head{background:#191919;color:#E8E7E1;border-radius:22px;padding:28px}
+.editor-styles-wrapper .zv-plans-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.editor-styles-wrapper .zv-page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:24px 0}
+.editor-styles-wrapper .zv-page-head h1{font-size:clamp(40px,5vw,60px);margin:0 0 10px}
+.editor-styles-wrapper .zv-page-head .jump a{text-decoration:none}
+.editor-styles-wrapper .zv-plans-edit .pack:not(.featured),.editor-styles-wrapper .zv-plans-edit .pack:not(.featured) h3{color:#191919}

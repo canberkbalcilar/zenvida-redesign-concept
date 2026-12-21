@@ -203,4 +203,28 @@ $$('[data-carousel]').forEach(box => {
   sync();
 });
 
+/* Membership card: a switch shows one plan (and its photo) at a time. Without JavaScript every plan shows. */
+document.querySelectorAll('[data-plans]').forEach(box => {
+  const tabs = [...box.querySelectorAll('[role=tab]')];
+  if (tabs.length < 2) return;
+  const panes = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const imgs = [...box.querySelectorAll('img[data-plan]')];
+  imgs.forEach(im => { im.loading = 'eager'; }); // the next photo is ready before the switch
+  const show = (n, focus) => {
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n ? 'true' : 'false'); t.tabIndex = i === n ? 0 : -1; });
+    panes.forEach((p, i) => { if (p) p.hidden = i !== n; });
+    imgs.forEach(im => { im.hidden = +im.dataset.plan !== n; });
+    if (focus) tabs[n].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); show((i + k + tabs.length) % tabs.length, true); }
+    });
+  });
+  box.querySelector('[role=tablist]').hidden = false;
+  show(0);
+});
+
 })();

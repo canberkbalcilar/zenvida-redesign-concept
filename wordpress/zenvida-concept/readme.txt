@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.32.0 =
+* Offers & Packs is shorter and easier to scan. On top: the page title, one line and shortcuts to Membership, Packs, Loyalty card and Questions.
+* Membership is one card: a photo beside a dark panel, with a "Just me / For two" switch that shows one plan (and its photo) at a time.
+* Packs are shown as one compact row each, the loyalty card as one low band, and the questions sit beside a small gift card box with a photo.
+* The page moves to the new layout by itself once. Texts and prices stay as they were written. In the editor, "Pricing cards" has a new Look setting (cards, rows, or one photo card with a switch); the switch label and photo of each plan are set on the card itself. "Steps" can be a low band, and a "Callout" with a photo becomes a small card.
+
 = 1.31.0 =
 * Breadcrumbs on every page except the homepage, search and "page not found": a small "Home / … / this page" line under the header. It is built by itself from where the page sits (journal posts and categories under Journal, rituals under Rituals and their area, events under Events, sub-pages under their parent), so new pages, posts and rituals get theirs automatically. It follows the same trail Google is given. On phones a long last step is shortened with "…".
 * Rituals and events use the same breadcrumb as the rest of the site (the old one on those pages is gone).

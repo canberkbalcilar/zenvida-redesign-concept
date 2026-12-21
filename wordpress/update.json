@@ -1,10 +1,19 @@
 {
-  "version": "1.31.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.31.0",
+  "version": "1.32.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.32.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.32.0",
+      "items": [
+        "Offers & Packs is shorter and easier to scan. On top: the page title, one line and shortcuts to Membership, Packs, Loyalty card and Questions.",
+        "Membership is one card: a photo beside a dark panel, with a \"Just me / For two\" switch that shows one plan (and its photo) at a time.",
+        "Packs are shown as one compact row each, the loyalty card as one low band, and the questions sit beside a small gift card box with a photo.",
+        "The page moves to the new layout by itself once. Texts and prices stay as they were written. In the editor, \"Pricing cards\" has a new Look setting (cards, rows, or one photo card with a switch); the switch label and photo of each plan are set on the card itself. \"Steps\" can be a low band, and a \"Callout\" with a photo becomes a small card."
+      ]
+    },
     {
       "version": "1.31.0",
       "items": [
@@ -40,13 +49,6 @@
       "items": [
         "Christmas snow: light snow falls over the top photo of the home page, every year from 1 December to 6 January. Switch it off under Site settings → Promo bar & header. Visitors who prefer less motion on their device do not see it.",
         "About us page at the old address (/about/): the story of the studio, the Alhambra and Córdoba inspiration, the space, guest reviews, opening hours and a closing invitation. Every part is a block you can edit under Pages → About us. Updated sites get the page once by themselves, with \"About us\" first under Customer info in the footer. Spanish texts are included (Install Spanish translations)."
-      ]
-    },
-    {
-      "version": "1.27.1",
-      "items": [
-        "Photos of rituals are described by the ritual's name, in the language of the page, instead of the same general text on every photo. Your own photo descriptions are kept.",
-        "Spanish pages: the menu's arrow button is fully in Spanish for screen readers."
       ]
     }
   ]

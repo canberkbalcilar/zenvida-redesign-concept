@@ -156,14 +156,32 @@
       h('div', bp, h('span', { className: 'ic' }, Icon(p.attributes.icon)), h('div', null, RT(p, 'title', 'h3', null, 'Title', true), RT(p, 'text', 'p', null, 'Text'))));
   });
 
-  container('steps', 'steps', 'zv/step', 4);
+  reg('steps', function (p) {
+    const a = p.attributes, strip = a.layout === 'strip';
+    const ip = useInnerBlocksProps({ className: 'steps' + (strip ? ' strip' : '') }, {
+      allowedBlocks: ['zv/step'], template: [['zv/step'], ['zv/step'], ['zv/step'], ['zv/step']],
+      renderAppender: () => h(InnerBlocks.ButtonBlockAppender),
+    });
+    return h(Fragment, null,
+      Side('Steps', F.select(p, 'layout', 'Look', [['grid', 'Boxes'], ['strip', 'One low band, with its own heading']])),
+      h('div', useBlockProps({ className: strip ? 'steps-strip' : '' }),
+        strip ? h('div', { className: 'ss-head' }, RT(p, 'eyebrow', 'span', 'eyebrow', 'Small line, e.g. Loyalty card', true), RT(p, 'title', 'h2', null, 'Heading')) : null,
+        h('div', ip)));
+  }, true);
   reg('step', function (p) {
     return h('div', useBlockProps({ className: 'step' }), RT(p, 'title', 'h3', null, 'Step title', true), RT(p, 'text', 'p', null, 'What happens'));
   });
 
   reg('callout', function (p) {
-    return h(Fragment, null, Side('Callout', F.text(p, 'icon', 'Icon (emoji or symbol)'), F.text(p, 'linkUrl', 'Link URL')),
-      h('div', useBlockProps({ className: 'callout' }), h('span', { className: 'ic' }, p.attributes.icon),
+    const a = p.attributes;
+    const side = Side('Callout', F.img(p, 'image', 'Photo (optional): turns this into a small card'), a.image ? F.text(p, 'alt', 'Describe the photo', 'For Google and blind visitors.') : null,
+      a.image ? null : F.text(p, 'icon', 'Icon (emoji or symbol)'), F.text(p, 'linkUrl', 'Link URL'));
+    if (a.image) {
+      return h(Fragment, null, side, h('div', useBlockProps({ className: 'callout card' }), h('img', { src: a.image, alt: '' }),
+        h('div', null, RT(p, 'text', 'p', null, 'Text'), RT(p, 'linkLabel', 'span', 'btn btn-dark', 'Button', true))));
+    }
+    return h(Fragment, null, side,
+      h('div', useBlockProps({ className: 'callout' }), h('span', { className: 'ic' }, a.icon),
         RT(p, 'text', 'p', null, 'Callout text'), RT(p, 'price', 'strong', 'price', 'Price (optional)', true), RT(p, 'linkLabel', 'span', 'link', 'Link (optional)', true)));
   });
 
@@ -207,13 +225,29 @@
     F.text(p, 'eyebrow', 'Small line above the title'), F.text(p, 'title', 'Title', 'Put <em> and </em> around a word for italics.'), F.area(p, 'text', 'Intro text'),
     F.text(p, 'amounts', 'Amounts (€)', 'Comma separated, e.g. 50, 100, 150'), F.text(p, 'btnLabel', 'Button text'), F.area(p, 'note', 'Small print under the button'),
     F.area(p, 'points', 'Good to know, under the card', 'One per line: title | text')], 'Rituals and prices come from Rituals automatically. Requests arrive under Messages. With a Gift Up ID (Site settings → Contact form & gift cards) visitors choose an amount and pay online instead.');
-  container('packs', 'packs', 'zv/pack', 3);
+  reg('packs', function (p) {
+    const a = p.attributes, plans = a.layout === 'plans';
+    const ip = useInnerBlocksProps({ className: plans ? 'plans-list zv-plans-edit' : 'packs' + (a.layout === 'rows' ? ' rows' : '') }, {
+      allowedBlocks: ['zv/pack'], template: [['zv/pack'], ['zv/pack'], ['zv/pack']],
+      renderAppender: () => h(InnerBlocks.ButtonBlockAppender),
+    });
+    return h(Fragment, null,
+      Side('Pricing cards',
+        F.select(p, 'layout', 'Look', [['cards', 'Cards side by side'], ['rows', 'One row per card (compact)'], ['plans', 'One photo card with a switch (membership)']]),
+        plans ? F.note('Each card is one choice in the switch. Its switch label and photo are set on the card itself (click a card, then look here).') : null),
+      h('div', useBlockProps({ className: plans ? 'plans-body zv-plans-head' : '' }),
+        plans ? h(Fragment, null, RT(p, 'eyebrow', 'span', 'eyebrow', 'Small line, e.g. Membership', true), RT(p, 'title', 'h2', null, 'Heading'), RT(p, 'text', 'p', 'lead', 'Short intro')) : null,
+        h('div', ip)));
+  }, true);
   reg('pack', function (p) {
     const a = p.attributes;
     const items = (a.items || '').split('\n').filter(s => s.trim());
     return h(Fragment, null,
       Side('Pricing card',
         F.area(p, 'items', 'What is included', 'One line each'),
+        F.text(p, 'tab', 'Switch label (membership card only)', 'e.g. "Just me". Empty = the name.'),
+        F.img(p, 'image', 'Photo (membership card only)'),
+        a.image ? F.text(p, 'alt', 'Describe the photo') : null,
         F.text(p, 'btnUrl', 'Button link', 'Empty = WhatsApp message with the card name'),
         F.toggle(p, 'featured', 'Highlight this card')),
       h('div', useBlockProps({ className: 'pack' + (a.featured ? ' featured' : '') }),
@@ -253,9 +287,20 @@
   ssrBlock('events', 'Upcoming events', p => [F.num(p, 'count', 'How many events', 1, 9), F.area(p, 'empty', 'Text when nothing is planned')], 'Shows the next events from Events in the admin. Past events disappear by themselves.');
   ssrBlock('journal', 'Latest journal posts', p => [F.num(p, 'count', 'How many posts', 1, 9)], 'Shows your latest Posts with their featured image.');
 
+  reg('page-head', function (p) {
+    const a = p.attributes;
+    const links = (a.links || '').split('\n').map(l => l.split('|')[0].trim()).filter(Boolean);
+    const name = wp.data.useSelect(sel => (sel('core/editor') && sel('core/editor').getEditedPostAttribute('title')) || '', []);
+    return h(Fragment, null,
+      Side('Page title and shortcuts', F.area(p, 'links', 'Shortcuts', 'One per line: label | link, e.g. "Packs | #packs". The part after # is the "Anchor" of a section.'), F.note('Leave the title empty to use the page name.')),
+      h('div', useBlockProps({ className: 'page-head zv-page-head' }),
+        h('div', null, RT(p, 'title', 'h1', null, name || 'Page title', true), RT(p, 'text', 'p', 'lead', 'A short line under the title')),
+        links.length ? h('div', { className: 'jump' }, links.map((l, i) => h('a', { key: i }, l))) : null));
+  });
+
   reg('split', function () {
     const ip = useInnerBlocksProps(useBlockProps({ className: 'fv' }), {
-      allowedBlocks: ['zv/faq', 'zv/visit', 'zv/contact-form'], template: [['zv/faq', { eyebrow: 'FAQ', title: 'Good to know' }, [['zv/faq-item'], ['zv/faq-item']]], ['zv/visit']],
+      allowedBlocks: ['zv/faq', 'zv/visit', 'zv/contact-form', 'zv/callout'], template: [['zv/faq', { eyebrow: 'FAQ', title: 'Good to know' }, [['zv/faq-item'], ['zv/faq-item']]], ['zv/visit']],
     });
     return h('div', ip);
   }, true);

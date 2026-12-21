@@ -911,6 +911,111 @@ img{height:auto}
 .pack small{display:block;margin-top:10px;color:var(--muted);font-size:12.5px;text-align:center}
 .pack.featured small{color:#A1A09D}
 
+/* Pricing: "€55" large, "/ month" small */
+.pack-price .per{font-size:15px;color:var(--muted)}
+.pack.featured .pack-price .per{color:#B6B5B1}
+
+/* Compact Offers page: page title with shortcuts, then sections close together */
+.block.page-head{padding:34px 0 30px}
+.crumbs-bar+main>.page-head:first-child{padding-top:22px}
+.page-head .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.page-head h1{font-size:clamp(40px,5vw,60px);line-height:1.02;margin:0 0 10px}
+.page-head .lead{margin:0;max-width:560px;font-size:17px}
+.page-head .jump{display:flex;flex-wrap:wrap;gap:8px}
+.page-head .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
+.page-head .jump a:hover{border-color:var(--ink)}
+.page-head~.block.bg-paper{padding:0 0 64px}
+.page-head~.block .sec-head{margin-bottom:22px}
+.page-head~.block :is(.sec-head,.faq)>h2,.page-head~.block .sec-head h2{font-size:clamp(30px,3.2vw,40px)}
+
+/* Membership: one card, photo beside a dark panel, a switch between the plans */
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-radius:28px;overflow:hidden;background:var(--ink);color:#E8E7E1}
+.plans-photo{position:relative;min-height:300px}
+.plans-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plans-photo img[hidden]{display:none}
+.plans-body{padding:clamp(28px,4vw,52px)}
+.plans-body .eyebrow{color:#CFCDC6}
+.plans-body h2{color:#fff;margin:12px 0 10px;font-size:clamp(32px,3.4vw,44px);line-height:1.08}
+.plans-body .lead{margin:0 0 24px;font-size:15.5px;color:#CFCDC6;max-width:460px}
+.plans-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid #4A4A48;border-radius:999px;margin-bottom:24px}
+.plans-tabs[hidden]{display:none}
+.plans-tabs button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#FFFEF8;font:600 14.5px var(--sans);cursor:pointer}
+.plans-tabs button[aria-selected=true]{background:#FFFEF8;color:var(--ink)}
+.plans-tabs button:focus-visible{outline:2px solid #FFFEF8;outline-offset:2px}
+.plans-list{display:grid;gap:28px}
+.plans .pack{background:none;border:0;padding:0;border-radius:0;color:inherit;display:grid;grid-template-columns:minmax(0,1fr)}
+.plans .pack[hidden]{display:none}
+.plans .pack .k{color:#CFCDC6;font-size:13px}
+.plans .pack h3{order:3;font:400 17px/1.4 var(--sans);color:#CFCDC6;margin:-10px 0 18px;letter-spacing:0}
+.plans .pack .k{order:1}.plans .pack .pack-price{order:2}.plans .pack ul{order:4}.plans .pack .btn{order:5}.plans .pack small{order:6}.plans .pack .pack-save{order:0}
+.plans .pack-price{margin:4px 0 14px}
+.plans .pack-price b{font-size:56px;color:#fff}
+.plans .pack-price .per{font-size:17px;color:#CFCDC6}
+.plans .pack li{color:#E8E7E1;font-size:15.5px}
+.plans .pack li svg{color:#E8E7E1}
+.plans .pack .btn{width:auto;justify-self:start;background:#FFFEF8;color:var(--ink);border-color:#FFFEF8}
+.plans .pack small{text-align:left;color:#B6B5B1}
+.plans .pack-save{position:static;justify-self:start;margin-bottom:8px}
+
+/* Packs: one compact row each */
+.packs.rows{display:block;border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden}
+.packs.rows .pack{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) minmax(0,.85fr) 214px;grid-template-areas:"k ul price btn" "t ul price btn" "n ul save btn";column-gap:24px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 26px;background:none;color:var(--ink)}
+.packs.rows .pack:last-child{border-bottom:0}
+.packs.rows .pack.featured{background:var(--cream)}
+.packs.rows .k{grid-area:k;align-self:end}
+.packs.rows .pack.featured .k{color:var(--sand-700)}
+.packs.rows h3{grid-area:t;font-size:24px;line-height:1.15;margin:2px 0 0;color:var(--ink)}
+.packs.rows .pack.featured h3{color:var(--ink)}
+.packs.rows ul{grid-area:ul;display:block;margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.packs.rows li,.packs.rows .pack.featured li{display:inline;font-size:14.5px;color:var(--ink-2)}
+.packs.rows li svg{display:none}
+.packs.rows li+li::before{content:" · "}
+.packs.rows .pack-price{grid-area:price;margin:0;align-self:end;flex-wrap:wrap;gap:4px 8px}
+.packs.rows .pack-price b{font-size:30px}
+.packs.rows .pack.featured .pack-price s{color:var(--muted)}
+.packs.rows .pack-save{grid-area:save;position:static;justify-self:start;align-self:start;margin-top:6px}
+.packs.rows .pack.featured .pack-save{background:var(--ink);color:#FFFEF8}
+.packs.rows .btn{grid-area:btn;width:100%;white-space:nowrap}
+.packs.rows .pack:not(.featured) .btn{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.packs.rows small{grid-area:n;text-align:left;margin:4px 0 0;align-self:start}
+.packs.rows .pack.featured small{color:var(--muted)}
+
+/* Loyalty card: one low band */
+.steps-strip{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+.ss-head{flex:0 1 230px}
+.ss-head h2{font-size:30px;line-height:1.1;margin-top:8px}
+.steps.strip{flex:1 1 640px;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps.strip .step{background:none;border:0;padding:0;border-radius:0}
+.steps.strip .step::before{margin-bottom:6px;font-size:14px}
+.steps.strip .step h3{font-size:19px;margin-bottom:4px}
+.steps.strip .step p{font-size:14px;line-height:1.45}
+
+/* A callout with a photo: a small card (gift cards beside the questions) */
+.callout.card{display:block;padding:0;margin:0;border:1px solid var(--line);background:#fff;border-radius:22px;overflow:hidden}
+.callout.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.callout.card>div{padding:22px 24px 24px}
+.callout.card p{font-size:15px;margin:0 0 18px}
+.callout.card p strong{display:block;font:500 26px/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.fv:has(>.callout.card){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+@media (max-width:1040px){
+  .fv:has(>.callout.card){grid-template-columns:minmax(0,1fr)}
+  .fv>.callout.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .fv>.callout.card img{height:100%;aspect-ratio:auto;min-height:200px}
+}
+@media (max-width:900px){
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .packs.rows .pack{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "t" "n" "ul" "price" "save" "btn";row-gap:8px}
+  .packs.rows .pack-price{align-self:start;margin-top:4px}
+  .packs.rows .pack-save{margin-top:-4px}
+  .packs.rows .btn{width:100%;margin-top:6px}
+  .steps.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .fv>.callout.card{display:block}
+  .fv>.callout.card img{height:auto;aspect-ratio:16/9;min-height:0}
+  .page-head~.block.bg-paper{padding-bottom:48px}
+}
+
 /* Gift card builder: form on the left, the card in its photo on the right */
 .gift{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr);grid-template-rows:auto auto 1fr;gap:40px 64px;align-items:start}
 .gift-head h2{margin:14px 0;font-size:clamp(46px,5.6vw,68px);line-height:1}

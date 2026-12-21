@@ -92,6 +92,7 @@ function zv_seed( $mode = 'demo' ) {
 	update_option( 'zv_press_setup', '2' ); // same for the Press page
 	update_option( 'zv_about_setup', '1' ); // and the About page
 	update_option( 'zv_jobs_setup', '1' );   // jobs live under Jobs in wp-admin
+	update_option( 'zv_offers_compact', '1' ); // the Offers page below is already compact
 	update_option( 'zv_jobs', zv_jobs_defaults() );
 	update_option( 'zv_press_home', '1' ); // and its section on the home page
 	update_option( 'zv_seeded', $live ? 'live' : 'demo' );
@@ -260,28 +261,28 @@ function zv_seed( $mode = 'demo' ) {
 		), array( 'title' => 'Good to know', 'layout' => 'side' ) ) ) ),
 	) );
 	$offers_page = $page( 'Offers & Packs', 'offers', array(
-		zv_sec( array( 'anchor' => 'packs', 'eyebrow' => 'Packs', 'title' => 'Come back for <em>less</em>', 'text' => 'Buy several sessions at once and save. Every pack can be shared with family and friends and used for any ritual of the same length.' ), array( zv_b( 'zv/packs', array(), array(
+		zv_offers_head_block(),
+		zv_sec( array( 'anchor' => 'membership' ), array( zv_b( 'zv/packs', array( 'layout' => 'plans', 'eyebrow' => 'Membership', 'title' => 'A monthly ritual, for less', 'text' => 'For regulars who want an hour for themselves every month, with priority booking and member prices on everything else.' ), array(
+			$pack( array( 'tab' => 'Just me', 'kicker' => 'Monthly', 'title' => 'One ritual a month', 'price' => '€55 / month', 'items' => "One 60-minute ritual every month\n15% off extra rituals and products\nPriority booking, also at weekends\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become a member', 'featured' => true ) ),
+			$pack( array( 'tab' => 'For two', 'kicker' => 'Monthly for two', 'title' => 'Side by side, every month', 'price' => '€99 / month', 'items' => "One 60-minute Couples ritual every month\n15% off extra rituals for both of you\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become members' ) ),
+		) ) ) ),
+		zv_sec( array( 'anchor' => 'packs', 'eyebrow' => 'Packs', 'title' => 'Come back for <em>less</em>', 'text' => 'Buy several sessions at once and save. Every pack can be shared with family and friends and used for any ritual of the same length.' ), array( zv_b( 'zv/packs', array( 'layout' => 'rows' ), array(
 			$pack( array( 'kicker' => 'Express', 'title' => '5 × Foot Massage, 25 min', 'price' => '€110', 'was' => '€125', 'save' => 'Save 12%', 'items' => "Five 25-minute foot massages\nPerfect for a lunch break\nValid for 6 months", 'btnLabel' => 'Get the Express pack' ) ),
 			$pack( array( 'kicker' => 'Zen Balance', 'title' => '10 sessions of 60 min', 'price' => '€480', 'was' => '€600', 'save' => 'Save 20%', 'items' => "Ten 60-minute rituals: reflexology or massage\nShare with family and friends\nValid for 12 months\nFree foot-bath upgrade every visit", 'btnLabel' => 'Get Zen Balance', 'note' => 'Most popular with people who live in Madrid', 'featured' => true ) ),
 			$pack( array( 'kicker' => 'Zen Starter', 'title' => '5 sessions of 60 min', 'price' => '€255', 'was' => '€300', 'save' => 'Save 15%', 'items' => "Five 60-minute rituals: reflexology or massage\nShare with family and friends\nValid for 6 months", 'btnLabel' => 'Get Zen Starter' ) ),
 		) ) ) ),
-		zv_sec( array( 'anchor' => 'membership', 'background' => 'cream', 'eyebrow' => 'Membership', 'title' => 'A monthly ritual, for less', 'text' => 'For regulars who want an hour for themselves every month, with priority booking and member prices on everything else.' ), array( zv_b( 'zv/packs', array(), array(
-			$pack( array( 'kicker' => 'Monthly', 'title' => 'One ritual a month', 'price' => '€55 / month', 'items' => "One 60-minute ritual every month\n15% off extra rituals and products\nPriority booking, also at weekends\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become a member', 'featured' => true ) ),
-			$pack( array( 'kicker' => 'Monthly for two', 'title' => 'Side by side, every month', 'price' => '€99 / month', 'items' => "One 60-minute Couples ritual every month\n15% off extra rituals for both of you\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become members' ) ),
-		) ) ) ),
-		zv_sec( array( 'anchor' => 'loyalty', 'eyebrow' => 'Loyalty card', 'title' => 'Every visit counts' ), array( zv_b( 'zv/steps', array(), array(
+		zv_sec( array( 'anchor' => 'loyalty' ), array( zv_b( 'zv/steps', array( 'layout' => 'strip', 'eyebrow' => 'Loyalty card', 'title' => 'Every visit counts' ), array(
 			$step( 'Ask for a card', 'Free at the studio, or added to your booking. No app needed.' ),
 			$step( 'Collect stamps', 'One stamp for every ritual of 45 minutes or more.' ),
 			$step( 'Eighth visit', 'Your next 60-minute ritual is on us.' ),
 			$step( 'Your birthday', 'A free foot-bath upgrade in your birthday month.' ),
 		) ) ) ),
-		zv_sec( array( 'padTop' => false ), array( zv_b( 'zv/callout', array( 'icon' => '', 'text' => '<strong>Looking for a present?</strong> Gift cards for any ritual or amount, emailed in minutes.', 'price' => '', 'linkLabel' => 'Send a gift card', 'linkUrl' => get_permalink( $gift_page ) ) ) ) ),
-		zv_sec( array( 'background' => 'cream' ), array( zv_faq( array(
+		zv_sec( array( 'anchor' => 'faq' ), array( zv_b( 'zv/split', array(), array( zv_faq( array(
 			array( 'Can I share my pack?', 'Yes, packs can be used by family and friends. Just tell us the name of the pack holder when you book.', true ),
 			array( 'Can I use a pack for any ritual?', 'Any ritual of the same length. For a longer ritual you pay the difference at the studio.' ),
 			array( 'How do I pay?', 'At the studio by card or cash, or we send you a secure payment link.' ),
 			array( 'Can I cancel my membership?', 'Any time, with no fee. Rituals already paid for stay valid until the end of that month.' ),
-		), array( 'eyebrow' => 'Questions', 'title' => 'Good to know' ) ) ) ),
+		), array( 'eyebrow' => 'Questions', 'title' => 'Good to know' ) ), zv_offers_gift_callout( array( 'linkUrl' => get_permalink( $gift_page ) ) ) ) ) ) ),
 	) );
 	$contact_page = $page( 'Contact', 'contact', array(
 		zv_sec( array( 'eyebrow' => 'Contact', 'title' => "We'd love to hear from you", 'text' => 'Questions about rituals, groups or gift cards? Write to us here, or send a WhatsApp for the quickest answer.', 'linkLabel' => 'How to find us', 'linkUrl' => '#find-us' ), array( zv_b( 'zv/split', array(), array(
