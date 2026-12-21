@@ -38,3 +38,4 @@ $zv_menu     = function ( $loc, $fallback_cls = '' ) {
   </div>
   <div class="mnav" id="mnav" hidden><div class="wrap"><?php $zv_menu( 'primary' ); ?><a class="btn btn-dark" href="<?php echo esc_url( $zv_book_url ); ?>"><?php echo zv_e( zv_opt( 'header_label' ) ); ?></a></div></div>
 </header>
+<?php zv_breadcrumbs(); ?>

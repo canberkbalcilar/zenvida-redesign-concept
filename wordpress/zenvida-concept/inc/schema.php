@@ -284,7 +284,7 @@ function zv_sd_trail() {
 	$rituals = array( zv_rituals_url(), zv__( 'Rituals' ) );
 	$journal = (int) get_option( 'page_for_posts' ) ? array( get_permalink( (int) get_option( 'page_for_posts' ) ), get_the_title( (int) get_option( 'page_for_posts' ) ) ) : null;
 	$events  = array( get_post_type_archive_link( 'zv_event' ), zv__( 'Events' ) );
-	$here    = array( zv_sd_current_url(), is_singular() ? get_the_title( get_queried_object() ) : '' );
+	$here    = array( zv_sd_current_url(), is_singular() ? get_the_title( get_queried_object() ) : ( is_post_type_archive() ? post_type_archive_title( '', false ) : ( is_archive() ? wp_strip_all_tags( get_the_archive_title() ) : '' ) ) );
 
 	if ( is_singular( 'ritual' ) ) {
 		$t = get_the_terms( get_queried_object(), 'area' );
@@ -321,6 +321,24 @@ function zv_sd_trail() {
 		return $trail;
 	}
 	return array( $home, $here );
+}
+
+/**
+ * Visible breadcrumb under the header on every page but the homepage, search and 404.
+ * Same trail as the BreadcrumbList for search engines, so the two never disagree.
+ */
+function zv_breadcrumbs() {
+	$trail = array_values( array_filter( zv_sd_trail(), fn( $r ) => '' !== trim( wp_strip_all_tags( (string) $r[1] ) ) ) );
+	if ( count( $trail ) < 2 ) {
+		return;
+	}
+	$last = count( $trail ) - 1;
+	$out  = '';
+	foreach ( $trail as $i => $r ) {
+		$name = esc_html( wp_strip_all_tags( (string) $r[1] ) );
+		$out .= '<li>' . ( $i === $last ? '<span aria-current="page">' . $name . '</span>' : '<a href="' . esc_url( $r[0] ) . '">' . $name . '</a>' ) . '</li>';
+	}
+	echo '<nav class="crumbs-bar" aria-label="Breadcrumb"><div class="wrap"><ol class="crumbs">' . $out . '</ol></div></nav>'; // phpcs:ignore -- escaped above
 }
 
 function zv_sd_breadcrumb( $id ) {

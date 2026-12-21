@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.31.0 =
+* Breadcrumbs on every page except the homepage, search and "page not found": a small "Home / … / this page" line under the header. It is built by itself from where the page sits (journal posts and categories under Journal, rituals under Rituals and their area, events under Events, sub-pages under their parent), so new pages, posts and rituals get theirs automatically. It follows the same trail Google is given. On phones a long last step is shortened with "…".
+* Rituals and events use the same breadcrumb as the rest of the site (the old one on those pages is gone).
+
 = 1.30.1 =
 * Journal page: "Respiro Journal" is now the large title, with "Slow living in Madrid" as a smaller line under it.
 * Journal posts show their date, for example "Wednesday Dec 16, 2026" (in Spanish "miércoles, 16 de diciembre de 2026"), on the cards and under the title of each post.

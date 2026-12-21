@@ -396,10 +396,23 @@ dialog.quiz::backdrop{background:rgba(25,25,25,.45);backdrop-filter:blur(3px)}
 .qz-back{background:none;border:0;color:var(--muted);cursor:pointer;margin-top:16px;padding:0;font-size:14px}
 
 /* ---------- Ritual page: product + booking card ---------- */
-.crumbs{font-size:13px;color:var(--muted);padding:18px 0 0}
-.crumbs a{text-decoration:none}
-.crumbs a:hover{color:var(--ink)}
-.crumbs span{margin:0 8px;opacity:.5}
+.crumbs-bar{padding:16px 0 14px}
+.crumbs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;row-gap:4px;font-size:13px;line-height:1.4;color:var(--muted)}
+.crumbs li{display:flex;align-items:center;flex:0 0 auto}
+.crumbs li:last-child{flex:0 1 auto;min-width:0}
+.crumbs li+li::before{content:"/";margin:0 8px;opacity:.5}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.crumbs [aria-current]{color:var(--ink-2)}
+/* The breadcrumb already gives the page some air: the first section starts closer */
+.crumbs-bar+main>section.block:first-child,.crumbs-bar+main>h1.screen-reader-text:first-child+section.block{padding-top:34px}
+.crumbs-bar+main>.prose-page:first-child{padding-top:22px}
+@media (max-width:760px){
+  .crumbs-bar{padding:12px 0 10px}
+  .crumbs{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .crumbs li:last-child{overflow:hidden}
+  .crumbs li:last-child span{overflow:hidden;text-overflow:ellipsis}
+}
 .product{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;padding:20px 0 72px;align-items:start}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#CBCAC5,#92918E);position:relative}
