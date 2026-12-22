@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.35.0 =
+* Offers page: the packs are now photo cards, four on each page, with 1 and 2 underneath. The eight packs sold in Mindbody are in place, and "Buy this pack" opens the right one.
+* New "Packs" menu in wp-admin: change a price in the list, add, hide, reorder or delete a pack, and see the card while you edit it. "Save" only shows when a pack really costs less than single visits.
+* The old Express, Zen Balance and Zen Starter packs on the Offers page are replaced by themselves after the update, together with the questions about packs, the pack card on the home page and the Google description. Texts you changed yourself stay as they are. Express is kept in Packs, hidden.
+* Everything new is also in Spanish: open Translations and click "Install Spanish translations" after the update.
+
 = 1.34.1 =
 * Memberships: the photos on the three cards always have the same height, whatever the shape of the photo, so names and prices line up.
 

@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$screen = get_current_screen();
 	$ours   = ( $screen && ( in_array( $screen->post_type, array( 'ritual', 'zv_popup', 'zv_event', 'zv_message', 'zv_press' ), true ) || in_array( $screen->taxonomy, array( 'area', 'need' ), true ) ) )
-		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || 'index.php' === $hook;
+		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-packs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || 'index.php' === $hook;
 	if ( ! $ours ) {
 		return;
 	}
@@ -424,7 +424,7 @@ add_filter( 'register_post_type_args', function ( $args, $type ) {
 
 // Menu order: the things an editor touches most come first.
 add_filter( 'custom_menu_order', '__return_true' );
-add_filter( 'menu_order', fn() => array( 'index.php', 'edit.php?post_type=zv_message', 'zv-settings', 'edit.php?post_type=ritual', 'edit.php?post_type=zv_event', 'edit.php?post_type=zv_press', 'zv-jobs', 'edit.php?post_type=zv_popup', 'edit.php?post_type=page', 'edit.php', 'upload.php', 'separator1', 'themes.php' ) );
+add_filter( 'menu_order', fn() => array( 'index.php', 'edit.php?post_type=zv_message', 'zv-settings', 'edit.php?post_type=ritual', 'edit.php?post_type=zv_event', 'edit.php?post_type=zv_press', 'zv-packs', 'zv-jobs', 'edit.php?post_type=zv_popup', 'edit.php?post_type=page', 'edit.php', 'upload.php', 'separator1', 'themes.php' ) );
 
 // Dashboard: a quick guide instead of WordPress news.
 add_action( 'wp_dashboard_setup', function () {
@@ -452,6 +452,7 @@ function zv_dashboard_guide() {
 		array( 'editor-help', 'Add or remove an FAQ question', 'Click a question, then + below it to add, or ⋮ → Delete to remove.', $deluxe ? get_edit_post_link( $deluxe ) : admin_url( 'edit.php?post_type=ritual' ), 'Example page' ),
 		array( 'calendar-alt', 'Add an event (workshop, open day, special week)', 'Name, dates, photo, price and a description. It moves to "Past events" by itself.', admin_url( 'post-new.php?post_type=zv_event' ), 'Add event' ),
 		array( 'media-document', 'Add a press article about ZenVida', 'Newspaper, headline, photo, date and link. It appears on the Press page by itself.', admin_url( 'post-new.php?post_type=zv_press' ), 'Add article' ),
+		array( 'tickets-alt', 'Change the packs: price, sessions, order', 'Type a new price in the list, add or delete a pack, or hide one with its switch.', admin_url( 'admin.php?page=zv-packs' ), 'Packs' ),
 		array( 'id', 'Add, change or remove a job, or say you are not hiring', 'One page: choose "hiring" or "not hiring", then fill in simple boxes and Save.', admin_url( 'admin.php?page=zv-jobs' ), 'Jobs' ),
 		array( 'megaphone', 'Create a popup for an event', 'Photo, title, button, start and end date. It switches on and off by itself.', admin_url( 'post-new.php?post_type=zv_popup' ), 'Add popup' ),
 		array( 'clock', 'Opening hours, phone, address, promo bar', 'One page for everything that appears on every page.', admin_url( 'admin.php?page=zv-settings' ), 'Site settings' ),

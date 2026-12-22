@@ -215,12 +215,13 @@ function zv_tx_sections() {
 	usort( $pages, fn( $a, $b ) => ( $b->ID === $front ) <=> ( $a->ID === $front ) ?: strcasecmp( $a->post_title, $b->post_title ) );
 	$rit  = (int) zv_opt( 'rituals_page' );
 	$jobs = function_exists( 'zv_jobs_page_id' ) ? zv_jobs_page_id() : 0; // its jobs come from Jobs in wp-admin
+	$packs = function_exists( 'zv_packs_page_id' ) ? zv_packs_page_id() : 0; // and its packs from Packs
 	foreach ( $pages as $p ) {
 		if ( $p->ID === $rit || post_password_required( $p ) ) {
 			continue; // shown on /rituals/
 		}
 		$home = $p->ID === $front;
-		$add( 'p' . $p->ID, 'Pages', $home ? 'Home' : $p->post_title, $home ? home_url( '/' ) : get_permalink( $p ), get_edit_post_link( $p->ID, 'raw' ), $p->post_modified_gmt . ( $home ? $opts . $menus : '' ) . ( $p->ID === $blog ? 'blog' : '' ) . ( $p->ID === $jobs ? md5( wp_json_encode( get_option( 'zv_jobs' ) ) ) : '' ), $seo( $p->ID, 'get_post_meta' ) );
+		$add( 'p' . $p->ID, 'Pages', $home ? 'Home' : $p->post_title, $home ? home_url( '/' ) : get_permalink( $p ), get_edit_post_link( $p->ID, 'raw' ), $p->post_modified_gmt . ( $home ? $opts . $menus : '' ) . ( $p->ID === $blog ? 'blog' : '' ) . ( $p->ID === $jobs ? md5( wp_json_encode( get_option( 'zv_jobs' ) ) ) : '' ) . ( $p->ID === $packs ? md5( wp_json_encode( get_option( 'zv_packs' ) ) ) : '' ), $seo( $p->ID, 'get_post_meta' ) );
 	}
 
 	$rp = $rit ? get_post( $rit ) : null;
@@ -286,6 +287,7 @@ function zv_tx_ui_where() {
 		'Body map'      => array( 'assets/js/bodymap.js' ),
 		'Siesta Club'   => array( 'inc/siesta.php', 'inc/siesta-editorial.php', 'assets/js/club.js' ),
 		'Memberships'   => array( 'inc/memberships.php' ),
+		'Packs'         => array( 'inc/packs.php' ),
 		'Reviews'       => array( 'inc/greviews.php' ),
 		'Search'        => array( 'search.php' ),
 		'Every page'    => array( 'assets/js/site.js', 'inc/i18n.php', 'functions.php', 'inc/findus.php' ),

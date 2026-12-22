@@ -93,6 +93,7 @@ function zv_seed( $mode = 'demo' ) {
 	update_option( 'zv_about_setup', '1' ); // and the About page
 	update_option( 'zv_memberships_setup', '1' ); // and the Memberships page
 	update_option( 'zv_jobs_setup', '1' );   // jobs live under Jobs in wp-admin
+	update_option( 'zv_packs_setup', '1' );  // packs live under Packs in wp-admin
 	update_option( 'zv_offers_compact', '1' ); // the Offers page below is already compact
 	update_option( 'zv_jobs', zv_jobs_defaults() );
 	update_option( 'zv_press_home', '1' ); // and its section on the home page
@@ -245,6 +246,7 @@ function zv_seed( $mode = 'demo' ) {
 	$page = fn( $title, $slug, $blocks ) => wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => wp_slash( serialize_blocks( $blocks ) ) ) );
 	$pack = fn( $a ) => zv_b( 'zv/pack', $a );
 	$step = fn( $t, $x ) => zv_b( 'zv/step', array( 'title' => $t, 'text' => $x ) );
+	update_option( 'zv_packs', zv_packs_defaults() ); // after the rituals, which they point to
 	$gift_page = $page( 'Gift Cards', 'gift-cards', array(
 		zv_sec( array(), array( zv_b( 'zv/gift-builder', array( 'eyebrow' => 'Gift cards', 'title' => 'Give an hour of <em>calm</em>', 'text' => 'Any ritual or any amount, emailed in minutes. Valid for 6 months at our studio in Madrid Centro.' ) ) ) ),
 		zv_gift_photos_section(),
@@ -261,17 +263,14 @@ function zv_seed( $mode = 'demo' ) {
 			array( 'Can a gift card be refunded?', 'You can cancel a gift card purchase within 14 days, as long as it has not been used. After that it cannot be exchanged for cash, but write to us if they could not come in time.' ),
 		), array( 'title' => 'Good to know', 'layout' => 'side' ) ) ) ),
 	) );
+	$pack_faq    = zv_packs_faq();
 	$offers_page = $page( 'Offers & Packs', 'offers', array(
 		zv_offers_head_block(),
 		zv_sec( array( 'anchor' => 'membership' ), array( zv_b( 'zv/packs', array( 'layout' => 'plans', 'eyebrow' => 'Membership', 'title' => 'A monthly ritual, for less', 'text' => 'For regulars who want an hour for themselves every month, with priority booking and member prices on everything else.' ), array(
 			$pack( array( 'tab' => 'Just me', 'kicker' => 'Monthly', 'title' => 'One ritual a month', 'price' => '€55 / month', 'items' => "One 60-minute ritual every month\n15% off extra rituals and products\nPriority booking, also at weekends\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become a member', 'featured' => true ) ),
 			$pack( array( 'tab' => 'For two', 'kicker' => 'Monthly for two', 'title' => 'Side by side, every month', 'price' => '€99 / month', 'items' => "One 60-minute Couples ritual every month\n15% off extra rituals for both of you\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become members' ) ),
 		) ) ) ),
-		zv_sec( array( 'anchor' => 'packs', 'eyebrow' => 'Packs', 'title' => 'Come back for <em>less</em>', 'text' => 'Buy several sessions at once and save. Every pack can be shared with family and friends and used for any ritual of the same length.' ), array( zv_b( 'zv/packs', array( 'layout' => 'rows' ), array(
-			$pack( array( 'kicker' => 'Express', 'title' => '5 × Foot Massage, 25 min', 'price' => '€110', 'was' => '€125', 'save' => 'Save 12%', 'items' => "Five 25-minute foot massages\nPerfect for a lunch break\nValid for 6 months", 'btnLabel' => 'Get the Express pack' ) ),
-			$pack( array( 'kicker' => 'Zen Balance', 'title' => '10 sessions of 60 min', 'price' => '€480', 'was' => '€600', 'save' => 'Save 20%', 'items' => "Ten 60-minute rituals: reflexology or massage\nShare with family and friends\nValid for 12 months\nFree foot-bath upgrade every visit", 'btnLabel' => 'Get Zen Balance', 'note' => 'Most popular with people who live in Madrid', 'featured' => true ) ),
-			$pack( array( 'kicker' => 'Zen Starter', 'title' => '5 sessions of 60 min', 'price' => '€255', 'was' => '€300', 'save' => 'Save 15%', 'items' => "Five 60-minute rituals: reflexology or massage\nShare with family and friends\nValid for 6 months", 'btnLabel' => 'Get Zen Starter' ) ),
-		) ) ) ),
+		zv_packs_section(),
 		zv_sec( array( 'anchor' => 'loyalty' ), array( zv_b( 'zv/steps', array( 'layout' => 'strip', 'eyebrow' => 'Loyalty card', 'title' => 'Every visit counts' ), array(
 			$step( 'Ask for a card', 'Free at the studio, or added to your booking. No app needed.' ),
 			$step( 'Collect stamps', 'One stamp for every ritual of 45 minutes or more.' ),
@@ -279,9 +278,9 @@ function zv_seed( $mode = 'demo' ) {
 			$step( 'Your birthday', 'A free foot-bath upgrade in your birthday month.' ),
 		) ) ) ),
 		zv_sec( array( 'anchor' => 'faq' ), array( zv_b( 'zv/split', array(), array( zv_faq( array(
-			array( 'Can I share my pack?', 'Yes, packs can be used by family and friends. Just tell us the name of the pack holder when you book.', true ),
-			array( 'Can I use a pack for any ritual?', 'Any ritual of the same length. For a longer ritual you pay the difference at the studio.' ),
-			array( 'How do I pay?', 'At the studio by card or cash, or we send you a secure payment link.' ),
+			array_merge( $pack_faq['Can I share my pack?'], array( true ) ),
+			$pack_faq['Can I use a pack for any ritual?'],
+			$pack_faq['How do I pay?'],
 			array( 'Can I cancel my membership?', 'Any time, with no fee. Rituals already paid for stay valid until the end of that month.' ),
 		), array( 'eyebrow' => 'Questions', 'title' => 'Good to know' ) ), zv_offers_gift_callout( array( 'linkUrl' => get_permalink( $gift_page ) ) ) ) ) ) ),
 	) );
@@ -525,7 +524,7 @@ function zv_offers_block() {
 	$g = $g ? get_permalink( $g ) : home_url( '/' );
 	return zv_b( 'zv/offers', array(), array(
 		zv_b( 'zv/offer', array( 'kicker' => 'Membership', 'title' => '€55 / month', 'text' => 'A monthly ritual, priority booking and member discounts. No sign-on fee.', 'linkLabel' => 'Join →', 'url' => $o . '#membership', 'featured' => true ) ),
-		zv_b( 'zv/offer', array( 'kicker' => 'Packs', 'title' => '5 or 10 sessions', 'text' => 'Zen Starter and Zen Balance. Save up to 20% on reflexology and massage.', 'linkLabel' => 'See packs →', 'url' => $o . '#packs' ) ),
+		zv_b( 'zv/offer', array( 'kicker' => 'Packs', 'title' => '3, 5 or 10 sessions', 'text' => 'Deluxe Reflexology or massage: buy your sessions together, book them when it suits you.', 'linkLabel' => 'See packs →', 'url' => $o . '#packs' ) ),
 		zv_b( 'zv/offer', array( 'kicker' => 'Gift cards', 'title' => 'Give calm', 'text' => 'Any ritual or amount, delivered by email in minutes.', 'linkLabel' => 'Send a gift →', 'url' => $g ) ),
 		zv_b( 'zv/offer', array( 'kicker' => 'Loyalty card', 'title' => 'Earn stamps', 'text' => 'Every massage earns stamps toward a free ritual.', 'linkLabel' => 'How it works →', 'url' => $o . '#loyalty' ) ),
 	) );

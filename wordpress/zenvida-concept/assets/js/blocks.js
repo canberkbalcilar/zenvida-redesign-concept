@@ -259,6 +259,15 @@
         RT(p, 'btnLabel', 'span', 'btn ' + (a.featured ? 'btn-sand' : 'btn-dark'), 'Button', true),
         RT(p, 'note', 'small', null, 'Small print (optional)', true)));
   });
+  // Packs are edited under Packs in wp-admin.
+  const PacksLink = () => h('div', { className: 'zv-jobs-link' },
+    h('span', null, 'To change a price, or to add, hide or delete a pack, use the Packs page in the left menu.'),
+    h('a', { className: 'components-button is-primary', href: E.packsUrl }, 'Open Packs'));
+  reg('ritual-packs', function () {
+    return h(Fragment, null,
+      Side('Packs', F.note('The packs are changed under Packs in the left menu.'), h('p', null, h('a', { className: 'components-button is-primary', href: E.packsUrl }, 'Open Packs'))),
+      h('div', useBlockProps(), PacksLink(), h(SSR, { block: 'zv/ritual-packs', attributes: {} })));
+  });
   // Jobs are edited under Jobs in wp-admin; the page shows a preview and a button to go there.
   const JobsLink = () => h('div', { className: 'zv-jobs-link' },
     h('span', null, 'To add, change or remove jobs, or to say you are not hiring, use the Jobs page in the left menu.'),

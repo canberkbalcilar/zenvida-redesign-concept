@@ -295,5 +295,18 @@
 "Show benefits for": "Mostrar las ventajas de",
 "Included in": "Incluido en",
 "Learn more": "Más información",
-"Contact us": "Contáctanos"
+"Contact us": "Contáctanos",
+"{n} sessions · {m} min each": "{n} sesiones · {m} min cada una",
+"Valid for {n} months": "Válido durante {n} meses",
+"Valid for {n} month": "Válido durante {n} mes",
+"Valid for {n} days": "Válido durante {n} días",
+"Valid for {n} day": "Válido durante {n} día",
+"Save {amount}": "Ahorra {amount}",
+"Buy this pack": "Comprar este bono",
+"Packs {from} to {to} of {n}": "Bonos {from} a {to} de {n}",
+"Pages of packs": "Páginas de bonos",
+"Page {n}": "Página {n}",
+"Previous packs": "Bonos anteriores",
+"Next packs": "Bonos siguientes",
+"Hi ZenVida! I would like this pack: {name}, {what}.": "¡Hola, ZenVida! Me gustaría este bono: {name}, {what}."
 }

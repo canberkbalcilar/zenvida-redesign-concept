@@ -243,7 +243,7 @@ add_action( 'init', function () {
 /** The page title, the line under it and the shortcuts (also used by the seed). */
 function zv_offers_head_block() {
 	return zv_b( 'zv/page-head', array(
-		'text'  => 'A monthly ritual, packs that save, and a loyalty card for every visit.',
+		'text'  => 'A monthly ritual, session packs, and a loyalty card for every visit.',
 		'links' => "Membership | #membership\nPacks | #packs\nLoyalty card | #loyalty\nQuestions | #faq",
 	) );
 }
