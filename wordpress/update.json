@@ -1,10 +1,17 @@
 {
-  "version": "1.36.1",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.1",
+  "version": "1.36.2",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.2",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.2",
+      "items": [
+        "\"Visit us\" card: the phone number now starts a call, the email opens a new message and the address opens Google Maps. The big address on the Contact page and the phone number on the Siesta Club page are links too.",
+        "Journal: the \"Book\" buttons in the Ritual Levante and Thai massage posts went to a Fresha page that no longer exists. They now open the booking card of the ritual. Posts already on your site are fixed by the update."
+      ]
+    },
     {
       "version": "1.36.1",
       "items": [
@@ -43,12 +50,6 @@
         "The \"Contact us\" buttons open WhatsApp with a message that already names the club.",
         "Questions block: an optional short text under the title. Closing invitation block: write \"whatsapp\" as a button link to open a chat.",
         "Spanish texts for the page are included (click \"Install Spanish translations\" after the update)."
-      ]
-    },
-    {
-      "version": "1.33.1",
-      "items": [
-        "Design demo: /?zv_demo=memberships now opens on design D, made from the parts the team picked: the three cards (B), the benefits with a filter (C), the comparison table (A), then questions and contact. A, B and C are still in the switcher."
       ]
     }
   ]

@@ -28,7 +28,7 @@ function zv_journal_link( $href ) {
 	}
 	$path = trim( $m[2] ?? '', '/' );
 	if ( preg_match( '~^all-rituals/([a-z0-9-]+)$~', $path, $r ) && ( $p = get_page_by_path( $r[1], OBJECT, 'ritual' ) ) ) {
-		return get_permalink( $p );
+		return get_permalink( $p ) . ( '#book' === ( $m[3] ?? '' ) ? '#book' : '' ); // "Book" buttons land on the booking card
 	}
 	if ( in_array( $path, array( 'rituals', 'all-rituals', 'all-rituals-booking', 'rituals-and-prices', 'pricing', 'signature-rituals', 'spa-rituals' ), true ) ) {
 		return zv_rituals_url();
@@ -144,3 +144,34 @@ function zv_seed_journal() {
 		}
 	}
 }
+
+/**
+ * One time: journal posts copied from the old site had "Book" buttons to Fresha, which ZenVida
+ * no longer uses (the links answer 404). They now open the ritual's own booking card.
+ */
+add_action( 'init', function () {
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || get_option( 'zv_journal_fresha' ) ) {
+		return;
+	}
+	update_option( 'zv_journal_fresha', '1' );
+	global $wpdb;
+	$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_content LIKE '%fresha.com%'" );
+	if ( ! $ids ) {
+		return;
+	}
+	$kses = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+	kses_remove_filters();
+	foreach ( $ids as $id ) {
+		$post   = get_post( (int) $id );
+		$slug   = false !== strpos( $post->post_name, 'levante' ) ? 'ritual-levante' : ( false !== strpos( $post->post_name, 'thai' ) ? 'thai-massage' : '' );
+		$ritual = $slug ? get_page_by_path( $slug, OBJECT, 'ritual' ) : null;
+		$url    = $ritual ? get_permalink( $ritual ) . '#book' : zv_rituals_url();
+		$new    = preg_replace( '~href="https?://(?:www\.)?fresha\.com/[^"]*"~i', 'href="' . esc_url( $url ) . '"', $post->post_content );
+		if ( $new && $new !== $post->post_content ) {
+			wp_update_post( array( 'ID' => $post->ID, 'post_content' => wp_slash( $new ) ) );
+		}
+	}
+	if ( $kses ) {
+		kses_init_filters();
+	}
+}, 20 );

@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.2 =
+* "Visit us" card: the phone number now starts a call, the email opens a new message and the address opens Google Maps. The big address on the Contact page and the phone number on the Siesta Club page are links too.
+* Journal: the "Book" buttons in the Ritual Levante and Thai massage posts went to a Fresha page that no longer exists. They now open the booking card of the ritual. Posts already on your site are fixed by the update.
+
 = 1.36.1 =
 * Offers page in Spanish: "Comprar este bono" now opens the Spanish pack in Mindbody, with the whole purchase page in Spanish. Before, it opened the English pack.
 * Packs menu: each pack has a second link for the Spanish page, already filled in for the eight packs. Left empty, the Spanish page uses the English link.

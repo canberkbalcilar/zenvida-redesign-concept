@@ -41,6 +41,25 @@ function zv_icon( $name ) {
 	return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' . ( $p[ $name ] ?? $p['star'] ) . '</svg>';
 }
 
+
+/** The studio phone as a link that starts a call ('' when no phone is set). */
+function zv_phone_link() {
+	$phone = zv_opt( 'phone' );
+	return $phone ? '<a href="' . esc_url( 'tel:' . preg_replace( '/[^\d+]/', '', $phone ) ) . '">' . zv_e( $phone ) . '</a>' : '';
+}
+
+/** The studio email as a link that opens a new message. */
+function zv_email_link() {
+	$email = zv_opt( 'email' );
+	return $email ? '<a href="mailto:' . esc_attr( $email ) . '">' . zv_e( $email ) . '</a>' : '';
+}
+
+/** $html (already escaped) as a link to the studio on Google Maps; unchanged without a Maps link. */
+function zv_map_link( $html ) {
+	$url = zv_opt( 'maps_url' );
+	return $url && $html ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . $html . '</a>' : $html;
+}
+
 /** The rituals page. Filters are #anchors on it (/rituals/#feet), never ?query URLs, so no duplicate pages. */
 function zv_rituals_url() {
 	return get_post_type_archive_link( 'ritual' ) ?: home_url( '/' );
@@ -428,20 +447,20 @@ function zv_render_faq_item( $a ) {
 
 function zv_render_visit( $a ) {
 	$wide = 'wide' === $a['layout'];
-	$info = '<p class="addr">' . zv_e( zv_opt( 'address2' ) ) . '</p>'
-		. '<p class="addr">' . zv_e( zv_opt( 'phone' ) ) . ' · ' . zv_e( zv_opt( 'email' ) ) . '</p>'
+	$reach = implode( ' · ', array_filter( array( zv_phone_link(), zv_email_link() ) ) );
+	$info  = '<p class="addr">' . zv_map_link( zv_e( zv_opt( 'address2' ) ) ) . '</p>'
+		. ( $reach ? '<p class="addr">' . $reach . '</p>' : '' )
 		. '<div style="margin-top:16px"><span class="open-now" data-open-now></span></div>'
 		. '<table class="hours" data-hours-table>' . zv_hours_rows() . '</table>'
 		. '<div class="vrow">' . zv_btn( $a['bookLabel'], $a['bookUrl'] ?: zv_rituals_url(), 'dark' ) . zv_btn( $a['waLabel'], 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ), 'ghost' ) . '</div>';
 	$head = ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
-		. ( ( $a['title'] ?: zv_opt( 'address1' ) ) ? '<h2>' . zv_e( $a['title'] ?: zv_opt( 'address1' ) ) . '</h2>' : '' );
+		. ( $a['title'] ? '<h2>' . zv_e( $a['title'] ) . '</h2>' : ( zv_opt( 'address1' ) ? '<h2>' . zv_map_link( zv_e( zv_opt( 'address1' ) ) ) . '</h2>' : '' ) ); // the address opens the map
 	if ( ! empty( $a['image'] ) ) { // photo beside the details (About page)
 		return '<div class="visit visit-photo"><div class="visit-img">' . zv_image( $a['image'], array( 'sizes' => '(max-width: 1040px) 100vw, 560px', 'alt' => $a['alt'] ) ) . '</div>'
 			. '<div class="visit-body">' . $head . $info . '</div></div>';
 	}
 	$map  = $a['showMap'] ? '<a class="map-tile" href="' . esc_url( zv_opt( 'maps_url' ) ) . '" target="_blank" rel="noopener"><span class="pin">Get directions ↗</span></a>' : '';
-	return '<div class="visit">' . ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
-		. ( ( $a['title'] ?: zv_opt( 'address1' ) ) ? '<h2>' . zv_e( $a['title'] ?: zv_opt( 'address1' ) ) . '</h2>' : '' )
+	return '<div class="visit">' . $head
 		. '<div class="visit-card' . ( $wide ? ' wide' : '' ) . '">' . ( $wide ? $map . '<div>' . $info . '</div>' : $map . $info ) . '</div></div>';
 }
 

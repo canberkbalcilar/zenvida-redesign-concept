@@ -270,7 +270,7 @@ function zv_render_club_reserve( $a ) {
 		. '<p data-club-note data-two="' . esc_attr( zv_tr( $a['twoLimit'] ) ) . '" data-three="' . esc_attr( zv_tr( $a['threeLimit'] ) ) . '">' . zv_e( str_replace( '{amount}', zv_club_eur( $total * $d / 100 ), $i18n['save'] ) ) . '</p></div>'
 		. '<a class="ed-btn" href="' . esc_url( 'https://wa.me/' . $wa . '?text=' . rawurlencode( $msg ) ) . '" target="_blank" rel="noopener" data-club-wa>' . $waic . '<span>' . zv_e( $a['btnLabel'] ) . '</span></a>'
 		. ( $a['fine'] ? '<p class="ed-fine">' . zv_e( $a['fine'] ) . '</p>' : '' )
-		. '<p class="ed-fine">' . zv_e( zv_opt( 'phone' ) ) . ' · <a href="mailto:' . esc_attr( zv_opt( 'email' ) ) . '">' . zv_e( zv_opt( 'email' ) ) . '</a>' . ( $a['termsLabel'] ? ' · <a href="' . esc_url( $a['termsUrl'] ?: '#' ) . '">' . zv_e( $a['termsLabel'] ) . '</a>' : '' ) . '</p>'
+		. '<p class="ed-fine">' . implode( ' · ', array_filter( array( zv_phone_link(), zv_email_link() ) ) ) . ( $a['termsLabel'] ? ' · <a href="' . esc_url( $a['termsUrl'] ?: '#' ) . '">' . zv_e( $a['termsLabel'] ) . '</a>' : '' ) . '</p>'
 		. '</form></section>';
 }
 

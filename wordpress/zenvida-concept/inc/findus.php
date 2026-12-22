@@ -39,7 +39,7 @@ function zv_render_directions( $a ) {
 	$icons = array( 'metro' => 'pin', 'train' => 'clock', 'taxi' => 'arrow' );
 	$out   = '<div class="dir">'
 		. '<a class="map-tile dir-map" href="' . esc_url( $m['google'] ) . '" target="_blank" rel="noopener"><span class="pin">Open the route ↗</span></a>'
-		. '<div class="dir-info"><p class="dir-addr">' . zv_e( zv_opt( 'address1' ) ) . '<small>' . zv_e( zv_opt( 'address2' ) ) . '</small></p>'
+		. '<div class="dir-info"><p class="dir-addr">' . zv_map_link( zv_e( zv_opt( 'address1' ) ) ) . '<small>' . zv_e( zv_opt( 'address2' ) ) . '</small></p>'
 		. '<div class="dir-btns">'
 		. '<a class="btn btn-dark" href="' . esc_url( $m['google'] ) . '" target="_blank" rel="noopener">Google Maps</a>'
 		. '<a class="btn btn-ghost" href="' . esc_url( $m['apple'] ) . '" target="_blank" rel="noopener">Apple Maps</a>'
