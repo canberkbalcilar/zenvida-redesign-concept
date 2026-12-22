@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.1 =
+* Offers page in Spanish: "Comprar este bono" now opens the Spanish pack in Mindbody, with the whole purchase page in Spanish. Before, it opened the English pack.
+* Packs menu: each pack has a second link for the Spanish page, already filled in for the eight packs. Left empty, the Spanish page uses the English link.
+
 = 1.36.0 =
 * Offers page: the classic packs (Express, Zen Balance and Zen Starter) are back in their table, "Come back for less", under the photo cards and just above the Loyalty card.
 * Packs menu: new "Classic packs" part with one switch to show or hide the table, a switch for each pack, and boxes for the price and the old price. "Save %" is worked out for you. Press Edit to change the texts, the button and its link.

@@ -5,7 +5,8 @@
  *
  * The page shows them through the Packs block: photo cards, a few on each page (1, 2 …).
  * "Save €20" is worked out from the price of one visit in Rituals and only shows when it is true.
- * The button opens the pack's own link (Mindbody), or WhatsApp when there is none.
+ * The button opens the pack's own page in Mindbody, or WhatsApp when there is none. Mindbody has a
+ * separate pack for each language, so the Spanish page uses the Spanish link.
  * Under the cards: the classic packs (Express, Zen Balance, Zen Starter) as a table, with one switch.
  * Sites made before 1.35.0 had three packs as blocks inside the page: replaced here once.
  */
@@ -23,7 +24,32 @@ add_action( 'init', function () {
 /* ------------------------------------------------------------------------- data */
 
 function zv_packs_empty() {
-	return array( 'ritual' => 0, 'name' => '', 'n' => 0, 'min' => 60, 'price' => 0, 'valid' => 45, 'unit' => 'days', 'image' => '', 'label' => '', 'link' => '', 'on' => true );
+	return array( 'ritual' => 0, 'name' => '', 'n' => 0, 'min' => 60, 'price' => 0, 'valid' => 45, 'unit' => 'days', 'image' => '', 'label' => '', 'link' => '', 'link_es' => '', 'on' => true );
+}
+
+const ZV_PACKS_MINDBODY = 'https://go.mindbodyonline.com/book/app/pricing/bus_11kYajKdouXCib2R9r/';
+
+/** Mindbody's English packs and the same packs in Spanish (widgets 9f341255ff and 9f376655ff). */
+function zv_packs_spanish_link( $link ) {
+	$es = array(
+		'po_11kYajKdouXCi63jcW' => 'po_11kYajKdouXCi63jke', // Deluxe Reflexology × 10
+		'po_11kYajKdouXCi63jbV' => 'po_11kYajKdouXCi63jmf', // Deluxe Reflexology × 5
+		'po_11kYajKdouXCi63jdX' => 'po_11kYajKdouXCi63jjd', // Deep Tissue × 3
+		'po_11kYajKdouXCi63jeY' => 'po_11kYajKdouXCi63jrk', // Swedish × 3
+		'po_11kYajKdouXCi63jhb' => 'po_11kYajKdouXCi63jng', // Lymphatic × 3
+		'po_11kYajKdouXCi63jic' => 'po_11kYajKdouXCi63joh', // Lymphatic × 5
+		'po_11kYajKdouXCi63jfZ' => 'po_11kYajKdouXCi63jpi', // Sports × 3
+		'po_11kYajKdouXCi63jga' => 'po_11kYajKdouXCi63jqj', // Sports × 5
+	);
+	$id = basename( (string) wp_parse_url( (string) $link, PHP_URL_PATH ) );
+	return isset( $es[ $id ] ) ? ZV_PACKS_MINDBODY . $es[ $id ] : '';
+}
+
+/** Where "Buy this pack" goes, in the language of the page. */
+function zv_packs_buy_url( $p ) {
+	$url = 'es' === zv_lang() && ! empty( $p['link_es'] ) ? $p['link_es'] : $p['link'];
+	// Mindbody opens in English unless the address names the language.
+	return 'go.mindbodyonline.com' === wp_parse_url( $url, PHP_URL_HOST ) ? add_query_arg( 'locale', zv_lang(), $url ) : $url;
 }
 
 /** The packs ZenVida sells in Mindbody (December 2026). */
@@ -57,7 +83,8 @@ function zv_packs_defaults() {
 			'unit'   => $r[6],
 			'image'  => zv_img( $r[7], 800, 600 ),
 			'label'  => $r[8],
-			'link'   => $r[9] ? 'https://go.mindbodyonline.com/book/app/pricing/bus_11kYajKdouXCib2R9r/' . $r[9] : '',
+			'link'   => ZV_PACKS_MINDBODY . $r[9],
+			'link_es' => zv_packs_spanish_link( $r[9] ),
 			'on'     => true,
 		);
 	}
@@ -89,7 +116,7 @@ function zv_packs_data() {
 	return array(
 		'classic' => $classic,
 		'per'   => 8 === (int) ( $d['per'] ?? 4 ) ? 8 : 4,
-		'packs' => array_values( array_map( fn( $p ) => wp_parse_args( $p, zv_packs_empty() ), $packs ) ),
+		'packs' => array_values( array_map( fn( $p ) => wp_parse_args( $p, array( 'link_es' => zv_packs_spanish_link( $p['link'] ?? '' ) ) + zv_packs_empty() ), $packs ) ),
 	);
 }
 
@@ -146,7 +173,7 @@ function zv_render_ritual_packs() {
 			: zv__( $one ? 'Valid for {n} day' : 'Valid for {n} days', array( 'n' => (int) $p['valid'] ) );
 		$less  = null === $r['single'] ? 0 : round( $r['single'] * $p['n'] - $p['price'], 2 );
 		$eur   = fn( $n ) => zv__( '€{n}', array( 'n' => zv_packs_num( $n ) ) );
-		$url   = $p['link'] ?: 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ) . '?text=' . rawurlencode( zv__( 'Hi ZenVida! I would like this pack: {name}, {what}.', array( 'name' => $name, 'what' => $what ) ) );
+		$url   = zv_packs_buy_url( $p ) ?: 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ) . '?text=' . rawurlencode( zv__( 'Hi ZenVida! I would like this pack: {name}, {what}.', array( 'name' => $name, 'what' => $what ) ) );
 		$page  = intdiv( $i, $d['per'] ) + 1;
 		$cards .= '<article class="pk-card' . ( '' !== $p['label'] ? ' is-main' : '' ) . '" data-page="' . $page . '"' . ( $page > 1 ? ' hidden' : '' ) . '>'
 			. '<div class="pk-img">' . zv_image( $p['image'] ?: ( $r['image'] ?: zv_packs_photo() ), array( 'sizes' => '(max-width: 640px) 120px, (max-width: 1040px) 50vw, 290px' ) )
@@ -196,7 +223,7 @@ function zv_packs_classic( $c ) {
 		$eur   = fn( $n ) => zv_e( zv__( '€{n}', array( 'n' => zv_packs_num( $n ) ) ) );
 		$items = array_filter( array_map( 'trim', explode( "\n", (string) $p['items'] ) ) );
 		$less  = $p['was'] > $p['price'] ? (int) round( 100 * ( $p['was'] - $p['price'] ) / $p['was'] ) : 0;
-		$url   = $p['link'] ?: 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ) . '?text=' . rawurlencode( zv__( 'Hi ZenVida! I would like this pack: {name}, {what}.', array( 'name' => zv_tr( $p['name'] ), 'what' => zv_tr( $p['title'] ) ) ) );
+		$url   = zv_packs_buy_url( $p ) ?: 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ) . '?text=' . rawurlencode( zv__( 'Hi ZenVida! I would like this pack: {name}, {what}.', array( 'name' => zv_tr( $p['name'] ), 'what' => zv_tr( $p['title'] ) ) ) );
 		$rows .= '<div class="pack' . ( $p['main'] ? ' featured' : '' ) . '">'
 			. ( $less ? '<span class="pack-save" data-no-translation>' . zv_e( zv__( 'Save {d}%', array( 'd' => $less ) ) ) . '</span>' : '' )
 			. '<span class="k">' . zv_e( $p['name'] ) . '</span>'
@@ -373,6 +400,7 @@ add_action( 'admin_post_zv_packs', function () {
 			'image'  => esc_url_raw( $line( 'image' ) ),
 			'label'  => $line( 'label' ),
 			'link'   => esc_url_raw( $line( 'link' ), array( 'http', 'https' ) ),
+			'link_es' => esc_url_raw( $line( 'link_es' ), array( 'http', 'https' ) ),
 			'on'     => ! empty( $row['on'] ),
 		);
 		if ( '' === $p['name'] && ! $p['n'] && ! $p['price'] ) {
@@ -504,7 +532,8 @@ function zv_packs_box( $i, $p ) {
 				</div>
 				<p class="zvpk-sum" data-out="sum" aria-live="polite"></p>
 				<label class="zvj-field"><span>Where the button goes</span><input type="text" inputmode="url" name="<?php echo $n( 'link' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['link'] ); ?>" data-f="link" placeholder="Paste the link of this pack from Mindbody"><small class="zvpk-help">With a link, guests buy the pack online. Left empty, the button opens WhatsApp with the name of the pack already written.</small></label>
-				<p class="zvpk-help" data-out="mindbody">Changed the price, sessions or validity? Change them in Mindbody too: that is what guests pay there.</p>
+				<label class="zvj-field"><span>Where the button goes, on the Spanish page</span><input type="text" inputmode="url" name="<?php echo $n( 'link_es' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['link_es'] ); ?>" data-f="link_es" placeholder="Paste the link of the Spanish pack from Mindbody"><small class="zvpk-help">Mindbody has a separate pack in Spanish. Left empty, the Spanish page uses the link above.</small></label>
+				<p class="zvpk-help" data-out="mindbody">Changed the price, sessions or validity? Change them in Mindbody too, in the English and the Spanish pack: that is what guests pay there.</p>
 				<p class="zvpk-end"><button type="button" class="button button-primary" data-zvpk="edit">Done</button> <button type="button" class="button zvj-del" data-zvpk="del">Delete this pack</button></p>
 			</div>
 			<div class="zvpk-side">
