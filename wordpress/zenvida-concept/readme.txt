@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.34.1 =
+* Memberships: the photos on the three cards always have the same height, whatever the shape of the photo, so names and prices line up.
+
 = 1.34.0 =
 * New page: Memberships, at /member-ship/. Barefoot Club, Siesta Club Gold and Siesta Club Platinum side by side, with their benefits (filter by club), a comparison table, questions and a closing invitation. The page is made by itself on the first visit after the update.
 * Everything on it can be edited under Pages > Memberships: click a text to change it; prices, lists, photos and links are on the right.

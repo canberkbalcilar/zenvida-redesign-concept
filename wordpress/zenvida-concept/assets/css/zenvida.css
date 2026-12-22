@@ -1958,8 +1958,8 @@ a.r-rate:hover .r-rate-n{text-decoration:underline}
 .mship-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fff}
 .mship-card.cream{background:var(--cream)}
 .mship-card.dark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.mship-card-img{aspect-ratio:16/10;background:var(--sand-50)}
-.mship-card-img img{width:100%;height:100%;object-fit:cover}
+.mship-card-img{position:relative;flex:none;aspect-ratio:16/10;background:var(--sand-50)}
+.mship-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mship-card-body{display:flex;flex-direction:column;flex:1;padding:24px 24px 26px}
 .mship-card .k{margin:0 0 6px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5F5F5C}
 .mship-card h2{margin:0 0 14px;min-height:2.24em;font-size:27px;line-height:1.12;text-wrap:balance}
