@@ -227,6 +227,36 @@
     f(box, 'ritual').focus({ preventScroll: true });
   });
 
+  /* Classic packs: the table under the cards. */
+  const old = document.getElementById('zvpkOld');
+  const drawOld = () => {
+    const all = old.querySelector('[data-old="all"]').checked;
+    old.classList.toggle('is-off', !all);
+    old.querySelector('[data-old-out="all"]').textContent = all ? 'On the site' : 'Hidden';
+    old.querySelectorAll('.zvpk-old-pack').forEach(p => {
+      const v = k => p.querySelector('[data-old="' + k + '"]');
+      const o = (k, t) => { p.querySelector('[data-old-out="' + k + '"]').textContent = t; };
+      const price = num(v('price').value), was = num(v('was').value);
+      o('name', v('name').value.trim() || 'No name');
+      o('title', v('title').value.trim());
+      o('on', !all || !v('on').checked ? 'Hidden' : 'On the site');
+      o('note', !price ? 'Needs a price' : was > price ? 'Shows "Save ' + Math.round(100 * (was - price) / was) + '%"' : 'No "Save" label');
+    });
+  };
+  old.addEventListener('input', e => {
+    if (/^(price|was)$/.test(e.target.dataset.old)) e.target.value = e.target.value.replace(/[^\d.,]/g, '');
+    drawOld();
+  });
+  old.addEventListener('click', e => {
+    const b = e.target.closest('[data-old-edit]');
+    if (!b) return;
+    const box = b.closest('.zvpk-old-pack').querySelector('.zvpk-old-edit');
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden));
+    b.textContent = box.hidden ? 'Edit' : 'Close';
+  });
+  drawOld();
+
   form.addEventListener('submit', () => { layout(); dirty = false; });
   window.addEventListener('beforeunload', e => {
     if (dirty) { e.preventDefault(); e.returnValue = ''; }

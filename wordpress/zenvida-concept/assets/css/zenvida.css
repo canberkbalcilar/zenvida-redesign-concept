@@ -1012,9 +1012,9 @@ img{height:auto}
 }
 
 /* ---------- Packs (inc/packs.php): photo cards, a few on each page ---------- */
-.block:has(>.wrap>.pk) .sec-head>div{max-width:none;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 40px;align-items:end}
-.block:has(>.wrap>.pk) .sec-head .eyebrow{grid-column:1/-1}
-.block:has(>.wrap>.pk) .sec-head .lead{font-size:15px;line-height:1.6;margin:0}
+.block:has(>.wrap>.pk)>.wrap>.sec-head>div{max-width:none;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 40px;align-items:end}
+.block:has(>.wrap>.pk)>.wrap>.sec-head .eyebrow{grid-column:1/-1}
+.block:has(>.wrap>.pk)>.wrap>.sec-head .lead{font-size:15px;line-height:1.6;margin:0}
 .pk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .pk-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden}
 .pk-card.is-main{background:var(--cream)}
@@ -1040,8 +1040,9 @@ img{height:auto}
 .pk-pager button[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pk-pager button:disabled{background:none;border-color:var(--line);color:#A5A39B;cursor:default}
 .block:has(>.wrap>.pk)+.block:has(.steps.strip){padding-top:0}
+.pk+.pk-classic{margin-top:72px}
 @media (max-width:1040px){.pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.block:has(>.wrap>.pk) .sec-head>div{grid-template-columns:minmax(0,1fr)}.block:has(>.wrap>.pk) .sec-head .lead{margin-top:8px}}
+@media (max-width:760px){.block:has(>.wrap>.pk)>.wrap>.sec-head>div{grid-template-columns:minmax(0,1fr)}.block:has(>.wrap>.pk)>.wrap>.sec-head .lead{margin-top:8px}}
 @media (max-width:640px){
   .pk-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .pk-card{flex-direction:row}

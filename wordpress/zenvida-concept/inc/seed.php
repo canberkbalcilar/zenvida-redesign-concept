@@ -93,7 +93,7 @@ function zv_seed( $mode = 'demo' ) {
 	update_option( 'zv_about_setup', '1' ); // and the About page
 	update_option( 'zv_memberships_setup', '1' ); // and the Memberships page
 	update_option( 'zv_jobs_setup', '1' );   // jobs live under Jobs in wp-admin
-	update_option( 'zv_packs_setup', '1' );  // packs live under Packs in wp-admin
+	update_option( 'zv_packs_setup', '2' );  // packs live under Packs in wp-admin
 	update_option( 'zv_offers_compact', '1' ); // the Offers page below is already compact
 	update_option( 'zv_jobs', zv_jobs_defaults() );
 	update_option( 'zv_press_home', '1' ); // and its section on the home page

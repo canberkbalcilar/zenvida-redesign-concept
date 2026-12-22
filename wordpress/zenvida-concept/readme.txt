@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.0 =
+* Offers page: the classic packs (Express, Zen Balance and Zen Starter) are back in their table, "Come back for less", under the photo cards and just above the Loyalty card.
+* Packs menu: new "Classic packs" part with one switch to show or hide the table, a switch for each pack, and boxes for the price and the old price. "Save %" is worked out for you. Press Edit to change the texts, the button and its link.
+* The hidden Express card moved to the classic packs, and the answer to "Can I use a pack for any ritual?" now fits both kinds of packs.
+
 = 1.35.0 =
 * Offers page: the packs are now photo cards, four on each page, with 1 and 2 underneath. The eight packs sold in Mindbody are in place, and "Buy this pack" opens the right one.
 * New "Packs" menu in wp-admin: change a price in the list, add, hide, reorder or delete a pack, and see the card while you edit it. "Save" only shows when a pack really costs less than single visits.
