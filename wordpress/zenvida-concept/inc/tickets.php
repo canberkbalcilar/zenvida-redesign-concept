@@ -4,9 +4,11 @@
  *
  * - An event sells tickets when "Sell tickets on the site" is chosen in its editor and
  *   Stripe is set up (Events → Ticket settings). Until then the page keeps its button.
- * - Flow: the ticket card holds the places (an order "held" for 30 minutes), the guest
+ * - Flow: the ticket card opens an order (status "held", open for 30 minutes), the guest
  *   fills in their details, pays on Stripe's page, comes back to the confirmation.
  *   Stripe also tells us by webhook, so a closed tab still ends in a paid order.
+ * - A place is taken only when it is paid. An open order takes none. If the last places
+ *   are paid twice at the same moment, the later payment is refunded by itself.
  * - Orders are private posts (zv_order). Event codes are one option (zv_tk_codes).
  * - Emails, QR codes and invoices: inc/tickets-mail.php. Admin screens: inc/tickets-admin.php.
  *   Event page parts: inc/tickets-front.php.
@@ -17,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ZV_TK_HOLD = 30 * MINUTE_IN_SECONDS; // places are held this long (Stripe's shortest checkout is also 30 minutes)
+const ZV_TK_HOLD = 30 * MINUTE_IN_SECONDS; // an order stays open this long (Stripe's shortest checkout is also 30 minutes); it takes no places until paid
 const ZV_TK_CAP  = 'edit_others_posts';      // who sees guests, codes and sales
 
 /* --------------------------------------------------------------- settings */
@@ -194,10 +196,9 @@ function zv_tk_save_order( $o ) {
 	update_post_meta( $id, 'zv_order_event', (int) $o['event'] );
 }
 
-/** Orders of an event. $status: list of statuses, or 'live' = paid + held that still hold places. */
+/** Orders of an event with one of these statuses. */
 function zv_tk_orders( $event_id, $status = array( 'paid' ) ) {
-	$live = 'live' === $status;
-	$q    = array(
+	$q = array(
 		'post_type'   => 'zv_order',
 		'post_status' => 'any',
 		'numberposts' => -1,
@@ -205,23 +206,23 @@ function zv_tk_orders( $event_id, $status = array( 'paid' ) ) {
 		'order'       => 'DESC',
 		'meta_query'  => array(
 			array( 'key' => 'zv_order_event', 'value' => (int) $event_id ),
-			array( 'key' => 'zv_order_status', 'value' => $live ? array( 'paid', 'held' ) : (array) $status, 'compare' => 'IN' ),
+			array( 'key' => 'zv_order_status', 'value' => (array) $status, 'compare' => 'IN' ),
 		),
 	);
 	$out = array();
 	foreach ( get_posts( $q ) as $p ) {
 		$o = zv_tk_order( $p->ID );
-		if ( $o && ( ! $live || 'paid' === $o['status'] || (int) $o['held_until'] > time() ) ) {
+		if ( $o ) {
 			$out[] = $o;
 		}
 	}
 	return $out;
 }
 
-/** Places taken per ticket type: paid orders and holds that have not run out. */
+/** Places taken per ticket type: paid orders only. An order that is not paid yet takes no place. */
 function zv_tk_taken( $event_id ) {
 	$t = array();
-	foreach ( zv_tk_orders( $event_id, 'live' ) as $o ) {
+	foreach ( zv_tk_orders( $event_id ) as $o ) {
 		foreach ( $o['lines'] as $l ) {
 			$t[ $l['t'] ] = ( $t[ $l['t'] ] ?? 0 ) + (int) $l['qty'];
 		}
@@ -238,6 +239,17 @@ function zv_tk_left( $event_id, $cfg = null ) {
 		$left[ $ty['id'] ] = max( 0, (int) $ty['places'] - ( $taken[ $ty['id'] ] ?? 0 ) );
 	}
 	return $left;
+}
+
+/** There are still places for every ticket of this (not yet paid) order. */
+function zv_tk_fits( $o ) {
+	$left = zv_tk_left( $o['event'] );
+	foreach ( $o['lines'] as $l ) {
+		if ( (int) $l['qty'] > ( $left[ $l['t'] ] ?? 0 ) ) {
+			return false;
+		}
+	}
+	return true;
 }
 
 /** Sales of a ticket type are still open (by the "Sales close" rule). */
@@ -500,7 +512,7 @@ function zv_tk_sync_session( $session_id ) {
 	if ( ! $o ) {
 		return new WP_Error( 'order', 'No order for this payment.' );
 	}
-	if ( 'paid' === ( $s['payment_status'] ?? '' ) && 'paid' !== $o['status'] ) {
+	if ( 'paid' === ( $s['payment_status'] ?? '' ) && ! in_array( $o['status'], array( 'paid', 'refunded' ), true ) ) {
 		$pi     = $s['payment_intent'] ?? array();
 		$ch     = is_array( $pi ) ? ( $pi['latest_charge'] ?? array() ) : array();
 		$pm     = is_array( $ch ) ? ( $ch['payment_method_details'] ?? array() ) : array();
@@ -509,13 +521,52 @@ function zv_tk_sync_session( $session_id ) {
 		if ( 'Card' === $method && ! empty( $pm['card']['brand'] ) ) {
 			$method = ucfirst( $pm['card']['brand'] ) . ' ···· ' . ( $pm['card']['last4'] ?? '' );
 		}
-		zv_tk_mark_paid( $o['id'], $method, is_array( $pi ) ? (string) ( $pi['id'] ?? '' ) : (string) $pi );
+		$pi_id = is_array( $pi ) ? (string) ( $pi['id'] ?? '' ) : (string) $pi;
+		if ( ! zv_tk_fits( $o ) && zv_tk_oversold( $o, $pi_id, $method ) ) {
+			return zv_tk_order( $o['id'] ); // someone else paid for the last places first: refunded
+		}
+		zv_tk_mark_paid( $o['id'], $method, $pi_id );
 	} elseif ( 'expired' === ( $s['status'] ?? '' ) && 'held' === $o['status'] ) {
 		$o['status'] = 'expired';
 		zv_tk_log( $o, 'Payment page expired' );
 		zv_tk_save_order( $o );
 	}
 	return zv_tk_order( $o['id'] );
+}
+
+/**
+ * Paid, but the places went to someone who paid first. The money goes straight back and
+ * the guest gets an email. False when Stripe could not refund: the booking is then kept
+ * (one place too many) and the team is told, so nobody pays for nothing.
+ */
+function zv_tk_oversold( $o, $pi, $method ) {
+	$post = get_post( $o['event'] );
+	$to   = zv_tk_pay()['notify'] ?: ( zv_opt( 'contact_to' ) ?: zv_opt( 'email' ) );
+	$who  = trim( $o['buyer']['first'] . ' ' . $o['buyer']['last'] ) . ' · ' . $o['buyer']['email'];
+	$list = 'Guest list: ' . admin_url( 'admin.php?page=zv-guests&event=' . (int) $o['event'] );
+	if ( $o['total'] > 0 ) {
+		$r = $pi ? zv_tk_stripe( 'POST', 'refunds', array( 'payment_intent' => $pi, 'metadata' => array( 'order' => $o['id'] ) ) ) : new WP_Error( 'pi', 'No payment to refund.' );
+		if ( is_wp_error( $r ) ) {
+			zv_tk_log( $o, 'Paid after the last places were sold. The refund did not work: booking kept, one place too many' );
+			zv_tk_save_order( $o );
+			if ( is_email( $to ) ) {
+				wp_mail( $to, '[ZenVida] Overbooked ' . $o['number'] . ': ' . zv_event_name( $post ), implode( "\n", array( 'This guest paid after the last places were sold and the automatic refund did not work.', 'The booking is kept, so the event has more guests than places. Please refund it from the guest list or make room.', '', $who, $list ) ) );
+			}
+			return false;
+		}
+	}
+	$o['status']   = 'refunded';
+	$o['oversold'] = true;
+	$o['paid_at']  = time();
+	$o['method']   = $method;
+	$o['pi']       = $pi;
+	zv_tk_log( $o, 'Paid after the last places were sold · refunded by itself' . ( $o['total'] ? ' · ' . zv_tk_money( $o['total'], 'en' ) : '' ) );
+	zv_tk_save_order( $o );
+	zv_tk_send_refund( zv_tk_order( $o['id'] ) );
+	if ( is_email( $to ) ) {
+		wp_mail( $to, '[ZenVida] Refunded ' . $o['number'] . ': ' . zv_event_name( $post ), implode( "\n", array( 'This guest paid at the same moment as someone else, after the last places were sold.', 'The payment was refunded by itself and the guest got an email. Nothing to do.', '', $who, $list ) ) );
+	}
+	return true;
 }
 
 /** The order is paid: tickets, invoice, emails, Mailchimp. Runs once. */
@@ -663,7 +714,7 @@ function zv_tk_flash() {
 	return (string) $m;
 }
 
-/** Step 1: the ticket card. Holds the places and opens the details step. */
+/** Step 1: the ticket card. Opens an order and the details step. No place is taken yet. */
 function zv_tk_post_hold() {
 	$in       = wp_unslash( $_POST ); // phpcs:ignore -- public form, checked below
 	$event_id = absint( $in['event'] ?? 0 );
@@ -734,7 +785,13 @@ function zv_tk_post_pay() {
 		exit;
 	}
 	if ( 'held' !== $o['status'] || (int) $o['held_until'] < time() ) {
-		zv_tk_back( $o['event'], zv_tk__( 'Your time to book ran out and the places were released. Please choose your tickets again.', $lang ), $lang );
+		zv_tk_back( $o['event'], zv_tk__( 'Your time to book ran out. Please choose your tickets again.', $lang ), $lang );
+	}
+	if ( ! zv_tk_fits( $o ) ) { // someone else paid for these places in the meantime
+		$o['status'] = 'expired';
+		zv_tk_log( $o, 'The places were sold to someone else before paying' );
+		zv_tk_save_order( $o );
+		zv_tk_back( $o['event'], zv_tk__( 'Sorry, the last places were just booked by someone else. Please choose your tickets again.', $lang ), $lang );
 	}
 	$cfg   = zv_tk_cfg( $o['event'] );
 	$first = trim( sanitize_text_field( (string) ( $in['first'] ?? '' ) ) );
@@ -890,7 +947,7 @@ add_action( 'init', function () {
 
 add_action( 'zv_tk_hourly', 'zv_tk_cron' );
 
-/** Reminder emails, and held orders that ran out become "expired". */
+/** Reminder emails, and open orders that ran out become "expired". */
 function zv_tk_cron() {
 	$before = array( '1d' => DAY_IN_SECONDS, '2h' => 2 * HOUR_IN_SECONDS, '3d' => 3 * DAY_IN_SECONDS );
 	foreach ( get_posts( array( 'post_type' => 'zv_event', 'post_status' => 'publish', 'numberposts' => 100, 'meta_key' => 'zv_event_start', 'meta_value' => time() - DAY_IN_SECONDS, 'meta_compare' => '>', 'meta_type' => 'NUMERIC' ) ) as $p ) {

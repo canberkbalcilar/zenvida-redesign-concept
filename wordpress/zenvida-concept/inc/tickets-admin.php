@@ -250,7 +250,7 @@ function zv_tk_guests_page() {
 		<div><small>Checked in</small><b><span data-zvt-in><?php echo (int) $in; ?></span> <span>of <?php echo (int) $sold; ?></span></b></div>
 		<div><small>Waiting list</small><b><?php echo count( (array) $cfg['waitlist'] ); ?></b></div>
 	</div>
-	<?php if ( $held ) : ?><p class="description"><?php echo (int) array_sum( array_map( fn( $o ) => array_sum( array_column( $o['lines'], 'qty' ) ), $held ) ); ?> more places are held right now by people who are paying.</p><?php endif; ?>
+	<?php if ( $held ) : ?><p class="description"><?php echo (int) array_sum( array_map( fn( $o ) => array_sum( array_column( $o['lines'], 'qty' ) ), $held ) ); ?> places are in open orders right now. They are not paid yet, so they are still free for everyone.</p><?php endif; ?>
 
 	<div class="zvt-bar">
 		<input type="search" id="zvtSearch" placeholder="Search name, email, phone or booking" aria-label="Search guests">

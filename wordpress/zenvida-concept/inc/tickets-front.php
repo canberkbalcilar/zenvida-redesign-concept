@@ -107,7 +107,7 @@ function zv_tk_script_data( $post_id ) {
 			'max'     => zv__( 'You can book up to {n} tickets at a time.', array( 'n' => (int) $cfg['max'] ) ),
 			'pick'    => zv__( 'Choose at least one ticket.' ),
 			'iva'     => zv__( 'IVA included' ),
-			'ran_out' => zv__( 'Your time to book ran out and the places were released. Please choose your tickets again.' ),
+			'ran_out' => zv__( 'Your time to book ran out. Please choose your tickets again.' ),
 			'remove'  => zv__( 'Remove' ),
 			'free'    => zv__( 'Free' ),
 		),
@@ -116,7 +116,7 @@ function zv_tk_script_data( $post_id ) {
 
 /* ------------------------------------------------------ steps 2 and 3 */
 
-/** The page for one order: details form, waiting for the payment, confirmation, or ran out. */
+/** The page for one order: details form, waiting for the payment, confirmation, ran out, or places gone. */
 function zv_tk_order_page( $o ) {
 	if ( 'held' === $o['status'] && $o['session'] && isset( $_GET['paid'] ) ) { // phpcs:ignore -- back from Stripe
 		zv_tk_sync_session( $o['session'] );
@@ -134,12 +134,16 @@ function zv_tk_order_page( $o ) {
 	} elseif ( 'held' === $o['status'] && isset( $_GET['paid'] ) ) { // phpcs:ignore
 		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'Confirming your payment…' ) ) . '</h1><p>' . esc_html( zv__( 'This takes a few seconds. The page refreshes by itself.' ) ) . '</p></div>';
 		echo '<script>setTimeout(function(){location.reload()},4000)</script>';
+	} elseif ( 'held' === $o['status'] && (int) $o['held_until'] > time() && ! zv_tk_fits( $o ) ) {
+		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'Sorry, these places are gone' ) ) . '</h1><p>' . esc_html( zv__( 'Someone else booked the last places. You have not paid anything.' ) ) . '</p><p><a class="btn btn-dark" href="' . esc_url( $back . '#book' ) . '">' . esc_html( zv__( 'Back to the event' ) ) . '</a></p></div>';
 	} elseif ( 'held' === $o['status'] && (int) $o['held_until'] > time() ) {
 		zv_tk_details( $o, $post, $e );
+	} elseif ( 'refunded' === $o['status'] && ! empty( $o['oversold'] ) ) {
+		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'Sorry, the last places were booked while you were paying' ) ) . '</h1><p>' . esc_html( zv__( 'We refunded your payment in full. Banks usually take 5 to 10 days to show it.' ) ) . '</p><p><a class="btn btn-dark" href="' . esc_url( $back ) . '">' . esc_html( zv__( 'Back to the event' ) ) . '</a></p></div>';
 	} elseif ( 'refunded' === $o['status'] ) {
 		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'This booking was refunded.' ) ) . '</h1><p><a class="btn btn-dark" href="' . esc_url( $back ) . '">' . esc_html( zv__( 'Back to the event' ) ) . '</a></p></div>';
 	} else {
-		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'Your time to book ran out' ) ) . '</h1><p>' . esc_html( zv__( 'The places were released. Please choose your tickets again.' ) ) . '</p><p><a class="btn btn-dark" href="' . esc_url( $back . '#book' ) . '">' . esc_html( zv__( 'Choose tickets' ) ) . '</a></p></div>';
+		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'Your time to book ran out' ) ) . '</h1><p>' . esc_html( zv__( 'Please choose your tickets again.' ) ) . '</p><p><a class="btn btn-dark" href="' . esc_url( $back . '#book' ) . '">' . esc_html( zv__( 'Choose tickets' ) ) . '</a></p></div>';
 	}
 	echo '</div></main>';
 	get_footer();
@@ -226,7 +230,7 @@ function zv_tk_details( $o, $post, $e ) {
 		</form>
 		<aside>
 			<?php echo zv_tk_summary( $o, $post, $e ); // phpcs:ignore ?>
-			<p class="tk-hold" data-tk-until="<?php echo (int) $o['held_until']; ?>"><?php echo wp_kses( zv__( 'We hold your places for {time}.', array( 'time' => '<b data-tk-left>' . esc_html( gmdate( 'i:s', max( 0, (int) $o['held_until'] - time() ) ) ) . '</b>' ) ), array( 'b' => array( 'data-tk-left' => true ) ) ); ?></p>
+			<p class="tk-hold" data-tk-until="<?php echo (int) $o['held_until']; ?>"><?php echo wp_kses( zv__( 'Your tickets are confirmed when you pay. Time left to finish: {time}.', array( 'time' => '<b data-tk-left>' . esc_html( gmdate( 'i:s', max( 0, (int) $o['held_until'] - time() ) ) ) . '</b>' ) ), array( 'b' => array( 'data-tk-left' => true ) ) ); ?></p>
 		</aside>
 	</div>
 	<?php

@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.3 =
+* Event tickets: a place is now taken only when the guest has paid. Before, choosing tickets kept the places for 30 minutes, so an event could show "Fully booked" although nobody had paid.
+* If someone else pays for the last places first, the guest sees a message before paying and pays nothing.
+* If two guests pay for the last places at the same moment, the later payment is refunded by itself. The guest gets an email and the team gets a note.
+* The payment step now says "Your tickets are confirmed when you pay" with the time left to finish.
+
 = 1.36.2 =
 * "Visit us" card: the phone number now starts a call, the email opens a new message and the address opens Google Maps. The big address on the Contact page and the phone number on the Siesta Club page are links too.
 * Journal: the "Book" buttons in the Ritual Levante and Thai massage posts went to a Fresha page that no longer exists. They now open the booking card of the ritual. Posts already on your site are fixed by the update.

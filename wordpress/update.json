@@ -1,10 +1,19 @@
 {
-  "version": "1.36.2",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.2",
+  "version": "1.36.3",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.3",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.3",
+      "items": [
+        "Event tickets: a place is now taken only when the guest has paid. Before, choosing tickets kept the places for 30 minutes, so an event could show \"Fully booked\" although nobody had paid.",
+        "If someone else pays for the last places first, the guest sees a message before paying and pays nothing.",
+        "If two guests pay for the last places at the same moment, the later payment is refunded by itself. The guest gets an email and the team gets a note.",
+        "The payment step now says \"Your tickets are confirmed when you pay\" with the time left to finish."
+      ]
+    },
     {
       "version": "1.36.2",
       "items": [
@@ -40,16 +49,6 @@
       "version": "1.34.1",
       "items": [
         "Memberships: the photos on the three cards always have the same height, whatever the shape of the photo, so names and prices line up."
-      ]
-    },
-    {
-      "version": "1.34.0",
-      "items": [
-        "New page: Memberships, at /member-ship/. Barefoot Club, Siesta Club Gold and Siesta Club Platinum side by side, with their benefits (filter by club), a comparison table, questions and a closing invitation. The page is made by itself on the first visit after the update.",
-        "Everything on it can be edited under Pages > Memberships: click a text to change it; prices, lists, photos and links are on the right.",
-        "The \"Contact us\" buttons open WhatsApp with a message that already names the club.",
-        "Questions block: an optional short text under the title. Closing invitation block: write \"whatsapp\" as a button link to open a chat.",
-        "Spanish texts for the page are included (click \"Install Spanish translations\" after the update)."
       ]
     }
   ]
