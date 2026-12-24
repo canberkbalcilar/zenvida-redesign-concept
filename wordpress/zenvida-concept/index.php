@@ -19,6 +19,9 @@ global $wp_query;
     <div style="margin-top:40px"><?php the_posts_pagination(); ?></div>
   </div>
 </section>
+<section class="block" style="padding-top:0">
+  <div class="wrap"><?php echo zv_newsletter_box(); // phpcs:ignore ?></div>
+</section>
 </main>
 <?php
 get_footer();

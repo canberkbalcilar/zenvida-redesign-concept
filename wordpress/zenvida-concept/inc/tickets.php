@@ -59,6 +59,7 @@ function zv_tk_pay() {
 		'notify'        => '',
 		'mc_key'        => '',
 		'mc_list'       => '',
+		'mc_tag'        => '',
 		'policy_en'     => '',
 		'policy_es'     => '',
 	) );
@@ -980,21 +981,9 @@ function zv_tk_cron() {
 
 /** Guests who ticked "Email me about new events": into the audience, tagged with the event. */
 function zv_tk_mailchimp( $o ) {
-	$p   = zv_tk_pay();
 	$cfg = zv_tk_cfg( $o['event'] );
-	if ( empty( $o['news'] ) || ! $cfg['mailchimp'] || ! $p['mc_key'] || ! $p['mc_list'] || ! preg_match( '/-(\w+)$/', $p['mc_key'], $dc ) ) {
+	if ( empty( $o['news'] ) || ! $cfg['mailchimp'] ) {
 		return;
 	}
-	$hash = md5( strtolower( $o['buyer']['email'] ) );
-	$base = 'https://' . $dc[1] . '.api.mailchimp.com/3.0/lists/' . rawurlencode( $p['mc_list'] ) . '/members/' . $hash;
-	$auth = array( 'Authorization' => 'Basic ' . base64_encode( 'zv:' . $p['mc_key'] ), 'Content-Type' => 'application/json' ); // phpcs:ignore
-	$r    = wp_remote_request( $base, array( 'method' => 'PUT', 'timeout' => 15, 'headers' => $auth, 'body' => wp_json_encode( array(
-		'email_address' => $o['buyer']['email'],
-		'status_if_new' => 'subscribed',
-		'language'      => $o['lang'],
-		'merge_fields'  => array( 'FNAME' => $o['buyer']['first'], 'LNAME' => $o['buyer']['last'] ),
-	) ) ) );
-	if ( ! is_wp_error( $r ) && wp_remote_retrieve_response_code( $r ) < 300 ) {
-		wp_remote_post( $base . '/tags', array( 'timeout' => 15, 'headers' => $auth, 'body' => wp_json_encode( array( 'tags' => array( array( 'name' => 'Event: ' . zv_event_name( get_post( $o['event'] ) ), 'status' => 'active' ) ) ) ) ) );
-	}
+	zv_mc_subscribe( $o['buyer']['email'], $o['lang'], array( zv_mc_event_tag( $o['event'] ) ), array( 'FNAME' => $o['buyer']['first'], 'LNAME' => $o['buyer']['last'] ) );
 }

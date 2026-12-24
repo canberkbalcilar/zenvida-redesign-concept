@@ -121,25 +121,38 @@ $$('form[data-quick-book]').forEach(f => f.addEventListener('submit', e => {
   if (url) location.href = url;
 }));
 
-// Newsletter (prototype: validates, does not send)
+// Newsletter: email goes to Mailchimp, WhatsApp to the team's Messages (inc/newsletter.php)
 $$('form[data-newsletter]').forEach(f => {
-  let ch = 'email';
-  const input = f.querySelector('input[data-nval]'), ok = f.querySelector('[data-nok]');
+  let ch = 'email', busy = false;
+  const loaded = Date.now();
+  const input = f.querySelector('input[data-nval]'), ok = f.querySelector('[data-nok]'), btn = f.querySelector('button[type=submit]');
   f.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => {
     ch = b.dataset.ch;
     f.querySelectorAll('[data-ch]').forEach(x => x.setAttribute('aria-pressed', x === b));
     if (ch === 'wa') { input.type = 'tel'; input.placeholder = '+34 600 000 000'; input.setAttribute('aria-label', T('WhatsApp number')); input.autocomplete = 'tel'; }
     else { input.type = 'email'; input.placeholder = 'you@example.com'; input.setAttribute('aria-label', T('Email address')); input.autocomplete = 'email'; }
-    input.value = ''; input.focus();
+    input.value = ''; ok.hidden = true; input.focus();
   }));
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
+    if (busy) return;
     const v = input.value.trim();
     const valid = ch === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : /^\+?[\d\s]{8,}$/.test(v);
     if (!valid) { zvToast(ch === 'email' ? T('Please enter a valid email address.') : T('Please enter a valid WhatsApp number.')); input.focus(); return; }
     if (!f.querySelector('[data-nconsent]').checked) { zvToast(T('Please tick the box to accept the privacy policy.')); return; }
-    ok.textContent = ch === 'email' ? T('Prototype: your welcome code would now be sent by email.') : T('Prototype: your welcome code would now be sent by WhatsApp.');
-    ok.hidden = false;
+    const fd = new FormData();
+    fd.append('action', 'zv_newsletter'); fd.append('channel', ch); fd.append('value', v); fd.append('consent', '1');
+    fd.append('website', (f.querySelector('[name=website]') || {}).value || ''); fd.append('ts', loaded); fd.append('page', location.href); fd.append('lang', (window.ZV_SITE || {}).lang || 'en');
+    busy = true; btn.disabled = true; ok.hidden = true;
+    try {
+      const r = await fetch((window.ZV_SITE || {}).ajax, { method: 'POST', body: fd, credentials: 'same-origin' });
+      const j = await r.json();
+      if (!j.success) throw new Error((j.data && j.data.message) || '');
+      ok.textContent = j.data.message; ok.hidden = false; input.value = '';
+    } catch (err) {
+      zvToast(err.message || T('Sorry, something went wrong. Please try again.'));
+    }
+    busy = false; btn.disabled = false;
   });
 });
 

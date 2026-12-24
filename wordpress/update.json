@@ -1,10 +1,20 @@
 {
-  "version": "1.36.3",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.3",
+  "version": "1.36.4",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.4",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.4",
+      "items": [
+        "The newsletter form now really signs people up. Emails go to your Mailchimp audience with the tag \"Respiro Homepage\", so your welcome email in Mailchimp is sent by itself.",
+        "The newsletter form is now also on the Journal page and under every Journal post. It uses the texts of the form on the home page, so you edit them in one place.",
+        "If Mailchimp is not connected or does not answer, the signup is kept under Messages and emailed to you, so nobody is lost. People who choose WhatsApp are kept under Messages too.",
+        "Event guests who tick \"Email me about new events\" now get a Mailchimp tag with the event name and date, for example \"New Moon circle 1/3/27, 7:00 PM\".",
+        "Events → Ticket settings → Mailchimp shows whether Mailchimp is connected, and lets you change the tag for newsletter signups."
+      ]
+    },
     {
       "version": "1.36.3",
       "items": [
@@ -43,12 +53,6 @@
         "New \"Packs\" menu in wp-admin: change a price in the list, add, hide, reorder or delete a pack, and see the card while you edit it. \"Save\" only shows when a pack really costs less than single visits.",
         "The old Express, Zen Balance and Zen Starter packs on the Offers page are replaced by themselves after the update, together with the questions about packs, the pack card on the home page and the Google description. Texts you changed yourself stay as they are. Express is kept in Packs, hidden.",
         "Everything new is also in Spanish: open Translations and click \"Install Spanish translations\" after the update."
-      ]
-    },
-    {
-      "version": "1.34.1",
-      "items": [
-        "Memberships: the photos on the three cards always have the same height, whatever the shape of the photo, so names and prices line up."
       ]
     }
   ]

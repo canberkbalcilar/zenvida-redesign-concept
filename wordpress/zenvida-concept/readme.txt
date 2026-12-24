@@ -26,6 +26,13 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.4 =
+* The newsletter form now really signs people up. Emails go to your Mailchimp audience with the tag "Respiro Homepage", so your welcome email in Mailchimp is sent by itself.
+* The newsletter form is now also on the Journal page and under every Journal post. It uses the texts of the form on the home page, so you edit them in one place.
+* If Mailchimp is not connected or does not answer, the signup is kept under Messages and emailed to you, so nobody is lost. People who choose WhatsApp are kept under Messages too.
+* Event guests who tick "Email me about new events" now get a Mailchimp tag with the event name and date, for example "New Moon circle 1/3/27, 7:00 PM".
+* Events → Ticket settings → Mailchimp shows whether Mailchimp is connected, and lets you change the tag for newsletter signups.
+
 = 1.36.3 =
 * Event tickets: a place is now taken only when the guest has paid. Before, choosing tickets kept the places for 30 minutes, so an event could show "Fully booked" although nobody had paid.
 * If someone else pays for the last places first, the guest sees a message before paying and pays nothing.

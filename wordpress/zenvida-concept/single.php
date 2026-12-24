@@ -17,6 +17,9 @@ $zv_img = zv_post_image( get_the_ID() );
 	<?php wp_link_pages(); ?>
 	<p style="margin-top:40px"><a class="link" href="<?php echo esc_url( (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>">← All journal stories</a></p>
 </article>
+<section class="block" style="padding-top:0">
+  <div class="wrap"><?php echo zv_newsletter_box(); // phpcs:ignore ?></div>
+</section>
 </main>
 <?php
 get_footer();

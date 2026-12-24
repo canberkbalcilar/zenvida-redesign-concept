@@ -386,7 +386,8 @@ function zv_render_newsletter( $a ) {
 		. '<div class="seg" role="group" aria-label="Send it to"><button type="button" aria-pressed="true" data-ch="email">Email</button><button type="button" aria-pressed="false" data-ch="wa">WhatsApp</button></div>'
 		. '<div class="nrow"><input data-nval type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button class="btn btn-dark" type="submit">' . zv_e( $a['buttonLabel'] ) . '</button></div>'
 		. '<label class="consent"><input type="checkbox" data-nconsent> ' . zv_k( $a['consent'] ) . '</label>'
-		. '<div class="nok" data-nok hidden></div></form></div>';
+		. '<div class="zf-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
+		. '<div class="nok" data-nok role="status" hidden></div></form></div>';
 }
 
 function zv_post_image( $id, $w = 800, $h = 533 ) {

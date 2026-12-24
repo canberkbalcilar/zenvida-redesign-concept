@@ -1,6 +1,7 @@
 <?php
 /**
  * Contact form and gift card requests → "Messages" in the admin (and an email).
+ * Newsletter signups that could not go to Mailchimp land here too (inc/newsletter.php).
  *
  * Every submission is saved as a Message first, so nothing is lost when the hosting's
  * email is not set up; then a copy is emailed to the address in Site settings.
@@ -37,7 +38,7 @@ add_action( 'init', function () {
 /* ------------------------------------------------------------- receiving */
 
 function zv_message_kinds() {
-	return array( 'contact' => 'Contact form', 'gift' => 'Gift card request', 'pack' => 'Pack / membership request', 'job' => 'Job application', 'referral' => 'Refer a friend' );
+	return array( 'contact' => 'Contact form', 'gift' => 'Gift card request', 'pack' => 'Pack / membership request', 'job' => 'Job application', 'referral' => 'Refer a friend', 'newsletter' => 'Newsletter signup' );
 }
 
 add_action( 'wp_ajax_zv_message', 'zv_receive_message' );
@@ -280,8 +281,8 @@ function zv_message_box( $post ) {
 	<div class="zvm">
 		<p class="zvm-meta"><b><?php echo esc_html( zv_message_kinds()[ $m['kind'] ] ?? '' ); ?></b> · <?php echo esc_html( get_the_date( 'j F Y, H:i', $post ) ); ?></p>
 		<table class="zvm-table">
-			<tr><th>Name</th><td><?php echo esc_html( $name ); ?></td></tr>
-			<tr><th>Email</th><td><a href="mailto:<?php echo esc_attr( $m['email'] ); ?>"><?php echo esc_html( $m['email'] ); ?></a></td></tr>
+			<?php if ( 'newsletter' !== $m['kind'] ) : ?><tr><th>Name</th><td><?php echo esc_html( $name ); ?></td></tr><?php endif; ?>
+			<?php if ( $m['email'] ) : ?><tr><th>Email</th><td><a href="mailto:<?php echo esc_attr( $m['email'] ); ?>"><?php echo esc_html( $m['email'] ); ?></a></td></tr><?php endif; ?>
 			<?php if ( $m['phone'] ) : ?><tr><th>Phone</th><td><?php echo esc_html( $m['phone'] ); ?></td></tr><?php endif; ?>
 			<?php if ( $m['topic'] ) : ?><tr><th>About</th><td><?php echo esc_html( $m['topic'] ); ?></td></tr><?php endif; ?>
 			<?php foreach ( (array) $m['details'] as $l => $v ) : ?><tr><th><?php echo esc_html( $l ); ?></th><td><?php echo nl2br( esc_html( $v ) ); ?></td></tr><?php endforeach; ?>
@@ -289,7 +290,7 @@ function zv_message_box( $post ) {
 		</table>
 		<?php if ( $post->post_content ) : ?><div class="zvm-text"><?php echo nl2br( esc_html( $post->post_content ) ); ?></div><?php endif; ?>
 		<p class="zvm-actions">
-			<a class="button button-primary" href="<?php echo esc_url( $reply ); ?>">Reply by email</a>
+			<?php if ( $m['email'] ) : ?><a class="button button-primary" href="<?php echo esc_url( $reply ); ?>">Reply by email</a><?php endif; ?>
 			<?php if ( $wa ) : ?><a class="button" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener">Reply on WhatsApp</a><?php endif; ?>
 			<a class="button-link zv-remove" href="<?php echo esc_url( get_delete_post_link( $post->ID ) ); ?>">Delete message</a>
 		</p>
