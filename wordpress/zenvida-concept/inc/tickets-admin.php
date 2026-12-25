@@ -77,6 +77,7 @@ function zv_tk_editor( $post ) {
 		<label><input type="checkbox" name="zv_tk[ask_wa]" value="1"<?php checked( (bool) $c['ask_wa'] ); ?>> Phone or WhatsApp</label><br>
 		<label><input type="checkbox" name="zv_tk[ask_names]" value="1"<?php checked( (bool) $c['ask_names'] ); ?>> A name on each ticket (when someone books more than one)</label></p>
 		<p><label class="zv-label">One extra question (optional)</label><input type="text" class="widefat" name="zv_tk[question]" value="<?php echo esc_attr( $c['question'] ); ?>" placeholder="e.g. Any injuries or allergies we should know about?"></p>
+		<p><label class="zv-label">The same question in Spanish</label><input type="text" class="widefat" name="zv_tk[question_es]" value="<?php echo esc_attr( $c['question_es'] ); ?>" placeholder="e.g. ¿Alguna lesión o alergia que debamos saber?"><span class="description">Shown on the Spanish page. Empty: the English question is shown there too.</span></p>
 
 		<h4>Emails to guests</h4>
 		<p class="description" style="margin-top:-4px">The tickets email (with QR codes and the invoice) always goes out right after payment, in the language the guest booked in.</p>
@@ -138,6 +139,7 @@ add_action( 'save_post_zv_event', function ( $id ) {
 		'ask_wa'    => empty( $in['ask_wa'] ) ? '' : '1',
 		'ask_names' => empty( $in['ask_names'] ) ? '' : '1',
 		'question'  => sanitize_text_field( $in['question'] ?? '' ),
+		'question_es' => sanitize_text_field( $in['question_es'] ?? '' ),
 		'reminder'  => in_array( $in['reminder'] ?? '', array( '1d', '2h', '3d', 'off' ), true ) ? $in['reminder'] : '1d',
 		'note_en'   => sanitize_textarea_field( $in['note_en'] ?? '' ),
 		'note_es'   => sanitize_textarea_field( $in['note_es'] ?? '' ),
@@ -406,6 +408,14 @@ add_action( 'admin_post_zv_tk_cancel_event', function () {
 	$text = sanitize_textarea_field( $in['message'] ?? '' );
 	$fail = 0;
 	$done = 0;
+	foreach ( zv_tk_orders( $id, array( 'held' ) ) as $o ) { // guests in the middle of booking: close their payment page, nothing was paid
+		if ( $o['session'] ) {
+			zv_tk_stripe( 'POST', 'checkout/sessions/' . rawurlencode( $o['session'] ) . '/expire' ); // a page paid this very second is refunded by zv_tk_sync_session()
+		}
+		$o['status'] = 'expired';
+		zv_tk_log( $o, 'The event was cancelled before paying' );
+		zv_tk_save_order( $o );
+	}
 	foreach ( zv_tk_orders( $id ) as $o ) {
 		$r = zv_tk_refund( $o['id'], false );
 		if ( is_wp_error( $r ) ) {

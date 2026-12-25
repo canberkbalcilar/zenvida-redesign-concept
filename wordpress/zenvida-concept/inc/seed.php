@@ -519,7 +519,7 @@ function zv_reviews_block( $quotes ) {
 
 function zv_offers_block() {
 	$o = get_page_by_path( 'offers' );
-	$g = get_page_by_path( 'gift-cards' );
+	$g = zv_page( 'gift-cards' );
 	$o = $o ? get_permalink( $o ) : home_url( '/' );
 	$g = $g ? get_permalink( $g ) : home_url( '/' );
 	return zv_b( 'zv/offers', array(), array(

@@ -33,6 +33,7 @@ function zv_tk_defaults() {
 		'ask_wa'    => '1',
 		'ask_names' => '1',
 		'question'  => '',
+		'question_es' => '',
 		'reminder'  => '1d',
 		'note_en'   => '',
 		'note_es'   => '',
@@ -150,10 +151,19 @@ function zv_tk_iva( $cents, $rate ) {
 
 /** On the website, an event that sells tickets shows its real price and places (cards, schema). */
 add_filter( 'zv_event', function ( $e, $id ) {
-	if ( is_admin() || ! zv_tk_selling( $id ) ) {
+	if ( is_admin() ) {
 		return $e;
 	}
-	$cfg    = zv_tk_cfg( $id );
+	$cfg = zv_tk_cfg( $id );
+	if ( $cfg['on'] && $cfg['cancelled'] ) { // cancelled from the guest list: no price, no places, no booking button
+		$e['cancelled'] = '1';
+		$e['places']    = '';
+		$e['soldout']   = '';
+		return $e;
+	}
+	if ( ! zv_tk_selling( $id ) ) {
+		return $e;
+	}
 	$prices = array_map( fn( $t ) => (int) $t['price'], $cfg['types'] );
 	$min    = min( $prices );
 	$left   = zv_tk_left( $id, $cfg );
@@ -185,7 +195,7 @@ function zv_tk_order( $id ) {
 		return null;
 	}
 	$o['id']     = $id;
-	$o['number'] = get_the_title( $id );
+	$o['number'] = (string) get_post_field( 'post_title', $id ); // the raw title: no filters, no wrappers
 	return $o;
 }
 
@@ -195,10 +205,51 @@ function zv_tk_save_order( $o ) {
 	update_post_meta( $id, 'zv_order', $o );
 	update_post_meta( $id, 'zv_order_status', $o['status'] );
 	update_post_meta( $id, 'zv_order_event', (int) $o['event'] );
+	update_post_meta( $id, 'zv_order_code', strtoupper( (string) ( $o['code'] ?? '' ) ) );
+}
+
+/**
+ * One at a time: a lock in the database, so two requests that arrive together (Stripe's
+ * webhook and the guest coming back from the payment page, or two guests after the last
+ * place) are handled one after the other. False when it stays taken for $wait seconds.
+ */
+function zv_tk_lock( $name, $wait = 10 ) {
+	global $wpdb;
+	$key = 'zv_tk_lock_' . $name;
+	$end = microtime( true ) + $wait;
+	do {
+		if ( $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $key, (string) time() ) ) ) {
+			return true;
+		}
+		$at = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $key ) );
+		if ( $at && $at < time() - 60 ) { // left behind by a request that stopped half way
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", $key, (string) $at ) );
+			continue;
+		}
+		usleep( 200000 );
+	} while ( microtime( true ) < $end );
+	return false;
+}
+
+function zv_tk_unlock( $name ) {
+	global $wpdb;
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s", 'zv_tk_lock_' . $name ) );
+}
+
+/** The order as it is in the database right now (not this request's copy). */
+function zv_tk_order_fresh( $id ) {
+	wp_cache_delete( (int) $id, 'post_meta' );
+	return zv_tk_order( $id );
 }
 
 /** Orders of an event with one of these statuses. */
-function zv_tk_orders( $event_id, $status = array( 'paid' ) ) {
+function zv_tk_orders( $event_id, $status = array( 'paid' ), $fresh = false ) {
+	if ( $fresh ) { // inside a lock: ask the database, not this request's cache
+		global $wpdb;
+		$in  = implode( ',', array_fill( 0, count( (array) $status ), '%s' ) );
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT e.post_id FROM {$wpdb->postmeta} e JOIN {$wpdb->postmeta} s ON s.post_id = e.post_id AND s.meta_key = 'zv_order_status' WHERE e.meta_key = 'zv_order_event' AND e.meta_value = %s AND s.meta_value IN ($in) ORDER BY e.post_id DESC", array_merge( array( (string) (int) $event_id ), array_values( (array) $status ) ) ) ); // phpcs:ignore
+		return array_values( array_filter( array_map( 'zv_tk_order_fresh', $ids ) ) );
+	}
 	$q = array(
 		'post_type'   => 'zv_order',
 		'post_status' => 'any',
@@ -221,9 +272,9 @@ function zv_tk_orders( $event_id, $status = array( 'paid' ) ) {
 }
 
 /** Places taken per ticket type: paid orders only. An order that is not paid yet takes no place. */
-function zv_tk_taken( $event_id ) {
+function zv_tk_taken( $event_id, $fresh = false ) {
 	$t = array();
-	foreach ( zv_tk_orders( $event_id ) as $o ) {
+	foreach ( zv_tk_orders( $event_id, array( 'paid' ), $fresh ) as $o ) {
 		foreach ( $o['lines'] as $l ) {
 			$t[ $l['t'] ] = ( $t[ $l['t'] ] ?? 0 ) + (int) $l['qty'];
 		}
@@ -232,9 +283,9 @@ function zv_tk_taken( $event_id ) {
 }
 
 /** Places left per ticket type (0 or more). */
-function zv_tk_left( $event_id, $cfg = null ) {
+function zv_tk_left( $event_id, $cfg = null, $fresh = false ) {
 	$cfg   = $cfg ?: zv_tk_cfg( $event_id );
-	$taken = zv_tk_taken( $event_id );
+	$taken = zv_tk_taken( $event_id, $fresh );
 	$left  = array();
 	foreach ( $cfg['types'] as $ty ) {
 		$left[ $ty['id'] ] = max( 0, (int) $ty['places'] - ( $taken[ $ty['id'] ] ?? 0 ) );
@@ -243,8 +294,8 @@ function zv_tk_left( $event_id, $cfg = null ) {
 }
 
 /** There are still places for every ticket of this (not yet paid) order. */
-function zv_tk_fits( $o ) {
-	$left = zv_tk_left( $o['event'] );
+function zv_tk_fits( $o, $fresh = false ) {
+	$left = zv_tk_left( $o['event'], null, $fresh );
 	foreach ( $o['lines'] as $l ) {
 		if ( (int) $l['qty'] > ( $left[ $l['t'] ] ?? 0 ) ) {
 			return false;
@@ -285,8 +336,13 @@ function zv_tk_state( $event_id ) {
 
 /** Next order number: ZV-1001, ZV-1002… */
 function zv_tk_next_number() {
+	$lock = zv_tk_lock( 'seq', 5 );
+	wp_cache_delete( 'zv_tk_seq', 'options' );
 	$n = (int) get_option( 'zv_tk_seq', 1000 ) + 1;
 	update_option( 'zv_tk_seq', $n, false );
+	if ( $lock ) {
+		zv_tk_unlock( 'seq' );
+	}
 	return 'ZV-' . $n;
 }
 
@@ -387,13 +443,14 @@ function zv_tk_codes() {
 }
 
 /** A code for this event, or WP_Error with a message for the guest. */
-function zv_tk_find_code( $code, $event_id, $lang = null ) {
+function zv_tk_find_code( $code, $event_id, $lang = null, $except = 0 ) {
 	$code = strtoupper( preg_replace( '/\s+/', '', (string) $code ) );
 	foreach ( zv_tk_codes() as $i => $c ) {
 		if ( strtoupper( $c['code'] ) !== $code ) {
 			continue;
 		}
-		if ( empty( $c['on'] ) || ( $c['ends'] && wp_date( 'Y-m-d' ) > $c['ends'] ) || ( (int) $c['max'] > 0 && (int) $c['used'] >= (int) $c['max'] ) ) {
+		// "Most uses": paid orders, plus orders that are at the payment page right now ($except: the guest's own order).
+		if ( empty( $c['on'] ) || ( $c['ends'] && wp_date( 'Y-m-d' ) > $c['ends'] ) || ( (int) $c['max'] > 0 && (int) $c['used'] + zv_tk_code_held( $code, $except ) >= (int) $c['max'] ) ) {
 			return new WP_Error( 'ended', zv_tk__( 'This code has ended.', $lang ?: zv_lang() ) );
 		}
 		if ( (int) $c['event'] && (int) $c['event'] !== (int) $event_id ) {
@@ -403,6 +460,21 @@ function zv_tk_find_code( $code, $event_id, $lang = null ) {
 		return $c;
 	}
 	return new WP_Error( 'none', zv_tk__( 'We could not find this code.', $lang ?: zv_lang() ) );
+}
+
+/**
+ * Orders with this code that are at the payment page right now (not paid yet, time not run out).
+ * An order that only picked tickets does not count: a guest who goes back to choose again would lock themselves out.
+ */
+function zv_tk_code_held( $code, $except = 0 ) {
+	global $wpdb;
+	$n   = 0;
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT c.post_id FROM {$wpdb->postmeta} c JOIN {$wpdb->postmeta} s ON s.post_id = c.post_id AND s.meta_key = 'zv_order_status' AND s.meta_value = 'held' WHERE c.meta_key = 'zv_order_code' AND c.meta_value = %s", strtoupper( (string) $code ) ) );
+	foreach ( $ids as $id ) {
+		$o = (int) $id === (int) $except ? null : zv_tk_order_fresh( $id );
+		$n += $o && $o['session'] && (int) $o['held_until'] > time() ? 1 : 0;
+	}
+	return $n;
 }
 
 function zv_tk_code_off( $c, $subtotal ) {
@@ -423,6 +495,7 @@ function zv_tk_code_label( $c, $lang ) {
 }
 
 function zv_tk_code_used( $code, $delta = 1 ) {
+	wp_cache_delete( 'zv_tk_codes', 'options' );
 	$all = zv_tk_codes();
 	foreach ( $all as $i => $c ) {
 		if ( strtoupper( $c['code'] ) === strtoupper( (string) $code ) ) {
@@ -473,6 +546,7 @@ function zv_tk_checkout( &$o ) {
 	$post  = get_post( $o['event'] );
 	$e     = zv_event( $o['event'] );
 	$what  = implode( ', ', array_map( fn( $l ) => $l['qty'] . ' × ' . $l['name'], $o['lines'] ) );
+	$when  = zv_tk_in( $o['lang'], fn() => zv_event_when( $e, true ) ); // the date in the guest's language
 	$exp   = time() + ZV_TK_HOLD + MINUTE_IN_SECONDS; // a minute more than Stripe's shortest
 	$s     = zv_tk_stripe( 'POST', 'checkout/sessions', array(
 		'mode'                => 'payment',
@@ -487,7 +561,7 @@ function zv_tk_checkout( &$o ) {
 			'price_data' => array(
 				'currency'     => 'eur',
 				'unit_amount'  => (int) $o['total'],
-				'product_data' => array( 'name' => zv_event_name( $post ), 'description' => $what . ' · ' . zv_event_when( $e, true ) . ( $o['code'] ? ' · ' . $o['code'] : '' ) ),
+				'product_data' => array( 'name' => zv_event_name( $post ), 'description' => $what . ' · ' . $when . ( $o['code'] ? ' · ' . $o['code'] : '' ) ),
 			),
 		) ),
 		'metadata'            => array( 'order' => $o['id'], 'number' => $o['number'] ),
@@ -503,17 +577,42 @@ function zv_tk_checkout( &$o ) {
 	return (string) $s['url'];
 }
 
-/** Ask Stripe about a checkout and mark the order paid when it is. Safe to call many times. */
+/**
+ * Close the payment page this order opened before, so the guest cannot pay the same booking
+ * twice from an old tab. True when that page turns out to be paid already: the order is then
+ * settled here and no new payment page is needed.
+ */
+function zv_tk_close_session( $o ) {
+	if ( ! $o['session'] ) {
+		return false;
+	}
+	$x = zv_tk_stripe( 'POST', 'checkout/sessions/' . rawurlencode( $o['session'] ) . '/expire' );
+	if ( ! is_wp_error( $x ) ) {
+		return false;
+	}
+	$s = zv_tk_stripe( 'GET', 'checkout/sessions/' . rawurlencode( $o['session'] ) ); // Stripe will not close a page that is paid
+	if ( is_wp_error( $s ) || 'paid' !== ( $s['payment_status'] ?? '' ) ) {
+		return false;
+	}
+	$p = zv_tk_sync_session( $o['session'] );
+	return ! is_wp_error( $p ) && $p && in_array( $p['status'], array( 'paid', 'refunded' ), true );
+}
+
+/**
+ * Ask Stripe about a checkout and settle the order. Safe to call many times and from two
+ * requests at once (Stripe's webhook and the guest's return): one waits for the other.
+ */
 function zv_tk_sync_session( $session_id ) {
 	$s = zv_tk_stripe( 'GET', 'checkout/sessions/' . rawurlencode( $session_id ), array( 'expand' => array( 'payment_intent.latest_charge' ) ) );
 	if ( is_wp_error( $s ) ) {
 		return $s;
 	}
-	$o = zv_tk_order( (int) ( $s['metadata']['order'] ?? 0 ) );
+	$id = (int) ( $s['metadata']['order'] ?? 0 );
+	$o  = zv_tk_order( $id );
 	if ( ! $o ) {
 		return new WP_Error( 'order', 'No order for this payment.' );
 	}
-	if ( 'paid' === ( $s['payment_status'] ?? '' ) && ! in_array( $o['status'], array( 'paid', 'refunded' ), true ) ) {
+	if ( 'paid' === ( $s['payment_status'] ?? '' ) ) {
 		$pi     = $s['payment_intent'] ?? array();
 		$ch     = is_array( $pi ) ? ( $pi['latest_charge'] ?? array() ) : array();
 		$pm     = is_array( $ch ) ? ( $ch['payment_method_details'] ?? array() ) : array();
@@ -523,57 +622,104 @@ function zv_tk_sync_session( $session_id ) {
 			$method = ucfirst( $pm['card']['brand'] ) . ' ···· ' . ( $pm['card']['last4'] ?? '' );
 		}
 		$pi_id = is_array( $pi ) ? (string) ( $pi['id'] ?? '' ) : (string) $pi;
-		if ( ! zv_tk_fits( $o ) && zv_tk_oversold( $o, $pi_id, $method ) ) {
-			return zv_tk_order( $o['id'] ); // someone else paid for the last places first: refunded
+		if ( ! zv_tk_lock( 'pay' ) ) {
+			return new WP_Error( 'busy', 'Another payment is being confirmed. Please try again.' ); // Stripe tries again; the guest's page refreshes
 		}
-		zv_tk_mark_paid( $o['id'], $method, $pi_id );
-	} elseif ( 'expired' === ( $s['status'] ?? '' ) && 'held' === $o['status'] ) {
+		$o    = zv_tk_order_fresh( $id );
+		$paid = null;
+		if ( in_array( $o['status'], array( 'paid', 'refunded' ), true ) ) {
+			if ( $pi_id && $pi_id !== (string) $o['pi'] && ! in_array( $pi_id, array_merge( (array) ( $o['extra'] ?? array() ), (array) ( $o['extra_failed'] ?? array() ) ), true ) ) {
+				zv_tk_extra_payment( $o, $pi_id, (int) ( $s['amount_total'] ?? $o['total'] ) ); // the same booking paid again from an older payment page
+			}
+		} else {
+			$why = zv_tk_cfg( $o['event'] )['cancelled'] ? 'cancelled' : ( zv_tk_fits( $o, true ) ? '' : 'full' );
+			if ( ! $why || ! zv_tk_oversold( $o, $pi_id, $method, $why ) ) { // no place or no event any more: refunded, unless Stripe could not
+				$paid = zv_tk_mark_paid( $id, $method, $pi_id, false );
+			}
+		}
+		$f = zv_tk_order_fresh( $id ); // remember this payment page is dealt with (the guest's page asks only once)
+		if ( $f && in_array( $f['status'], array( 'paid', 'refunded' ), true ) && ! in_array( (string) $session_id, (array) ( $f['settled'] ?? array() ), true ) ) {
+			$f['settled'] = array_merge( (array) ( $f['settled'] ?? array() ), array( (string) $session_id ) );
+			zv_tk_save_order( $f );
+		}
+		zv_tk_unlock( 'pay' );
+		if ( $paid && 'paid' === $paid['status'] ) {
+			zv_tk_paid_notify( $paid ); // emails after the lock, so the next payment does not wait for them
+		}
+	} elseif ( 'expired' === ( $s['status'] ?? '' ) && 'held' === $o['status'] && (string) $o['session'] === (string) $session_id ) { // an older, closed payment page does not end the order
 		$o['status'] = 'expired';
 		zv_tk_log( $o, 'Payment page expired' );
 		zv_tk_save_order( $o );
 	}
-	return zv_tk_order( $o['id'] );
+	return zv_tk_order_fresh( $id );
 }
 
 /**
- * Paid, but the places went to someone who paid first. The money goes straight back and
- * the guest gets an email. False when Stripe could not refund: the booking is then kept
- * (one place too many) and the team is told, so nobody pays for nothing.
+ * Paid, but there is no place any more (someone paid first) or the event was cancelled in the
+ * meantime. The money goes straight back and the guest gets an email. False when Stripe could
+ * not refund: the booking is then kept and the team is told, so nobody pays for nothing.
  */
-function zv_tk_oversold( $o, $pi, $method ) {
+function zv_tk_oversold( $o, $pi, $method, $why = 'full' ) {
 	$post = get_post( $o['event'] );
 	$to   = zv_tk_pay()['notify'] ?: ( zv_opt( 'contact_to' ) ?: zv_opt( 'email' ) );
 	$who  = trim( $o['buyer']['first'] . ' ' . $o['buyer']['last'] ) . ' · ' . $o['buyer']['email'];
 	$list = 'Guest list: ' . admin_url( 'admin.php?page=zv-guests&event=' . (int) $o['event'] );
+	$gone = 'cancelled' === $why;
+	$when = $gone ? 'after the event was cancelled' : 'after the last places were sold';
 	if ( $o['total'] > 0 ) {
 		$r = $pi ? zv_tk_stripe( 'POST', 'refunds', array( 'payment_intent' => $pi, 'metadata' => array( 'order' => $o['id'] ) ) ) : new WP_Error( 'pi', 'No payment to refund.' );
 		if ( is_wp_error( $r ) ) {
-			zv_tk_log( $o, 'Paid after the last places were sold. The refund did not work: booking kept, one place too many' );
+			zv_tk_log( $o, 'Paid ' . $when . '. The refund did not work: booking kept' . ( $gone ? '' : ', one place too many' ) );
 			zv_tk_save_order( $o );
 			if ( is_email( $to ) ) {
-				wp_mail( $to, '[ZenVida] Overbooked ' . $o['number'] . ': ' . zv_event_name( $post ), implode( "\n", array( 'This guest paid after the last places were sold and the automatic refund did not work.', 'The booking is kept, so the event has more guests than places. Please refund it from the guest list or make room.', '', $who, $list ) ) );
+				wp_mail( $to, '[ZenVida] ' . ( $gone ? 'Paid for a cancelled event ' : 'Overbooked ' ) . $o['number'] . ': ' . zv_event_name( $post ), implode( "\n", array( 'This guest paid ' . $when . ' and the automatic refund did not work.', $gone ? 'The booking is kept. Please refund it from the guest list.' : 'The booking is kept, so the event has more guests than places. Please refund it from the guest list or make room.', '', $who, $list ) ) );
 			}
 			return false;
 		}
 	}
 	$o['status']   = 'refunded';
 	$o['oversold'] = true;
+	$o['why']      = $why;
 	$o['paid_at']  = time();
 	$o['method']   = $method;
 	$o['pi']       = $pi;
-	zv_tk_log( $o, 'Paid after the last places were sold · refunded by itself' . ( $o['total'] ? ' · ' . zv_tk_money( $o['total'], 'en' ) : '' ) );
+	zv_tk_log( $o, 'Paid ' . $when . ' · refunded by itself' . ( $o['total'] ? ' · ' . zv_tk_money( $o['total'], 'en' ) : '' ) );
 	zv_tk_save_order( $o );
 	zv_tk_send_refund( zv_tk_order( $o['id'] ) );
 	if ( is_email( $to ) ) {
-		wp_mail( $to, '[ZenVida] Refunded ' . $o['number'] . ': ' . zv_event_name( $post ), implode( "\n", array( 'This guest paid at the same moment as someone else, after the last places were sold.', 'The payment was refunded by itself and the guest got an email. Nothing to do.', '', $who, $list ) ) );
+		wp_mail( $to, '[ZenVida] Refunded ' . $o['number'] . ': ' . zv_event_name( $post ), implode( "\n", array( $gone ? 'This guest paid just after the event was cancelled.' : 'This guest paid at the same moment as someone else, after the last places were sold.', 'The payment was refunded by itself and the guest got an email. Nothing to do.', '', $who, $list ) ) );
 	}
 	return true;
 }
 
-/** The order is paid: tickets, invoice, emails, Mailchimp. Runs once. */
-function zv_tk_mark_paid( $id, $method, $pi = '' ) {
-	$o = zv_tk_order( $id );
-	if ( ! $o || 'paid' === $o['status'] ) {
+/**
+ * A booking that is already paid was paid a second time (an older payment page was still
+ * open in another tab). The second payment goes straight back; the tickets stay as they are.
+ */
+function zv_tk_extra_payment( $o, $pi, $amount ) {
+	$post = get_post( $o['event'] );
+	$to   = zv_tk_pay()['notify'] ?: ( zv_opt( 'contact_to' ) ?: zv_opt( 'email' ) );
+	$who  = trim( $o['buyer']['first'] . ' ' . $o['buyer']['last'] ) . ' · ' . $o['buyer']['email'];
+	$r    = zv_tk_stripe( 'POST', 'refunds', array( 'payment_intent' => $pi, 'metadata' => array( 'order' => $o['id'], 'why' => 'paid twice' ) ) );
+	$ok   = ! is_wp_error( $r );
+	$key  = $ok ? 'extra' : 'extra_failed';
+	$o[ $key ] = array_merge( (array) ( $o[ $key ] ?? array() ), array( $pi ) );
+	zv_tk_log( $o, 'Paid a second time · ' . zv_tk_money( $amount, 'en' ) . ( $ok ? ' · refunded by itself' : ' · the refund did not work, refund it in Stripe' ) );
+	zv_tk_save_order( $o );
+	if ( is_email( $to ) ) {
+		wp_mail( $to, '[ZenVida] Paid twice ' . $o['number'] . ': ' . zv_event_name( $post ), implode( "\n", array( 'This guest paid the same booking a second time (' . zv_tk_money( $amount, 'en' ) . ').', $ok ? 'The second payment was refunded by itself and the guest got an email. Nothing to do.' : 'The automatic refund did not work. Please refund the second payment in Stripe: ' . $pi, '', $who, 'Guest list: ' . admin_url( 'admin.php?page=zv-guests&event=' . (int) $o['event'] ) ) ) );
+	}
+	if ( $ok ) {
+		zv_tk_in( $o['lang'], function () use ( $o, $post, $amount ) {
+			zv_tk_send_message( $o, zv__( 'Refund: {event}', array( 'event' => zv_tr( zv_event_name( $post ) ) ) ), zv__( 'We received a second payment of {amount} for this booking and refunded it in full. Banks usually take 5 to 10 days to show it. Your tickets stay valid.', array( 'amount' => zv_tk_money( $amount, $o['lang'] ) ) ) );
+		} );
+	}
+}
+
+/** The order is paid: tickets, invoice number, code use. Runs once per order. $notify false: call zv_tk_paid_notify() yourself. */
+function zv_tk_mark_paid( $id, $method, $pi = '', $notify = true ) {
+	$o = zv_tk_order_fresh( $id );
+	if ( ! $o || in_array( $o['status'], array( 'paid', 'refunded' ), true ) ) {
 		return $o;
 	}
 	$o['status']  = 'paid';
@@ -592,19 +738,31 @@ function zv_tk_mark_paid( $id, $method, $pi = '' ) {
 		zv_tk_code_used( $o['code'] );
 	}
 	$o = zv_tk_order( $id );
+	if ( $notify ) {
+		zv_tk_paid_notify( $o );
+	}
+	return $o;
+}
+
+/** Tickets email with the invoice, a note to the team, Mailchimp. */
+function zv_tk_paid_notify( $o ) {
 	zv_tk_send_tickets( $o );
 	zv_tk_notify_team( $o );
 	zv_tk_mailchimp( $o );
-	return $o;
 }
 
 /** Invoice numbers per year: 2027-0001… (simplified invoices, "factura simplificada"). */
 function zv_tk_invoice_number() {
-	$y   = wp_date( 'Y' );
+	$y = wp_date( 'Y' );
+	$lock = zv_tk_lock( 'seq', 5 );
+	wp_cache_delete( 'zv_tk_invoice_seq', 'options' );
 	$seq = (array) get_option( 'zv_tk_invoice_seq', array() );
 	$n   = (int) ( $seq[ $y ] ?? 0 ) + 1;
 	$seq[ $y ] = $n;
 	update_option( 'zv_tk_invoice_seq', $seq, false );
+	if ( $lock ) {
+		zv_tk_unlock( 'seq' );
+	}
 	return 'E' . $y . '-' . str_pad( (string) $n, 4, '0', STR_PAD_LEFT );
 }
 
@@ -695,9 +853,17 @@ function zv_tk_webhook( WP_REST_Request $req ) {
 
 /** Back to the event page with a message for the guest. */
 function zv_tk_back( $event_id, $msg, $lang, $order = null ) {
-	$url = $order ? zv_tk_link( $order ) : zv_tk_url( get_permalink( $event_id ), $lang );
+	if ( $order ) { // the details step: the message waits on the order itself, for this guest only
+		$o = zv_tk_order_fresh( $order['id'] );
+		if ( $o ) {
+			$o['flash'] = $msg;
+			zv_tk_save_order( $o );
+		}
+		wp_safe_redirect( zv_tk_link( $order ) . '#details' );
+		exit;
+	}
 	set_transient( 'zv_tk_msg_' . md5( zv_tk_ip() ), $msg, 120 );
-	wp_safe_redirect( $url . '#book' );
+	wp_safe_redirect( zv_tk_url( get_permalink( $event_id ), $lang ) . '#book' );
 	exit;
 }
 
@@ -788,38 +954,111 @@ function zv_tk_post_pay() {
 	if ( 'held' !== $o['status'] || (int) $o['held_until'] < time() ) {
 		zv_tk_back( $o['event'], zv_tk__( 'Your time to book ran out. Please choose your tickets again.', $lang ), $lang );
 	}
+	$cfg = zv_tk_cfg( $o['event'] );
+	if ( $cfg['cancelled'] ) { // cancelled while the guest was filling in the form
+		$o['status'] = 'expired';
+		zv_tk_log( $o, 'The event was cancelled before paying' );
+		zv_tk_save_order( $o );
+		zv_tk_back( $o['event'], zv_tk__( 'This event is cancelled.', $lang ), $lang );
+	}
 	if ( ! zv_tk_fits( $o ) ) { // someone else paid for these places in the meantime
 		$o['status'] = 'expired';
 		zv_tk_log( $o, 'The places were sold to someone else before paying' );
 		zv_tk_save_order( $o );
 		zv_tk_back( $o['event'], zv_tk__( 'Sorry, the last places were just booked by someone else. Please choose your tickets again.', $lang ), $lang );
 	}
-	$cfg   = zv_tk_cfg( $o['event'] );
 	$first = trim( sanitize_text_field( (string) ( $in['first'] ?? '' ) ) );
 	$last  = trim( sanitize_text_field( (string) ( $in['last'] ?? '' ) ) );
-	$email = sanitize_email( (string) ( $in['email'] ?? '' ) );
-	$phone = trim( preg_replace( '/[^\d+ ]/', '', (string) ( $in['cc'] ?? '' ) . ' ' . (string) ( $in['phone'] ?? '' ) ) );
-	$need  = $cfg['ask_wa'] ? strlen( preg_replace( '/\D/', '', (string) ( $in['phone'] ?? '' ) ) ) >= 6 : true;
-	if ( '' === $first || '' === $last || ! is_email( $email ) || ! $need || empty( $in['terms'] ) ) {
-		zv_tk_back( $o['event'], zv_tk__( 'Please fill in all the fields marked as required.', $lang ), $lang, $o );
-	}
+	$raw   = trim( sanitize_text_field( (string) ( $in['email'] ?? '' ) ) );
+	$email = sanitize_email( $raw );
+	$cc    = trim( preg_replace( '/[^\d+]/', '', (string) ( $in['cc'] ?? '' ) ) );
+	$local = trim( preg_replace( '/[^\d+ ]/', '', (string) ( $in['phone'] ?? '' ) ) );
+	$phone = trim( $cc . ' ' . $local );
 	$names = array( $first . ' ' . $last );
 	foreach ( (array) ( $in['names'] ?? array() ) as $nm ) {
 		$names[] = trim( sanitize_text_field( (string) $nm ) );
 	}
-	$o['buyer']  = array( 'first' => $first, 'last' => $last, 'email' => $email, 'phone' => $cfg['ask_wa'] ? $phone : '' );
+	$bad = '';
+	if ( '' === $first ) {
+		$bad = 'first';
+	} elseif ( '' === $last ) {
+		$bad = 'last';
+	} elseif ( ! is_email( $email ) ) {
+		$bad = 'email';
+	} elseif ( $cfg['ask_wa'] && strlen( preg_replace( '/\D/', '', $local ) ) < 6 ) {
+		$bad = 'phone';
+	} elseif ( empty( $in['terms'] ) ) {
+		$bad = 'terms';
+	}
+	// What the guest typed is kept on the order, so the form comes back filled in (after a mistake, or after leaving Stripe without paying).
+	$o['buyer']  = array( 'first' => $first, 'last' => $last, 'email' => is_email( $email ) ? $email : '', 'phone' => $cfg['ask_wa'] ? $phone : '' );
 	$o['news']   = ! empty( $in['news'] );
 	$o['answer'] = $cfg['question'] ? trim( sanitize_text_field( (string) ( $in['answer'] ?? '' ) ) ) : '';
+	$o['form']   = array( 'email' => $raw, 'cc' => $cc, 'phone' => $local, 'names' => array_slice( $names, 1 ), 'terms' => ! empty( $in['terms'] ), 'bad' => $bad );
+	if ( $bad ) {
+		zv_tk_save_order( $o );
+		$msg = array(
+			'first' => 'Please add your first name.',
+			'last'  => 'Please add your last name.',
+			'email' => 'Please check your email address.',
+			'phone' => 'Please add a phone number with at least 6 digits.',
+			'terms' => 'Please tick the box to agree to the booking terms.',
+		)[ $bad ];
+		zv_tk_back( $o['event'], zv_tk__( $msg, $lang ), $lang, $o );
+	}
 	$o['guests'] = zv_tk_make_guests( $o, $names );
 	zv_tk_log( $o, 'Details filled in' );
 	zv_tk_save_order( $o );
 
-	if ( (int) $o['total'] <= 0 ) {
-		zv_tk_mark_paid( $o['id'], $o['code'] ? 'Code ' . $o['code'] : 'Free' );
+	// A code with a limit: two guests who reach this step together are checked one after the other.
+	$coded = $o['code'] && zv_tk_lock( 'code', 8 );
+	if ( $o['code'] && is_wp_error( zv_tk_find_code( $o['code'], $o['event'], $lang, $o['id'] ) ) ) { // used up or switched off since step 1
+		if ( $coded ) {
+			zv_tk_unlock( 'code' );
+		}
+		$o['status'] = 'expired';
+		zv_tk_log( $o, 'The code ' . $o['code'] . ' stopped working before paying' );
+		zv_tk_save_order( $o );
+		zv_tk_back( $o['event'], zv_tk__( 'The code {code} no longer works. Please choose your tickets again.', $lang, array( 'code' => $o['code'] ) ), $lang );
+	}
+	$done = function () use ( $coded ) {
+		if ( $coded ) {
+			zv_tk_unlock( 'code' );
+		}
+	};
+
+	if ( (int) $o['total'] <= 0 ) { // free: no payment page
+		if ( ! zv_tk_lock( 'pay' ) ) {
+			$done();
+			zv_tk_back( $o['event'], zv_tk__( 'Something went wrong. Please try again.', $lang ), $lang, $o );
+		}
+		$f    = zv_tk_order_fresh( $o['id'] );
+		$full = $f && 'held' === $f['status'] && ! zv_tk_fits( $f, true );
+		if ( $full ) {
+			$f['status'] = 'expired';
+			zv_tk_log( $f, 'The places were sold to someone else before confirming' );
+			zv_tk_save_order( $f );
+		}
+		$paid = $full ? null : zv_tk_mark_paid( $o['id'], $o['code'] ? 'Code ' . $o['code'] : 'Free', '', false );
+		zv_tk_unlock( 'pay' );
+		$done();
+		if ( $full ) {
+			zv_tk_back( $o['event'], zv_tk__( 'Sorry, the last places were just booked by someone else. Please choose your tickets again.', $lang ), $lang );
+		}
+		if ( $paid && 'paid' === $paid['status'] && empty( $f['paid_at'] ) ) {
+			zv_tk_paid_notify( $paid );
+		}
 		wp_safe_redirect( zv_tk_link( $o ) . '#top' );
 		exit;
 	}
+	if ( zv_tk_close_session( $o ) ) { // the payment page opened before was paid after all
+		$done();
+		wp_safe_redirect( zv_tk_link( $o ) . '#top' );
+		exit;
+	}
+	$o   = zv_tk_order_fresh( $o['id'] );
 	$url = zv_tk_checkout( $o );
+	$done();
 	if ( is_wp_error( $url ) ) {
 		zv_tk_back( $o['event'], zv_tk__( 'We could not open the payment page. Please try again in a moment.', $lang ), $lang, $o );
 	}
@@ -915,7 +1154,7 @@ function zv_tk_checkin_screen( $code ) {
 		list( $o, $i ) = $f;
 		$g    = $o['guests'][ $i ];
 		$name = zv_tk_guest_name( $g, $o );
-		$sub  = get_the_title( $o['event'] ) . ' · ' . $g['tname'] . ' · ' . $g['n'];
+		$sub  = zv_event_name( get_post( $o['event'] ) ) . ' · ' . $g['tname'] . ' · ' . $g['n'];
 		if ( 'paid' !== $o['status'] ) {
 			$msg = $name . ': this ticket is ' . ( 'refunded' === $o['status'] ? 'refunded' : 'not paid' ) . '.';
 		} elseif ( $g['in'] ) {

@@ -47,7 +47,7 @@ add_action( 'init', function () {
 		return;
 	}
 	update_option( 'zv_giftup_texts', '1' );
-	$page = get_page_by_path( 'gift-cards' );
+	$page = zv_page( 'gift-cards' );
 	if ( ! $page ) {
 		return;
 	}

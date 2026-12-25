@@ -122,7 +122,7 @@ function zv_tk_send_refund( $o ) {
 		$late  = ! empty( $o['oversold'] ); // paid after the last places were sold
 		$post  = get_post( $o['event'] );
 		$inner = '<h1 style="font:500 28px/1.15 Georgia,serif;margin:0 0 8px;">' . esc_html( $late ? zv__( 'We could not confirm your booking' ) : zv__( 'Your booking is refunded' ) ) . '</h1>'
-			. ( $late ? '<p style="margin:0 0 8px;color:#474746;">' . esc_html( zv__( 'Sorry, {name}. The last places were booked while you were paying.', array( 'name' => $o['buyer']['first'] ) ) ) . '</p>' : '' )
+			. ( $late ? '<p style="margin:0 0 8px;color:#474746;">' . esc_html( zv__( 'cancelled' === ( $o['why'] ?? '' ) ? 'Sorry, {name}. This event was cancelled while you were paying.' : 'Sorry, {name}. The last places were booked while you were paying.', array( 'name' => $o['buyer']['first'] ) ) ) . '</p>' : '' )
 			. '<p style="margin:0;color:#474746;">' . esc_html( $o['total'] > 0 ? zv__( 'We refunded {amount} to the card you paid with. Banks usually take 5 to 10 days to show it.', array( 'amount' => zv_tk_money( $o['total'], $lang ) ) ) : zv__( 'Your booking is cancelled.' ) ) . '</p>'
 			. zv_tk_mail_event( $o )
 			. '<p style="margin:0;font-size:13px;color:#6E6E6B;">' . esc_html( zv__( 'Booking {n}', array( 'n' => $o['number'] ) ) ) . '</p>';

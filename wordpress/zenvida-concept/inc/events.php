@@ -40,7 +40,7 @@ add_action( 'init', function () {
 add_filter( 'enter_title_here', fn( $t, $post ) => 'zv_event' === $post->post_type ? 'Event name, e.g. Reflexology for beginners' : $t, 10, 2 );
 
 function zv_event_defaults() {
-	return array( 'image' => '', 'label' => '', 'summary' => '', 'start' => '', 'end' => '', 'location' => '', 'price' => '', 'places' => '', 'soldout' => '', 'btn' => '', 'url' => '' );
+	return array( 'image' => '', 'label' => '', 'summary' => '', 'start' => '', 'end' => '', 'location' => '', 'price' => '', 'places' => '', 'soldout' => '', 'btn' => '', 'url' => '', 'cancelled' => '' );
 }
 
 function zv_event( $id ) {
@@ -84,7 +84,7 @@ function zv_event_when( $e, $short = false ) {
 
 /** The event name as plain text (no HTML entities) for WhatsApp, calendars and Google. */
 function zv_event_name( $post ) {
-	return html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' );
+	return trim( wp_strip_all_tags( html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ) ) ); // plain text, no tags: TranslatePress wraps titles on Spanish pages
 }
 
 function zv_event_location( $e ) {
@@ -120,9 +120,9 @@ function zv_events( $scope = 'upcoming', $limit = -1, $exclude = 0 ) {
 function zv_event_card( $row ) {
 	list( $p, $e, $state, $s ) = $row;
 	$img   = $e['image'];
-	$badge = $e['soldout'] ? 'Fully booked' : ( 'now' === $state ? 'On now' : '' );
+	$badge = $e['cancelled'] ? zv__( 'Cancelled' ) : ( $e['soldout'] ? 'Fully booked' : ( 'now' === $state ? 'On now' : '' ) );
 	$meta  = array_filter( array( $e['label'], zv_event_when( $e, true ) ) );
-	$foot  = array_filter( array( $e['price'], $e['places'] && ! $e['soldout'] ? $e['places'] : '' ) );
+	$foot  = $e['cancelled'] ? array( zv__( 'Cancelled' ) ) : array_filter( array( $e['price'], $e['places'] && ! $e['soldout'] ? $e['places'] : '' ) );
 	return '<a class="ev ev-' . esc_attr( $state ) . '" href="' . esc_url( get_permalink( $p ) ) . '">'
 		. '<div class="ev-img">' . zv_image( $img, array( 'sizes' => ZV_SIZES_CARD ) )
 		. ( $s ? '<span class="ev-date"><b>' . esc_html( wp_date( 'j', $s ) ) . '</b>' . esc_html( wp_date( 'M', $s ) ) . '</span>' : '' )
@@ -203,7 +203,7 @@ function zv_event_schema( $p ) {
 		'name'                => zv_sd_text( zv_event_name( $p ) ),
 		'startDate'           => wp_date( 'c', $s ),
 		'endDate'             => wp_date( 'c', $x ),
-		'eventStatus'         => 'https://schema.org/EventScheduled',
+		'eventStatus'         => $e['cancelled'] ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
 		'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
 		'location'            => $own ? array( '@type' => 'Place', 'name' => 'ZenVida', 'address' => zv_sd_address() ) : array( '@type' => 'Place', 'name' => $e['location'], 'address' => $e['location'] ),
 		'description'         => zv_sd_text( $e['summary'] ?: wp_trim_words( wp_strip_all_tags( $p->post_content ), 40 ) ),
@@ -213,7 +213,7 @@ function zv_event_schema( $p ) {
 	if ( $e['image'] ) {
 		$data['image'] = array( $e['image'] );
 	}
-	if ( preg_match( '/(\d+(?:[.,]\d+)?)/', (string) $e['price'], $m ) || preg_match( '/free|gratis/i', (string) $e['price'] ) ) {
+	if ( ! $e['cancelled'] && ( preg_match( '/(\d+(?:[.,]\d+)?)/', (string) $e['price'], $m ) || preg_match( '/free|gratis/i', (string) $e['price'] ) ) ) {
 		$data['offers'] = array( '@type' => 'Offer', 'price' => isset( $m[1] ) ? str_replace( ',', '.', $m[1] ) : '0', 'priceCurrency' => 'EUR', 'url' => $url, 'availability' => $e['soldout'] ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', 'validFrom' => get_post_time( 'c', true, $p ) );
 	}
 	return $data;

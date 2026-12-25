@@ -118,6 +118,64 @@ function zv_library_file( $name ) {
 	return '';
 }
 
+/**
+ * Two photos the theme still showed straight from Wix (the photo beside "Visit us" on About and
+ * the plans card on Offers): use the copy in the media library, or make one. Once, in the background.
+ */
+function zv_wix_leftovers() {
+	return array(
+		'b84849_c712222e195e4824ace186914dd055df~mv2.jpg' => array( 'zenvida-foot-reflexology-candlelight', 'zenvida-foot-massage-candlelight' ),
+		'b84849_517a2c8c7d6a457bb147c3b85ec8b9e1~mv2.png' => array( 'zenvida-private-massage-room-for-two', 'zenvida-private-massage-room', 'zenvida-massage-room' ),
+	);
+}
+
+add_action( 'init', function () {
+	if ( wp_installing() || 'demo' === get_option( 'zv_seeded' ) || ! get_option( 'zv_seeded' ) || get_option( 'zv_wix_left_done' ) || wp_next_scheduled( 'zv_wix_left' ) ) {
+		return;
+	}
+	wp_schedule_single_event( time() + 5, 'zv_wix_left' );
+}, 40 );
+
+add_action( 'zv_wix_left', function () {
+	global $wpdb;
+	$tries = (int) get_option( 'zv_wix_left_tries', 0 ) + 1;
+	update_option( 'zv_wix_left_tries', $tries, false );
+	$left = 0;
+	foreach ( zv_wix_leftovers() as $id => $names ) {
+		$map = (array) get_option( 'zv_local_images', array() );
+		$url = (string) ( $map[ $id ] ?? '' );
+		foreach ( $url ? array() : $names as $name ) {
+			$url = $url ?: zv_library_file( $name );
+		}
+		if ( $url && empty( $map[ $id ] ) ) {
+			$map[ $id ] = $url;
+			update_option( 'zv_local_images', $map );
+		}
+		$url = $url ?: (string) zv_localize_image( $id ); // not in the library yet: copy it from Wix
+		if ( ! $url ) {
+			$left++;
+			continue;
+		}
+		// Pages that saved the Wix address (blocks keep their photo as an address).
+		$find = '#https://static\.wixstatic\.com/media/' . preg_quote( $id, '#' ) . '/v1/fill/w_\d+,h_\d+,al_c,q_80,enc_auto/' . preg_quote( $id, '#' ) . '#';
+		$ids  = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('page','post') AND post_status IN ('publish','draft','private') AND post_content LIKE %s", '%' . $wpdb->esc_like( 'wixstatic.com/media/' . $id . '/v1/fill/' ) . '%' ) );
+		foreach ( $ids as $pid ) {
+			$old = (string) get_post_field( 'post_content', $pid, 'raw' );
+			$new = preg_replace( $find, $url, $old );
+			if ( $new && $new !== $old ) {
+				kses_remove_filters();
+				wp_update_post( wp_slash( array( 'ID' => (int) $pid, 'post_content' => $new ) ) );
+				kses_init();
+			}
+		}
+	}
+	if ( ! $left || $tries >= 3 ) {
+		update_option( 'zv_wix_left_done', '1' );
+	} else {
+		wp_schedule_single_event( time() + 60, 'zv_wix_left' );
+	}
+} );
+
 /** Put a temporary file into the media library. Returns its address, or '' when it fails. */
 function zv_library_add_tmp( $tmp, $file, $alt, $page ) {
 	$att = media_handle_sideload( array( 'name' => $file, 'tmp_name' => $tmp ), $page->ID, $page->post_title );

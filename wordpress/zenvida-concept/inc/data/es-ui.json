@@ -317,5 +317,19 @@
 "Page {n}": "Página {n}",
 "Previous packs": "Bonos anteriores",
 "Next packs": "Bonos siguientes",
-"Hi ZenVida! I would like this pack: {name}, {what}.": "¡Hola, ZenVida! Me gustaría este bono: {name}, {what}."
+"Hi ZenVida! I would like this pack: {name}, {what}.": "¡Hola, ZenVida! Me gustaría este bono: {name}, {what}.",
+"Cancelled": "Cancelado",
+"See what's coming up →": "Ver lo que viene →",
+"Guests who booked got an email and their money back.": "Quienes reservaron han recibido un email y la devolución del dinero.",
+"Please add your first name.": "Añade tu nombre.",
+"Please add your last name.": "Añade tus apellidos.",
+"Please add a phone number with at least 6 digits.": "Añade un teléfono de al menos 6 cifras.",
+"Please tick the box to agree to the booking terms.": "Marca la casilla para aceptar las condiciones de la reserva.",
+"The code {code} no longer works. Please choose your tickets again.": "El código {code} ya no es válido. Elige tus entradas de nuevo, por favor.",
+"Free with the code {code}": "Gratis con el código {code}",
+"Sorry, this event was cancelled while you were paying": "Lo sentimos, este evento se canceló mientras pagabas",
+"Sorry, {name}. This event was cancelled while you were paying.": "Lo sentimos, {name}. Este evento se canceló mientras pagabas.",
+"We received a second payment of {amount} for this booking and refunded it in full. Banks usually take 5 to 10 days to show it. Your tickets stay valid.": "Hemos recibido un segundo pago de {amount} por esta reserva y lo hemos devuelto íntegro. Los bancos suelen tardar de 5 a 10 días en mostrarlo. Tus entradas siguen siendo válidas.",
+"Browse by area": "Explora por zona",
+"Not sure yet": "¿Aún no lo sabes?"
 }

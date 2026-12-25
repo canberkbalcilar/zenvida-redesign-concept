@@ -143,7 +143,7 @@ add_action( 'init', function () {
 		return;
 	}
 	update_option( 'zv_gift_page_v2', '1' );
-	$page = get_page_by_path( 'gift-cards' );
+	$page = zv_page( 'gift-cards' );
 	$new  = $page ? zv_gift_page_update( $page->post_content ) : null;
 	if ( null === $new ) {
 		return;
@@ -158,7 +158,7 @@ add_action( 'init', function () {
 
 // Copy the photos from Wix into the media library in the background, one per run.
 add_action( 'zv_gift_photos', function () {
-	$page = get_page_by_path( 'gift-cards' );
+	$page = zv_page( 'gift-cards' );
 	if ( $page ) {
 		$list = array();
 		foreach ( zv_gift_photos() as $p ) {

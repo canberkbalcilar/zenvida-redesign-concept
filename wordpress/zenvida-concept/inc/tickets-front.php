@@ -118,9 +118,10 @@ function zv_tk_script_data( $post_id ) {
 
 /** The page for one order: details form, waiting for the payment, confirmation, ran out, or places gone. */
 function zv_tk_order_page( $o ) {
-	if ( 'held' === $o['status'] && $o['session'] && isset( $_GET['paid'] ) ) { // phpcs:ignore -- back from Stripe
-		zv_tk_sync_session( $o['session'] );
-		$o = zv_tk_order( $o['id'] );
+	$sid = isset( $_GET['paid'] ) ? sanitize_text_field( wp_unslash( $_GET['paid'] ) ) : ''; // phpcs:ignore -- back from Stripe: the payment page that was paid
+	if ( $sid && preg_match( '/^cs_[A-Za-z0-9_]+$/', $sid ) && in_array( $o['status'], array( 'held', 'expired', 'paid' ), true ) && ! in_array( $sid, (array) ( $o['settled'] ?? array() ), true ) ) {
+		zv_tk_sync_session( $sid ); // also when the booking is paid already: a second payment is sent straight back
+		$o = zv_tk_order_fresh( $o['id'] );
 	}
 	$post = get_post( $o['event'] );
 	$e    = zv_event( $post->ID );
@@ -139,7 +140,7 @@ function zv_tk_order_page( $o ) {
 	} elseif ( 'held' === $o['status'] && (int) $o['held_until'] > time() ) {
 		zv_tk_details( $o, $post, $e );
 	} elseif ( 'refunded' === $o['status'] && ! empty( $o['oversold'] ) ) {
-		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'Sorry, the last places were booked while you were paying' ) ) . '</h1><p>' . esc_html( zv__( 'We refunded your payment in full. Banks usually take 5 to 10 days to show it.' ) ) . '</p><p><a class="btn btn-dark" href="' . esc_url( $back ) . '">' . esc_html( zv__( 'Back to the event' ) ) . '</a></p></div>';
+		echo '<div class="tk-wait-pay"><h1>' . esc_html( 'cancelled' === ( $o['why'] ?? '' ) ? zv__( 'Sorry, this event was cancelled while you were paying' ) : zv__( 'Sorry, the last places were booked while you were paying' ) ) . '</h1><p>' . esc_html( zv__( 'We refunded your payment in full. Banks usually take 5 to 10 days to show it.' ) ) . '</p><p><a class="btn btn-dark" href="' . esc_url( $back ) . '">' . esc_html( zv__( 'Back to the event' ) ) . '</a></p></div>';
 	} elseif ( 'refunded' === $o['status'] ) {
 		echo '<div class="tk-wait-pay"><h1>' . esc_html( zv__( 'This booking was refunded.' ) ) . '</h1><p><a class="btn btn-dark" href="' . esc_url( $back ) . '">' . esc_html( zv__( 'Back to the event' ) ) . '</a></p></div>';
 	} else {
@@ -178,7 +179,16 @@ function zv_tk_details( $o, $post, $e ) {
 	$cfg   = zv_tk_cfg( $post->ID );
 	$lang  = zv_lang();
 	$count = array_sum( array_map( fn( $l ) => (int) $l['qty'], $o['lines'] ) );
-	$msg   = zv_tk_flash();
+	$msg   = (string) ( $o['flash'] ?? '' ); // left by the last try (zv_tk_back), shown once
+	$form  = wp_parse_args( (array) ( $o['form'] ?? array() ), array( 'email' => '', 'cc' => '+34', 'phone' => '', 'names' => array(), 'terms' => false, 'bad' => '' ) );
+	$bad   = $msg ? (string) $form['bad'] : '';
+	$inv   = fn( $f ) => $bad === $f ? ' aria-invalid="true" autofocus' : '';
+	if ( $msg || $bad ) {
+		$o['flash']       = '';
+		$o['form']['bad'] = '';
+		zv_tk_save_order( $o );
+	}
+	$q     = trim( (string) ( 'es' === $lang && $cfg['question_es'] ? $cfg['question_es'] : zv_tr( $cfg['question'] ) ) );
 	$pay   = zv_tk_pay();
 	$pol   = trim( (string) ( 'es' === $lang && $pay['policy_es'] ? $pay['policy_es'] : $pay['policy_en'] ) );
 	$terms = get_privacy_policy_url();
@@ -186,22 +196,22 @@ function zv_tk_details( $o, $post, $e ) {
 	?>
 	<div class="tk-steps" aria-label="<?php echo esc_attr( zv__( 'Steps' ) ); ?>"><span class="done">1 <?php echo esc_html( zv__( 'Tickets' ) ); ?></span><span class="on" aria-current="step">2 <?php echo esc_html( zv__( 'Your details' ) ); ?></span><span>3 <?php echo esc_html( zv__( 'Payment' ) ); ?></span></div>
 	<div class="tk-grid">
-		<form class="zform tk-details" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-tk-details>
+		<form class="zform tk-details" id="details" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-tk-details>
 			<h1><?php echo esc_html( zv__( 'Your details' ) ); ?></h1>
 			<?php if ( $msg ) : ?><p class="tk-msg" role="alert"><?php echo esc_html( $msg ); ?></p><?php endif; ?>
 			<input type="hidden" name="action" value="zv_tk_pay">
 			<input type="hidden" name="order" value="<?php echo (int) $o['id']; ?>">
 			<input type="hidden" name="k" value="<?php echo esc_attr( $o['token'] ); ?>">
 			<div class="zf-row">
-				<label><?php echo esc_html( zv__( 'First name' ) ); ?> <input type="text" name="first" required autocomplete="given-name" value="<?php echo esc_attr( $o['buyer']['first'] ); ?>"></label>
-				<label><?php echo esc_html( zv__( 'Last name' ) ); ?> <input type="text" name="last" required autocomplete="family-name" value="<?php echo esc_attr( $o['buyer']['last'] ); ?>"></label>
+				<label><?php echo esc_html( zv__( 'First name' ) ); ?> <input type="text" name="first" required autocomplete="given-name" value="<?php echo esc_attr( $o['buyer']['first'] ); ?>"<?php echo $inv( 'first' ); // phpcs:ignore ?>></label>
+				<label><?php echo esc_html( zv__( 'Last name' ) ); ?> <input type="text" name="last" required autocomplete="family-name" value="<?php echo esc_attr( $o['buyer']['last'] ); ?>"<?php echo $inv( 'last' ); // phpcs:ignore ?>></label>
 			</div>
-			<label><?php echo esc_html( zv__( 'Email' ) ); ?> <small><?php echo esc_html( zv__( 'We send your tickets here.' ) ); ?></small><input type="email" name="email" required autocomplete="email" value="<?php echo esc_attr( $o['buyer']['email'] ); ?>"></label>
+			<label><?php echo esc_html( zv__( 'Email' ) ); ?> <small><?php echo esc_html( zv__( 'We send your tickets here.' ) ); ?></small><input type="email" name="email" required autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="<?php echo esc_attr( zv__( 'Please check your email address.' ) ); ?>" value="<?php echo esc_attr( $o['buyer']['email'] ?: $form['email'] ); ?>"<?php echo $inv( 'email' ); // phpcs:ignore ?>></label>
 			<?php if ( $cfg['ask_wa'] ) : ?>
 			<label><?php echo esc_html( zv__( 'Phone or WhatsApp' ) ); ?> <small><?php echo esc_html( zv__( 'Only if something changes on the day.' ) ); ?></small>
 				<span class="tk-phone">
-					<select name="cc" aria-label="<?php echo esc_attr( zv__( 'Country code' ) ); ?>"><?php foreach ( $ccs as $v => $t ) : ?><option value="<?php echo esc_attr( $v ); ?>"><?php echo esc_html( $t ); ?></option><?php endforeach; ?></select>
-					<input type="tel" name="phone" required autocomplete="tel-national" inputmode="tel">
+					<select name="cc" aria-label="<?php echo esc_attr( zv__( 'Country code' ) ); ?>"><?php foreach ( $ccs as $v => $t ) : ?><option value="<?php echo esc_attr( $v ); ?>"<?php selected( (string) $form['cc'], (string) $v ); ?>><?php echo esc_html( $t ); ?></option><?php endforeach; ?></select>
+					<input type="tel" name="phone" required autocomplete="tel-national" inputmode="tel" pattern=".*\d.*\d.*\d.*\d.*\d.*\d.*" title="<?php echo esc_attr( zv__( 'Please add a phone number with at least 6 digits.' ) ); ?>" value="<?php echo esc_attr( $form['phone'] ); ?>"<?php echo $inv( 'phone' ); // phpcs:ignore ?>>
 				</span>
 			</label>
 			<?php endif; ?>
@@ -210,15 +220,15 @@ function zv_tk_details( $o, $post, $e ) {
 				<legend><?php echo esc_html( zv__( 'Names on the tickets' ) ); ?></legend>
 				<p class="tk-help"><?php echo esc_html( zv__( 'Ticket 1 is yours. Add the others if you know them, or leave them empty.' ) ); ?></p>
 				<?php for ( $i = 2; $i <= $count; $i++ ) : ?>
-					<label><?php echo esc_html( zv__( 'Ticket {n}', array( 'n' => $i ) ) ); ?> <input type="text" name="names[]" autocomplete="off" placeholder="<?php echo esc_attr( zv__( 'Full name (optional)' ) ); ?>"></label>
+					<label><?php echo esc_html( zv__( 'Ticket {n}', array( 'n' => $i ) ) ); ?> <input type="text" name="names[]" autocomplete="off" placeholder="<?php echo esc_attr( zv__( 'Full name (optional)' ) ); ?>" value="<?php echo esc_attr( (string) ( $form['names'][ $i - 2 ] ?? '' ) ); ?>"></label>
 				<?php endfor; ?>
 			</fieldset>
 			<?php endif; ?>
 			<?php if ( $cfg['question'] ) : ?>
-			<label><?php echo esc_html( zv_tr( $cfg['question'] ) ); ?> <small><?php echo esc_html( zv__( 'Optional' ) ); ?></small><input type="text" name="answer" maxlength="300"></label>
+			<label><?php echo esc_html( $q ); ?> <small><?php echo esc_html( zv__( 'Optional' ) ); ?></small><input type="text" name="answer" maxlength="300" value="<?php echo esc_attr( $o['answer'] ); ?>"></label>
 			<?php endif; ?>
-			<label class="zf-consent"><input type="checkbox" name="news" value="1"> <span><?php echo esc_html( zv__( 'Email me about new events and offers. You can stop any time.' ) ); ?></span></label>
-			<label class="zf-consent"><input type="checkbox" name="terms" value="1" required> <span><?php
+			<label class="zf-consent"><input type="checkbox" name="news" value="1"<?php checked( ! empty( $o['news'] ) ); ?>> <span><?php echo esc_html( zv__( 'Email me about new events and offers. You can stop any time.' ) ); ?></span></label>
+			<label class="zf-consent"><input type="checkbox" name="terms" value="1" required<?php checked( ! empty( $form['terms'] ) ); ?><?php echo $inv( 'terms' ); // phpcs:ignore ?>> <span><?php
 				echo esc_html( zv__( 'I agree to the booking terms and that ZenVida keeps my details for this booking.' ) );
 				if ( $terms ) {
 					echo ' <a href="' . esc_url( $terms ) . '" target="_blank" rel="noopener">' . esc_html( zv__( 'Privacy policy' ) ) . '</a>';
@@ -267,7 +277,8 @@ function zv_tk_done( $o, $post, $e ) {
 		</div>
 		<aside>
 			<?php echo zv_tk_summary( $o, $post, $e ); // phpcs:ignore ?>
-			<?php if ( $o['method'] ) : ?><p class="tk-hold"><?php echo esc_html( zv__( 'Paid with {method}', array( 'method' => $o['method'] ) ) ); ?></p><?php endif; ?>
+			<?php if ( $o['total'] <= 0 && $o['code'] ) : ?><p class="tk-hold"><?php echo esc_html( zv__( 'Free with the code {code}', array( 'code' => $o['code'] ) ) ); ?></p>
+			<?php elseif ( $o['total'] > 0 && $o['method'] ) : ?><p class="tk-hold"><?php echo esc_html( zv__( 'Paid with {method}', array( 'method' => $o['method'] ) ) ); ?></p><?php endif; ?>
 			<?php if ( $more ) : list( $mp, $me ) = $more[0]; ?>
 			<a class="tk-next" href="<?php echo esc_url( get_permalink( $mp ) ); ?>"><small><?php echo esc_html( zv__( 'Next event' ) ); ?></small><b><?php echo esc_html( zv_tr( get_the_title( $mp ) ) ); ?></b><span><?php echo esc_html( zv_event_when( $me, true ) ); ?></span></a>
 			<?php endif; ?>

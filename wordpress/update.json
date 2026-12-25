@@ -1,10 +1,27 @@
 {
-  "version": "1.36.4",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.4",
+  "version": "1.36.5",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.5",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.5",
+      "items": [
+        "Tickets: a cancelled event now says so everywhere (event page, cards, lists, search data). No price, no places, no booking button.",
+        "Tickets: the invoice of a Spanish booking prints the event name again (a code tag was printed over the price).",
+        "Tickets, details step: a mistake no longer empties the form, and the message names the field (first name, email, phone with at least 6 digits, terms). The form is also still filled in when a guest comes back from the payment page.",
+        "Tickets: one booking cannot be paid twice. Pressing Pay again closes the earlier payment page. If a second payment still arrives, it is refunded by itself and the guest and the team get an email.",
+        "Tickets: two confirmations that arrive together (Stripe's message and the guest's return, or two guests after the last place) are handled one after the other, so tickets are emailed once and places are counted right.",
+        "Tickets: a payment that arrives just after an event was cancelled is refunded by itself. Cancelling an event also closes the payment pages of guests who were in the middle of booking.",
+        "Event codes: \"Most uses\" also holds when two guests use the code at the same moment.",
+        "Events: the extra question can have a Spanish version (event editor). A free booking shows \"Free with the code …\" instead of \"Paid with Code …\".",
+        "Pages: when a page gets a new address, the old one sends visitors to the new one, and menu and page links follow. The old Gift Cards address (/gift-cards/) works again.",
+        "Rituals, phone: the \"Price list\" view fits the screen (name and prices on the left, Book on the right).",
+        "Spanish: the quick booking list on the home page shows ritual names, prices and group titles in Spanish.",
+        "Photos: the two photos still loaded from Wix (About, Offers) now come from the media library."
+      ]
+    },
     {
       "version": "1.36.4",
       "items": [
@@ -44,15 +61,6 @@
         "Offers page: the classic packs (Express, Zen Balance and Zen Starter) are back in their table, \"Come back for less\", under the photo cards and just above the Loyalty card.",
         "Packs menu: new \"Classic packs\" part with one switch to show or hide the table, a switch for each pack, and boxes for the price and the old price. \"Save %\" is worked out for you. Press Edit to change the texts, the button and its link.",
         "The hidden Express card moved to the classic packs, and the answer to \"Can I use a pack for any ritual?\" now fits both kinds of packs."
-      ]
-    },
-    {
-      "version": "1.35.0",
-      "items": [
-        "Offers page: the packs are now photo cards, four on each page, with 1 and 2 underneath. The eight packs sold in Mindbody are in place, and \"Buy this pack\" opens the right one.",
-        "New \"Packs\" menu in wp-admin: change a price in the list, add, hide, reorder or delete a pack, and see the card while you edit it. \"Save\" only shows when a pack really costs less than single visits.",
-        "The old Express, Zen Balance and Zen Starter packs on the Offers page are replaced by themselves after the update, together with the questions about packs, the pack card on the home page and the Google description. Texts you changed yourself stay as they are. Express is kept in Packs, hidden.",
-        "Everything new is also in Spanish: open Translations and click \"Install Spanish translations\" after the update."
       ]
     }
   ]

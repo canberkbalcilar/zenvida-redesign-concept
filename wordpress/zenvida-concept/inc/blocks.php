@@ -219,8 +219,8 @@ function zv_render_quick_book( $a ) {
 	$opts = '';
 	foreach ( array_slice( $rituals, 0, 3 ) as $r ) {
 		$o     = $r['opts'];
-		$price = count( $o ) > 1 ? 'from ' . zv_eur( $o[0][1] ) : $o[0][0] . ' min · ' . zv_eur( $o[0][1] );
-		$opts .= '<option value="' . esc_url( $r['url'] . '#book' ) . '">' . zv_e( $r['name'] . ' · ' . $price ) . '</option>';
+		$price = null === $o[0][1] ? zv__( 'Price at studio' ) : ( count( $o ) > 1 ? zv__( 'from €{n}', array( 'n' => $o[0][1] ) ) : $o[0][0] . ' min · ' . zv__( '€{n}', array( 'n' => $o[0][1] ) ) );
+		$opts .= '<option data-no-translation value="' . esc_url( $r['url'] . '#book' ) . '">' . esc_html( zv_tr( $r['name'] ) . ' · ' . $price ) . '</option>'; // name and price in the page's language (as one text it has no translation)
 	}
 	$areas = '';
 	foreach ( zv_areas() as $slug => $ar ) {
@@ -233,7 +233,7 @@ function zv_render_quick_book( $a ) {
 		}
 	}
 	return '<div class="wrap qb-wrap" id="book" data-mbar-anchor><form class="qb" data-quick-book aria-label="Quick booking">'
-		. '<div class="qf"><label for="qbWhat">What</label><select id="qbWhat" data-qb-what><optgroup label="Most booked">' . $opts . '</optgroup><optgroup label="Browse by area">' . $areas . '</optgroup><optgroup label="Not sure yet"><option value="' . esc_url( zv_rituals_url() . '#quiz' ) . '">Help me choose</option></optgroup></select></div>'
+		. '<div class="qf"><label for="qbWhat">What</label><select id="qbWhat" data-qb-what><optgroup label="' . esc_attr( zv__( 'Most booked' ) ) . '">' . $opts . '</optgroup><optgroup label="' . esc_attr( zv__( 'Browse by area' ) ) . '">' . $areas . '</optgroup><optgroup label="' . esc_attr( zv__( 'Not sure yet' ) ) . '"><option value="' . esc_url( zv_rituals_url() . '#quiz' ) . '">Help me choose</option></optgroup></select></div>'
 		. '<div class="qf"><label for="qbWhen">When</label><select id="qbWhen" data-qb-when><option>Today</option></select></div>'
 		. '<div class="qf"><label for="qbWho">Guests</label><select id="qbWho">' . implode( '', array_map( fn( $n ) => "<option value=\"$n\">$n guest" . ( $n > 1 ? 's' : '' ) . '</option>', range( 1, 6 ) ) ) . '</select></div>'
 		. '<button class="btn btn-dark" type="submit">' . zv_e( $a['buttonLabel'] ) . '</button></form>'

@@ -105,18 +105,100 @@ function zv_findus_sections() {
 	);
 }
 
-// Addresses of pages that were merged or removed keep working.
+/**
+ * A page by the address the theme gave it, also after someone changed that address in the
+ * editor ("Gift Cards" became /massage-gift-cards/): first the page at that address, then the
+ * page that used to have it, then (gift cards) the page that holds the gift card builder.
+ */
+function zv_page( $slug ) {
+	static $cache = array();
+	if ( array_key_exists( $slug, $cache ) ) {
+		return $cache[ $slug ];
+	}
+	$page = get_page_by_path( $slug );
+	if ( ! $page || 'publish' !== $page->post_status ) {
+		$ids  = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_zv_old_slug', 'meta_value' => $slug ) ); // phpcs:ignore
+		$page = $ids ? get_post( $ids[0] ) : null;
+	}
+	if ( ! $page && 'gift-cards' === $slug ) {
+		global $wpdb;
+		$id   = (int) $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE '%wp:zv/gift-builder%' ORDER BY ID LIMIT 1" );
+		$page = $id ? get_post( $id ) : null;
+	}
+	return $cache[ $slug ] = $page ?: null;
+}
+
+/** Pages that moved: old address => new address (both without slashes at the ends). Kept for half a day, rebuilt when a page is saved. */
+function zv_moved_pages() {
+	static $map = null;
+	if ( null !== $map ) {
+		return $map;
+	}
+	$map = get_transient( 'zv_moved_pages' );
+	if ( is_array( $map ) ) {
+		return $map;
+	}
+	global $wpdb;
+	$map = array();
+	foreach ( $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_zv_old_slug'" ) as $r ) {
+		if ( 'publish' === get_post_status( (int) $r->post_id ) && ! get_page_by_path( $r->meta_value ) ) {
+			$map[ $r->meta_value ] = trim( (string) get_page_uri( (int) $r->post_id ), '/' );
+		}
+	}
+	$gift = get_page_by_path( 'gift-cards' ) ? null : zv_page( 'gift-cards' );
+	if ( $gift ) {
+		$map['gift-cards'] = trim( (string) get_page_uri( $gift ), '/' );
+	}
+	set_transient( 'zv_moved_pages', $map, 12 * HOUR_IN_SECONDS );
+	return $map;
+}
+add_action( 'save_post_page', fn() => delete_transient( 'zv_moved_pages' ) );
+add_action( 'deleted_post', fn() => delete_transient( 'zv_moved_pages' ) );
+
+/** Links in menus and page content that still point at a moved page go straight to its new address. */
+function zv_moved_links( $html ) {
+	$map = is_string( $html ) && false !== strpos( $html, 'href=' ) ? zv_moved_pages() : array();
+	if ( ! $map ) {
+		return $html;
+	}
+	$home = preg_quote( untrailingslashit( (string) get_option( 'home' ) ), '#' );
+	foreach ( $map as $old => $now ) {
+		$html = preg_replace( '#(href=["\'])(' . $home . ')?((?:/es)?)/' . preg_quote( $old, '#' ) . '(/?)(?=["\'\#?])#', '$1$2$3/' . $now . '$4', $html );
+	}
+	return $html;
+}
+add_filter( 'the_content', 'zv_moved_links', 99 );
+add_filter( 'wp_nav_menu', 'zv_moved_links', 99 );
+
+// Remember the old address when a page gets a new one, so links to the old one keep working.
+add_action( 'post_updated', function ( $id, $after, $before ) {
+	if ( 'page' !== $after->post_type || 'publish' !== $before->post_status || '' === $before->post_name || $before->post_name === $after->post_name ) {
+		return;
+	}
+	$path = trim( (string) get_page_uri( $before ), '/' );
+	if ( $path && ! in_array( $path, (array) get_post_meta( $id, '_zv_old_slug' ), true ) ) {
+		add_post_meta( $id, '_zv_old_slug', $path );
+	}
+	delete_post_meta( $id, '_zv_old_slug', trim( (string) get_page_uri( $after ), '/' ) ); // back at an address it had before
+}, 10, 3 );
+
+// Addresses of pages that were merged, removed or renamed keep working.
 add_action( 'template_redirect', function () {
 	if ( ! is_404() ) {
 		return;
 	}
 	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ); // phpcs:ignore
+	$es   = (bool) preg_match( '#^es(/|$)#', $path );
+	$path = $es ? trim( substr( $path, 2 ), '/' ) : $path;
 	$map  = array(
 		'how-to-find-us'   => array( 'contact', '#find-us' ),
 		'redeem-gift-card' => array( 'gift-cards', '' ),
 	);
-	if ( isset( $map[ $path ] ) && ( $page = get_page_by_path( $map[ $path ][0] ) ) ) {
-		wp_safe_redirect( get_permalink( $page ) . $map[ $path ][1], 301 );
+	$to   = $map[ $path ] ?? array( $path, '' );
+	$page = '' !== $path && preg_match( '#^[a-z0-9/_-]+$#', $path ) ? zv_page( $to[0] ) : null;
+	if ( $page ) {
+		$url = get_permalink( $page );
+		wp_safe_redirect( ( $es && function_exists( 'zv_tk_url' ) ? zv_tk_url( $url, 'es' ) : $url ) . $to[1], 301 );
 		exit;
 	}
 } );

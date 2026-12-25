@@ -26,6 +26,20 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.5 =
+* Tickets: a cancelled event now says so everywhere (event page, cards, lists, search data). No price, no places, no booking button.
+* Tickets: the invoice of a Spanish booking prints the event name again (a code tag was printed over the price).
+* Tickets, details step: a mistake no longer empties the form, and the message names the field (first name, email, phone with at least 6 digits, terms). The form is also still filled in when a guest comes back from the payment page.
+* Tickets: one booking cannot be paid twice. Pressing Pay again closes the earlier payment page. If a second payment still arrives, it is refunded by itself and the guest and the team get an email.
+* Tickets: two confirmations that arrive together (Stripe's message and the guest's return, or two guests after the last place) are handled one after the other, so tickets are emailed once and places are counted right.
+* Tickets: a payment that arrives just after an event was cancelled is refunded by itself. Cancelling an event also closes the payment pages of guests who were in the middle of booking.
+* Event codes: "Most uses" also holds when two guests use the code at the same moment.
+* Events: the extra question can have a Spanish version (event editor). A free booking shows "Free with the code …" instead of "Paid with Code …".
+* Pages: when a page gets a new address, the old one sends visitors to the new one, and menu and page links follow. The old Gift Cards address (/gift-cards/) works again.
+* Rituals, phone: the "Price list" view fits the screen (name and prices on the left, Book on the right).
+* Spanish: the quick booking list on the home page shows ritual names, prices and group titles in Spanish.
+* Photos: the two photos still loaded from Wix (About, Offers) now come from the media library.
+
 = 1.36.4 =
 * The newsletter form now really signs people up. Emails go to your Mailchimp audience with the tag "Respiro Homepage", so your welcome email in Mailchimp is sent by itself.
 * The newsletter form is now also on the Journal page and under every Journal post. It uses the texts of the form on the home page, so you edit them in one place.

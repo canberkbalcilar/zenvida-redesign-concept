@@ -111,7 +111,7 @@ function zv_render_space_point( $a ) {
 }
 
 function zv_render_cta( $a ) {
-	$gift = get_page_by_path( 'gift-cards' );
+	$gift = zv_page( 'gift-cards' );
 	foreach ( array( 'btn1Url', 'btn2Url' ) as $k ) {
 		if ( 'whatsapp' === strtolower( trim( (string) $a[ $k ] ) ) ) {
 			$a[ $k ] = 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) );
