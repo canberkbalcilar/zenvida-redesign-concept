@@ -64,11 +64,13 @@ function zv_seo_fields( $title, $desc, $name_t, $name_d ) {
 		<input type="text" class="widefat" name="<?php echo esc_attr( $name_t ); ?>" value="<?php echo esc_attr( $title ); ?>" placeholder="Focus keyword first, then a detail, then | ZenVida (up to 60 characters)"></p>
 	<p><label class="zv-label" style="display:block;font-weight:600;margin-bottom:4px">Description in Google <span class="zv-count" data-for="<?php echo esc_attr( $name_d ); ?>" data-min="150" data-max="160"></span></label>
 		<textarea class="widefat" rows="3" name="<?php echo esc_attr( $name_d ); ?>" placeholder="150 to 160 characters: the focus keyword, what happens, minutes and price, Sol, a soft call to action."><?php echo esc_textarea( $desc ); ?></textarea></p>
-	<p class="description">Empty = the theme writes them from the page. Spanish versions: Translations, in the menu on the left.</p>
+	<p class="description">Empty = the theme writes them from the page. Spanish versions: Translations, in the menu on the left. A price code such as <code>{price swedish-massage 60}</code> shows the current price (all codes: Rituals → Change prices).</p>
 	<script>
 	document.querySelectorAll('.zv-count').forEach(function (c) {
 		var f = document.querySelector('[name="' + c.dataset.for + '"]'); if (!f) return;
-		var upd = function () { var n = f.value.length, min = +(c.dataset.min || 1), max = +c.dataset.max;
+		var codes = <?php echo wp_json_encode( array_map( fn( $c ) => '€' . $c[2], zv_price_codes_list( true ) ) ); ?>;
+		var shown = function (t) { return t.replace(/\{price[^}]*\}/gi, function (m) { var k = m.toLowerCase().replace(/\s+/g, ' ').replace(' }', '}'); return k in codes ? codes[k] : ''; }); };
+		var upd = function () { var n = shown(f.value).length, min = +(c.dataset.min || 1), max = +c.dataset.max;
 			c.textContent = n ? '(' + n + ' / ' + (c.dataset.min ? min + '–' : '') + max + ')' : '';
 			c.style.color = n && (n < min || n > max) ? '#b32d2e' : '#2e7d32'; };
 		f.addEventListener('input', upd); upd();

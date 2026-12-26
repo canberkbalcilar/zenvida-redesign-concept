@@ -117,6 +117,7 @@ function zv_details_box( $post ) {
 			</tbody>
 		</table>
 		<?php if ( $bs ) : ?><p class="description zv-bs-note">Prices marked "From the booking system" are copied from ZenVida's booking system and change by themselves when it changes. To change one, change it in the booking system.</p><?php endif; ?>
+		<?php do_action( 'zv_ritual_price_codes', $post ); ?>
 		<p><button type="button" class="button" data-zv-add>+ Add another duration</button> <span class="description">Leave the price empty to show "Price at studio". Deposit: leave empty for the standard rule (€25, or €45 for prices from €80).</span></p>
 		<p class="zv-inline">
 			<label>Deposit per person <span class="zv-euro"><input type="number" min="0" name="zv_deposit" value="<?php echo esc_attr( $m( 'zv_deposit' ) ); ?>" placeholder="auto"></span></label>

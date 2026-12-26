@@ -26,6 +26,14 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.10 =
+* Prices inside texts follow the prices: a text can hold a price code, for example "60 minutes for {price swedish-massage 60}", and the website shows the current price there. Codes: {price ritual minutes}, {price ritual} (its lowest price), {price-from category}, {price-from} (lowest of all rituals).
+* The prices in the starter texts became codes by themselves: ritual intros, highlights, comparison boxes, the home page tiles, the promo bar, Google titles and descriptions. A price typed as a number stays as typed.
+* Spanish: a text with a new price keeps its translation, with the new number.
+* Rituals → Change prices: "Prices inside texts" explains the codes, lists all of them to copy and warns about a code that matches no price. The ritual form shows the ritual's own codes.
+* Translations: changing the English promo bar text keeps its price code.
+* Not included: the neck and shoulders add-on, deposit amounts, pack and membership prices.
+
 = 1.36.9 =
 * Prices follow the booking system: a ritual duration that is connected to a service in ZenVida's booking system takes its price from it. The site reads the booking system every hour, so a new price shows on the website within the hour (ritual page, rituals list, home page, search engine data, English and Spanish).
 * Rituals → Change prices: a new box shows how many prices follow the booking system, when it was last checked, a "Check now" button and the list of prices it changed. A note on the Rituals screen tells the team when prices changed.

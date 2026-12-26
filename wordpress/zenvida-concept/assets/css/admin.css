@@ -424,3 +424,7 @@ form:not(.is-hiring) .zvj-open{opacity:.55}
   .zvt-bar-end{margin-left:0}
   .zvt-bar input[type=search]{min-width:0;width:100%}
 }
+.zv-pc-codes{margin-top:10px}
+.zv-pc-codes summary{cursor:pointer;font-weight:600;color:#2271b1}
+.zv-pc-codes table{max-width:860px;margin-top:8px}
+.zv-pc-codes code,.zv-pc-sync code{font-size:12px}

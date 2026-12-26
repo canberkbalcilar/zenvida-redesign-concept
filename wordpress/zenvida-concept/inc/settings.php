@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function zv_defaults() {
 	return array(
 		'promo_show'   => '1',
-		'promo_text'   => 'Short on time? Foot Massage, 25 min for €25 · add neck & shoulders for €10',
+		'promo_text'   => 'Short on time? Foot Massage, 25 min for {price foot-massage} · add neck & shoulders for €10',
 		'promo_link_label' => 'Book now',
 		'promo_link_url' => '',
 		'header_label' => 'Book now',
@@ -321,7 +321,7 @@ function zv_settings_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				$row( 'promo_show', 'Promo bar', 'Show the dark bar above the header', 'checkbox' );
-				$row( 'promo_text', 'Promo text' );
+				$row( 'promo_text', 'Promo text', 'A price code such as {price foot-massage} shows the current price of that ritual. All codes: Rituals → Change prices.' );
 				$row( 'promo_link_label', 'Promo link text', 'Leave empty for no link.' );
 				$row( 'promo_link_url', 'Promo link goes to', 'Copy the address of a page from your browser, e.g. ' . home_url( '/rituals/' ) . '. Empty = rituals page' );
 				$row( 'header_label', 'Header button label' );

@@ -204,8 +204,8 @@ function zv_tx_sections() {
 			'name'  => html_entity_decode( wp_strip_all_tags( $name ), ENT_QUOTES, 'UTF-8' ),
 			'url'   => $url,
 			'edit'  => (string) $edit,
-			'stamp' => md5( ZV_VERSION . '|' . $stamp ),
-			'hints' => array_filter( array_map( 'trim', $hints ), 'strlen' ),
+			'stamp' => md5( ZV_VERSION . '|' . $stamp . zv_prices_stamp() ), // a new price changes texts on any page
+			'hints' => array_filter( array_map( 'trim', array_map( 'zv_prices_fill', $hints ) ), 'strlen' ),
 			'post'  => $post,
 		);
 	};
@@ -267,7 +267,7 @@ function zv_tx_sources() {
 		}
 	}
 	foreach ( ZV_TX_OPTS as $k ) {
-		$out[ zv_tr_norm( zv_opt( $k ) ) ]['opt'][] = $k;
+		$out[ zv_tr_norm( zv_prices_fill( (string) zv_opt( $k ) ) ) ]['opt'][] = $k;
 	}
 	unset( $out[''] );
 	return $out;
@@ -605,7 +605,7 @@ add_action( 'wp_ajax_zv_tx_save', function () {
 			if ( ! empty( $src['opt'] ) ) {
 				$o = (array) get_option( 'zv_settings', array() );
 				foreach ( $src['opt'] as $k ) {
-					$o[ $k ] = $en;
+					$o[ $k ] = zv_prices_keep( (string) zv_opt( $k ), $en ); // a price code in the text stays a code
 				}
 				zv_tx_save_settings( $o );
 			}

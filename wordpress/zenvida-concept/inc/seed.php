@@ -304,7 +304,7 @@ function zv_seed( $mode = 'demo' ) {
 		'rituals_page' => (string) $rpage,
 		'demo_mode'    => $live ? '0' : '1',
 		'widget_on'    => $live ? '1' : '0', // the booking system only answers zenvida.es, so the online demo keeps the prototype card
-		'promo_text'   => 'Short on time? Foot Massage, 25 min for €25 · add neck & shoulders for €10',
+		'promo_text'   => 'Short on time? Foot Massage, 25 min for {price foot-massage} · add neck & shoulders for €10',
 		'promo_link_label' => 'Book now',
 		'promo_link_url' => $foot ? get_permalink( $foot ) : $rituals_url,
 	) ) );
@@ -460,10 +460,10 @@ function zv_home_blocks( $rituals_url, $term_url ) {
 		zv_sec( array( 'background' => 'cream', 'eyebrow' => 'Body map', 'title' => 'Where do you feel it <em>today</em>?', 'text' => 'Tap the body and we show the rituals that help there.' ), array( zv_b( 'zv/body-map' ) ) ),
 		zv_sec( array( 'eyebrow' => 'Our rituals', 'title' => 'Or choose by area', 'linkLabel' => 'See all rituals with prices', 'linkUrl' => $rituals_url ), array(
 			zv_b( 'zv/area-grid', array(), array(
-				$tile( 'Feet & Legs', 'Reflexology from €25 · our speciality', $term_url( 'feet-legs' ), zv_img( 'b84849_bc97f0d7591f40d3a0dce6cb229264c7~mv2.png', 900, 1100 ), '#C9A97A' ),
-				$tile( 'Massage', '13 rituals · from €70', $term_url( 'massage' ), zv_img( 'b84849_053fa3c0ce6547089bbdce2b11a786e6~mv2.png', 700, 520 ), '#8E9A82' ),
-				$tile( 'Face', 'Kobido & facial · from €50', $term_url( 'face' ), zv_img( 'b84849_a884823698e844ed8db2619d9bece665~mv2.png', 700, 520 ), '#C79A8E' ),
-				$tile( 'For two', 'Couples Massage · from €185', $rituals_url . '#two', zv_img( 'b84849_c9b0f029c3b049788e35b0fcc213cf7b~mv2.jpg', 700, 520 ), '#8d4a58' ),
+				$tile( 'Feet & Legs', 'Reflexology from {price-from feet-legs} · our speciality', $term_url( 'feet-legs' ), zv_img( 'b84849_bc97f0d7591f40d3a0dce6cb229264c7~mv2.png', 900, 1100 ), '#C9A97A' ),
+				$tile( 'Massage', '13 rituals · from {price-from massage}', $term_url( 'massage' ), zv_img( 'b84849_053fa3c0ce6547089bbdce2b11a786e6~mv2.png', 700, 520 ), '#8E9A82' ),
+				$tile( 'Face', 'Kobido & facial · from {price-from face}', $term_url( 'face' ), zv_img( 'b84849_a884823698e844ed8db2619d9bece665~mv2.png', 700, 520 ), '#C79A8E' ),
+				$tile( 'For two', 'Couples Massage · from {price couples-massage}', $rituals_url . '#two', zv_img( 'b84849_c9b0f029c3b049788e35b0fcc213cf7b~mv2.jpg', 700, 520 ), '#8d4a58' ),
 				$tile( 'Spa & Body', 'Seasonal: Ritual Levante', $term_url( 'spa' ), zv_img( 'b84849_f8657f30cf25410c9d3a2c4b899b82f3~mv2.jpg', 700, 520 ), '#8FA3B0' ),
 			) ),
 			zv_b( 'zv/need-chips' ),
@@ -591,7 +591,7 @@ function zv_deluxe_blocks( $visit_section ) {
 				'Booked for four of us before a wedding. Calm room, lovely therapists, and the neck massage was a bonus.',
 				"Best sleep I've had in weeks. I'm coming back monthly as they recommended.",
 			) ),
-			zv_b( 'zv/callout', array( 'icon' => '', 'text' => '<strong>Short on time? Foot Massage, 25 min.</strong> A quick, relaxing foot massage. Add neck & shoulders for 10 min (+€10).', 'price' => '€25', 'linkLabel' => 'View ritual', 'linkUrl' => get_permalink( get_page_by_path( 'foot-massage', OBJECT, 'ritual' ) ) ?: zv_rituals_url() ) ),
+			zv_b( 'zv/callout', array( 'icon' => '', 'text' => '<strong>Short on time? Foot Massage, 25 min.</strong> A quick, relaxing foot massage. Add neck & shoulders for 10 min (+€10).', 'price' => '{price foot-massage}', 'linkLabel' => 'View ritual', 'linkUrl' => get_permalink( get_page_by_path( 'foot-massage', OBJECT, 'ritual' ) ) ?: zv_rituals_url() ) ),
 		) ),
 		zv_sec( array( 'eyebrow' => 'FAQ', 'title' => 'Good to know' ), array( zv_faq( array(
 			array( 'What is foot reflexology?', 'It applies targeted pressure to specific reflex zones on the feet that correspond to different organs and systems throughout the body, supporting balance, circulation and whole-body relaxation.', true ),

@@ -184,7 +184,7 @@ function zv_price_sync_box() {
 		foreach ( array_slice( $log, 0, 12 ) as $c ) {
 			echo '<tr' . ( $c['t'] > $seen ? ' class="zv-pc-new-row"' : '' ) . '><td>' . esc_html( wp_date( 'j F Y, H:i', (int) $c['t'] ) ) . '</td><td><b>' . esc_html( $c['name'] ) . '</b> ' . (int) $c['min'] . ' min</td><td>' . esc_html( null === $c['old'] ? 'no price' : '€' . (int) $c['old'] ) . ' → <b>€' . (int) $c['new'] . '</b>' . ( $c['t'] > $seen ? ' <span class="zv-pc-tag">new</span>' : '' ) . '</td></tr>';
 		}
-		echo '</tbody></table><p class="description">Prices written inside a text (a page text, a Google title, the promo bar) are not changed. After a price change, check the texts of that ritual.</p>';
+		echo '</tbody></table><p class="description">Texts that use a price code (see "Prices inside texts" below) changed along. A price typed as a number inside a text did not: after a price change, check the texts of that ritual.</p>';
 	} else {
 		echo '<p class="description">Nothing yet: the website and the booking system show the same prices.</p>';
 	}

@@ -1,0 +1,328 @@
+{
+ "version": "1",
+ "rituals": {
+  "thai-massage": {
+   "meta": {
+    "zv_lead": {
+     "85": "{price thai-massage 60}",
+     "120": "{price thai-massage 90}"
+    },
+    "zv_highlights": {
+     "85": "{price thai-massage 60}",
+     "120": "{price thai-massage 90}"
+    },
+    "rank_math_title": {
+     "85": "{price thai-massage}"
+    },
+    "rank_math_description": {
+     "85": "{price thai-massage 60}",
+     "120": "{price thai-massage 90}"
+    }
+   },
+   "blocks": {
+    "zv/compare": {
+     "leftText": {
+      "85": "{price thai-massage}"
+     },
+     "rightText": {
+      "135": "{price thai-andaluz}"
+     }
+    }
+   }
+  },
+  "couples-massage": {
+   "meta": {
+    "zv_lead": {
+     "185": "{price couples-massage 90}",
+     "240": "{price couples-massage 120}"
+    },
+    "zv_highlights": {
+     "185": "{price couples-massage 90}",
+     "240": "{price couples-massage 120}"
+    },
+    "rank_math_description": {
+     "185": "{price couples-massage 90}"
+    }
+   },
+   "blocks": {
+    "zv/compare": {
+     "leftText": {
+      "185": "{price couples-massage 90}"
+     },
+     "rightText": {
+      "240": "{price couples-massage 120}"
+     }
+    },
+    "zv/faq-item": {
+     "answer": {
+      "185": "{price couples-massage 90}",
+      "240": "{price couples-massage 120}"
+     }
+    }
+   }
+  },
+  "swedish-massage": {
+   "meta": {
+    "zv_lead": {
+     "70": "{price swedish-massage 60}",
+     "100": "{price swedish-massage 90}"
+    },
+    "zv_highlights": {
+     "70": "{price swedish-massage 60}",
+     "100": "{price swedish-massage 90}"
+    },
+    "rank_math_title": {
+     "70": "{price swedish-massage}"
+    },
+    "rank_math_description": {
+     "70": "{price swedish-massage 60}",
+     "100": "{price swedish-massage 90}"
+    }
+   },
+   "blocks": {
+    "zv/compare": {
+     "leftText": {
+      "70": "{price swedish-massage}"
+     },
+     "rightText": {
+      "85": "{price deep-tissue-massage}"
+     }
+    }
+   }
+  },
+  "deep-tissue-massage": {
+   "meta": {
+    "zv_lead": {
+     "85": "{price deep-tissue-massage 60}",
+     "120": "{price deep-tissue-massage 90}"
+    },
+    "zv_highlights": {
+     "85": "{price deep-tissue-massage 60}",
+     "120": "{price deep-tissue-massage 90}"
+    },
+    "rank_math_title": {
+     "85": "{price deep-tissue-massage}"
+    },
+    "rank_math_description": {
+     "85": "{price deep-tissue-massage 60}",
+     "120": "{price deep-tissue-massage 90}"
+    }
+   },
+   "blocks": {
+    "zv/compare": {
+     "leftText": {
+      "85": "{price deep-tissue-massage}"
+     },
+     "rightText": {
+      "85": "{price sports-massage}"
+     }
+    }
+   }
+  },
+  "reflexology": {
+   "meta": {
+    "zv_lead": {
+     "30": "{price reflexology}"
+    },
+    "zv_highlights": {
+     "30": "{price reflexology}"
+    },
+    "rank_math_title": {
+     "30": "{price reflexology}"
+    },
+    "rank_math_description": {
+     "30": "{price reflexology}"
+    }
+   },
+   "blocks": {
+    "zv/compare": {
+     "leftText": {
+      "25": "{price foot-massage}"
+     },
+     "rightText": {
+      "30": "{price reflexology}"
+     }
+    }
+   }
+  },
+  "deluxe-reflexology": {
+   "meta": {
+    "zv_lead": {
+     "50": "{price deluxe-reflexology}"
+    },
+    "zv_highlights": {
+     "50": "{price deluxe-reflexology}"
+    },
+    "rank_math_description": {
+     "50": "{price deluxe-reflexology}"
+    }
+   }
+  },
+  "foot-massage": {
+   "meta": {
+    "zv_lead": {
+     "25": "{price foot-massage}"
+    },
+    "zv_highlights": {
+     "25": "{price foot-massage}"
+    },
+    "rank_math_title": {
+     "25": "{price foot-massage}"
+    },
+    "rank_math_description": {
+     "25": "{price foot-massage}"
+    }
+   },
+   "blocks": {
+    "zv/compare": {
+     "leftText": {
+      "25": "{price foot-massage}"
+     },
+     "rightText": {
+      "30": "{price reflexology}"
+     }
+    }
+   }
+  },
+  "travel-recovery": {
+   "meta": {
+    "rank_math_description": {
+     "110": "{price travel-recovery}"
+    }
+   }
+  },
+  "full-body-reset": {
+   "meta": {
+    "rank_math_description": {
+     "160": "{price full-body-reset}"
+    }
+   }
+  },
+  "thai-andaluz": {
+   "meta": {
+    "rank_math_description": {
+     "135": "{price thai-andaluz}"
+    }
+   }
+  },
+  "energy-balance": {
+   "meta": {
+    "rank_math_description": {
+     "120": "{price energy-balance}"
+    }
+   }
+  },
+  "combined-massage": {
+   "meta": {
+    "rank_math_title": {
+     "115": "{price combined-massage}"
+    },
+    "rank_math_description": {
+     "115": "{price combined-massage}"
+    }
+   }
+  },
+  "sports-massage": {
+   "meta": {
+    "rank_math_title": {
+     "85": "{price sports-massage}"
+    },
+    "rank_math_description": {
+     "85": "{price sports-massage 60}",
+     "120": "{price sports-massage 90}"
+    }
+   }
+  },
+  "lomi-lomi-massage": {
+   "meta": {
+    "rank_math_title": {
+     "70": "{price lomi-lomi-massage}"
+    },
+    "rank_math_description": {
+     "70": "{price lomi-lomi-massage 60}",
+     "100": "{price lomi-lomi-massage 90}"
+    }
+   }
+  },
+  "lymphatic-drainage-massage": {
+   "meta": {
+    "rank_math_description": {
+     "70": "{price lymphatic-drainage-massage 60}",
+     "100": "{price lymphatic-drainage-massage 90}"
+    }
+   }
+  },
+  "pregnancy-massage": {
+   "meta": {
+    "rank_math_description": {
+     "80": "{price pregnancy-massage}"
+    }
+   }
+  },
+  "kobido-facial-massage": {
+   "meta": {
+    "rank_math_title": {
+     "60": "{price kobido-facial-massage}"
+    },
+    "rank_math_description": {
+     "60": "{price kobido-facial-massage 45}",
+     "80": "{price kobido-facial-massage 60}"
+    }
+   }
+  },
+  "classic-facial-massage": {
+   "meta": {
+    "rank_math_title": {
+     "50": "{price classic-facial-massage}"
+    },
+    "rank_math_description": {
+     "50": "{price classic-facial-massage 45}",
+     "70": "{price classic-facial-massage 60}"
+    }
+   }
+  }
+ },
+ "areas": {
+  "massage": {
+   "rank_math_description": {
+    "70": "{price-from massage}"
+   }
+  },
+  "feet-legs": {
+   "rank_math_description": {
+    "25": "{price foot-massage}"
+   }
+  },
+  "face": {
+   "rank_math_description": {
+    "50": "{price-from face}"
+   }
+  }
+ },
+ "settings": {
+  "seo_rituals_desc": {
+   "25": "{price-from}"
+  },
+  "promo_text": {
+   "25": "{price foot-massage}"
+  }
+ },
+ "text": [
+  [
+   "Reflexology from €25",
+   "Reflexology from {price-from feet-legs}"
+  ],
+  [
+   "rituals · from €70",
+   "rituals · from {price-from massage}"
+  ],
+  [
+   "facial · from €50",
+   "facial · from {price-from face}"
+  ],
+  [
+   "Couples Massage · from €185",
+   "Couples Massage · from {price couples-massage}"
+  ]
+ ]
+}

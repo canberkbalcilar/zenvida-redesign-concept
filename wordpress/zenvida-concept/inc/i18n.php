@@ -107,11 +107,12 @@ function zv_tr_dictionary() {
 
 /** Plain-text content in the visitor's language (English if there is no translation yet). */
 function zv_tr( $s ) {
+	$s = zv_prices_fill( $s ); // price codes (inc/price-codes.php)
 	if ( 'es' !== zv_lang() || '' === trim( (string) $s ) ) {
 		return $s;
 	}
 	do_action( 'zv_tr_used', $s );
-	return zv_tr_dictionary()[ zv_tr_norm( $s ) ] ?? $s;
+	return zv_tr_dictionary()[ zv_tr_norm( $s ) ] ?? ( zv_price_tr( $s ) ?? $s ); // a new price: the same text with other numbers
 }
 
 /** zv_tr() on some fields of one row. */

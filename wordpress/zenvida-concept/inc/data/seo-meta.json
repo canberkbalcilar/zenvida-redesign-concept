@@ -9,22 +9,22 @@
   {
    "path": "/rituals/",
    "title": "Massages in Madrid: Every Ritual & Price | ZenVida",
-   "description": "Every massage in Madrid we offer, with prices from €25: reflexology, Thai, deep tissue, facials and more. Filter by what hurts or the time you have, then book."
+   "description": "Every massage in Madrid we offer, with prices from {price-from}: reflexology, Thai, deep tissue, facials and more. Filter by what hurts or the time you have, then book."
   },
   {
    "path": "/rituals/massage/",
    "title": "Massage in Madrid Centro, 3 Min from Sol | ZenVida",
-   "description": "Massage in Madrid Centro: Swedish, deep tissue, Thai, sports and more, in private rooms on Calle de la Cruz. 60 or 90 minutes from €70. Walk in or book today."
+   "description": "Massage in Madrid Centro: Swedish, deep tissue, Thai, sports and more, in private rooms on Calle de la Cruz. 60 or 90 minutes from {price-from massage}. Walk in or book today."
   },
   {
    "path": "/rituals/feet-legs/",
    "title": "Foot Reflexology & Foot Massage in Madrid | ZenVida",
-   "description": "Foot reflexology in Madrid for tired feet after a day in the city, plus foot massage from €25, in a reclining chair of your own. Three minutes from Sol."
+   "description": "Foot reflexology in Madrid for tired feet after a day in the city, plus foot massage from {price foot-massage}, in a reclining chair of your own. Three minutes from Sol."
   },
   {
    "path": "/rituals/face/",
    "title": "Facial Massage in Madrid: Kobido & Classic | ZenVida",
-   "description": "Facial massage in Madrid, hands only, no machines: Japanese Kobido for a lifted look or a classic facial to calm puffy skin. 45 or 60 minutes from €50, by Sol."
+   "description": "Facial massage in Madrid, hands only, no machines: Japanese Kobido for a lifted look or a classic facial to calm puffy skin. 45 or 60 minutes from {price-from face}, by Sol."
   },
   {
    "path": "/rituals/spa/",
@@ -33,93 +33,93 @@
   },
   {
    "path": "/rituals/feet-legs/foot-massage/",
-   "title": "Foot Massage in Madrid, 25 Min for €25 | ZenVida",
-   "description": "Short on time? A 25-minute foot massage in Madrid for €25, three minutes from Sol. Add neck and shoulders for €10. No booking needed: just walk in as you pass."
+   "title": "Foot Massage in Madrid, 25 Min for {price foot-massage} | ZenVida",
+   "description": "Short on time? A 25-minute foot massage in Madrid for {price foot-massage}, three minutes from Sol. Add neck and shoulders for €10. No booking needed: just walk in as you pass."
   },
   {
    "path": "/rituals/feet-legs/reflexology/",
-   "title": "Foot Reflexology in Madrid, 30 Min €30 | ZenVida",
-   "description": "Foot reflexology in Madrid: pressure on the reflex points of your feet and calves to rest tired legs and quiet a busy head. 30 minutes for €30, by Sol."
+   "title": "Foot Reflexology in Madrid, 30 Min {price reflexology} | ZenVida",
+   "description": "Foot reflexology in Madrid: pressure on the reflex points of your feet and calves to rest tired legs and quiet a busy head. 30 minutes for {price reflexology}, by Sol."
   },
   {
    "path": "/rituals/feet-legs/deluxe-reflexology/",
    "title": "Deluxe Reflexology with Foot Spa in Madrid | ZenVida",
-   "description": "Our signature reflexology in Madrid: an aromatherapy foot bath, reflexology and calf work, then a neck and shoulder massage. 60 minutes for €50, close to Sol."
+   "description": "Our signature reflexology in Madrid: an aromatherapy foot bath, reflexology and calf work, then a neck and shoulder massage. 60 minutes for {price deluxe-reflexology}, close to Sol."
   },
   {
    "path": "/rituals/massage/travel-recovery/",
    "title": "Jet Lag Massage in Madrid: Travel Recovery | ZenVida",
-   "description": "Just landed? A jet lag massage in Madrid made for arrival day: 80 minutes for swollen feet and legs stiff from the flight. €110, three minutes from Sol."
+   "description": "Just landed? A jet lag massage in Madrid made for arrival day: 80 minutes for swollen feet and legs stiff from the flight. {price travel-recovery}, three minutes from Sol."
   },
   {
    "path": "/rituals/massage/full-body-reset/",
    "title": "Full Body Reset: 2-Hour Massage in Madrid | ZenVida",
-   "description": "A two-hour full body massage in Madrid, head to toe: facial and scalp massage, a slow full-body massage, then reflexology to finish. €160, close to Sol."
+   "description": "A two-hour full body massage in Madrid, head to toe: facial and scalp massage, a slow full-body massage, then reflexology to finish. {price full-body-reset}, close to Sol."
   },
   {
    "path": "/rituals/massage/thai-andaluz/",
    "title": "Thai Andaluz: Thai Massage & Oils in Madrid | ZenVida",
-   "description": "A Thai massage with oil in Madrid you will not find elsewhere: royal Thai technique, Andalusian aromatherapy oils and warm herbal compresses. 110 min for €135."
+   "description": "A Thai massage with oil in Madrid you will not find elsewhere: royal Thai technique, Andalusian aromatherapy oils and warm herbal compresses. 110 min for {price thai-andaluz}."
   },
   {
    "path": "/rituals/massage/couples-massage/",
    "title": "Couples Massage in Madrid, Same Room | ZenVida",
-   "description": "Couples massage in Madrid with two therapists in one shared room, for partners, friends or family. 90 minutes, €185 for the two of you, three minutes from Sol."
+   "description": "Couples massage in Madrid with two therapists in one shared room, for partners, friends or family. 90 minutes, {price couples-massage 90} for the two of you, three minutes from Sol."
   },
   {
    "path": "/rituals/massage/energy-balance/",
    "title": "Energy Balance: Massage & Reiki in Madrid | ZenVida",
-   "description": "A Reiki massage in Madrid for days when you feel scattered: full-body massage, meridian work, Reiki and chakra balancing. 100 minutes for €120, close to Sol."
+   "description": "A Reiki massage in Madrid for days when you feel scattered: full-body massage, meridian work, Reiki and chakra balancing. 100 minutes for {price energy-balance}, close to Sol."
   },
   {
    "path": "/rituals/massage/deep-tissue-massage/",
-   "title": "Deep Tissue Massage in Madrid, from €85 | ZenVida",
-   "description": "Deep tissue massage in Madrid: firm, slow pressure for knots, stiff shoulders and the back pain of long days sitting. 60 minutes €85 or 90 minutes €120, by Sol."
+   "title": "Deep Tissue Massage in Madrid, from {price deep-tissue-massage} | ZenVida",
+   "description": "Deep tissue massage in Madrid: firm, slow pressure for knots, stiff shoulders and the back pain of long days sitting. 60 minutes {price deep-tissue-massage 60} or 90 minutes {price deep-tissue-massage 90}, by Sol."
   },
   {
    "path": "/rituals/massage/swedish-massage/",
-   "title": "Swedish Relaxing Massage in Madrid, from €70 | ZenVida",
-   "description": "A Swedish relaxing massage in Madrid: long, flowing strokes from head to toe to lower stress and sleep better tonight. 60 minutes €70 or 90 minutes €100."
+   "title": "Swedish Relaxing Massage in Madrid, from {price swedish-massage} | ZenVida",
+   "description": "A Swedish relaxing massage in Madrid: long, flowing strokes from head to toe to lower stress and sleep better tonight. 60 minutes {price swedish-massage 60} or 90 minutes {price swedish-massage 90}."
   },
   {
    "path": "/rituals/massage/thai-massage/",
-   "title": "Thai Massage in Madrid Centro, from €85 | ZenVida",
-   "description": "Thai massage in Madrid: stretching and steady pressure to release the tension of screens and long hours sitting. 60 minutes €85 or 90 minutes €120, near Sol."
+   "title": "Thai Massage in Madrid Centro, from {price thai-massage} | ZenVida",
+   "description": "Thai massage in Madrid: stretching and steady pressure to release the tension of screens and long hours sitting. 60 minutes {price thai-massage 60} or 90 minutes {price thai-massage 90}, near Sol."
   },
   {
    "path": "/rituals/massage/combined-massage/",
-   "title": "Combined Massage in Madrid: 90 Min, €115 | ZenVida",
-   "description": "A combined massage in Madrid: deep tissue, Swedish and reflexology in one session, mixed around how you feel today. 90 minutes for €115, three minutes from Sol."
+   "title": "Combined Massage in Madrid: 90 Min, {price combined-massage} | ZenVida",
+   "description": "A combined massage in Madrid: deep tissue, Swedish and reflexology in one session, mixed around how you feel today. 90 minutes for {price combined-massage}, three minutes from Sol."
   },
   {
    "path": "/rituals/massage/sports-massage/",
-   "title": "Sports Massage in Madrid, from €85 | ZenVida",
-   "description": "Sports massage in Madrid before or after training, a match or a race: firm work on legs, back and shoulders. 60 minutes €85 or 90 minutes €120, close to Sol."
+   "title": "Sports Massage in Madrid, from {price sports-massage} | ZenVida",
+   "description": "Sports massage in Madrid before or after training, a match or a race: firm work on legs, back and shoulders. 60 minutes {price sports-massage 60} or 90 minutes {price sports-massage 90}, close to Sol."
   },
   {
    "path": "/rituals/massage/lomi-lomi-massage/",
-   "title": "Lomi Lomi Massage in Madrid, from €70 | ZenVida",
-   "description": "Lomi Lomi massage in Madrid: Hawaiian forearm strokes with warm Spanish oils, slow like waves. 60 minutes €70 or 90 minutes €100, three minutes from Sol."
+   "title": "Lomi Lomi Massage in Madrid, from {price lomi-lomi-massage} | ZenVida",
+   "description": "Lomi Lomi massage in Madrid: Hawaiian forearm strokes with warm Spanish oils, slow like waves. 60 minutes {price lomi-lomi-massage 60} or 90 minutes {price lomi-lomi-massage 90}, three minutes from Sol."
   },
   {
    "path": "/rituals/massage/lymphatic-drainage-massage/",
    "title": "Lymphatic Drainage Massage in Madrid | ZenVida",
-   "description": "Lymphatic drainage massage in Madrid: gentle, rhythmic work to reduce fluid retention and feel lighter. 60 minutes €70 or 90 minutes €100, close to Sol."
+   "description": "Lymphatic drainage massage in Madrid: gentle, rhythmic work to reduce fluid retention and feel lighter. 60 minutes {price lymphatic-drainage-massage 60} or 90 minutes {price lymphatic-drainage-massage 90}, close to Sol."
   },
   {
    "path": "/rituals/massage/pregnancy-massage/",
    "title": "Pregnancy Massage in Madrid, Every Trimester | ZenVida",
-   "description": "Pregnancy massage in Madrid, adapted to each trimester to ease back pain, swollen ankles and tired legs, so you can rest for an hour. 60 minutes €80, near Sol."
+   "description": "Pregnancy massage in Madrid, adapted to each trimester to ease back pain, swollen ankles and tired legs, so you can rest for an hour. 60 minutes {price pregnancy-massage}, near Sol."
   },
   {
    "path": "/rituals/face/kobido-facial-massage/",
-   "title": "Kobido Facial Massage in Madrid, from €60 | ZenVida",
-   "description": "Kobido facial in Madrid: the Japanese hands-only lifting massage for firmer, brighter skin, a natural facelift. 45 minutes €60 or 60 minutes €80, close to Sol."
+   "title": "Kobido Facial Massage in Madrid, from {price kobido-facial-massage} | ZenVida",
+   "description": "Kobido facial in Madrid: the Japanese hands-only lifting massage for firmer, brighter skin, a natural facelift. 45 minutes {price kobido-facial-massage 45} or 60 minutes {price kobido-facial-massage 60}, close to Sol."
   },
   {
    "path": "/rituals/face/classic-facial-massage/",
-   "title": "Facial Massage in Madrid, from €50 | ZenVida",
-   "description": "A classic facial massage in Madrid for face and neck: brings down puffiness and wakes up tired skin before a dinner. 45 minutes €50 or 60 minutes €70, near Sol."
+   "title": "Facial Massage in Madrid, from {price classic-facial-massage} | ZenVida",
+   "description": "A classic facial massage in Madrid for face and neck: brings down puffiness and wakes up tired skin before a dinner. 45 minutes {price classic-facial-massage 45} or 60 minutes {price classic-facial-massage 60}, near Sol."
   },
   {
    "path": "/rituals/spa/ritual-levante/",

@@ -265,6 +265,7 @@ function zv_prices_page() {
 		<h1>Change prices</h1>
 		<?php if ( isset( $msgs[ $msg ] ) ) : ?><div class="notice notice-<?php echo esc_attr( $msgs[ $msg ][0] ); ?>"><p><?php echo esc_html( $msgs[ $msg ][1] ); ?></p></div><?php endif; ?>
 		<?php zv_price_sync_box(); ?>
+		<?php zv_price_codes_box(); ?>
 		<h2>Change the prices typed here</h2>
 		<p>Raise or lower several prices at once, today or from a date. Check the preview before you confirm. "Price at studio" options are not changed<?php echo zv_price_sync_on() ? ', and neither are prices that follow the booking system' : ''; ?>.</p>
 
