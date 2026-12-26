@@ -118,10 +118,38 @@ function zv_render_body_map( $a ) {
 		$chips .= '<button type="button" class="bm-chip" data-zone="' . esc_attr( $slug ) . '" aria-pressed="false">' . esc_html( $z[0] ) . '</button>';
 	}
 
-	return '<div class="bodymap" data-bodymap>'
+	return zv_body_map_phone( $rituals ) . '<div class="bodymap" data-bodymap>'
 		. '<div class="bm-left"><p class="bm-prompt">' . zv_e( $a['prompt'] ) . '</p>' . $svg . '<div class="bm-chips" role="group" aria-label="Choose an area">' . $chips . '</div></div>'
 		. '<div class="bm-right" aria-live="polite"><div class="bm-head"><span class="eyebrow" data-bm-k>Most booked</span><h3 data-bm-title>Not sure where to start?</h3><p data-bm-hint>Tap an area of the body, or choose one of these favourites.</p></div>'
 		. '<div class="bm-list" data-bm-list></div><a class="link bm-all" href="' . esc_url( zv_rituals_url() ) . '">See all rituals and prices</a></div>'
 		. '<script type="application/json" data-bm-data>' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>'
+		. '</div>';
+}
+
+/**
+ * Phones get a short text version in place of the figure: one button per need, which opens the
+ * rituals page with that need chosen, then the three most booked rituals as slim rows.
+ * The figure needs a wide screen, and on a phone it made the section two screens long.
+ */
+function zv_body_map_phone( $rituals ) {
+	$GLOBALS['zv_bm_phone'] = true; // the "Need shortcuts" row further down would repeat these buttons on a phone
+	$all   = zv_rituals_url();
+	$needs = '';
+	foreach ( zv_needs() as $slug => $name ) {
+		$needs .= '<a href="' . esc_url( $all . '#' . $slug ) . '"><span>' . esc_html( zv_tr( $name ) ) . '</span>' . zv_icon( 'arrow' ) . '</a>';
+	}
+	$rows = '';
+	foreach ( zv_tr_rows( array_slice( $rituals, 0, 3 ), array( 'name', 'area' ) ) as $r ) {
+		$rows .= '<a href="' . esc_url( $r['url'] ) . '"><span><b>' . esc_html( $r['name'] ) . '</b><small>' . esc_html( $r['area'] . ' · ' . $r['mins'] . ' min' ) . '</small></span>'
+			. '<em>' . ( null !== $r['from'] ? esc_html( zv__( 'from €{n}', array( 'n' => $r['from'] ) ) ) : '' ) . zv_icon( 'arrow' ) . '</em></a>';
+	}
+	return '<div class="bm-phone" data-no-translation>'
+		. '<div class="sec-head"><div><span class="eyebrow">' . esc_html( zv__( 'Find your ritual' ) ) . '</span>'
+		. '<h2>' . wp_kses( zv__( 'What do you need <em>today</em>?' ), array( 'em' => array() ) ) . '</h2>'
+		. '<p class="lead">' . esc_html( zv__( 'Choose one and see the rituals that fit.' ) ) . '</p></div></div>'
+		. ( $needs ? '<div class="bm-needs">' . $needs . '</div>' : '' )
+		. ( $rows ? '<h2 class="bm-most">' . esc_html( zv__( 'Most booked' ) ) . '</h2><div class="bm-rows">' . $rows . '</div>' : '' )
+		. '<div class="bm-links"><a class="link" href="' . esc_url( $all . '#quiz' ) . '">' . esc_html( zv__( 'Not sure yet? Take the quiz' ) ) . '</a>'
+		. '<a class="link" href="' . esc_url( $all ) . '">' . esc_html( zv__( 'See all rituals and prices' ) ) . '</a></div>'
 		. '</div>';
 }

@@ -284,7 +284,7 @@ function zv_tx_ui_where() {
 		'Gift cards'    => array( 'inc/offers.php', 'inc/giftup.php', 'inc/gift-page.php' ),
 		'Form'          => array( 'assets/js/forms.js', 'inc/messages.php', 'inc/referral.php' ),
 		'Rituals list'  => array( 'assets/js/listing.js' ),
-		'Body map'      => array( 'assets/js/bodymap.js' ),
+		'Body map'      => array( 'assets/js/bodymap.js', 'inc/bodymap.php' ),
 		'Siesta Club'   => array( 'inc/siesta.php', 'inc/siesta-editorial.php', 'assets/js/club.js' ),
 		'Memberships'   => array( 'inc/memberships.php' ),
 		'Packs'         => array( 'inc/packs.php' ),

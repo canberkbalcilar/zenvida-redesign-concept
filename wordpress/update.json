@@ -1,10 +1,19 @@
 {
-  "version": "1.36.5",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.5",
+  "version": "1.36.6",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.6",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.6",
+      "items": [
+        "Home page on phones: the body map is replaced by a short text version. Eight need buttons (Tired feet, Stress & sleep, Back & neck…) open the Rituals page with that need already chosen, followed by the three most booked rituals as slim rows. The section is about half as long. Desktop and tablet keep the body map.",
+        "Home page on phones: the \"Or start from how you feel\" row further down is hidden, because it repeated the same buttons.",
+        "Rituals page: when it opens with a need chosen, the chosen button is scrolled into view (on a phone it could sit off screen).",
+        "The new texts are in English and Spanish and can be changed under Translations, group \"Body map\"."
+      ]
+    },
     {
       "version": "1.36.5",
       "items": [
@@ -53,14 +62,6 @@
       "items": [
         "Offers page in Spanish: \"Comprar este bono\" now opens the Spanish pack in Mindbody, with the whole purchase page in Spanish. Before, it opened the English pack.",
         "Packs menu: each pack has a second link for the Spanish page, already filled in for the eight packs. Left empty, the Spanish page uses the English link."
-      ]
-    },
-    {
-      "version": "1.36.0",
-      "items": [
-        "Offers page: the classic packs (Express, Zen Balance and Zen Starter) are back in their table, \"Come back for less\", under the photo cards and just above the Loyalty card.",
-        "Packs menu: new \"Classic packs\" part with one switch to show or hide the table, a switch for each pack, and boxes for the price and the old price. \"Save %\" is worked out for you. Press Edit to change the texts, the button and its link.",
-        "The hidden Express card moved to the classic packs, and the answer to \"Can I use a pack for any ritual?\" now fits both kinds of packs."
       ]
     }
   ]

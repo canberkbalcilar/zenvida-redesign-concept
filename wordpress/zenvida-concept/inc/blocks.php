@@ -261,7 +261,7 @@ function zv_heading( $html ) {
 }
 
 function zv_render_section( $a, $content ) {
-	$cls = 'block bg-' . sanitize_html_class( $a['background'] ) . ( $a['padTop'] ? '' : ' pt0' );
+	$cls = 'block bg-' . sanitize_html_class( $a['background'] ) . ( $a['padTop'] ? '' : ' pt0' ) . ( false !== strpos( (string) $content, 'data-bodymap' ) ? ' has-bm' : '' );
 	$id  = $a['anchor'] ? ' id="' . esc_attr( $a['anchor'] ) . '"' : '';
 	$head = zv_section_head( $a );
 	$tag  = '' === $head ? 'div' : 'section';
@@ -275,7 +275,7 @@ function zv_render_area_tile( $a ) {
 }
 
 function zv_render_need_chips( $a ) {
-	$out = '<div class="needs-row">' . ( $a['label'] ? '<span>' . zv_e( $a['label'] ) . '</span>' : '' );
+	$out = '<div class="needs-row' . ( empty( $GLOBALS['zv_bm_phone'] ) ? '' : ' dup-phone' ) . '">' . ( $a['label'] ? '<span>' . zv_e( $a['label'] ) . '</span>' : '' );
 	foreach ( zv_needs() as $slug => $name ) {
 		$out .= '<a class="chip" href="' . esc_url( zv_rituals_url() . '#' . $slug ) . '">' . zv_e( $name ) . '</a>';
 	}

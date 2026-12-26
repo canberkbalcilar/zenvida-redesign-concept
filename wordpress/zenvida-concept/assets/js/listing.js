@@ -160,7 +160,12 @@ function fromHash(first) {
   else if (AREAS[h]) st.area = h;
   else return;
   if (!first) render();
-  requestAnimationFrame(() => $('#filters').scrollIntoView());
+  requestAnimationFrame(() => {
+    $('#filters').scrollIntoView();
+    // On a phone the need buttons scroll sideways: bring the chosen one into view
+    const c = $('#needChips [aria-pressed="true"]'), box = $('#needChips');
+    if (c) box.scrollLeft += c.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - c.offsetWidth) / 2;
+  });
 }
 fromHash(true);
 addEventListener('hashchange', () => fromHash(false));

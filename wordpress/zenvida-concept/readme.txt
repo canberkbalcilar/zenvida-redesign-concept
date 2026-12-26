@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.6 =
+* Home page on phones: the body map is replaced by a short text version. Eight need buttons (Tired feet, Stress & sleep, Back & neck…) open the Rituals page with that need already chosen, followed by the three most booked rituals as slim rows. The section is about half as long. Desktop and tablet keep the body map.
+* Home page on phones: the "Or start from how you feel" row further down is hidden, because it repeated the same buttons.
+* Rituals page: when it opens with a need chosen, the chosen button is scrolled into view (on a phone it could sit off screen).
+* The new texts are in English and Spanish and can be changed under Translations, group "Body map".
+
 = 1.36.5 =
 * Tickets: a cancelled event now says so everywhere (event page, cards, lists, search data). No price, no places, no booking button.
 * Tickets: the invoice of a Spanish booking prints the event name again (a code tag was printed over the price).
