@@ -1,10 +1,16 @@
 {
-  "version": "1.36.6",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.6",
+  "version": "1.36.7",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.7",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.7",
+      "items": [
+        "Home page on phones: less empty space above the hero text (56 px in place of 120 px), so the text sits higher and more of the booking box shows on the first screen. Desktop is unchanged."
+      ]
+    },
     {
       "version": "1.36.6",
       "items": [
@@ -55,13 +61,6 @@
       "items": [
         "\"Visit us\" card: the phone number now starts a call, the email opens a new message and the address opens Google Maps. The big address on the Contact page and the phone number on the Siesta Club page are links too.",
         "Journal: the \"Book\" buttons in the Ritual Levante and Thai massage posts went to a Fresha page that no longer exists. They now open the booking card of the ritual. Posts already on your site are fixed by the update."
-      ]
-    },
-    {
-      "version": "1.36.1",
-      "items": [
-        "Offers page in Spanish: \"Comprar este bono\" now opens the Spanish pack in Mindbody, with the whole purchase page in Spanish. Before, it opened the English pack.",
-        "Packs menu: each pack has a second link for the Spanish page, already filled in for the eight packs. Left empty, the Spanish page uses the English link."
       ]
     }
   ]

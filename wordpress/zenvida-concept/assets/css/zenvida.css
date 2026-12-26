@@ -617,7 +617,7 @@ html:has(.mbar.show) .single-ritual .wa-float{opacity:1;pointer-events:auto;tran
   .logo b{font-size:22px}
   .hero{min-height:auto}
   .hero::after{background:linear-gradient(0deg,rgba(25,25,25,.85) 0%,rgba(25,25,25,.55) 55%,rgba(25,25,25,.25))}
-  .hero .wrap{padding-top:120px;padding-bottom:96px}
+  .hero .wrap{padding-top:56px;padding-bottom:96px}
   .hero p{font-size:17px}
   .hero-ctas .btn{flex:1}
   .qb-wrap{margin-top:-48px}
