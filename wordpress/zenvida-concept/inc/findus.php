@@ -23,11 +23,30 @@ add_action( 'init', function () {
 	), 'zv_render_route_step', array( 'parent' => array( 'zv/route' ) ) );
 }, 20 );
 
-/** Google / Apple directions links to the studio. */
-function zv_maps_links() {
-	$addr = trim( zv_opt( 'address1' ) . ', 28012 Madrid, Spain' );
+/**
+ * The business listing behind the "Google Maps link" setting: its name and Google place ID,
+ * or null when the link is not a link to a place (then directions go to the street address).
+ * A place link carries the listing as two hex numbers ("!1s0x…:0x…"); the place ID is those two, packed.
+ */
+function zv_maps_place() {
+	$url = (string) zv_opt( 'maps_url' );
+	if ( ! preg_match( '#/maps/place/([^/@?]+)#', $url, $n ) || ! preg_match( '#!1s0x([0-9a-f]{1,16}):0x([0-9a-f]{1,16})#i', $url, $m ) ) {
+		return null;
+	}
+	$le  = fn( $hex ) => strrev( hex2bin( str_pad( $hex, 16, '0', STR_PAD_LEFT ) ) );
+	$raw = "\x0a\x12\x09" . $le( $m[1] ) . "\x11" . $le( $m[2] );
 	return array(
-		'google' => 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $addr ),
+		'name' => urldecode( $n[1] ),
+		'id'   => rtrim( strtr( base64_encode( $raw ), '+/', '-_' ), '=' ),
+	);
+}
+
+/** Google / Apple directions links to the studio. Google opens the route to the business listing. */
+function zv_maps_links() {
+	$addr  = trim( zv_opt( 'address1' ) . ', 28012 Madrid, Spain' );
+	$place = zv_maps_place();
+	return array(
+		'google' => 'https://www.google.com/maps/dir/?api=1&destination=' . ( $place ? rawurlencode( $place['name'] ) . '&destination_place_id=' . $place['id'] : rawurlencode( $addr ) ),
 		'apple'  => 'https://maps.apple.com/?daddr=' . rawurlencode( $addr ),
 		'addr'   => $addr,
 	);
@@ -202,3 +221,31 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 } );
+
+/**
+ * Once: sites set up before 1.36.8 linked to the street address on Google Maps. Point the setting,
+ * and the same link saved inside pages, to the business listing. A link the team changed is left alone.
+ */
+add_action( 'init', function () {
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || get_option( 'zv_maps_place' ) ) {
+		return;
+	}
+	update_option( 'zv_maps_place', '1' );
+	$old = 'https://www.google.com/maps/search/?api=1&query=Calle+de+la+Cruz+16+28012+Madrid';
+	$new = zv_defaults()['maps_url'];
+	$o   = get_option( 'zv_settings', array() );
+	if ( is_array( $o ) && isset( $o['maps_url'] ) && $old === html_entity_decode( (string) $o['maps_url'] ) ) {
+		$o['maps_url'] = $new;
+		update_option( 'zv_settings', $o );
+	}
+	global $wpdb;
+	$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_status <> 'trash' AND post_type NOT IN ('revision','zv_order') AND post_content LIKE '%query=Calle+de+la+Cruz+16+28012+Madrid%'" );
+	foreach ( $ids as $id ) {
+		$c   = (string) get_post_field( 'post_content', $id, 'raw' );
+		$fix = str_replace( array( $old, str_replace( '&', '\\u0026', $old ), str_replace( '&', '&amp;', $old ) ), $new, $c );
+		if ( $fix !== $c ) {
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $fix ), array( 'ID' => (int) $id ) );
+			clean_post_cache( (int) $id );
+		}
+	}
+}, 30 );

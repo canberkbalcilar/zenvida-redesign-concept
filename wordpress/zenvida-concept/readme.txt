@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.8 =
+* Map links: every Google Maps link on the site (Get directions, the address in the footer and on the contact and About pages, Open in Maps on events, Directions in the ticket email, search engine data) now opens the ZenVida business listing, not the street address.
+* Contact page: "Google Maps" and "Open the route" still open the route, now with the ZenVida listing as the destination.
+* Sites already set up switch to the new link by themselves. A link the team changed under Site settings is left as it is.
+* Site settings: the "Google Maps link" field now says what to paste there.
+
 = 1.36.7 =
 * Home page on phones: less empty space above the hero text (56 px in place of 120 px), so the text sits higher and more of the booking box shows on the first screen. Desktop is unchanged.
 

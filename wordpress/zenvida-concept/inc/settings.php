@@ -22,7 +22,7 @@ function zv_defaults() {
 		'whatsapp'     => '34690829142',
 		'wa_float'     => '1',
 		'wa_text'      => 'Hi ZenVida! I have a question.',
-		'maps_url'     => 'https://www.google.com/maps/search/?api=1&query=Calle+de+la+Cruz+16+28012+Madrid',
+		'maps_url'     => 'https://www.google.com/maps/place/ZenVida+Foot+%26+Body+Massage/@40.4154718,-3.7019908,17z/data=!4m6!3m5!1s0xd4229afd9654517:0xb36f75706153dc9d!8m2!3d40.415473!4d-3.701994!16s%2Fg%2F11ypcqln0d', // the business listing, not the street address
 		'geo'          => '',
 		'social'       => "https://www.instagram.com/zenvida.spain/\nhttps://facebook.com/ZenVidaSpain",
 		'rating'       => '5.0',
@@ -338,7 +338,7 @@ function zv_settings_page() {
 				$row( 'whatsapp', 'WhatsApp number', 'International format, digits only, e.g. 34690829142' );
 				$row( 'wa_float', 'WhatsApp button', 'Show the round WhatsApp button in the bottom-right corner of every page.', 'checkbox' );
 				$row( 'wa_text', 'First WhatsApp message', 'Already typed for the visitor when the chat opens. Leave empty for none.' );
-				$row( 'maps_url', 'Google Maps link' );
+				$row( 'maps_url', 'Google Maps link', 'Open ZenVida on Google Maps (the business, with its name and reviews), copy the address from the browser and paste it here. Every map and directions link on the site uses it.' );
 				$row( 'geo', 'Map coordinates', 'For Google. In Google Maps, right-click the ZenVida pin and click the numbers at the top to copy them, e.g. 40.41520, -3.70210' );
 				$row( 'social', 'Social profiles', 'One link per line (Instagram, Facebook, TikTok…). Tells Google these accounts belong to ZenVida.', 'textarea' );
 				?>

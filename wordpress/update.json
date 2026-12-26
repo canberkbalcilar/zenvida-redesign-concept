@@ -1,10 +1,19 @@
 {
-  "version": "1.36.7",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.7",
+  "version": "1.36.8",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.8",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.8",
+      "items": [
+        "Map links: every Google Maps link on the site (Get directions, the address in the footer and on the contact and About pages, Open in Maps on events, Directions in the ticket email, search engine data) now opens the ZenVida business listing, not the street address.",
+        "Contact page: \"Google Maps\" and \"Open the route\" still open the route, now with the ZenVida listing as the destination.",
+        "Sites already set up switch to the new link by themselves. A link the team changed under Site settings is left as it is.",
+        "Site settings: the \"Google Maps link\" field now says what to paste there."
+      ]
+    },
     {
       "version": "1.36.7",
       "items": [
@@ -54,13 +63,6 @@
         "If someone else pays for the last places first, the guest sees a message before paying and pays nothing.",
         "If two guests pay for the last places at the same moment, the later payment is refunded by itself. The guest gets an email and the team gets a note.",
         "The payment step now says \"Your tickets are confirmed when you pay\" with the time left to finish."
-      ]
-    },
-    {
-      "version": "1.36.2",
-      "items": [
-        "\"Visit us\" card: the phone number now starts a call, the email opens a new message and the address opens Google Maps. The big address on the Contact page and the phone number on the Siesta Club page are links too.",
-        "Journal: the \"Book\" buttons in the Ritual Levante and Thai massage posts went to a Fresha page that no longer exists. They now open the booking card of the ritual. Posts already on your site are fixed by the update."
       ]
     }
   ]
