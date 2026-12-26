@@ -119,7 +119,8 @@ function zv_price_run( $change_id ) {
 		$old = (string) get_post_meta( $rid, 'zv_options', true );
 		$snapshot[ $rid ] = $old;
 		$opts = zv_parse_options( $old );
-		$new  = implode( ', ', array_map( fn( $o ) => $o[0] . ':' . ( null === $o[1] ? '' : zv_price_apply_rule( $o[1], $c['rule'] ) ), $opts ) );
+		$lock = zv_price_sync_locked( $rid ); // these follow the booking system
+		$new  = implode( ', ', array_map( fn( $o ) => $o[0] . ':' . ( null === $o[1] ? '' : ( in_array( (int) $o[0], $lock, true ) ? $o[1] : zv_price_apply_rule( $o[1], $c['rule'] ) ) ), $opts ) );
 		update_post_meta( $rid, 'zv_options', $new );
 		clean_post_cache( $rid );
 	}
@@ -152,6 +153,16 @@ add_action( 'admin_post_zv_prices', function () {
 	$back = admin_url( 'edit.php?post_type=ritual&page=zv-prices' );
 	$all  = zv_price_changes();
 
+	// Read the booking system now
+	if ( ! empty( $in['sync'] ) ) {
+		$GLOBALS['zv_price_sync_last'] = array();
+		zv_widget_services( true );
+		$state = get_option( 'zv_price_sync_state', array() );
+		$n     = count( (array) $GLOBALS['zv_price_sync_last'] );
+		wp_safe_redirect( add_query_arg( 'zv_msg', empty( $state['ok'] ) ? 'syncfail' : ( $n ? 'synced' : 'syncsame' ), $back ) );
+		exit;
+	}
+
 	// Cancel a scheduled change / undo an applied one
 	if ( ! empty( $in['cancel'] ) && isset( $all[ $in['cancel'] ] ) && 'pending' === $all[ $in['cancel'] ]['status'] ) {
 		$all[ $in['cancel'] ]['status'] = 'cancelled';
@@ -165,6 +176,7 @@ add_action( 'admin_post_zv_prices', function () {
 			update_post_meta( (int) $rid, 'zv_options', $old );
 			clean_post_cache( (int) $rid );
 		}
+		zv_price_sync_run( array_keys( (array) $all[ $in['undo'] ]['snapshot'] ) ); // a booking-system price may have changed since
 		$all[ $in['undo'] ]['status'] = 'undone';
 		update_option( 'zv_price_changes', $all, false );
 		wp_safe_redirect( add_query_arg( 'zv_msg', 'undone', $back ) );
@@ -183,7 +195,7 @@ add_action( 'admin_post_zv_prices', function () {
 		}
 		$ids = get_posts( $args );
 	}
-	$ids    = array_values( array_filter( $ids, fn( $i ) => 'ritual' === get_post_type( $i ) && array_filter( zv_parse_options( get_post_meta( $i, 'zv_options', true ) ), fn( $o ) => null !== $o[1] ) ) );
+	$ids    = array_values( array_filter( $ids, fn( $i ) => 'ritual' === get_post_type( $i ) && array_filter( zv_parse_options( get_post_meta( $i, 'zv_options', true ) ), fn( $o ) => null !== $o[1] && ! in_array( (int) $o[0], zv_price_sync_locked( $i ), true ) ) ) );
 	$amount = max( 0, (float) str_replace( ',', '.', (string) ( $in['amount'] ?? 0 ) ) );
 	if ( ! $ids || ! $amount ) {
 		wp_safe_redirect( add_query_arg( 'zv_msg', 'empty', $back ) );
@@ -233,6 +245,7 @@ function zv_prices_page() {
 			'name'   => html_entity_decode( get_the_title( $r ), ENT_QUOTES, 'UTF-8' ),
 			'area'   => ( $area && ! is_wp_error( $area ) ) ? $area[0]->term_id : 0,
 			'opts'   => zv_parse_options( get_post_meta( $r->ID, 'zv_options', true ) ),
+			'lock'   => zv_price_sync_locked( $r->ID ),
 			'status' => $r->post_status,
 		);
 	}
@@ -242,13 +255,18 @@ function zv_prices_page() {
 		'cancelled' => array( 'success', 'Scheduled change cancelled.' ),
 		'undone'    => array( 'success', 'Change undone: the previous prices are back.' ),
 		'empty'     => array( 'error', 'Nothing to change: choose some rituals and an amount.' ),
+		'synced'    => array( 'success', 'Checked: the booking system had new prices and the website now shows them. They are listed below.' ),
+		'syncsame'  => array( 'success', 'Checked: the website and the booking system show the same prices.' ),
+		'syncfail'  => array( 'error', 'The booking system did not answer. Prices stay as they are; try again in a few minutes.' ),
 	);
 	$msg = sanitize_key( $_GET['zv_msg'] ?? '' ); // phpcs:ignore
 	?>
 	<div class="wrap zv-prices">
 		<h1>Change prices</h1>
 		<?php if ( isset( $msgs[ $msg ] ) ) : ?><div class="notice notice-<?php echo esc_attr( $msgs[ $msg ][0] ); ?>"><p><?php echo esc_html( $msgs[ $msg ][1] ); ?></p></div><?php endif; ?>
-		<p>Raise or lower several prices at once, today or from a date. Check the preview before you confirm. "Price at studio" options are not changed.</p>
+		<?php zv_price_sync_box(); ?>
+		<h2>Change the prices typed here</h2>
+		<p>Raise or lower several prices at once, today or from a date. Check the preview before you confirm. "Price at studio" options are not changed<?php echo zv_price_sync_on() ? ', and neither are prices that follow the booking system' : ''; ?>.</p>
 
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="zvPriceForm">
 			<input type="hidden" name="action" value="zv_prices">
@@ -325,7 +343,8 @@ function zv_prices_page() {
 			return Math.max(0, n);
 		};
 		const fmt = o => o.map(x => `${x[0]} min ${x[1] == null ? 'at studio' : '€' + x[1]}`).join(' · ');
-		const priced = r => r.opts.some(o => o[1] != null);
+		const own = (r, o) => o[1] != null && !r.lock.includes(o[0]); // a price typed here, not one from the booking system
+		const priced = r => r.opts.some(o => own(r, o));
 		rows.innerHTML = R.map(r => `<tr data-id="${r.id}"><th class="check-column"><input type="checkbox" name="ids[]" value="${r.id}" aria-label="${esc(r.name)}"></th>
 			<td>${esc(r.name)}${r.status !== 'publish' ? ' <span class="description">(' + esc(r.status) + ')</span>' : ''}</td><td>${fmt(r.opts)}</td><td class="zv-pc-new"></td></tr>`).join('');
 		const trs = [...rows.children];
@@ -338,7 +357,8 @@ function zv_prices_page() {
 				const on = priced(r) && (scope === 'all' || (scope === 'area' && r.area === area) || (scope === 'pick' && box.checked));
 				if (on) n++;
 				tr.classList.toggle('zv-pc-off', !on);
-				tr.querySelector('.zv-pc-new').innerHTML = on ? '<b>' + fmt(r.opts.map(o => [o[0], apply(o[1])])) + '</b>' : '<span class="description">no change</span>';
+				tr.querySelector('.zv-pc-new').innerHTML = on ? '<b>' + fmt(r.opts.map(o => [o[0], own(r, o) ? apply(o[1]) : o[1]])) + '</b>'
+					: '<span class="description">' + (!priced(r) && r.lock.length ? 'follows the booking system' : 'no change') + '</span>';
 			});
 			document.getElementById('zvPriceCount').textContent = `${n} ritual${n === 1 ? '' : 's'} will change`;
 			const date = f.date.value, go = document.getElementById('zvPriceGo');

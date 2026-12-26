@@ -178,6 +178,15 @@
 .zv-pc-table .check-column{width:2.2em;padding:8px 0 8px 10px}
 .zv-pc-off td{opacity:.5}
 .zv-prices h2{margin-top:28px}
+.zv-pc-sync{margin:16px 0 0;max-width:1100px}
+.zv-pc-sync h3{margin:4px 0 8px}
+.zv-pc-sync h4{margin:18px 0 6px}
+.zv-pc-sync .zv-inline{gap:10px}
+.zv-pc-log{max-width:760px}
+.zv-pc-bad{color:#8a4b00}
+.zv-pc-tag,.zv-bs-tag{display:inline-block;padding:1px 8px;border-radius:99px;background:#eef3ea;color:#3d5a2a;font-size:11px;font-weight:600;white-space:nowrap}
+.zv-rows input[data-zv-bs]{background:#f6f7f7;color:#50575e}
+.zv-bs-note{margin:6px 0 10px}
 .zv-dup{margin-top:18px;padding-top:14px;border-top:1px solid #e5e5e5}
 @media (max-width:960px){.zv-pc-grid{grid-template-columns:1fr}}
 

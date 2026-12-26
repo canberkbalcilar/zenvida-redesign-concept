@@ -68,7 +68,12 @@ function zv_widget_services( $fresh = false ) {
 		usort( $slugs, fn( $x, $y ) => $out['services'][ $x ]['min'] <=> $out['services'][ $y ]['min'] );
 	}
 	unset( $slugs );
+	if ( ! $out['services'] && is_array( $c ) && $c['services'] ) {
+		do_action( 'zv_widget_services_loaded', null ); // no answer: the menu read earlier stays
+		return $c;
+	}
 	set_transient( 'zv_widget_services', $out, $out['services'] ? 6 * HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+	do_action( 'zv_widget_services_loaded', $out['services'] ? $out : null ); // prices follow it: inc/price-sync.php
 	return $out['services'] ? $out : null;
 }
 
@@ -243,7 +248,7 @@ add_action( 'zv_ritual_details_extra', function ( $post ) {
 		echo '<p><label class="zv-label" for="zv_widget">Service in the booking system</label><input type="text" id="zv_widget" name="zv_widget" class="widefat" value="' . esc_attr( $cur ) . '" placeholder="e.g. deep-tissue-massage"></p>';
 		echo '<p class="description">The booking system could not be reached right now, so the list is not available. Type the service name, or leave empty to send visitors to WhatsApp.</p>';
 	}
-	echo '<p class="description">The ritual page shows the booking widget, opened on this service. Each duration opens its own version (e.g. 90 minutes → deep-tissue-massage-90). Times, add-ons and the deposit come from the booking system.</p>';
+	echo '<p class="description">The ritual page shows the booking widget, opened on this service. Each duration opens its own version (e.g. 90 minutes → deep-tissue-massage-90). Times, add-ons and the deposit come from the booking system.' . ( zv_price_sync_on() ? ' So do the prices: a connected duration takes its price from the booking system by itself.' : '' ) . '</p>';
 } );
 
 add_action( 'save_post_ritual', function ( $post_id ) {

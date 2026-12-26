@@ -51,6 +51,15 @@ jQuery(function ($) {
   const colors = ctx => $('.zv-color', ctx).filter(function () { return !$(this).closest('.wp-picker-container').length; }).wpColorPicker();
   colors(document);
 
+  /* Ritual prices copied from the booking system are read-only; a new row or another duration isn't one of them */
+  const unlockPrice = row => {
+    row.find('[data-zv-bs]').prop('readonly', false).removeAttr('data-zv-bs title');
+    row.find('[data-zv-bs-tag]').remove();
+  };
+  $(document).on('input', 'input[name="zv_opt_min[]"]', function () {
+    unlockPrice($(this).closest('[data-zv-row]'));
+  });
+
   /* Repeating rows: + Add / Remove */
   $(document).on('click', '[data-zv-add]', function (e) {
     e.preventDefault();
@@ -62,6 +71,7 @@ jQuery(function ($) {
       $(this).replaceWith(input);
     });
     row.find('input').not('.zv-color').val('');
+    unlockPrice(row);
     last.after(row);
     colors(row);
     row.find('input').first().trigger('focus');
@@ -70,7 +80,10 @@ jQuery(function ($) {
     e.preventDefault();
     const row = $(this).closest('[data-zv-row]');
     if (row.siblings('[data-zv-row]').length) row.remove();
-    else row.find('input').not('.zv-color').val('');
+    else {
+      row.find('input').not('.zv-color').val('');
+      unlockPrice(row);
+    }
   });
 
   /* Rituals list: show / hide switch */

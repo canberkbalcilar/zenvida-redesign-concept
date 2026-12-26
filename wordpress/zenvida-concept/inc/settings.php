@@ -87,6 +87,7 @@ function zv_defaults() {
 		'seo_events_desc'  => '',
 		'demo_mode'    => '0', // the demo import switches it on; a real install starts without it
 		'widget_on'    => '1',
+		'price_sync'   => '1', // ritual prices follow the booking system: inc/price-sync.php
 		'widget_js'    => 'https://storage.googleapis.com/zenvida-widget-staging/zenvida-widget.js',
 		'widget_api'   => 'https://zenvida-api-gateway-daa7d74i.ew.gateway.dev',
 		'gtm_id'       => '',
@@ -240,7 +241,7 @@ add_action( 'admin_init', function () {
 						}
 					}
 					$out['baths'] = $rows;
-				} elseif ( in_array( $k, array( 'promo_show', 'demo_mode', 'wa_float', 'widget_on', 'snow' ), true ) ) {
+				} elseif ( in_array( $k, array( 'promo_show', 'demo_mode', 'wa_float', 'widget_on', 'price_sync', 'snow' ), true ) ) {
 					$out[ $k ] = empty( $in[ $k ] ) ? '0' : '1';
 				} elseif ( 'contact_to' === $k ) {
 					$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
@@ -366,6 +367,7 @@ function zv_settings_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				$row( 'widget_on', 'Booking widget', 'Show the booking widget. Switched off: ritual pages show the price and a WhatsApp button instead.', 'checkbox' );
+				$row( 'price_sync', 'Prices from the booking system', 'Ritual prices follow the booking system: when a price changes there, the website changes by itself within an hour. Switched off: the website shows the prices typed in each ritual.', 'checkbox' );
 				$row( 'gtm_id', 'Google Tag Manager ID', 'e.g. GTM-TG8CFXX9. The widget reports bookings to it (Google Ads, Analytics, Meta). Add it together with a cookie banner.' );
 				$row( 'widget_js', 'Widget script address', 'Only change this if ZenVida\'s developer gives you a new address.' );
 				$row( 'widget_api', 'Booking system address', 'Used to list the services in the ritual form. Only change this if the developer asks.' );

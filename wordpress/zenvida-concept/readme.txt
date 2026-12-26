@@ -26,6 +26,14 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.9 =
+* Prices follow the booking system: a ritual duration that is connected to a service in ZenVida's booking system takes its price from it. The site reads the booking system every hour, so a new price shows on the website within the hour (ritual page, rituals list, home page, search engine data, English and Spanish).
+* Rituals → Change prices: a new box shows how many prices follow the booking system, when it was last checked, a "Check now" button and the list of prices it changed. A note on the Rituals screen tells the team when prices changed.
+* Ritual form: prices that come from the booking system are read-only and marked "From the booking system". The bulk price tool changes only the prices typed in the panel.
+* If the booking system does not answer, prices stay as they are and the menu read earlier is kept.
+* Site settings → Online booking: "Prices from the booking system" switches this on or off (on by default).
+* Not included: prices written inside a text (a page text, a Google title, the promo bar) are not changed.
+
 = 1.36.8 =
 * Map links: every Google Maps link on the site (Get directions, the address in the footer and on the contact and About pages, Open in Maps on events, Directions in the ticket email, search engine data) now opens the ZenVida business listing, not the street address.
 * Contact page: "Google Maps" and "Open the route" still open the route, now with the ZenVida listing as the destination.

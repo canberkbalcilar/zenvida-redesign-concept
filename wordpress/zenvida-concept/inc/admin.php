@@ -93,6 +93,7 @@ function zv_details_box( $post ) {
 	$levels = zv_pop_levels();
 	$near   = array_reduce( array_keys( $levels ), fn( $c, $l ) => null === $c || abs( $l - $pop ) < abs( $c - $pop ) ? $l : $c );
 	$lead   = $m( 'zv_lead' ) ?: $post->post_excerpt;
+	$bs     = zv_price_sync_locked( $post->ID ); // durations whose price comes from the booking system
 	?>
 	<div class="zv-box">
 		<p class="zv-name"><label class="zv-label" for="zv_title_sync">Ritual name</label>
@@ -109,12 +110,13 @@ function zv_details_box( $post ) {
 			<?php foreach ( $opts as $o ) : ?>
 				<tr data-zv-row>
 					<td data-label="Minutes"><input type="number" min="5" step="5" name="zv_opt_min[]" value="<?php echo esc_attr( $o[0] ); ?>"></td>
-					<td data-label="Price (€)"><input type="number" min="0" step="1" name="zv_opt_price[]" value="<?php echo esc_attr( $o[1] ?? '' ); ?>" placeholder="At studio"></td>
-					<td><button type="button" class="button-link zv-remove" data-zv-del>Remove</button></td>
+					<td data-label="Price (€)"><input type="number" min="0" step="1" name="zv_opt_price[]" value="<?php echo esc_attr( $o[1] ?? '' ); ?>" placeholder="At studio"<?php echo in_array( (int) $o[0], $bs, true ) ? ' readonly data-zv-bs title="This price comes from the booking system"' : ''; ?>></td>
+					<td><?php if ( in_array( (int) $o[0], $bs, true ) ) : ?><span class="zv-bs-tag" data-zv-bs-tag>From the booking system</span> <?php endif; ?><button type="button" class="button-link zv-remove" data-zv-del>Remove</button></td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
 		</table>
+		<?php if ( $bs ) : ?><p class="description zv-bs-note">Prices marked "From the booking system" are copied from ZenVida's booking system and change by themselves when it changes. To change one, change it in the booking system.</p><?php endif; ?>
 		<p><button type="button" class="button" data-zv-add>+ Add another duration</button> <span class="description">Leave the price empty to show "Price at studio". Deposit: leave empty for the standard rule (€25, or €45 for prices from €80).</span></p>
 		<p class="zv-inline">
 			<label>Deposit per person <span class="zv-euro"><input type="number" min="0" name="zv_deposit" value="<?php echo esc_attr( $m( 'zv_deposit' ) ); ?>" placeholder="auto"></span></label>
