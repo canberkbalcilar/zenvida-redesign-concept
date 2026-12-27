@@ -14,13 +14,15 @@ global $wp_query;
       <?php else : ?>
         <h1>Respiro Journal</h1><p class="journal-sub">Slow living in Madrid</p>
       <?php endif; ?>
+      <?php if ( '' !== trim( (string) zv_opt( 'journal_intro' ) ) ) : ?><p class="journal-intro"><?php echo esc_html( zv_opt( 'journal_intro' ) ); ?></p><?php endif; ?>
+      <a class="btn btn-dark" href="#subscribe">Subscribe</a>
     </div></div>
     <?php echo have_posts() ? zv_journal_cards( $wp_query->posts, 'h2' ) : '<p>No posts yet.</p>'; // phpcs:ignore ?>
     <div style="margin-top:40px"><?php the_posts_pagination(); ?></div>
   </div>
 </section>
 <section class="block" style="padding-top:0">
-  <div class="wrap"><?php echo zv_newsletter_box(); // phpcs:ignore ?></div>
+  <div class="wrap"><?php echo zv_journal_subscribe( false ); // phpcs:ignore ?></div>
 </section>
 </main>
 <?php

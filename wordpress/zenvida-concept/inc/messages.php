@@ -38,7 +38,7 @@ add_action( 'init', function () {
 /* ------------------------------------------------------------- receiving */
 
 function zv_message_kinds() {
-	return array( 'contact' => 'Contact form', 'gift' => 'Gift card request', 'pack' => 'Pack / membership request', 'job' => 'Job application', 'referral' => 'Refer a friend', 'newsletter' => 'Newsletter signup' );
+	return array( 'contact' => 'Contact form', 'gift' => 'Gift card request', 'pack' => 'Pack / membership request', 'job' => 'Job application', 'referral' => 'Refer a friend', 'giveaway' => 'Giveaway entry', 'newsletter' => 'Newsletter signup' );
 }
 
 add_action( 'wp_ajax_zv_message', 'zv_receive_message' );
@@ -67,6 +67,10 @@ function zv_receive_message() {
 	if ( '' === $name ) {
 		$fail( zv__( 'Please add your name.' ), 'name' );
 	}
+	$first = $name;
+	if ( 'giveaway' === $kind ) { // first and last name are two boxes there
+		$name = trim( $name . ' ' . sanitize_text_field( (string) ( $in['details']['Last name'] ?? '' ) ) );
+	}
 	if ( ! is_email( $email ) ) {
 		$fail( zv__( 'Please check your email address.' ), 'email' );
 	}
@@ -75,6 +79,9 @@ function zv_receive_message() {
 	}
 	if ( 'referral' === $kind ) {
 		zv_referral_check( $in, $fail );
+	}
+	if ( 'giveaway' === $kind ) {
+		zv_giveaway_check( $in, $fail );
 	}
 	if ( 'job' === $kind && ! empty( $in['ask_qualified'] ) && empty( $in['qualified'] ) ) {
 		$fail( zv__( 'Please confirm that you speak English and hold the qualifications for the role.' ), 'qualified' );
@@ -128,6 +135,10 @@ function zv_receive_message() {
 	update_post_meta( $id, 'zv_unread', '1' );
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
+	if ( 'giveaway' === $kind ) {
+		zv_giveaway_entered( $email, $first, (string) ( $details['Last name'] ?? '' ) );
+	}
+
 	// Email copy (the message is already saved, so a failing mail server loses nothing).
 	$to    = zv_opt( 'contact_to' ) ?: zv_opt( 'email' );
 	$lines = array( $kinds[ $kind ], '', 'Name: ' . $name, 'Email: ' . $email );
@@ -151,7 +162,7 @@ function zv_receive_message() {
 		wp_mail( $to, '[ZenVida] ' . $title, implode( "\n", $lines ), array( 'Reply-To: ' . $name . ' <' . $email . '>' ), $cv[0] ? array( $cv[0] ) : array() );
 	}
 
-	$thanks = array( 'gift' => zv_opt( 'gift_success' ), 'job' => zv_opt( 'job_success' ), 'referral' => zv_opt( 'referral_success' ) );
+	$thanks = array( 'gift' => zv_opt( 'gift_success' ), 'job' => zv_opt( 'job_success' ), 'referral' => zv_opt( 'referral_success' ), 'giveaway' => zv_opt( 'giveaway_success' ) );
 	wp_send_json_success( array( 'message' => zv_tr( $thanks[ $kind ] ?? zv_opt( 'contact_success' ) ), 'payUrl' => 'gift' === $kind ? zv_opt( 'gift_url' ) : '' ) );
 }
 
@@ -201,7 +212,7 @@ function zv_render_contact_form( $a ) {
 	if ( $a['showPhone'] || $topics ) {
 		$out .= '<div class="zf-row">'
 			. ( $a['showPhone'] ? '<label>Phone or WhatsApp <small>(optional)</small><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>' : '' )
-			. ( $topics ? '<label>' . zv_e( $a['topicsLabel'] ?: 'About' ) . '<select name="topic">' . implode( '', array_map( fn( $t ) => '<option>' . zv_e( $t ) . '</option>', $topics ) ) . '</select></label>' : '' )
+			. ( $topics ? '<label>' . ( in_array( $a['topicsLabel'], array( '', 'About' ), true ) ? esc_html( zv__( 'About' ) ) : zv_e( $a['topicsLabel'] ) ) . '<select name="topic">' . implode( '', array_map( fn( $t ) => '<option>' . zv_e( $t ) . '</option>', $topics ) ) . '</select></label>' : '' )
 			. '</div>';
 	}
 	if ( $a['showEvent'] ) {

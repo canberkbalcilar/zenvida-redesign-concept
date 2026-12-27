@@ -243,8 +243,8 @@ add_action( 'init', function () {
 /** The page title, the line under it and the shortcuts (also used by the seed). */
 function zv_offers_head_block() {
 	return zv_b( 'zv/page-head', array(
-		'text'  => 'A monthly ritual, session packs, and a loyalty card for every visit.',
-		'links' => "Membership | #membership\nPacks | #packs\nLoyalty card | #loyalty\nQuestions | #faq",
+		'text'  => 'Save on every visit with session packs, a loyalty card and our massage specials.',
+		'links' => "Seasonal specials | #seasonal\nPacks | #packs\nMassage specials | #specials\nLoyalty card | #loyalty\nQuestions | #faq",
 	) );
 }
 
@@ -372,3 +372,165 @@ add_action( 'init', function () {
 		kses_init_filters();
 	}
 }, 37 );
+
+/* ------------------------------------------------- review of Membership and Offers (1.36.11)
+ * Run once by the review update in functions.php. Membership page: the table heading, and
+ * "Refer a Friend" under Membership in the header menu. Offers page: no membership on it any more
+ * (section, shortcut, question), new heading texts, and massage specials in place of the three
+ * classic packs. Only our own starter texts and sections change; what the team wrote stays. */
+function zv_review_offers_apply() {
+	global $wpdb;
+	$save = function ( $post, $content ) use ( $wpdb ) {
+		if ( is_string( $content ) && '' !== $content && $content !== $post->post_content ) {
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $post->ID ) ); // no revision, the page's date stays
+			clean_post_cache( (int) $post->ID );
+		}
+	};
+	$mship     = get_page_by_path( ZV_MEMBERSHIPS_SLUG );
+	$mship_url = $mship ? get_permalink( $mship ) : home_url( '/' . ZV_MEMBERSHIPS_SLUG . '/' );
+	if ( $mship ) {
+		$save( $mship, str_replace( '"title":"Which club is for you?"', '"title":"Which membership is for you?"', $mship->post_content ) );
+	}
+
+	// Header menu: "Refer a Friend" opens under Membership.
+	$refer = get_page_by_path( 'refer-a-friend' );
+	$menu  = get_nav_menu_locations()['primary'] ?? 0;
+	if ( $menu && $mship && $refer && 'publish' === $refer->post_status ) {
+		$parent = 0;
+		$there  = false;
+		foreach ( (array) wp_get_nav_menu_items( $menu ) as $it ) {
+			$there = $there || ( 'page' === $it->object && (int) $it->object_id === (int) $refer->ID );
+			if ( ! $parent && ! (int) $it->menu_item_parent && 'page' === $it->object && (int) $it->object_id === (int) $mship->ID ) {
+				$parent = (int) $it->ID;
+			}
+		}
+		if ( $parent && ! $there ) {
+			wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'Refer a Friend', 'menu-item-object' => 'page', 'menu-item-object-id' => $refer->ID, 'menu-item-type' => 'post_type', 'menu-item-parent-id' => $parent, 'menu-item-status' => 'publish' ) );
+			update_option( 'zv_tx_menus_v', (string) time(), false );
+		}
+	}
+
+	// Header menu: Packs, Massage Specials and Loyalty Card open under Offers & Packs and go to that part of the page.
+	$offers_page = get_page_by_path( 'offers' );
+	if ( $menu && $offers_page ) {
+		$parent = 0;
+		$kids   = 0;
+		$url    = get_permalink( $offers_page );
+		$items  = (array) wp_get_nav_menu_items( $menu );
+		foreach ( $items as $it ) {
+			if ( ! $parent && ! (int) $it->menu_item_parent && ( ( 'page' === $it->object && (int) $it->object_id === (int) $offers_page->ID ) || untrailingslashit( (string) $it->url ) === untrailingslashit( $url ) ) ) {
+				$parent = (int) $it->ID;
+			}
+		}
+		foreach ( $items as $it ) {
+			$kids += $parent && (int) $it->menu_item_parent === $parent ? 1 : 0;
+		}
+		if ( $parent && ! $kids ) {
+			foreach ( array( 'Packs' => '#packs', 'Massage Specials' => '#specials', 'Loyalty Card' => '#loyalty' ) as $title => $hash ) {
+				wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => $title, 'menu-item-url' => $url . $hash, 'menu-item-type' => 'custom', 'menu-item-parent-id' => $parent, 'menu-item-status' => 'publish' ) );
+			}
+			update_option( 'zv_tx_menus_v', (string) time(), false );
+		}
+	}
+	zv_seed_giveaway_pages(); // "Win a Year of Massages" and its terms, where they do not exist yet
+
+	// Links that pointed at the membership section of the Offers page go to the Membership page.
+	foreach ( $wpdb->get_results( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status IN ('publish','draft','private') AND post_content LIKE '%/offers/#membership%'" ) as $row ) {
+		$save( $row, preg_replace( '~"url":"[^"]*/offers/#membership"~', '"url":' . wp_json_encode( $mship_url, JSON_UNESCAPED_SLASHES ), $row->post_content ) );
+	}
+	foreach ( $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_menu_item_url' AND meta_value LIKE '%/offers/#membership'" ) as $row ) {
+		update_post_meta( (int) $row->post_id, '_menu_item_url', esc_url_raw( $mship_url ) );
+	}
+
+	$offers = get_page_by_path( 'offers' );
+	if ( $offers ) {
+		$names = fn( $b ) => array_values( array_filter( array_column( $b['innerBlocks'], 'blockName' ) ) );
+		$faq   = function ( $blocks ) use ( &$faq ) { // the membership question goes; "How do I pay?" speaks of packs only
+			foreach ( $blocks as &$b ) {
+				if ( 'zv/faq' === ( $b['blockName'] ?? '' ) ) {
+					foreach ( $b['innerBlocks'] as $i => $q ) {
+						$text = $q['attrs']['question'] ?? '';
+						if ( 'Can I cancel my membership?' === $text ) {
+							$n = -1;
+							foreach ( $b['innerContent'] as $k => $c ) {
+								if ( null === $c && ++$n === $i ) {
+									$b['innerContent'][ $k ] = '';
+								}
+							}
+							$b['innerBlocks'][ $i ] = null;
+						} elseif ( 'How do I pay?' === $text && 'Packs: online when you buy them, or at the studio by card or cash. Memberships: at the studio, or we send you a secure payment link.' === ( $q['attrs']['answer'] ?? '' ) ) {
+							$b['innerBlocks'][ $i ]['attrs']['answer'] = 'Packs: online when you buy them, or at the studio by card or cash.';
+						}
+					}
+					$b['innerBlocks']  = array_values( array_filter( $b['innerBlocks'] ) );
+					$b['innerContent'] = array_values( array_filter( $b['innerContent'], fn( $c ) => '' !== $c ) );
+				} elseif ( ! empty( $b['innerBlocks'] ) ) {
+					$b['innerBlocks'] = $faq( $b['innerBlocks'] );
+				}
+			}
+			return $blocks;
+		};
+		$out = array();
+		foreach ( parse_blocks( $offers->post_content ) as $b ) {
+			$name = $b['blockName'] ?? '';
+			if ( 'zv/page-head' === $name ) {
+				if ( 'A monthly ritual, session packs, and a loyalty card for every visit.' === ( $b['attrs']['text'] ?? '' ) ) {
+					$b['attrs']['text'] = 'Save on every visit with session packs, a loyalty card and our massage specials.';
+				}
+				$links = array();
+				foreach ( array_filter( array_map( 'trim', explode( "\n", (string) ( $b['attrs']['links'] ?? '' ) ) ) ) as $line ) {
+					$to = trim( explode( '|', $line, 2 )[1] ?? '' );
+					if ( '#membership' === $to ) {
+						continue;
+					}
+					$links[] = $line;
+					if ( '#packs' === $to && false === strpos( (string) $b['attrs']['links'], '#specials' ) ) {
+						$links[] = 'Massage specials | #specials';
+					}
+				}
+				if ( false === strpos( implode( "\n", $links ), '#seasonal' ) ) {
+					array_unshift( $links, 'Seasonal specials | #seasonal' );
+				}
+				$b['attrs']['links'] = implode( "\n", $links );
+				$out[]               = $b;
+				if ( false === strpos( $offers->post_content, '<!-- wp:zv/seasonal' ) ) {
+					$out[] = zv_b( 'zv/seasonal' ); // the seasonal specials come right under the page title
+				}
+				continue;
+			} elseif ( 'zv/section' === $name && 'membership' === ( $b['attrs']['anchor'] ?? '' ) && array( 'zv/packs' ) === $names( $b ) ) {
+				continue; // memberships have their own page
+			} elseif ( 'zv/section' === $name && 'packs' === ( $b['attrs']['anchor'] ?? '' ) && 'More sessions, one price' === ( $b['attrs']['title'] ?? '' ) ) {
+				$b['attrs']['title'] = 'Come back for less';
+			}
+			$out[] = $b;
+		}
+		$save( $offers, serialize_blocks( $faq( $out ) ) );
+
+		$old = array( 'Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, and a monthly ritual from €55. Three minutes from Sol.', 'Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, and a monthly ritual from €58. Three minutes from Sol.' );
+		if ( in_array( (string) get_post_meta( $offers->ID, 'rank_math_description', true ), $old, true ) ) {
+			update_post_meta( $offers->ID, 'rank_math_description', 'Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, plus massage specials and a loyalty card. Three minutes from Sol.' );
+		}
+	}
+
+	// Under the packs: the three massage specials, where the three classic packs are still the ones we put there.
+	$data = get_option( 'zv_packs' );
+	if ( is_array( $data ) && zv_packs_classic_is_old( $data['classic'] ?? null ) ) {
+		$data['classic'] = array_merge( zv_packs_classic_defaults(), array( 'on' => ! empty( $data['classic']['on'] ) ) );
+		update_option( 'zv_packs', $data );
+	}
+}
+
+/** The English texts this review added, as the pages print them: their Spanish is in inc/data/es.json. */
+function zv_review_offers_texts() {
+	$out = array(
+		'Which membership is for you?', 'Save on every visit with session packs, a loyalty card and our massage specials.', 'Massage specials',
+		'Packs: online when you buy them, or at the studio by card or cash.',
+		'Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, plus massage specials and a loyalty card. Three minutes from Sol.',
+	);
+	$c   = zv_packs_classic_defaults();
+	$out = array_merge( $out, array( $c['title'] ) );
+	foreach ( $c['packs'] as $p ) {
+		$out = array_merge( $out, array( $p['name'], $p['text'], $p['after'], $p['btn'] ), array_map( 'trim', explode( '|', str_replace( "\n", '|', $p['items'] ) ) ) );
+	}
+	return array_values( array_unique( array_filter( $out ) ) );
+}

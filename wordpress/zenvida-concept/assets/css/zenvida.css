@@ -81,6 +81,20 @@ footer.site .logo-brand{width:170px}
 .sec-head h2,.sec-head h1{margin-top:12px}
 .sec-head h1{font-size:clamp(34px,4.4vw,50px);line-height:1.05}
 .sec-head p{margin:14px 0 0}
+.sec-head>.link{font-size:18px}   /* the link beside a section heading ("See all rituals with prices") reads at the size of the intro text */
+/* A section head with a button ("Full menu"): the button stands beside the heading and the intro runs the
+   full width below it, so a one-sentence intro stays on one line on desktop. */
+@media (min-width:761px){
+  .sec-head:has(>.btn){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:end}
+  .sec-head:has(>.btn)>div{display:contents}
+  .sec-head:has(>.btn)>div>.eyebrow{grid-column:1/-1;justify-self:start}
+  .sec-head:has(>.btn)>div>h2{grid-column:1;grid-row:2;max-width:640px}
+  .sec-head:has(>.btn)>.btn{grid-column:2;grid-row:2}
+  .sec-head:has(>.btn)>div>.lead{grid-column:1/-1}
+}
+/* On a dark section that button is white with dark text, so it stands out. */
+.bg-dark .sec-head>.btn-ghost{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.bg-dark .sec-head>.btn-ghost:hover{background:#fff;border-color:#fff}
 .block .wrap>p,.block .wrap>ul,.block .wrap>ol{max-width:760px;color:var(--ink-2)}
 .block .wrap>.wp-block-heading{margin:0 0 16px}
 .block .wrap>.wp-block-image img{border-radius:var(--radius)}
@@ -116,6 +130,13 @@ footer.site .logo-brand{width:170px}
 .qb-note{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13.5px;color:var(--muted)}
 .qb-note span{display:inline-flex;gap:6px;align-items:center}
 .qb-note svg{width:15px;height:15px;color:var(--sand-700)}
+/* Home, desktop: the booking bar and its notes sit inside the photo, near its lower edge. */
+@media (min-width:1041px){
+  .hero:has(+ .qb-wrap) .wrap{padding-bottom:200px}
+  .hero + .qb-wrap{margin-top:-144px;margin-bottom:32px}
+  .hero + .qb-wrap .qb-note{color:#EFEEE8}
+  .hero + .qb-wrap .qb-note svg{color:#DCDBD6}
+}
 
 /* ---------- Area grid + need chips ---------- */
 .areas{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
@@ -156,7 +177,7 @@ footer.site .logo-brand{width:170px}
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .pillars .photo{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,#CBCAC5,#7A7A77);position:relative}
 .pillars .photo img{width:100%;height:100%;object-fit:cover}
-.pillars .photo .badge{position:absolute;right:18px;bottom:18px;background:rgba(255,254,248,.95);border-radius:16px;padding:14px 18px;max-width:230px;font-size:13.5px;color:var(--ink-2)}
+.pillars .photo .badge{position:absolute;right:18px;bottom:18px;background:rgba(255,254,248,.95);border-radius:16px;padding:14px 18px;max-width:230px;font-size:13.5px;line-height:1.4;color:var(--ink-2);white-space:normal;text-wrap:balance}   /* white-space: the small ".badge" label rule further down must not keep this text on one line */
 .pillars .photo .badge b{display:block;font:500 34px/1 var(--serif);color:var(--ink);margin-bottom:4px}
 .pillar-list{display:grid;gap:26px;margin-top:34px}
 .pillar{display:grid;grid-template-columns:44px 1fr;gap:18px}
@@ -248,6 +269,16 @@ h2.ed-label{font:400 13.5px/1.4 var(--sans);letter-spacing:0;margin:0}
 .post p{margin:0;color:var(--muted);font-size:14.5px}
 .post .post-date{display:block;margin:0 0 8px;font-size:13.5px;color:var(--muted)}
 .journal-head h1{font-size:clamp(44px,6vw,72px);line-height:1;margin-top:0}
+.journal-intro{margin:18px 0 0!important;max-width:720px;font-size:17px;line-height:1.55;color:var(--ink-2)}
+.journal-head .btn{margin-top:22px}
+#subscribe{scroll-margin-top:110px}
+.news-full{align-items:start}
+.news-full .nfull{max-width:none}
+.nlang{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;align-content:start}
+.nlang legend{padding:0;margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.zform .nlang label{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:400;color:var(--ink)}
+.nlang input{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.news-full .nok{font-weight:600}
 .journal-sub{margin:10px 0 0!important;font:400 clamp(18px,2vw,22px)/1.3 var(--serif);color:var(--ink-2)}
 .prose-page .post-date{display:block;margin:-12px 0 24px;font-size:15px;color:var(--muted)}
 
@@ -435,7 +466,7 @@ dialog.quiz::backdrop{background:rgba(25,25,25,.45);backdrop-filter:blur(3px)}
 .highlights li{background:var(--cream);border-radius:var(--radius-sm);padding:16px;font-size:14px;color:var(--ink-2)}
 .highlights b{display:block;font:500 20px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
 .book{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
-.book-head{padding:22px 24px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.book-head{padding:22px 24px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 12px}
 .book .price{font:500 40px/1 var(--serif);white-space:nowrap}
 .book .price small{font:400 14px var(--sans);color:var(--muted);margin-left:4px}
 .dep{font-size:12.5px;color:var(--ok);background:#F2F2EC;border-radius:999px;padding:5px 10px;font-weight:600;white-space:nowrap}
@@ -604,7 +635,7 @@ html:has(.mbar.show) .single-ritual .wa-float{opacity:1;pointer-events:auto;tran
   .fgrid{grid-template-columns:1fr 1fr}
   .grid{grid-template-columns:repeat(2,1fr)}
   .listing-areas{grid-template-columns:repeat(2,1fr)}
-  .product{grid-template-columns:1fr;gap:36px}
+  .product{grid-template-columns:minmax(0,1fr);gap:36px}
   .book{position:static}
   .benefits{grid-template-columns:repeat(2,1fr)}
 }
@@ -930,14 +961,15 @@ img{height:auto}
 /* Compact Offers page: page title with shortcuts, then sections close together */
 .block.page-head{padding:34px 0 30px}
 .crumbs-bar+main>.page-head:first-child{padding-top:22px}
-.page-head .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.page-head .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .page-head h1{font-size:clamp(40px,5vw,60px);line-height:1.02;margin:0 0 10px}
-.page-head .lead{margin:0;max-width:560px;font-size:17px}
+.page-head .lead{margin:0;max-width:720px;font-size:17px}
 .page-head .jump{display:flex;flex-wrap:wrap;gap:8px}
 .page-head .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
 .page-head .jump a:hover{border-color:var(--ink)}
 .page-head~.block.bg-paper{padding:0 0 64px}
 .page-head~.block .sec-head{margin-bottom:22px}
+.page-head~.block :is(.sec-head,.ss-head) .eyebrow{font-size:15px;font-weight:700;letter-spacing:.16em}
 .page-head~.block :is(.sec-head,.faq)>h2,.page-head~.block .sec-head h2{font-size:clamp(30px,3.2vw,40px)}
 
 /* Membership: one card, photo beside a dark panel, a switch between the plans */
@@ -991,6 +1023,36 @@ img{height:auto}
 .packs.rows .pack:not(.featured) .btn{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .packs.rows small{grid-area:n;text-align:left;margin:4px 0 0;align-self:start}
 .packs.rows .pack.featured small{color:var(--muted)}
+
+/* Massage specials: one card each, under the packs */
+.packs.specials{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.packs.specials .pack{padding:26px 24px 24px}
+.packs.specials .pack h3{margin:8px 0 12px}
+.packs.specials .pack-price{flex-wrap:wrap;gap:4px 12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.packs.specials .pack-price b{font-size:38px}
+.packs.specials .was{font-size:14px;color:var(--muted)}
+.packs.specials .sp-text{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.packs.specials ul{flex:0 0 auto;gap:12px;margin-bottom:16px}
+.packs.specials li{display:block;font-size:14.5px;line-height:1.5}
+.packs.specials li b{display:block;margin-bottom:2px;font-weight:600;color:var(--ink)}
+.packs.specials li:not(:has(b)){position:relative;padding-left:16px}
+.packs.specials li:not(:has(b))::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--sand)}
+.packs.specials .btn{margin-top:auto}
+.packs.specials .featured :is(.sp-text,li,.was){color:#D1D0CB}
+.packs.specials .featured li b{color:#fff}
+.packs.specials .featured .pack-price{border-color:rgba(255,255,255,.18)}
+
+/* Seasonal specials: dark cards at the top of the Offers page */
+.page-head~.block.seasonal{padding-bottom:52px}
+.season-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.season-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--ink);color:#E8E7E1;border-radius:var(--radius);padding:28px 26px}
+.season-card .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--narvik)}
+.season-card h3{font:500 32px/1.1 var(--serif);color:#fff;margin:0}
+.season-card p{margin:0 0 8px;font-size:16px;color:#D1D0CB}
+.season-card .btn{margin-top:auto;background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.season-card .btn:hover{background:#fff;border-color:#fff}
+.zf-note{margin:0;font-size:14px;color:var(--ink-2)}
+.zf-closed{margin:0;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:17px}
 
 /* Loyalty card: one low band */
 .steps-strip{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:24px 26px}
@@ -1061,7 +1123,7 @@ img{height:auto}
   .pk-img{width:116px;aspect-ratio:auto}
   .pk-label{left:8px;top:8px;padding:3px 9px;font-size:11.5px}
   .pk-body{min-width:0;padding:16px}
-  .pk-card h3{margin-bottom:8px}
+  .pk-card h3{margin-bottom:8px;overflow-wrap:break-word}
   .pk-body .pk-valid{margin-bottom:14px}
 }
 @media (max-width:640px){
@@ -1157,7 +1219,7 @@ img{height:auto}
 .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .job{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:8px}
 .job.closed{opacity:.6}
-.job-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 12px}
 .job h3{font:500 28px/1.1 var(--serif);margin:0}
 .job-badge{flex:0 0 auto;background:#F0EFE9;color:var(--ok);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
 .job.closed .job-badge{background:var(--cream);color:var(--muted)}
@@ -1682,7 +1744,7 @@ a.r-rate:hover .r-rate-n{text-decoration:underline}
   .ed-plan-img,.ed-plan.is-right .ed-plan-img{flex:none;margin:0 -20px}
   .ed-plan-img img,.ed-plan.is-right .ed-plan-img img{height:460px}
   .ed-plan-copy{gap:18px;flex:none}
-  .ed-plan h2{font-size:92px}
+  .ed-plan h2{font-size:min(92px,24vw)}
   .ed-prices{column-gap:16px;padding-top:20px}
   .ed-prices b{font-size:50px}
   .ed-details{padding:80px 0}
@@ -1711,6 +1773,23 @@ a.r-rate:hover .r-rate-n{text-decoration:underline}
   .ed-sum li b{font-size:24px}
   .ed-btn{align-self:stretch;justify-content:center}
 }
+/* ------------------------------------------------------------- one-line menu */
+/* A menu label never breaks onto a second line. On narrower desktops the menu gets tighter; if it still
+   does not fit (long Spanish labels, more items), site.js adds .nav-fold and the menu button takes over. */
+.nav>ul>li>a{white-space:nowrap}
+@media (min-width:1041px) and (max-width:1340px){
+  .nav{gap:24px}
+  .nav>ul{gap:18px;font-size:14px}
+  .nav .right{gap:10px}
+  .nav .btn{padding:10px 16px}
+}
+@media (min-width:1041px) and (max-width:1220px){
+  .nav{gap:18px}
+  .nav>ul{gap:14px;font-size:13.5px}
+  .nav .logo-brand{width:132px}
+}
+header.site.nav-fold .nav>ul{display:none}
+header.site.nav-fold .menu-btn{display:block}
 /* ------------------------------------------------------------- menu dropdowns */
 .nav ul li{position:relative;display:flex;align-items:center;gap:2px}
 .nav ul .current-menu-ancestor>a{color:var(--ink)}
@@ -2056,14 +2135,13 @@ a.r-rate:hover .r-rate-n{text-decoration:underline}
 .mship~.block{padding:0 0 64px}
 .mship~.block .eyebrow{display:block}
 .mship~.block h2{font-size:clamp(30px,3.2vw,40px);line-height:1.1}
-.mship-benefits-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:20px}
+.mship-benefits-head{display:grid;justify-items:start;gap:20px;margin-bottom:24px}
 .mship-benefits-head h2,.mship-compare h2{margin-top:12px}
 .mship-compare h2{margin-bottom:20px}
 .mship-filter{display:flex;flex-wrap:wrap;gap:6px}
 .mship-filter button{min-height:44px;padding:0 20px;border:1px solid #D6D1C4;border-radius:999px;background:#fff;font-size:14.5px;font-weight:600;cursor:pointer}
 .mship-filter button:hover{border-color:var(--ink)}
 .mship-filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.mship-count{margin:0 0 14px;font-size:14px;color:#5F5F5C}
 .mship-benefits-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 .mship-benefit{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:22px;background:#fff}
 .mship-benefit .ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--cream)}
@@ -2115,4 +2193,14 @@ a.r-rate:hover .r-rate-n{text-decoration:underline}
   .mship-table table{min-width:712px;table-layout:fixed}
   .mship-table :is(th,td):first-child{width:112px;padding-right:8px;font-size:13.5px}
   .mship-table td,.mship-table thead th{width:200px}
+}
+
+/* Smallest phones (320 px) and narrow laptops: long words stay inside their box */
+@media (max-width:360px){.pk-card h3{font-size:19px}}
+@media (min-width:901px) and (max-width:1170px){.ed-head h2{font-size:clamp(36px,4.1vw,48px)}}
+@media (max-width:360px){.intro h1{overflow-wrap:break-word;font-size:min(44px,12.5vw)}}
+/* Spanish filter labels are longer: the ritual filters go on two lines a little earlier */
+@media (min-width:1101px) and (max-width:1239px){
+  :lang(es) .frow.top{flex-wrap:wrap;row-gap:10px}
+  :lang(es) .frow.top .sp{flex:1 0 100%;height:0}
 }

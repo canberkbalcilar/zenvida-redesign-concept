@@ -9,8 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function zv_defaults() {
 	return array(
-		'promo_show'   => '1',
-		'promo_text'   => 'Short on time? Foot Massage, 25 min for {price foot-massage} · add neck & shoulders for €10',
+		'promo_show'   => '0',
+		'promo_text'   => '',
 		'promo_link_label' => 'Book now',
 		'promo_link_url' => '',
 		'header_label' => 'Book now',
@@ -37,7 +37,8 @@ function zv_defaults() {
 		'footer_about' => 'Authentically Spanish foot & body massage in Madrid Centro. Walk in or book online.',
 		'copyright'    => 'ZenVida Foot & Body S.L. · Madrid',
 		'book_location' => '5 min from Puerta del Sol',
-		'book_group'   => 'Solo, or groups via our team',
+		'book_group'   => 'Solo, or groups up to 8',
+		'book_how'     => 'Book online / Walk in',
 		'book_couples' => 'Two therapists, one room',
 		'book_fine'    => 'Secure card payment · Free changes up to 4 hours before',
 		'baths'        => array(
@@ -75,6 +76,10 @@ function zv_defaults() {
 		'giftup_items' => "50 | 483e8109-b0e8-4c28-1b4a-08df520e6f7f | c86cdeab-d755-4093-1b51-08df520e6f7f\n100 | d70fde49-1643-4766-1b4b-08df520e6f7f | e276ea14-0888-48ee-1b52-08df520e6f7f\n150 | bef04488-9b46-4fb0-1b4c-08df520e6f7f | 105ac418-0187-42cc-1b53-08df520e6f7f\n200 | cf5b375c-f425-4b5b-1b4d-08df520e6f7f | 813a75d0-1752-411a-1b54-08df520e6f7f\n250 | 3eb004fc-1807-4c58-1b4e-08df520e6f7f | 6b32d029-bf19-4b7b-1b55-08df520e6f7f\n300 | f59bd7bf-16b5-4ae1-1b4f-08df520e6f7f | dbcd58ac-7fea-42a4-1b56-08df520e6f7f\nother | 3395f179-cbc0-47ec-d673-08de3d7ae36f | 943f0131-bbec-490b-2767-08df468325ec",
 		'job_success'  => "Thank you for applying! We read every application and reply within a week if there is a good fit.",
 		'referral_success' => "Thank you for recommending us! One of our membership advisors will contact your friend soon.",
+		'giveaway_success' => 'Thank you, you are in. Good luck!',
+		'giveaway_end'     => '2027-01-30',
+		'giveaway_tag'     => 'Win a Year of Massages',
+		'journal_intro'    => 'Subscribe to our inspirational monthly newsletter, Respiro, for a curated selection on wellness, tips from guest experts, exclusive offers and special invitations, designed to help you enjoy a good life in Spain.',
 		'events_title' => 'Workshops, open days & special weeks',
 		'events_intro' => 'Small groups, seasonal rituals and evenings to learn something new about looking after yourself.',
 		'events_empty' => 'New events are coming soon. Follow us on Instagram or sign up to the newsletter to hear first.',
@@ -287,6 +292,8 @@ add_action( 'admin_init', function () {
 					}
 				} elseif ( 'rituals_page' === $k ) {
 					$out[ $k ] = isset( $in[ $k ] ) ? (string) absint( $in[ $k ] ) : ( $out[ $k ] ?? '' );
+				} elseif ( ! isset( $in[ $k ] ) && ! array_key_exists( $k, $out ) && is_string( $d ) ) {
+					$out[ $k ] = $d; // a text added by a later version, while the settings are saved by code: its starter wording
 				} else {
 					$out[ $k ] = sanitize_text_field( $in[ $k ] ?? '' );
 				}
@@ -321,7 +328,7 @@ function zv_settings_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				$row( 'promo_show', 'Promo bar', 'Show the dark bar above the header', 'checkbox' );
-				$row( 'promo_text', 'Promo text', 'A price code such as {price foot-massage} shows the current price of that ritual. All codes: Rituals → Change prices.' );
+				$row( 'promo_text', 'Promo text', 'A price code such as {price reflexology} shows the current price of that ritual. All codes: Rituals → Change prices.' );
 				$row( 'promo_link_label', 'Promo link text', 'Leave empty for no link.' );
 				$row( 'promo_link_url', 'Promo link goes to', 'Copy the address of a page from your browser, e.g. ' . home_url( '/rituals/' ) . '. Empty = rituals page' );
 				$row( 'header_label', 'Header button label' );
@@ -379,6 +386,7 @@ function zv_settings_page() {
 				$row( 'book_location', 'Location label', 'Small label under the ritual title.' );
 				$row( 'book_group', 'Group label', 'For rituals priced per person.' );
 				$row( 'book_couples', 'Couples label', 'For rituals priced for two.' );
+				$row( 'book_how', 'How to book label', 'Shown after the group or couples label. Leave empty to hide it.' );
 				$row( 'book_fine', 'Small print under the button' );
 				$row( 'bath_classic', 'Included foot bath' );
 				?>
@@ -410,6 +418,10 @@ function zv_settings_page() {
 				$row( 'gift_success', 'Thank-you text (gift card request)', '', 'textarea' );
 				$row( 'job_success', 'Thank-you text (job application)', '', 'textarea' );
 				$row( 'referral_success', 'Thank-you text (refer a friend)', '', 'textarea' );
+				$row( 'giveaway_success', 'Thank-you text (giveaway entry)', '', 'textarea' );
+				$row( 'giveaway_end', 'Giveaway: last day to enter', 'As year-month-day, for example 2027-01-30. After this day the entry form closes by itself. Empty = always open.' );
+				$row( 'journal_intro', 'Journal: text above the Subscribe button', 'Shown under the Journal heading, and next to the signup form on every post.', 'textarea' );
+				$row( 'giveaway_tag', 'Giveaway: Mailchimp tag', 'Every entry is added to your Mailchimp audience with the newsletter tag and this tag.' );
 				$row( 'giftup_id', 'Gift Up ID', 'Sells gift cards online on the Gift Cards page. In Gift Up: Checkout code/link → All other websites → the code after data-site-id. Empty = visitors send a request and you reply with a payment link.' );
 				$row( 'giftup_items', 'Gift cards in Gift Up', 'One per line: amount | item ID in English | item ID in Spanish. "other" is the item with a free amount, used for every amount without its own line. Empty = the list this theme came with.', 'textarea' );
 				$row( 'gift_url', 'Gift card payment page (optional)', 'If your booking system sells gift cards online, paste its link: visitors see a "Continue to payment" button after sending the request.' );

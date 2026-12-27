@@ -177,6 +177,13 @@
         if (!detail("Friend's name")) return bad(form.querySelector(`[data-k="Friend's name"]`), T("Please add your friend's name."));
         if (!/^\S+@\S+\.\S+$/.test(detail("Friend's email"))) return bad(form.querySelector(`[data-k="Friend's email"]`), T("Please check your friend's email address."));
       }
+      if (kind === 'giveaway') {
+        if (!detail('Last name')) return bad(form.querySelector('[data-k="Last name"]'), T('Please add your last name.'));
+        if (!f('phone').value.trim()) return bad(f('phone'), T('Please add your WhatsApp number.'));
+        if (!detail('Post code')) return bad(form.querySelector('[data-k="Post code"]'), T('Please add your post code.'));
+        if (!f('madrid').checked) return bad(f('madrid'), T('Please confirm that you live in Madrid.'));
+        if (!f('consent').checked) return bad(f('consent'), T('Please tick the box to enter.'));
+      }
       if (kind === 'job') {
         const cv = f('cv') && f('cv').files[0];
         if (cv && cv.size > 5 * 1024 * 1024) return bad(f('cv'), T('The CV is larger than 5 MB. Please send a smaller file.'));
@@ -200,8 +207,9 @@
       fd.append('zv_lang', (window.ZV_SITE && ZV_SITE.lang) || 'en');
       if (kind === 'job') ['Experience', 'Availability', 'Languages'].forEach(k => detail(k) && fd.append(`details[${k}]`, detail(k)));
       if (kind === 'job' && form.querySelector('[name=qualified]')) fd.append('details[English & qualifications]', 'Confirmed by the applicant');
-      if (kind === 'contact' || kind === 'referral') form.querySelectorAll('[data-k]').forEach(el => el.value.trim() && fd.append(`details[${el.dataset.k}]`, el.value.trim()));
+      if (kind === 'contact' || kind === 'referral' || kind === 'giveaway') form.querySelectorAll('[data-k]').forEach(el => el.value.trim() && fd.append(`details[${el.dataset.k}]`, el.value.trim()));
       if (kind === 'referral') fd.append('topic', 'Referral: ' + detail("Friend's name"));
+      if (kind === 'giveaway') fd.append('topic', 'Win a Year of Massages');
       if (kind === 'gift') {
         fd.append('topic', 'Gift card');
         fd.append('details[Gift]', gift.type === 'ritual' ? gift.ritual : what());   // in English for the studio

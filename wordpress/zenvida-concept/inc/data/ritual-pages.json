@@ -2,7 +2,7 @@
  "version": "1",
  "pages": {
   "thai-massage": {
-   "lead": "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for {price thai-massage 60} or 90 minutes for {price thai-massage 90}, in a private room on Calle de la Cruz, a few minutes' walk from Puerta del Sol. Walk in or book a time.",
+   "lead": "Thai massage at ZenVida is a slow flow of assisted stretches and rhythmic pressure, with no oil and in comfortable clothes we give you. Choose 60 minutes for {price thai-massage 60} or 90 minutes for {price thai-massage 90}, in a private room a few minutes' walk from Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 or 90 min | {price thai-massage 60} or {price thai-massage 90}",
     "No oil | You stay dressed in loose clothes we give you",
@@ -133,7 +133,7 @@
    "h1_old": "Thai Massage in Madrid"
   },
   "couples-massage": {
-   "lead": "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for {price couples-massage 90} or 120 minutes for {price couples-massage 120}, the price for two, on Calle de la Cruz near Puerta del Sol. For partners, friends or family.",
+   "lead": "Two therapists, one shared room and a full-body aromatherapy massage for each of you, followed by cava, herbal tea, seasonal fruit and chocolates. 90 minutes for {price couples-massage 90} or 120 minutes for {price couples-massage 120}, the price for two, near Puerta del Sol. For partners, friends or family. *120-minute experience includes both facial massage and reflexology. The 60-minute option is a standard Couples Massage: a Swedish massage in the same room, no extras.",
    "highlights": [
     "Price for two | {price couples-massage 90} for 90 min, {price couples-massage 120} for 120 min",
     "Two therapists | Side by side, in the same room",
@@ -242,7 +242,7 @@
       ],
       [
        "Can I give it as a gift?",
-       "Yes. Choose the Couples Massage as a gift card and we email it to you or straight to them. It is valid for 6 months."
+       "Yes. Choose the Couples Retreat as a gift card and we email it to you or straight to them. It is valid for 6 months."
       ],
       [
        "Can we come with more people?",
@@ -252,7 +252,7 @@
     },
     {
      "type": "callout",
-     "text": "Planning a present? The Couples Massage makes a gift card they can book any time in the next 6 months.",
+     "text": "Planning a present? The Couples Retreat makes a gift card they can book any time in the next 6 months.",
      "price": "",
      "label": "Send a gift card",
      "page": "gift-cards"
@@ -261,7 +261,7 @@
    "h1_old": "Couples Massage in Madrid"
   },
   "swedish-massage": {
-   "lead": "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for {price swedish-massage 60} or 90 minutes for {price swedish-massage 90}, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+   "lead": "Swedish massage is our classic relaxing massage: long, flowing strokes with oil, at a gentle to medium pressure, for the whole body. 60 minutes for {price swedish-massage 60} or 90 minutes for {price swedish-massage 90}, in a private room near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 or 90 min | {price swedish-massage 60} or {price swedish-massage 90}",
     "Also called | The relaxing massage",
@@ -366,22 +366,22 @@
       ],
       [
        "Can two of us come together?",
-       "Yes. The Couples Massage has two therapists in the same room. For two Swedish massages at the same time, send us a WhatsApp."
+       "Yes. The Couples Retreat has two therapists in the same room. For two Swedish massages at the same time, send us a WhatsApp."
       ]
      ]
     },
     {
      "type": "callout",
-     "text": "Prefer to share the room? The Couples Massage has two therapists side by side.",
+     "text": "Prefer to share the room? The Couples Retreat has two therapists side by side.",
      "price": "{price couples-massage}",
-     "label": "See Couples Massage",
+     "label": "See Couples Retreat",
      "ritual": "couples-massage"
     }
    ],
    "h1_old": "Relaxing Swedish Massage in Madrid"
   },
   "deep-tissue-massage": {
-   "lead": "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for {price deep-tissue-massage 60} or 90 minutes for {price deep-tissue-massage 90}, in a private room on Calle de la Cruz near Puerta del Sol. Walk in or book a time.",
+   "lead": "Deep tissue massage at ZenVida is slow, firm pressure on the deeper layers of muscle, focused on the areas that feel tight or knotted. 60 minutes for {price deep-tissue-massage 60} or 90 minutes for {price deep-tissue-massage 90}, in a private room near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 or 90 min | {price deep-tissue-massage 60} or {price deep-tissue-massage 90}",
     "Pressure | Firm and slow, always agreed with you",
@@ -503,7 +503,7 @@
    "h1_old": "Deep Tissue Massage in Madrid"
   },
   "reflexology": {
-   "lead": "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for {price reflexology}, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+   "lead": "Reflexology is a focused foot treatment: gentle, steady pressure on set points of the soles, heels and toes, then work on the calves. 30 minutes for {price reflexology}, in a reclining armchair at our studio near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "30 min | {price reflexology}",
     "Where | A reclining armchair, shoes and socks off",
@@ -545,29 +545,6 @@
       "For a longer version, Deluxe Reflexology adds a herbal foot spa and a neck, shoulder and upper-back massage, in 60 minutes."
      ],
      "items": []
-    },
-    {
-     "type": "compare",
-     "background": "cream",
-     "title": "Reflexology or foot massage?",
-     "left": {
-      "title": "Foot Massage",
-      "text": "25 minutes, {price foot-massage}",
-      "items": [
-       "A relaxing massage of the feet",
-       "A quick walk-in break",
-       "Add neck and shoulders for €10"
-      ]
-     },
-     "right": {
-      "title": "Reflexology",
-      "text": "30 minutes, {price reflexology}",
-      "items": [
-       "Pressure on set points of the feet",
-       "Calves included",
-       "Follows a traditional foot map"
-      ]
-     }
     },
     {
      "type": "before",
@@ -625,7 +602,7 @@
    "h1_old": "Foot Reflexology in Madrid"
   },
   "deluxe-reflexology": {
-   "lead": "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. {price deluxe-reflexology}, in a reclining armchair at our studio on Calle de la Cruz, near Puerta del Sol. Walk in or book a time.",
+   "lead": "Our signature 60-minute foot ritual: a Spanish aromatherapy foot spa, reflexology for the feet and calves, and a neck, shoulder and upper-back massage. {price deluxe-reflexology}, in a reclining armchair at our studio near Puerta del Sol. Walk in or book a time.",
    "highlights": [
     "60 min | {price deluxe-reflexology}",
     "Foot spa | Spanish aromatherapy herbal soak",
@@ -772,123 +749,9 @@
        "Whenever your feet need it. Guests who live in Madrid often come every two weeks or once a month, and our packs make that cheaper."
       ]
      ]
-    },
-    {
-     "type": "callout",
-     "text": "Short on time? Our Foot Massage takes 25 minutes, with neck and shoulders for €10 more.",
-     "price": "{price foot-massage}",
-     "label": "View ritual",
-     "ritual": "foot-massage"
     }
    ],
    "h1_old": "Deluxe Reflexology with Herbal Foot Spa"
-  },
-  "foot-massage": {
-   "lead": "A 25-minute foot massage for {price foot-massage}, in a reclining armchair a few minutes' walk from Puerta del Sol. You only take off your shoes and socks, and you can add 10 minutes of neck and shoulders for €10. Walk in, no booking needed.",
-   "highlights": [
-    "25 min | {price foot-massage}",
-    "Add-on | 10 min of neck and shoulders, +€10",
-    "Where | A reclining armchair in your own curtained nook",
-    "Walk-in | Come by, no booking needed"
-   ],
-   "sections": [
-    {
-     "type": "steps",
-     "background": "cream",
-     "eyebrow": "Your 25 minutes",
-     "title": "What happens during the foot massage",
-     "text": "Slip off your shoes and socks and sit back. That's all the preparation it takes.",
-     "steps": [
-      [
-       "Settle in",
-       "A reclining armchair and a quick word about how your feet feel."
-      ],
-      [
-       "The massage",
-       "Relaxing strokes and gentle pressure on the soles, heels and toes."
-      ],
-      [
-       "Neck and shoulders",
-       "If you added it, 10 more minutes on the neck and shoulders before you go."
-      ]
-     ]
-    },
-    {
-     "type": "fit",
-     "eyebrow": "Is it for you?",
-     "title": "A break in the middle of the day",
-     "paras": [
-      "The foot massage is made for a short break: between museums, after shopping around Sol, or at lunch if you work nearby.",
-      "It's also a good first step if you've never had reflexology and want to see how it feels to have your feet worked on."
-     ],
-     "items": []
-    },
-    {
-     "type": "compare",
-     "background": "cream",
-     "title": "Foot massage or reflexology?",
-     "left": {
-      "title": "Foot Massage",
-      "text": "25 min, {price foot-massage}",
-      "items": [
-       "A relaxing massage of the whole foot",
-       "Neck and shoulders as an add-on",
-       "Walk-in and quick"
-      ]
-     },
-     "right": {
-      "title": "Reflexology",
-      "text": "30 min, {price reflexology}",
-      "items": [
-       "Steady pressure on set points",
-       "Calves included",
-       "Follows a traditional foot map"
-      ]
-     }
-    },
-    {
-     "type": "before",
-     "eyebrow": "Before you book",
-     "title": "Good to know",
-     "background": "",
-     "paras": [
-      "Tell us before we start if you have a cut, a blister or an infection on your feet, or a recent injury to the ankle or leg."
-     ],
-     "items": [],
-     "note": "Our rituals are for relaxation and wellbeing. They don't replace a medical diagnosis or treatment. If you're pregnant, have a health condition or a recent injury, tell us before you book."
-    },
-    {
-     "type": "faq",
-     "eyebrow": "FAQ",
-     "title": "Foot massage questions",
-     "items": [
-      [
-       "Do I need to book a foot massage?",
-       "No. Walk in and we'll seat you as soon as an armchair is free. Booking online guarantees your time."
-      ],
-      [
-       "Do I need to undress?",
-       "No, just your shoes and socks."
-      ],
-      [
-       "Can I add neck and shoulders?",
-       "Yes, 10 minutes of neck and shoulders for €10 more. Ask when you arrive or add it when you book."
-      ],
-      [
-       "Is it the same as reflexology?",
-       "Not quite. The foot massage relaxes the muscles of the feet. Reflexology works set points of the feet with steady pressure and includes the calves."
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "text": "Have an hour? Deluxe Reflexology adds a herbal foot spa and a neck and shoulder massage.",
-     "price": "{price deluxe-reflexology}",
-     "label": "See Deluxe Reflexology",
-     "ritual": "deluxe-reflexology"
-    }
-   ],
-   "h1_old": "Foot Massage in Madrid, 25 Minutes"
   }
  },
  "cards": {

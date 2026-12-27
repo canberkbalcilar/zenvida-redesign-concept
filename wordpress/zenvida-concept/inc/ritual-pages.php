@@ -111,6 +111,9 @@ function zv_ritual_page_apply( $post ) {
 	kses_remove_filters();
 	wp_update_post( array( 'ID' => $post->ID, 'post_content' => wp_slash( serialize_blocks( $blocks ) ) ) );
 	kses_init_filters();
+	if ( function_exists( 'zv_ritual_about_apply' ) ) {
+		zv_ritual_about_apply( $post->ID ); // the description from the current site goes back on top
+	}
 }
 
 add_action( 'init', function () {

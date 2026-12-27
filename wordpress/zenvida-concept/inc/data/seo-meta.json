@@ -19,7 +19,7 @@
   {
    "path": "/rituals/feet-legs/",
    "title": "Foot Reflexology & Foot Massage in Madrid | ZenVida",
-   "description": "Foot reflexology in Madrid for tired feet after a day in the city, plus foot massage from {price foot-massage}, in a reclining chair of your own. Three minutes from Sol."
+   "description": "Foot reflexology in Madrid for tired feet after a day in the city, in a reclining chair of your own. Three minutes from Sol."
   },
   {
    "path": "/rituals/face/",
@@ -30,11 +30,6 @@
    "path": "/rituals/spa/",
    "title": "Body Scrub & Spa Rituals in Madrid Centro | ZenVida",
    "description": "A body scrub in Madrid with Mar Menor salt, olive stone and almond oil, for soft skin without spending the whole day at a spa. A short walk from Puerta del Sol."
-  },
-  {
-   "path": "/rituals/feet-legs/foot-massage/",
-   "title": "Foot Massage in Madrid, 25 Min for {price foot-massage} | ZenVida",
-   "description": "Short on time? A 25-minute foot massage in Madrid for {price foot-massage}, three minutes from Sol. Add neck and shoulders for €10. No booking needed: just walk in as you pass."
   },
   {
    "path": "/rituals/feet-legs/reflexology/",
@@ -134,7 +129,7 @@
   {
    "path": "/offers/",
    "title": "Massage Packs & Monthly Plans in Madrid | ZenVida",
-   "description": "Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, and a monthly ritual from €55. Three minutes from Sol."
+   "description": "Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, plus massage specials and a loyalty card. Three minutes from Sol."
   },
   {
    "path": "/gift-cards/",

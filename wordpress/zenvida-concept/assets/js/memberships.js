@@ -6,7 +6,7 @@
   const cards = [...box.querySelectorAll('.mship-benefit')];
   const count = box.querySelector('.mship-count');
   const show = club => {
-    const tab = tabs.find(t => t.dataset.club === club) || tabs[0];
+    const tab = tabs.find(t => t.dataset.club === club) || tabs.find(t => t.dataset.club === 'all') || tabs[0];
     tabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
     cards.forEach(c => { c.hidden = tab.dataset.club !== 'all' && !c.dataset.clubs.split(' ').includes(tab.dataset.club); });
     count.textContent = tab.dataset.count;

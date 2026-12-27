@@ -171,25 +171,24 @@ function zv_seed( $mode = 'demo' ) {
 	/* ---------- Rituals ---------- */
 	// slug, name, area, card text, options, needs, flags, popularity, photo
 	$rituals = array(
-		array( 'foot-massage', 'Foot Massage', 'feet-legs', 'A quick, relaxing foot massage. Add 10 min of neck & shoulders for €10.', '25:25', 'feet', '', 7, '' ),
-		array( 'reflexology', 'Reflexology', 'feet-legs', 'Focused reflexology on the feet, plus the calves, for tired feet and legs.', '30:30', 'feet,travel', '', 9, '' ),
-		array( 'deluxe-reflexology', 'Deluxe Reflexology', 'feet-legs', 'Aromatherapy foot spa, reflexology and calf work, plus a neck & shoulder massage.', '60:50', 'feet,stress', 'sig', 10, 'b84849_9e0380cb868c40ad91407065069912cc~mv2.jpg' ),
-		array( 'swedish-massage', 'Swedish Massage', 'massage', 'Smooth, flowing full-body strokes with oil, for a slow and quiet hour.', '60:70, 90:100', 'stress', '', 8, '' ),
-		array( 'deep-tissue-massage', 'Deep Tissue Massage', 'massage', 'Firm, slow pressure for chronic tension, knots and stiffness.', '60:85, 90:120', 'back,sport', '', 9, '' ),
-		array( 'thai-massage', 'Thai Massage', 'massage', 'Stretching and pressure to release deep tension from sitting and screens.', '60:85, 90:120', 'back,sport', '', 7, '' ),
-		array( 'sports-massage', 'Sports Massage', 'massage', 'Recovery and muscle care before or after training or a race.', '60:85, 90:120', 'sport', '', 6, '' ),
-		array( 'lomi-lomi-massage', 'Lomi Lomi Massage', 'massage', 'Flowing Hawaiian forearm strokes with warm Spanish oils.', '60:70, 90:100', 'stress', '', 6, '' ),
-		array( 'lymphatic-drainage-massage', 'Lymphatic Drainage', 'massage', 'A gentle, rhythmic massage that leaves your legs feeling lighter.', '60:70, 90:100', 'travel,sport', '', 6, '' ),
-		array( 'combined-massage', 'Combined Massage', 'massage', 'Deep tissue, Swedish and reflexology blended around what you need today.', '90:115', 'back,stress', '', 7, '' ),
-		array( 'pregnancy-massage', 'Pregnancy Massage', 'massage', 'A gentle full-body massage adapted to pregnancy, from the second trimester.', '60:80', 'preg', '', 5, '' ),
+		array( 'reflexology', 'Reflexology', 'feet-legs', 'Foot reflexology plus the calves. Quick relief for tired feet and legs.', '30:30', 'feet,travel', '', 9, 'b84849_90199fc65ff145fe825bae7b01e1de01~mv2.jpg' ),
+		array( 'deluxe-reflexology', 'Deluxe Reflexology', 'feet-legs', 'Foot reflexology plus calves, Aromatherapy foot spa with neck, shoulder & back massage.', '60:50', 'feet,stress', 'sig', 10, 'b84849_9e0380cb868c40ad91407065069912cc~mv2.jpg' ),
+		array( 'swedish-massage', 'Swedish Massage', 'massage', 'Smooth, flowing full-body strokes with oil, for a slow and quiet hour.', '60:70, 90:100', 'stress', '', 8, 'b84849_860f30336a4a4fdd9508b0bccda0d2d1~mv2.jpg' ),
+		array( 'deep-tissue-massage', 'Deep Tissue Massage', 'massage', 'Firm, slow pressure for chronic tension, knots and stiffness.', '60:85, 90:120', 'back,sport', '', 9, 'b84849_5b2764a8d23d4deaa9df5c54bf4f8960~mv2.jpg' ),
+		array( 'thai-massage', 'Thai Massage', 'massage', 'Combines focussed pressure, stretching & natural movements for overall wellbeing.', '60:85, 90:120', 'back,sport', '', 7, 'b84849_b171441085d3434c8258991a53237047~mv2.jpg' ),
+		array( 'sports-massage', 'Sports Massage', 'massage', 'Recovery and muscle care before or after training or a race.', '60:85, 90:120', 'sport', '', 6, 'b84849_7d58b754bed343dfa90feaa9acacdbfd~mv2.jpg' ),
+		array( 'lomi-lomi-massage', 'Lomi Lomi Massage', 'massage', 'Flowing Hawaiian forearm strokes with warm Spanish oils.', '60:70, 90:100', 'stress', '', 6, 'b84849_952fc89a924c43b4b4657a68be426431~mv2.jpg' ),
+		array( 'lymphatic-drainage-massage', 'Lymphatic Drainage', 'massage', 'A soothing treatment to stimulate your body’s natural cleansing system & reduce swelling.', '60:70, 90:100', 'travel,sport', '', 6, 'b84849_4e8d66b9b6d145ca963603d3e50950ee~mv2.jpg' ),
+		array( 'combined-massage', 'Combined Massage', 'massage', 'Deep tissue, Swedish and reflexology blended around what you need today.', '90:115', 'back,stress', '', 7, 'b84849_af1a886ba758405b8489c19e32d7a91f~mv2.jpg' ),
+		array( 'pregnancy-massage', 'Pregnancy Massage', 'massage', 'A gentle full-body massage adapted to pregnancy, from the second trimester.', '60:80', 'preg', '', 5, 'b84849_a7e932b2846e4cbcb4c680d23632aa01~mv2.jpg' ),
 		array( 'travel-recovery', 'Travel Recovery', 'massage', 'Made for arrival day, when your feet and legs feel heavy after the flight.', '80:110', 'travel,feet', 'sig', 8, 'b84849_4e8d66b9b6d145ca963603d3e50950ee~mv2.jpg' ),
-		array( 'energy-balance', 'Energy Balance', 'massage', 'Full-body massage, meridian work, Reiki and chakra balancing.', '100:120', 'stress', 'sig', 6, 'b84849_3c6a459dcd71493ea41290b153870b6c~mv2.jpg' ),
+		array( 'energy-balance', 'Energy Balance', 'massage', 'A gentle full-body massage, meridian work, Reiki & chakra balancing.', '100:120', 'stress', 'sig', 6, 'b84849_3c6a459dcd71493ea41290b153870b6c~mv2.jpg' ),
 		array( 'thai-andaluz', 'Thai Andaluz', 'massage', 'Royal Thai massage with Andalusian aromatherapy oils and herbal compresses.', '110:135', 'back,stress', 'sig', 7, 'b84849_92debe14e8e14ebd940e25f5dbcf316f~mv2.png' ),
-		array( 'full-body-reset', 'Full Body Reset', 'massage', 'Facial and scalp massage, a slow full-body massage, then reflexology to finish.', '120:160', 'stress,travel', 'sig', 8, 'b84849_1f1fa72b2a3f4ef89474097bb85fdecc~mv2.jpg' ),
-		array( 'couples-massage', 'Couples Massage', 'massage', 'Two therapists, one shared room for partners, friends or family. Price for two.', '90:185, 120:240', 'two', 'sig,two', 7, 'b84849_c9b0f029c3b049788e35b0fcc213cf7b~mv2.jpg' ),
-		array( 'classic-facial-massage', 'Classic Facial Massage', 'face', 'A soft, soothing face and neck massage that leaves you looking rested.', '45:50, 60:70', 'glow,stress', '', 6, '' ),
-		array( 'kobido-facial-massage', 'Kobido Facial Massage', 'face', 'A fast, rhythmic Japanese facial massage, hands only, for a face that feels awake.', '45:60, 60:80', 'glow', '', 7, '' ),
-		array( 'ritual-levante', 'Ritual Levante', 'spa', 'Full-body scrub with Mar Menor salt, olive pit and almond oil. No massage needed.', '50:70', 'glow', 'seas', 5, '' ),
+		array( 'full-body-reset', 'Full Body Reset', 'massage', 'Our most indulgent head-to-toe massage experience is a ritual of relaxation & renewal.', '120:160', 'stress,travel', 'sig', 8, 'b84849_1f1fa72b2a3f4ef89474097bb85fdecc~mv2.jpg' ),
+		array( 'couples-massage', 'Couples Retreat', 'massage', 'Two therapists, one shared room for partners, friends or family. Price for two.', '90:185, 120:240', 'two', 'sig,two', 7, 'b84849_c9b0f029c3b049788e35b0fcc213cf7b~mv2.jpg' ),
+		array( 'classic-facial-massage', 'Classic Facial Massage', 'face', 'Relieves face and neck tension, reduces stress & improves circulation.', '45:50, 60:70', 'glow,stress', '', 6, 'b84849_18fa73ce6fb64e5d9767e3eea2c87528~mv2.jpg' ),
+		array( 'kobido-facial-massage', 'Kobido Facial Massage', 'face', 'A rhythmic Japanese massage that tones facial muscles for a natural lift.', '45:60, 60:80', 'glow', '', 7, 'b84849_3d55dc7d02a747aa8145262872ad4e73~mv2.jpg' ),
+		array( 'ritual-levante', 'Ritual Levante', 'spa', 'Full-body scrub with Mar Menor salt, olive pit and almond oil. No massage needed.', '50:70', 'glow', 'seas', 5, 'b84849_cef8848b33434ab3b4c5fb856ea0ab04~mv2.png' ),
 	);
 
 	foreach ( $rituals as $order => $r ) {
@@ -244,14 +243,13 @@ function zv_seed( $mode = 'demo' ) {
 
 	/* ---------- Offers & Packs, Gift Cards, Contact (created before the homepage, which links to them) ---------- */
 	$page = fn( $title, $slug, $blocks ) => wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => wp_slash( serialize_blocks( $blocks ) ) ) );
-	$pack = fn( $a ) => zv_b( 'zv/pack', $a );
 	$step = fn( $t, $x ) => zv_b( 'zv/step', array( 'title' => $t, 'text' => $x ) );
 	update_option( 'zv_packs', zv_packs_defaults() ); // after the rituals, which they point to
 	$gift_page = $page( 'Gift Cards', 'gift-cards', array(
 		zv_sec( array(), array( zv_b( 'zv/gift-builder', array( 'eyebrow' => 'Gift cards', 'title' => 'Give an hour of <em>calm</em>', 'text' => 'Any ritual or any amount, emailed in minutes. Valid for 6 months at our studio in Madrid Centro.' ) ) ) ),
 		zv_gift_photos_section(),
 		zv_sec( array( 'title' => 'Simple for you, lovely to receive' ), array( zv_b( 'zv/steps', array(), array(
-			$step( 'Choose', 'An amount, or a specific ritual like Deluxe Reflexology or the Couples Massage.' ),
+			$step( 'Choose', 'An amount, or a specific ritual like Deluxe Reflexology or the Couples Retreat.' ),
 			$step( 'Personalise', 'Add their name and a few words for the card.' ),
 			$step( 'We email it', 'To you, or straight to them on the day you choose: birthdays, anniversaries, Christmas morning.' ),
 			$step( 'They book', 'Online, on WhatsApp or by walking in. Valid for 6 months.' ),
@@ -266,10 +264,7 @@ function zv_seed( $mode = 'demo' ) {
 	$pack_faq    = zv_packs_faq();
 	$offers_page = $page( 'Offers & Packs', 'offers', array(
 		zv_offers_head_block(),
-		zv_sec( array( 'anchor' => 'membership' ), array( zv_b( 'zv/packs', array( 'layout' => 'plans', 'eyebrow' => 'Membership', 'title' => 'A monthly ritual, for less', 'text' => 'For regulars who want an hour for themselves every month, with priority booking and member prices on everything else.' ), array(
-			$pack( array( 'tab' => 'Just me', 'kicker' => 'Monthly', 'title' => 'One ritual a month', 'price' => '€55 / month', 'items' => "One 60-minute ritual every month\n15% off extra rituals and products\nPriority booking, also at weekends\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become a member', 'featured' => true ) ),
-			$pack( array( 'tab' => 'For two', 'kicker' => 'Monthly for two', 'title' => 'Side by side, every month', 'price' => '€99 / month', 'items' => "One 60-minute Couples ritual every month\n15% off extra rituals for both of you\nNo sign-on fee · cancel any time", 'btnLabel' => 'Become members' ) ),
-		) ) ) ),
+		zv_b( 'zv/seasonal' ),
 		zv_packs_section(),
 		zv_sec( array( 'anchor' => 'loyalty' ), array( zv_b( 'zv/steps', array( 'layout' => 'strip', 'eyebrow' => 'Loyalty card', 'title' => 'Every visit counts' ), array(
 			$step( 'Ask for a card', 'Free at the studio, or added to your booking. No app needed.' ),
@@ -281,7 +276,6 @@ function zv_seed( $mode = 'demo' ) {
 			array_merge( $pack_faq['Can I share my pack?'], array( true ) ),
 			$pack_faq['Can I use a pack for any ritual?'],
 			$pack_faq['How do I pay?'],
-			array( 'Can I cancel my membership?', 'Any time, with no fee. Rituals already paid for stay valid until the end of that month.' ),
 		), array( 'eyebrow' => 'Questions', 'title' => 'Good to know' ) ), zv_offers_gift_callout( array( 'linkUrl' => get_permalink( $gift_page ) ) ) ) ) ) ),
 	) );
 	$contact_page = $page( 'Contact', 'contact', array(
@@ -299,20 +293,17 @@ function zv_seed( $mode = 'demo' ) {
 	update_option( 'page_for_posts', $journal );
 
 	/* ---------- Settings ---------- */
-	$foot = get_page_by_path( 'foot-massage', OBJECT, 'ritual' );
 	update_option( 'zv_settings', array_merge( zv_defaults(), array(
 		'rituals_page' => (string) $rpage,
 		'demo_mode'    => $live ? '0' : '1',
 		'widget_on'    => $live ? '1' : '0', // the booking system only answers zenvida.es, so the online demo keeps the prototype card
-		'promo_text'   => 'Short on time? Foot Massage, 25 min for {price foot-massage} · add neck & shoulders for €10',
-		'promo_link_label' => 'Book now',
-		'promo_link_url' => $foot ? get_permalink( $foot ) : $rituals_url,
 	) ) );
 
 	/* ---------- Customer information, legal, groups, jobs ---------- */
 	$legal  = zv_seed_policy_pages();
 	$extra  = zv_seed_group_and_jobs_pages();
 	$refer  = zv_seed_referral_pages();
+	zv_seed_giveaway_pages();
 	$space  = zv_seed_space_page();
 	$press  = zv_seed_press_page();
 	$about  = zv_seed_about_page();
@@ -334,7 +325,7 @@ function zv_seed( $mode = 'demo' ) {
 	}
 	$area_links[] = array( 'All rituals & prices', $rituals_url );
 	zv_seed_menu( 'Rituals', 'footer-1', $area_links );
-	zv_seed_menu( 'Offers', 'footer-2', array( array( 'Membership', get_permalink( $offers_page ) . '#membership' ), array( 'Packs', get_permalink( $offers_page ) . '#packs' ), array( 'Gift Cards', get_permalink( $gift_page ) ), array( 'Loyalty Card', get_permalink( $offers_page ) . '#loyalty' ), array( 'Refer a friend', get_permalink( $refer['refer'] ) ) ) );
+	zv_seed_menu( 'Offers', 'footer-2', array( array( 'Membership', home_url( '/' . ZV_MEMBERSHIPS_SLUG . '/' ) ), array( 'Packs', get_permalink( $offers_page ) . '#packs' ), array( 'Gift Cards', get_permalink( $gift_page ) ), array( 'Loyalty Card', get_permalink( $offers_page ) . '#loyalty' ), array( 'Refer a friend', get_permalink( $refer['refer'] ) ) ) );
 	zv_seed_menu( 'Customer info', 'footer-3', array(
 		array( 'About us', get_permalink( $about ) ),
 		array( 'Contact us', get_permalink( $contact_page ) ),
@@ -416,7 +407,6 @@ function zv_seed( $mode = 'demo' ) {
 /** Body map: where each ritual helps. Editable per ritual in "Ritual details". */
 function zv_seed_zones() {
 	return array(
-		'foot-massage'               => array( 'feet' ),
 		'reflexology'                => array( 'feet', 'mind' ),
 		'deluxe-reflexology'         => array( 'feet', 'legs', 'neck', 'mind' ),
 		'swedish-massage'            => array( 'back', 'whole', 'mind' ),
@@ -457,13 +447,13 @@ function zv_home_blocks( $rituals_url, $term_url ) {
 	return array(
 		zv_b( 'zv/hero', array( 'image' => zv_img( 'b84849_1f76460dcaab4a9d9b293ecf6b206bf4~mv2.jpg', 2000, 1200 ) ) ),
 		zv_b( 'zv/quick-book' ),
-		zv_sec( array( 'background' => 'cream', 'eyebrow' => 'Body map', 'title' => 'Where do you feel it <em>today</em>?', 'text' => 'Tap the body and we show the rituals that help there.' ), array( zv_b( 'zv/body-map' ) ) ),
-		zv_sec( array( 'eyebrow' => 'Our rituals', 'title' => 'Or choose by area', 'linkLabel' => 'See all rituals with prices', 'linkUrl' => $rituals_url ), array(
+		zv_sec( array( 'background' => 'cream', 'title' => 'Body Map: Where do you feel it <em>today</em>?', 'text' => 'Tap the body and we show the rituals that help there.' ), array( zv_b( 'zv/body-map' ) ) ),
+		zv_sec( array( 'eyebrow' => 'Our rituals', 'title' => 'Choose by area', 'linkLabel' => 'See all rituals with prices', 'linkUrl' => $rituals_url ), array(
 			zv_b( 'zv/area-grid', array(), array(
 				$tile( 'Feet & Legs', 'Reflexology from {price-from feet-legs} · our speciality', $term_url( 'feet-legs' ), zv_img( 'b84849_bc97f0d7591f40d3a0dce6cb229264c7~mv2.png', 900, 1100 ), '#C9A97A' ),
 				$tile( 'Massage', '13 rituals · from {price-from massage}', $term_url( 'massage' ), zv_img( 'b84849_053fa3c0ce6547089bbdce2b11a786e6~mv2.png', 700, 520 ), '#8E9A82' ),
 				$tile( 'Face', 'Kobido & facial · from {price-from face}', $term_url( 'face' ), zv_img( 'b84849_a884823698e844ed8db2619d9bece665~mv2.png', 700, 520 ), '#C79A8E' ),
-				$tile( 'For two', 'Couples Massage · from {price couples-massage}', $rituals_url . '#two', zv_img( 'b84849_c9b0f029c3b049788e35b0fcc213cf7b~mv2.jpg', 700, 520 ), '#8d4a58' ),
+				$tile( 'For two', 'Couples Retreat · from {price couples-massage}', $rituals_url . '#two', zv_img( 'b84849_c9b0f029c3b049788e35b0fcc213cf7b~mv2.jpg', 700, 520 ), '#8d4a58' ),
 				$tile( 'Spa & Body', 'Seasonal: Ritual Levante', $term_url( 'spa' ), zv_img( 'b84849_f8657f30cf25410c9d3a2c4b899b82f3~mv2.jpg', 700, 520 ), '#8FA3B0' ),
 			) ),
 			zv_b( 'zv/need-chips' ),
@@ -503,7 +493,7 @@ function zv_home_blocks( $rituals_url, $term_url ) {
 					array( 'What is ZenVida?', 'A wellness studio for restorative foot reflexology and full-body massage: luxurious, culturally immersive rituals rooted in Spanish heritage.', true ),
 					array( 'Do I need to book?', 'No, walk-ins are welcome. Booking online guarantees your time; a €25 deposit secures it and the rest is paid after your ritual.' ),
 					array( 'What is your cancellation policy?', "Please give at least 4 hours' notice to cancel or reschedule. Appointments cancelled with less notice, or missed, are charged in full." ),
-					array( 'Do you offer couples or group rituals?', 'Yes. Couples Massage has two therapists in one shared room, and many rituals can be booked for groups of up to six.' ),
+					array( 'Do you offer couples or group rituals?', 'Yes. Couples Retreat has two therapists in one shared room, and many rituals can be booked for groups of up to six.' ),
 					array( 'Are your rituals suitable for pregnancy?', "Our Pregnancy Massage is adapted for every trimester. Tell us you're pregnant when you book so we can guide you." ),
 					array( 'Is ZenVida suitable for tourists?', 'Absolutely. Our rituals restore tired legs and feet after exploring Madrid or a long flight. All our staff speak English.' ),
 				), array( 'eyebrow' => 'FAQ', 'title' => 'Good to know' ) ),
@@ -523,7 +513,7 @@ function zv_offers_block() {
 	$o = $o ? get_permalink( $o ) : home_url( '/' );
 	$g = $g ? get_permalink( $g ) : home_url( '/' );
 	return zv_b( 'zv/offers', array(), array(
-		zv_b( 'zv/offer', array( 'kicker' => 'Membership', 'title' => '€55 / month', 'text' => 'A monthly ritual, priority booking and member discounts. No sign-on fee.', 'linkLabel' => 'Join →', 'url' => $o . '#membership', 'featured' => true ) ),
+		zv_b( 'zv/offer', array( 'kicker' => 'Membership', 'title' => '€58 / month', 'text' => 'A monthly ritual, priority booking and member discounts. No sign-on fee.', 'linkLabel' => 'Join →', 'url' => home_url( '/' . ZV_MEMBERSHIPS_SLUG . '/' ), 'featured' => true ) ),
 		zv_b( 'zv/offer', array( 'kicker' => 'Packs', 'title' => '3, 5 or 10 sessions', 'text' => 'Deluxe Reflexology or massage: buy your sessions together, book them when it suits you.', 'linkLabel' => 'See packs →', 'url' => $o . '#packs' ) ),
 		zv_b( 'zv/offer', array( 'kicker' => 'Gift cards', 'title' => 'Give calm', 'text' => 'Any ritual or amount, delivered by email in minutes.', 'linkLabel' => 'Send a gift →', 'url' => $g ) ),
 		zv_b( 'zv/offer', array( 'kicker' => 'Loyalty card', 'title' => 'Earn stamps', 'text' => 'Every massage earns stamps toward a free ritual.', 'linkLabel' => 'How it works →', 'url' => $o . '#loyalty' ) ),
@@ -542,7 +532,7 @@ function zv_rituals_blocks() {
 					array( 'Do I need to book?', 'No, walk in anytime. Booking online guarantees your time and lets you choose your therapist.', true ),
 					array( 'Which ritual should I choose first?', 'For tired feet after walking Madrid, start with Deluxe Reflexology. For back and neck tension, try Deep Tissue or Thai. Not sure? Use "Help me choose" above.' ),
 					array( "What's the difference between reflexology and massage?", 'Massage works the muscles directly. Reflexology works pressure points on the feet that connect to the whole body, for deep, whole-body relaxation.' ),
-					array( 'Can I come with friends or my partner?', 'Yes. Couples Massage has two therapists in one shared room, and several rituals can be booked for small groups.' ),
+					array( 'Can I come with friends or my partner?', 'Yes. Couples Retreat has two therapists in one shared room, and several rituals can be booked for small groups.' ),
 				), array( 'eyebrow' => 'Before you come', 'title' => 'Good to know' ) ),
 				zv_b( 'zv/visit' ),
 			) ),
@@ -591,7 +581,6 @@ function zv_deluxe_blocks( $visit_section ) {
 				'Booked for four of us before a wedding. Calm room, lovely therapists, and the neck massage was a bonus.',
 				"Best sleep I've had in weeks. I'm coming back monthly as they recommended.",
 			) ),
-			zv_b( 'zv/callout', array( 'icon' => '', 'text' => '<strong>Short on time? Foot Massage, 25 min.</strong> A quick, relaxing foot massage. Add neck & shoulders for 10 min (+€10).', 'price' => '{price foot-massage}', 'linkLabel' => 'View ritual', 'linkUrl' => get_permalink( get_page_by_path( 'foot-massage', OBJECT, 'ritual' ) ) ?: zv_rituals_url() ) ),
 		) ),
 		zv_sec( array( 'eyebrow' => 'FAQ', 'title' => 'Good to know' ), array( zv_faq( array(
 			array( 'What is foot reflexology?', 'It applies targeted pressure to specific reflex zones on the feet that correspond to different organs and systems throughout the body, supporting balance, circulation and whole-body relaxation.', true ),

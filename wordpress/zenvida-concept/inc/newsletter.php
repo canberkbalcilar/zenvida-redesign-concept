@@ -7,6 +7,9 @@
  *   flow starts for new subscribers with the tag "Respiro Homepage".
  * - WhatsApp signups, and email signups while Mailchimp is not connected or does not
  *   answer, are saved under Messages (and emailed to the team), so nobody is lost.
+ * - The Journal has the full form (name, email, WhatsApp, language, how they found us): the
+ *   email goes to Mailchimp with the name and the chosen language, and the whole signup is kept
+ *   under Messages, because the WhatsApp number and the answer have no place in Mailchimp.
  * - Event guests who tick "Email me about new events" use the same helper, with the
  *   event's own tag (inc/tickets.php).
  */
@@ -67,10 +70,15 @@ add_action( 'wp_ajax_nopriv_zv_newsletter', 'zv_receive_newsletter' );
 function zv_receive_newsletter() {
 	$in    = wp_unslash( $_POST ); // phpcs:ignore -- public form; protected by trap field, timing and rate limit
 	$fail  = fn( $msg ) => wp_send_json_error( array( 'message' => $msg ), 400 );
-	$wa    = 'wa' === ( $in['channel'] ?? '' );
-	$value = trim( sanitize_text_field( $in['value'] ?? '' ) );
+	$full  = ! empty( $in['full'] ); // the Journal form
+	$wa    = ! $full && 'wa' === ( $in['channel'] ?? '' );
+	$value = trim( sanitize_text_field( $in[ $full ? 'email' : 'value' ] ?? '' ) );
+	$name  = $full ? trim( sanitize_text_field( $in['name'] ?? '' ) ) : '';
+	$phone = $full ? trim( sanitize_text_field( $in['phone'] ?? '' ) ) : '';
+	$from  = $full ? sanitize_text_field( $in['source'] ?? '' ) : '';
 	$lang  = in_array( $in['lang'] ?? '', array( 'en', 'es' ), true ) ? $in['lang'] : zv_lang(); // the page's language, sent by the form
 	$say   = fn( $en ) => zv_tk__( $en, $lang );
+	$send  = $full && in_array( $in['nlang'] ?? '', array( 'en', 'es' ), true ) ? $in['nlang'] : $lang; // the language they want the newsletter in
 	$done  = $say( $wa ? 'Thank you! We will write to you on WhatsApp soon.' : 'Thank you! Your welcome email is on its way.' );
 
 	// Spam traps: a filled hidden field, or a form sent within 2 seconds of loading.
@@ -82,30 +90,41 @@ function zv_receive_newsletter() {
 	if ( $count >= 5 ) {
 		$fail( $say( 'You have tried several times. Please try again in an hour.' ) );
 	}
+	if ( $full && '' === $name ) {
+		$fail( $say( 'Please add your name.' ) );
+	}
 	if ( $wa ? ! preg_match( '/^\+?[\d\s]{8,20}$/', $value ) : ! is_email( $value ) ) {
 		$fail( $say( $wa ? 'Please enter a valid WhatsApp number.' : 'Please enter a valid email address.' ) );
+	}
+	if ( $full && ! preg_match( '/^\+?[\d\s]{8,20}$/', $phone ) ) {
+		$fail( $say( 'Please enter a valid WhatsApp number.' ) );
+	}
+	if ( $full && ! in_array( $from, zv_journal_sources(), true ) ) {
+		$fail( $say( 'Please tell us how you heard about us.' ) );
 	}
 	if ( empty( $in['consent'] ) ) {
 		$fail( $say( 'Please tick the box to accept the privacy policy.' ) );
 	}
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
-	if ( ! $wa && zv_mc_subscribe( $value, $lang, array( zv_mc_news_tag() ) ) ) {
+	$parts = explode( ' ', $name, 2 );
+	$took  = ! $wa && zv_mc_subscribe( $value, $send, array( zv_mc_news_tag() ), $full ? array( 'FNAME' => $parts[0], 'LNAME' => $parts[1] ?? '' ) : array() );
+	if ( $took && ! $full ) {
 		wp_send_json_success( array( 'message' => $done ) );
 	}
 
 	// WhatsApp, or Mailchimp did not take it: keep it under Messages for the team.
-	$why = $wa ? 'Asked to hear from us on WhatsApp. Please add them to your WhatsApp list.' : ( zv_mc_ready() ? 'Mailchimp did not answer, so this email is not in your audience yet. Please add it by hand.' : 'Mailchimp is not connected yet (Events → Ticket settings), so this email is not in your audience. Please add it by hand.' );
-	$id  = wp_insert_post( array( 'post_type' => 'zv_message', 'post_status' => 'publish', 'post_title' => mb_substr( $value . ' · Newsletter signup', 0, 140 ), 'post_content' => $why ) );
+	$why = $took ? 'In your Mailchimp audience with the newsletter tag. The WhatsApp number and how they found you are kept here.' : ( $wa ? 'Asked to hear from us on WhatsApp. Please add them to your WhatsApp list.' : ( zv_mc_ready() ? 'Mailchimp did not answer, so this email is not in your audience yet. Please add it by hand.' : 'Mailchimp is not connected yet (Events → Ticket settings), so this email is not in your audience. Please add it by hand.' ) );
+	$id  = wp_insert_post( array( 'post_type' => 'zv_message', 'post_status' => 'publish', 'post_title' => mb_substr( ( $full ? $name : $value ) . ' · Newsletter signup', 0, 140 ), 'post_content' => $why ) );
 	if ( ! $id || is_wp_error( $id ) ) {
 		$fail( $say( 'Sorry, something went wrong. Please write to us on WhatsApp.' ) );
 	}
 	update_post_meta( $id, 'zv_msg', array(
 		'kind'    => 'newsletter',
 		'email'   => $wa ? '' : $value,
-		'phone'   => $wa ? $value : '',
+		'phone'   => $wa ? $value : $phone,
 		'topic'   => 'Newsletter signup',
-		'details' => array( 'Language' => 'es' === $lang ? 'Spanish' : 'English' ),
+		'details' => array_filter( array( 'Language' => 'es' === $send ? 'Spanish' : 'English', 'How they found us' => $from ) ),
 		'page'    => esc_url_raw( $in['page'] ?? '' ),
 		'consent' => current_time( 'mysql' ),
 		'cv_path' => '',
@@ -113,7 +132,7 @@ function zv_receive_newsletter() {
 	) );
 	update_post_meta( $id, 'zv_unread', '1' );
 	$to = zv_opt( 'contact_to' ) ?: zv_opt( 'email' );
-	if ( is_email( $to ) ) {
+	if ( ! $took && is_email( $to ) ) { // Mailchimp has it: no email for every signup
 		wp_mail( $to, '[ZenVida] Newsletter signup', implode( "\n", array( 'Newsletter signup', '', ( $wa ? 'WhatsApp: ' : 'Email: ' ) . $value, '', $why, '', 'Open in WordPress: ' . admin_url( 'post.php?post=' . $id . '&action=edit' ) ) ) );
 	}
 	wp_send_json_success( array( 'message' => $done ) );
@@ -144,4 +163,50 @@ function zv_newsletter_box() {
 		$find( parse_blocks( (string) get_post_field( 'post_content', $front ) ) );
 	}
 	return render_block( array( 'blockName' => 'zv/newsletter', 'attrs' => $attrs, 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) );
+}
+
+/* ------------------------------------------------------------- the Journal form */
+
+/** "How did you hear about us?", as on the form of the old website. */
+function zv_journal_sources() {
+	return array( 'Facebook', 'Instagram', 'Google Search', 'Google Maps', 'Google Ad', 'Friend', 'Other' );
+}
+
+/**
+ * The signup box of the Journal: full name, email, WhatsApp, language and how they found us.
+ * $intro: also print the intro text (Site settings); the Journal list has it under its heading already.
+ */
+function zv_journal_subscribe( $intro = true ) {
+	$es    = 'es' === zv_lang();
+	$text  = trim( (string) zv_opt( 'journal_intro' ) );
+	$links = array();
+	foreach ( array( 'terms-of-use' => 'Terms of use', 'privacy-policy' => 'Privacy Policy' ) as $slug => $label ) {
+		$p = get_page_by_path( $slug );
+		if ( $p && 'publish' === $p->post_status ) {
+			$links[] = '<a href="' . esc_url( get_permalink( $p ) ) . '">' . $label . '</a>';
+		}
+	}
+	$opts = '<option value=""></option>';
+	foreach ( zv_journal_sources() as $s ) {
+		$opts .= '<option value="' . esc_attr( $s ) . '">' . esc_html( $s ) . '</option>';
+	}
+	return '<div class="news news-full" id="subscribe"><div><h2>Subscribe to Respiro Newsletter</h2>' . ( $intro && $text ? '<p>' . esc_html( $text ) . '</p>' : '' ) . '</div>'
+		. '<form class="zform nfull" data-subscribe novalidate>'
+		. '<label>Full name <input type="text" name="name" autocomplete="name" required></label>'
+		. '<div class="zf-row"><label>Email <input type="email" name="email" autocomplete="email" required></label>'
+		. '<label>WhatsApp <input type="tel" name="phone" placeholder="+34 600 000 000" autocomplete="tel" required></label></div>'
+		. '<div class="zf-row"><fieldset class="nlang"><legend>Language</legend>'
+		. '<label><input type="radio" name="nlang" value="en"' . ( $es ? '' : ' checked' ) . '> <span translate="no" data-no-translation>English</span></label>'
+		. '<label><input type="radio" name="nlang" value="es"' . ( $es ? ' checked' : '' ) . '> <span translate="no" data-no-translation>Español</span></label></fieldset>'
+		. '<label>How did you hear about us? <select name="source" required>' . $opts . '</select></label></div>'
+		. '<label class="zf-consent"><input type="checkbox" name="consent" value="1"> <span>I accept the terms and conditions and the privacy policy.</span></label>'
+		. ( $links ? '<p class="zf-terms">' . implode( ' <span aria-hidden="true">|</span> ', $links ) . '</p>' : '' )
+		. '<div class="zf-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
+		. '<div class="zf-foot"><button class="btn btn-dark" type="submit">Subscribe</button></div>'
+		. '<div class="nok" data-nok role="status" hidden></div></form></div>';
+}
+
+/** The English texts of the Journal signup, as the page prints them: their Spanish is in inc/data/es.json. */
+function zv_journal_texts() {
+	return array( 'Full name', 'Subscribe to Respiro Newsletter', zv_defaults()['journal_intro'], 'Subscribe', 'How did you hear about us?', 'Google Search', 'Google Ad', 'Friend', 'I accept the terms and conditions and the privacy policy.' );
 }

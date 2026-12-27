@@ -7,7 +7,7 @@
  * "Save €20" is worked out from the price of one visit in Rituals and only shows when it is true.
  * The button opens the pack's own page in Mindbody, or WhatsApp when there is none. Mindbody has a
  * separate pack for each language, so the Spanish page uses the Spanish link.
- * Under the cards: the classic packs (Express, Zen Balance, Zen Starter) as a table, with one switch.
+ * Under the cards: the massage specials (combinations sold at the studio) as cards, with one switch.
  * Sites made before 1.35.0 had three packs as blocks inside the page: replaced here once.
  */
 
@@ -92,18 +92,38 @@ function zv_packs_defaults() {
 	return $out;
 }
 
-/** The classic packs: any ritual of the same length, sold over WhatsApp or at the studio. */
+/** The massage specials under the packs: combinations sold at the studio, each with a button to WhatsApp. */
 function zv_packs_classic_defaults() {
+	$free = '15 FREE minutes | Extra massage time to focus on whichever area needs the most attention.';
+	$one  = fn( $name, $min, $price, $was, $text, $items, $after = '' ) => array( 'name' => $name, 'title' => $min . ' min', 'text' => $text, 'items' => implode( "\n", $items ), 'after' => $after, 'price' => $price, 'was' => $was, 'btn' => 'Book on WhatsApp', 'note' => '', 'link' => '', 'main' => false, 'on' => true );
 	return array(
-		'on'    => true,
-		'title' => 'Come back for less',
-		'text'  => 'Buy several sessions at once and save. Every pack can be shared with family and friends and used for any ritual of the same length.',
-		'packs' => array(
-			array( 'name' => 'Express', 'title' => '5 × Foot Massage, 25 min', 'items' => "Five 25-minute foot massages\nPerfect for a lunch break\nValid for 6 months", 'price' => 110, 'was' => 125, 'btn' => 'Get the Express pack', 'note' => '', 'link' => '', 'main' => false, 'on' => true ),
-			array( 'name' => 'Zen Balance', 'title' => '10 sessions of 60 min', 'items' => "Ten 60-minute rituals: reflexology or massage\nShare with family and friends\nValid for 12 months\nFree foot-bath upgrade every visit", 'price' => 480, 'was' => 600, 'btn' => 'Get Zen Balance', 'note' => 'Most popular with people who live in Madrid', 'link' => '', 'main' => true, 'on' => true ),
-			array( 'name' => 'Zen Starter', 'title' => '5 sessions of 60 min', 'items' => "Five 60-minute rituals: reflexology or massage\nShare with family and friends\nValid for 6 months", 'price' => 255, 'was' => 300, 'btn' => 'Get Zen Starter', 'note' => '', 'link' => '', 'main' => false, 'on' => true ),
+		'on'      => true,
+		'eyebrow' => 'Massage specials',
+		'title'   => 'Popular combinations, just for you',
+		'text'    => '',
+		'packs'   => array(
+			$one( 'Back to Rhythm', 110, 129, 150, 'Nearly 2 hours of hands, skin renewal and warm towels – and something Spanish to take home.', array(
+				'Relaxing Swedish Massage · 60 min | A soothing massage with long, flowing strokes that melt away stress and stiffness, boost circulation and leave body and mind calm and renewed.',
+				'Ritual Levante · 35 min | Our full-body exfoliation with Mar Menor sea salt, ground olive pit, cold-pressed almond oil and Spanish essential oils. Lift away dull skin and finish with a traditional warm, damp-towel removal, no shower needed. Skin left soft, glowing and lightly scented with orange, lemon and mint.',
+				$free,
+			) ),
+			$one( 'Deep Relief Ritual', 90, 119, 130, 'An hour and a half of deep pressure, work on the feet – and something Spanish to take home.', array(
+				'Deep Tissue Massage · 60 min | Slow, sustained work through the deeper layers of muscle to release knots, contractures and accumulated tension. Firm pressure, unhurried pace, relief that lasts.',
+				'Foot Reflexology · 15 min | Precise pressure on the reflex points of the feet, where a day’s fatigue settles without you noticing. This is unhurried work that releases the whole body from the ground up.',
+				$free,
+			) ),
+			$one( 'Zen Balance', 70, 99, 120, 'Every session is personalised, blending Deep tissue and Swedish massage techniques to suit your body’s needs, and includes:', array(
+				'a classic facial massage to ease tension and refresh your complexion',
+				'soothing hot stones to release deeper muscle tension',
+			), 'Designed to restore harmony between body and mind, it leaves you relaxed, recharged and reconnected with your sense of calm.' ),
 		),
 	);
+}
+
+/** True while the box under the packs still holds the three packs it started with (Express, Zen Balance, Zen Starter). */
+function zv_packs_classic_is_old( $c ) {
+	$names = is_array( $c ) ? array_column( (array) ( $c['packs'] ?? array() ), 'name' ) : array();
+	return array( 'Express', 'Zen Balance', 'Zen Starter' ) === $names && 'Come back for less' === ( $c['title'] ?? '' ) && ! isset( $c['eyebrow'] );
 }
 
 function zv_packs_data() {
@@ -113,6 +133,8 @@ function zv_packs_data() {
 	}
 	$packs = array_filter( (array) ( $d['packs'] ?? array() ), 'is_array' );
 	$classic = is_array( $d['classic'] ?? null ) ? $d['classic'] : zv_packs_classic_defaults();
+	$classic += array( 'eyebrow' => 'Packs', 'title' => '', 'text' => '', 'packs' => array() ); // saved before 1.36.11: no small heading of its own
+	$classic['packs'] = array_map( fn( $p ) => (array) $p + array( 'text' => '', 'after' => '' ), (array) $classic['packs'] );
 	return array(
 		'classic' => $classic,
 		'per'   => 8 === (int) ( $d['per'] ?? 4 ) ? 8 : 4,
@@ -213,30 +235,36 @@ function zv_render_ritual_packs() {
 	return '<div class="pk" data-packs><div class="pk-grid">' . $cards . '</div>' . $pager . '</div>' . $classic;
 }
 
-/** The classic packs under the cards: heading and one row per pack. Empty when switched off. */
+/** The massage specials under the packs: heading and one card per special. Empty when switched off. */
 function zv_packs_classic( $c ) {
-	$rows = '';
+	$cards = '';
 	foreach ( empty( $c['on'] ) ? array() : (array) $c['packs'] as $p ) {
 		if ( empty( $p['on'] ) || $p['price'] <= 0 || '' === $p['name'] ) {
 			continue;
 		}
 		$eur   = fn( $n ) => zv_e( zv__( '€{n}', array( 'n' => zv_packs_num( $n ) ) ) );
-		$items = array_filter( array_map( 'trim', explode( "\n", (string) $p['items'] ) ) );
-		$less  = $p['was'] > $p['price'] ? (int) round( 100 * ( $p['was'] - $p['price'] ) / $p['was'] ) : 0;
-		$url   = zv_packs_buy_url( $p ) ?: 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ) . '?text=' . rawurlencode( zv__( 'Hi ZenVida! I would like this pack: {name}, {what}.', array( 'name' => zv_tr( $p['name'] ), 'what' => zv_tr( $p['title'] ) ) ) );
-		$rows .= '<div class="pack' . ( $p['main'] ? ' featured' : '' ) . '">'
-			. ( $less ? '<span class="pack-save" data-no-translation>' . zv_e( zv__( 'Save {d}%', array( 'd' => $less ) ) ) . '</span>' : '' )
-			. '<span class="k">' . zv_e( $p['name'] ) . '</span>'
-			. '<h3>' . zv_e( $p['title'] ) . '</h3>'
-			. '<div class="pack-price" data-no-translation><b>' . $eur( $p['price'] ) . '</b>' . ( $less ? '<s>' . $eur( $p['was'] ) . '</s>' : '' ) . '</div>'
-			. ( $items ? '<ul>' . implode( '', array_map( fn( $t ) => '<li><span>' . zv_e( $t ) . '</span></li>', $items ) ) . '</ul>' : '' )
-			. zv_btn( $p['btn'] ?: 'Buy this pack', $url, $p['main'] ? 'sand' : 'dark', 0 !== strpos( $url, home_url() ) ? ' target="_blank" rel="noopener"' : '' )
+		$items = '';
+		$plain = array();
+		foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $p['items'] ) ) ) as $line ) { // "Name | description", or one plain line
+			$part    = array_map( 'trim', explode( '|', $line, 2 ) );
+			$plain[] = implode( ': ', array_filter( $part ) );
+			$items  .= '' !== ( $part[1] ?? '' ) ? '<li><b>' . zv_e( $part[0] ) . '</b><span>' . zv_e( $part[1] ) . '</span></li>' : '<li><span>' . zv_e( $part[0] ) . '</span></li>';
+		}
+		$url   = zv_packs_buy_url( $p ) ?: 'https://wa.me/' . preg_replace( '/\D/', '', zv_opt( 'whatsapp' ) ) . '?text=' . rawurlencode( zv__( 'Hi ZenVida! I would like to book: {name}, {what}.', array( 'name' => zv_tr( $p['name'] ), 'what' => zv_tr( $p['title'] ) ) ) );
+		$cards .= '<article class="pack' . ( $p['main'] ? ' featured' : '' ) . '">'
+			. ( '' !== $p['title'] ? '<span class="k">' . zv_e( $p['title'] ) . '</span>' : '' )
+			. '<h3>' . zv_e( $p['name'] ) . '</h3>'
+			. '<div class="pack-price" data-no-translation><b>' . $eur( $p['price'] ) . '</b>' . ( $p['was'] > $p['price'] ? '<span class="was">' . zv_e( zv__( 'Regular price' ) ) . ' <s>' . $eur( $p['was'] ) . '</s></span>' : '' ) . '</div>'
+			. ( '' !== $p['text'] ? '<p class="sp-text">' . zv_e( $p['text'] ) . '</p>' : '' )
+			. ( $items ? '<ul>' . $items . '</ul>' : '' )
+			. ( '' !== $p['after'] ? '<p class="sp-text">' . zv_e( $p['after'] ) . '</p>' : '' )
+			. zv_btn( $p['btn'] ?: 'Book on WhatsApp', $url, $p['main'] ? 'sand' : 'dark', 0 !== strpos( $url, home_url() ) ? ' target="_blank" rel="noopener"' : '' )
 			. ( $p['note'] ? '<small>' . zv_e( $p['note'] ) . '</small>' : '' )
-			. '</div>';
-		zv_sd_add( 'pack', array( 'kicker' => $p['name'], 'title' => $p['title'], 'price' => '€' . zv_packs_num( $p['price'] ), 'items' => $p['items'] ) );
+			. '</article>';
+		zv_sd_add( 'pack', array( 'kicker' => $p['name'], 'title' => $p['title'], 'price' => '€' . zv_packs_num( $p['price'] ), 'items' => implode( "\n", array_filter( array_merge( array( $p['text'] ), $plain, array( $p['after'] ) ) ) ) ) );
 	}
-	return '' === $rows ? '' : '<div class="pk-classic" id="classic-packs"><div class="sec-head"><div><span class="eyebrow">' . zv_e( 'Packs' ) . '</span><h2>' . zv_e( $c['title'] ) . '</h2>'
-		. ( $c['text'] ? '<p class="lead">' . zv_e( $c['text'] ) . '</p>' : '' ) . '</div></div><div class="packs rows">' . $rows . '</div></div>';
+	return '' === $cards ? '' : '<div class="pk-classic" id="specials"><div class="sec-head"><div>' . ( '' !== $c['eyebrow'] ? '<span class="eyebrow">' . zv_e( $c['eyebrow'] ) . '</span>' : '' ) . '<h2>' . zv_e( $c['title'] ) . '</h2>'
+		. ( $c['text'] ? '<p class="lead">' . zv_e( $c['text'] ) . '</p>' : '' ) . '</div></div><div class="packs specials">' . $cards . '</div></div>';
 }
 
 /* --------------------------------------------- one-time change of the Offers page */
@@ -246,7 +274,7 @@ function zv_packs_section() {
 	return zv_sec( array(
 		'anchor'  => 'packs',
 		'eyebrow' => 'Packs',
-		'title'   => 'More sessions, one price',
+		'title'   => 'Come back for less',
 		'text'    => 'Buy your sessions together, then book each one when it suits you.',
 	), array( zv_b( 'zv/ritual-packs' ) ) );
 }
@@ -256,7 +284,7 @@ function zv_packs_faq() {
 	return array(
 		'Can I share my pack?'            => array( 'How long is my pack valid?', 'Each pack shows how long it is valid, counted from the day you buy it. Please use all your sessions before it ends.' ),
 		'Can I use a pack for any ritual?' => array( 'Can I use a pack for any ritual?', 'Each pack says which rituals it covers. For a longer ritual you pay the difference at the studio.' ),
-		'How do I pay?'                   => array( 'How do I pay?', 'Packs: online when you buy them, or at the studio by card or cash. Memberships: at the studio, or we send you a secure payment link.' ),
+		'How do I pay?'                   => array( 'How do I pay?', 'Packs: online when you buy them, or at the studio by card or cash.' ),
 	);
 }
 
@@ -348,7 +376,7 @@ add_action( 'init', function () {
 	}
 	$old = 'Massage packs in Madrid to come back for less: 5 or 10 sessions you can share with family and friends, and a monthly ritual from €55. Three minutes from Sol.';
 	if ( $offers && get_post_meta( $offers->ID, 'rank_math_description', true ) === $old ) {
-		update_post_meta( $offers->ID, 'rank_math_description', 'Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, and a monthly ritual from €55. Three minutes from Sol.' );
+		update_post_meta( $offers->ID, 'rank_math_description', 'Massage packs in Madrid: 3, 5 or 10 sessions of massage or reflexology in one payment, plus massage specials and a loyalty card. Three minutes from Sol.' );
 	}
 }, 42 );
 
@@ -416,14 +444,16 @@ add_action( 'admin_post_zv_packs', function () {
 	if ( is_array( $in['classic'] ?? null ) ) {
 		$c               = $in['classic'];
 		$money           = fn( $v ) => max( 0, round( (float) str_replace( ',', '.', (string) $v ), 2 ) );
-		$data['classic'] = array( 'on' => ! empty( $c['on'] ), 'title' => sanitize_text_field( (string) ( $c['title'] ?? '' ) ), 'text' => sanitize_text_field( (string) ( $c['text'] ?? '' ) ), 'packs' => array() );
+		$data['classic'] = array( 'on' => ! empty( $c['on'] ), 'eyebrow' => sanitize_text_field( (string) ( $c['eyebrow'] ?? '' ) ), 'title' => sanitize_text_field( (string) ( $c['title'] ?? '' ) ), 'text' => sanitize_text_field( (string) ( $c['text'] ?? '' ) ), 'packs' => array() );
 		foreach ( (array) ( $c['packs'] ?? array() ) as $row ) {
 			$row = (array) $row;
 			$t   = fn( $k ) => sanitize_text_field( (string) ( $row[ $k ] ?? '' ) );
 			$data['classic']['packs'][] = array(
 				'name'  => $t( 'name' ),
 				'title' => $t( 'title' ),
+				'text'  => $t( 'text' ),
 				'items' => trim( sanitize_textarea_field( (string) ( $row['items'] ?? '' ) ) ),
+				'after' => $t( 'after' ),
 				'price' => $money( $row['price'] ?? 0 ),
 				'was'   => $money( $row['was'] ?? 0 ),
 				'btn'   => $t( 'btn' ),
@@ -436,6 +466,7 @@ add_action( 'admin_post_zv_packs', function () {
 	}
 	update_option( 'zv_packs', $data );
 	update_option( 'zv_packs_setup', '2' );
+	zv_seasonal_save( $in['seasonal'] ?? null );
 	wp_safe_redirect( admin_url( 'admin.php?page=zv-packs&saved=1' . ( $held ? '&held=' . $held : '' ) ) );
 	exit;
 } );
@@ -472,6 +503,7 @@ function zv_packs_page() {
 			</div>
 			<template id="zvpkNew"><?php zv_packs_box( '__i__', array_merge( zv_packs_empty(), array( 'n' => '', 'price' => '' ) ) ); ?></template>
 			<?php zv_packs_classic_box( $d['classic'] ); ?>
+			<?php zv_seasonal_box(); ?>
 			<?php if ( function_exists( 'zv_es_ready' ) && zv_es_ready() ) : ?>
 				<p class="zvj-help zvj-es"><span class="dashicons dashicons-translation" aria-hidden="true"></span> Prices, sessions and buttons are shown in Spanish by themselves. Texts you write yourself (a label, a name, a list) need a Spanish text: after saving, open <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-translations' ) ); ?>">Translations</a>.</p>
 			<?php endif; ?>
@@ -551,13 +583,13 @@ function zv_packs_box( $i, $p ) {
 	<?php
 }
 
-/** The classic packs on the Packs screen: one switch for the table, and its three rows. */
+/** The massage specials on the Packs screen: one switch for the section, and its rows. */
 function zv_packs_classic_box( $c ) {
 	?>
 	<div class="zvpk-old<?php echo empty( $c['on'] ) ? ' is-off' : ''; ?>" id="zvpkOld">
 		<div class="zvpk-old-top">
-			<div><h2>Classic packs</h2><p>The table under the photo cards, just above the Loyalty card.</p></div>
-			<label class="zvpk-on"><span class="zv-switch"><input type="checkbox" name="classic[on]" value="1" data-old="all" aria-label="Show the classic packs on the website"<?php checked( ! empty( $c['on'] ) ); ?>><span></span></span> <span data-old-out="all"></span></label>
+			<div><h2>Massage specials</h2><p>The cards under the packs, just above the Loyalty card.</p></div>
+			<label class="zvpk-on"><span class="zv-switch"><input type="checkbox" name="classic[on]" value="1" data-old="all" aria-label="Show the massage specials on the website"<?php checked( ! empty( $c['on'] ) ); ?>><span></span></span> <span data-old-out="all"></span></label>
 		</div>
 		<div class="zvpk-old-body">
 			<?php foreach ( $c['packs'] as $i => $p ) : $n = fn( $k ) => esc_attr( 'classic[packs][' . $i . '][' . $k . ']' ); ?>
@@ -573,20 +605,23 @@ function zv_packs_classic_box( $c ) {
 				<div class="zvpk-old-edit" hidden>
 					<div class="zvpk-2">
 						<label class="zvj-field"><span>Name</span><input type="text" name="<?php echo $n( 'name' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['name'] ); ?>" data-old="name" maxlength="40"></label>
-						<label class="zvj-field"><span>What it is</span><input type="text" name="<?php echo $n( 'title' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['title'] ); ?>" data-old="title" maxlength="60"></label>
+						<label class="zvj-field"><span>Small line above the name, for example: 110 min</span><input type="text" name="<?php echo $n( 'title' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['title'] ); ?>" data-old="title" maxlength="60"></label>
 					</div>
-					<label class="zvj-field"><span>What guests get, one per line</span><textarea rows="4" name="<?php echo $n( 'items' ); // phpcs:ignore ?>"><?php echo esc_textarea( $p['items'] ); ?></textarea></label>
+					<label class="zvj-field"><span>Text above the list (optional)</span><textarea rows="2" name="<?php echo $n( 'text' ); // phpcs:ignore ?>"><?php echo esc_textarea( $p['text'] ); ?></textarea></label>
+					<label class="zvj-field"><span>What is included, one per line</span><textarea rows="6" name="<?php echo $n( 'items' ); // phpcs:ignore ?>"><?php echo esc_textarea( $p['items'] ); ?></textarea><small class="zvj-help">For a name with a description, put a | between them: <b>Swedish Massage · 60 min | A soothing massage with long strokes.</b></small></label>
+					<label class="zvj-field"><span>Text under the list (optional)</span><textarea rows="2" name="<?php echo $n( 'after' ); // phpcs:ignore ?>"><?php echo esc_textarea( $p['after'] ); ?></textarea></label>
 					<div class="zvpk-2">
 						<label class="zvj-field"><span>Button</span><input type="text" name="<?php echo $n( 'btn' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['btn'] ); ?>" maxlength="40"></label>
-						<label class="zvj-field"><span>Small line under the name (optional)</span><input type="text" name="<?php echo $n( 'note' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['note'] ); ?>" maxlength="80"></label>
+						<label class="zvj-field"><span>Small line under the button (optional)</span><input type="text" name="<?php echo $n( 'note' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['note'] ); ?>" maxlength="80"></label>
 					</div>
 					<label class="zvj-field"><span>Where the button goes</span><input type="text" inputmode="url" name="<?php echo $n( 'link' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $p['link'] ); ?>" placeholder="Paste a link to buy this pack online"><small class="zvpk-help">Left empty, the button opens WhatsApp with the name of the pack already written.</small></label>
-					<label class="zvpk-tick"><input type="checkbox" name="<?php echo $n( 'main' ); // phpcs:ignore ?>" value="1"<?php checked( ! empty( $p['main'] ) ); ?>> Make this pack stand out (cream row, dark button)</label>
+					<label class="zvpk-tick"><input type="checkbox" name="<?php echo $n( 'main' ); // phpcs:ignore ?>" value="1"<?php checked( ! empty( $p['main'] ) ); ?>> Make this one stand out (dark card)</label>
 				</div>
 			</div>
 			<?php endforeach; ?>
 			<div class="zvpk-2 zvpk-old-head">
-				<label class="zvj-field"><span>Title above the table</span><input type="text" name="classic[title]" value="<?php echo esc_attr( $c['title'] ); ?>" maxlength="60"></label>
+				<label class="zvj-field"><span>Small heading</span><input type="text" name="classic[eyebrow]" value="<?php echo esc_attr( $c['eyebrow'] ); ?>" maxlength="40"></label>
+				<label class="zvj-field"><span>Title</span><input type="text" name="classic[title]" value="<?php echo esc_attr( $c['title'] ); ?>" maxlength="60"></label>
 				<label class="zvj-field"><span>Text under the title</span><textarea rows="2" name="classic[text]"><?php echo esc_textarea( $c['text'] ); ?></textarea></label>
 			</div>
 		</div>

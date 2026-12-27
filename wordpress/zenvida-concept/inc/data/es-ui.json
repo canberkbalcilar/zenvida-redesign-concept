@@ -180,6 +180,7 @@
 "{left} of {total} founding places remain.": "Quedan {left} de {total} plazas de socio fundador.",
 "Benefit": "Ventaja",
 "Membership": "Membresía",
+"About": "Sobre",
 "Length": "Duración",
 "Payment": "Pago",
 "At once": "Un solo pago",
@@ -322,7 +323,6 @@
 "See what's coming up →": "Ver lo que viene →",
 "Guests who booked got an email and their money back.": "Quienes reservaron han recibido un email y la devolución del dinero.",
 "Please add your first name.": "Añade tu nombre.",
-"Please add your last name.": "Añade tus apellidos.",
 "Please add a phone number with at least 6 digits.": "Añade un teléfono de al menos 6 cifras.",
 "Please tick the box to agree to the booking terms.": "Marca la casilla para aceptar las condiciones de la reserva.",
 "The code {code} no longer works. Please choose your tickets again.": "El código {code} ya no es válido. Elige tus entradas de nuevo, por favor.",
@@ -336,5 +336,16 @@
 "What do you need <em>today</em>?": "¿Qué necesitas <em>hoy</em>?",
 "Choose one and see the rituals that fit.": "Elige una opción y mira los rituales que encajan.",
 "Not sure yet? Take the quiz": "¿Aún no lo sabes? Haz el test",
-"See all rituals and prices": "Ver todos los rituales y precios"
+"See all rituals and prices": "Ver todos los rituales y precios",
+"Regular price": "Precio habitual",
+"Hi ZenVida! I would like to book: {name}, {what}.": "¡Hola, ZenVida! Me gustaría reservar: {name}, {what}.",
+"Until {date}": "Hasta el {date}",
+"This giveaway has closed.": "Este sorteo ha terminado.",
+"Please add your last name.": "Añade tus apellidos.",
+"Please add your WhatsApp number.": "Añade tu número de WhatsApp.",
+"Please add your post code.": "Añade tu código postal.",
+"Please confirm that you live in Madrid.": "Confirma que vives en Madrid.",
+"Please tick the box to enter.": "Marca la casilla para participar.",
+"You have already entered. Good luck!": "Ya estás participando. ¡Mucha suerte!",
+"Please tell us how you heard about us.": "Cuéntanos cómo nos conociste."
 }

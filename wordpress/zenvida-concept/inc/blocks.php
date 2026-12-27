@@ -100,15 +100,15 @@ add_action( 'init', function () {
 
 	/* Page-level blocks */
 	zv_register( 'hero', 'Hero (full image)', 'cover-image', array(
-		'image' => '', 'eyebrow' => 'Foot & Body · Madrid Centro', 'title' => 'Relax. Recover.<br><em>Revive.</em>',
-		'text' => 'Authentically Spanish foot and body massage, three minutes from Puerta del Sol. Walk in, or book in under a minute.',
+		'image' => '', 'eyebrow' => 'Foot & Body · Madrid Centro', 'title' => 'Relax. Recover. <em>Revive.</em>',
+		'text' => 'Authentically Spanish foot and body massage, three minutes from Puerta del Sol. Walk in, or book online in under a minute.',
 		'btn1Label' => 'Book a ritual', 'btn1Url' => '#book', 'btn1Style' => 'light',
 		'btn2Label' => 'Explore all rituals', 'btn2Url' => '', 'btn2Style' => 'glass',
 		'showRating' => true, 'showOpen' => true, 'trust1' => 'Walk-ins welcome', 'trust2' => 'English-speaking team',
 	), 'zv_render_hero' );
 
 	zv_register( 'quick-book', 'Quick booking bar', 'calendar-alt', array(
-		'buttonLabel' => 'See available times', 'note1' => '€25 deposit, rest after your ritual',
+		'buttonLabel' => 'See available times', 'note1' => 'Confirm ritual online with a deposit',
 		'note2' => 'Free changes up to 4 hours before', 'note3' => 'Or simply walk in',
 	), 'zv_render_quick_book' );
 
@@ -334,6 +334,9 @@ function zv_render_page_head( $a ) {
 	$links = '';
 	foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $a['links'] ) ) ) as $line ) {
 		$p      = array_map( 'trim', explode( '|', $line, 2 ) );
+		if ( '#seasonal' === ( $p[1] ?? '' ) && ! zv_seasonal_active() ) {
+			continue;
+		}
 		$links .= '<a class="chip" href="' . esc_url( $p[1] ?? '#' ) . '">' . zv_e( $p[0] ) . '</a>';
 	}
 	return '<div class="block page-head"><div class="wrap"><div><h1>' . $title . '</h1>'

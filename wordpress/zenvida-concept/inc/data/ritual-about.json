@@ -1,0 +1,645 @@
+{
+ "version": "1",
+ "title": "About this massage",
+ "pages": {
+  "reflexology": {
+   "about": [
+    "Foot reflexology in Madrid focuses on specific pressure points on the feet and calves that correspond to different parts of the body including the head, lungs, stomach, and lower back. By working these reflex zones with precise podal reflexology techniques, we support the body's natural balance and encourage a deep, whole-body relaxation.",
+    "This ancient zone therapy has been used for thousands of years in China and India. The principle is simple: your body works as one connected system, and when stress or tension builds up, it shows up throughout the body. Foot reflexology uses the feet as a map to identify and release that tension.",
+    "Reflexology also supports the connection between physical and emotional wellbeing. Working specific pressure points on the feet can reduce tension, ease anxiety and lead to a feeling of calm, relaxation, and mental clarity.",
+    "For people walking a lot in a city like Madrid, foot reflexology is especially helpful for easing tired feet, reducing soreness in the legs and lower back, and helping with general travel fatigue. Located a five-minute walk from Puerta del Sol, ZenVida is the ideal stop to restore your feet and your energy."
+   ],
+   "faq": [
+    [
+     "What is foot reflexology?",
+     "Foot reflexology applies targeted pressure to specific reflex zones on the feet that correspond to different organs and systems throughout the body supporting balance, circulation, and whole-body relaxation."
+    ],
+    [
+     "What is the difference between reflexology and a foot massage?",
+     "A foot massage focuses on relaxing the muscles and tissues of the foot itself. Reflexology works on specific pressure points that correspond to organs and systems elsewhere in the body, with the goal of promoting systemic balance and wellbeing - not just local relaxation."
+    ],
+    [
+     "What are the benefits of reflexology?",
+     "Promotes deep relaxation<br>Improves circulation and stimulates the body's natural healing<br>Reduces tension, stress, and anxiety<br>Alleviates pain such as migraines and arthritis<br>Enhances sleep quality<br>Supports immune system health<br>Relieves tired feet and travel fatigue"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "deluxe-reflexology": {
+   "about": [
+    "Our Deluxe Reflexology is a 60 minute signature experience that extends the standard treatment with a Spanish aromatherapy herbal foot spa and a neck, shoulder, and upper back massage giving you a complete upper body release alongside the reflexology.",
+    "Foot reflexology focuses on specific pressure points on the feet and calves that correspond to different parts of the body including the head, lungs, stomach, and lower back. By working these reflex zones with precise podal reflexology techniques, we support the body's natural balance and encourage a deep, whole-body relaxation.",
+    "This ancient zone therapy has been used for thousands of years in China and India. The principle is simple: your body works as one connected system, and when stress or tension builds up, it shows up throughout the body. Foot reflexology uses the feet as a map to identify and release that tension.",
+    "Reflexology also supports the connection between physical and emotional wellbeing. Working specific pressure points on the feet can reduce tension, ease anxiety and lead to a feeling of calm, relaxation, and mental clarity.",
+    "For people walking a lot in a city like Madrid, foot reflexology is especially helpful for easing tired feet, reducing soreness in the legs and lower back, and helping with general travel fatigue. Located a five-minute walk from Puerta del Sol, ZenVida is the ideal stop to restore your feet and your energy."
+   ],
+   "faq": [
+    [
+     "What is foot reflexology?",
+     "Foot reflexology applies targeted pressure to specific reflex zones on the feet that correspond to different organs and systems throughout the body supporting balance, circulation, and whole-body relaxation."
+    ],
+    [
+     "What is the difference between reflexology and a foot massage?",
+     "A foot massage focuses on relaxing the muscles and tissues of the foot itself. Reflexology works on specific pressure points that correspond to organs and systems elsewhere in the body, with the goal of promoting systemic balance and wellbeing - not just local relaxation."
+    ],
+    [
+     "What are the benefits of reflexology?",
+     "Promotes deep relaxation<br>Improves circulation and stimulates the body's natural healing<br>Reduces tension, stress, and anxiety<br>Alleviates pain such as migraines and arthritis<br>Enhances sleep quality<br>Supports immune system health<br>Relieves tired feet and travel fatigue"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "swedish-massage": {
+   "about": [
+    "Swedish massage is one of the most popular relaxation massages in Madrid and worldwide designed to help you unwind, relieve stress, and feel completely restored. It uses smooth, flowing strokes combined with gentle kneading to release surface tension in the muscles, making it an ideal choice if you are feeling stressed, tired, or simply in need of a calm, soothing experience.",
+    "The technique focuses on improving circulation and easing muscle tightness without using intense pressure. Therapists use long gliding strokes, circular movements, and light stretching to help the body relax. At ZenVida, we use warm aromatherapy oils sourced from a traditional producer in Ossa de Montiel with distinctly Spanish blends that nourish the skin and deepens the sense of calm.",
+    "Swedish massage is especially effective as a stress relief massage. As your body relaxes, your breathing slows, your mind quiets, and tension begins to melt away. Many people find it helps to improve sleep, reduce anxiety, and create a deep sense of overall wellbeing.",
+    "Whether you have had a busy week, are dealing with everyday stress, or are visiting Madrid and want to fully unwind, a Swedish massage offers a peaceful full body relaxation experience that leaves you feeling lighter, calmer, and completely refreshed."
+   ],
+   "faq": [
+    [
+     "What is Swedish massage?",
+     "A classic relaxation massage using long, flowing strokes, gentle kneading, and warm aromatherapy oils to ease muscle tightness, improve circulation, and promote deep calm without intense pressure."
+    ],
+    [
+     "What are the benefits of Swedish massage?",
+     "Promotes deep relaxation<br>Reduces stress and anxiety<br>Improves circulation and immune function<br>Enhances mood and improves sleep quality<br>Full body relaxation from a single session"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "deep-tissue-massage": {
+   "about": [
+    "Deep tissue massage in Madrid targets the deeper layers of muscle and connective tissue where chronic tension and pain often build up. Using slow, focused pressure, the therapist works into tight areas to release muscle knots, improve mobility, and restore healthy movement. It is highly effective for ongoing discomfort in the neck, shoulders, back, and hips caused by stress, poor posture, or repetitive strain.",
+    "This treatment includes trigger point therapy, where the therapist applies sustained gentle pressure to release stubborn knots. You may feel some intensity during this process, but it is a sensation that leads to genuine relief as chronic muscle tension is released.",
+    "Deep tissue massage does not just treat symptoms it addresses the root cause of muscular discomfort, making it a powerful option for anyone dealing with chronic tightness, sports injury recovery, or posture correction. You will feel looser, more mobile, and noticeably relieved."
+   ],
+   "faq": [
+    [
+     "What is a deep tissue massage?",
+     "A deep tissue massage targets the deeper layers of muscle and connective tissue using slow, focused pressure to release muscle knots, relieve chronic tension, improve mobility, and restore healthy movement."
+    ],
+    [
+     "What are the benefits of deep tissue massage?",
+     "Relieves chronic muscle tension and pain<br>Helps reduce inflammation and supports injury recovery<br>Enhances flexibility and movement<br>Supports posture correction<br>Reduces stress by lowering cortisol levels"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "thai-massage": {
+   "about": [
+    "Many common aches like stiff necks, tight hips, and back pain are the result of modern habits like sitting too long and spending hours on screens. Over time, the body adapts to these positions, leading to poor posture, tension, and reduced mobility. Traditional Thai massage in Madrid helps reverse these effects by gently guiding the body back to a more natural, flexible state.",
+    "Unlike other massage styles, Thai bodywork is performed fully clothed on a mat with no oils. The therapist uses hands, elbows, and knees to apply acupressure and move your body through deep assisted stretches often described as assisted yoga. It focuses less on passive relaxation and more on improving movement, releasing tension, and restoring balance.",
+    "By working along your body's energy lines, a Thai bodywork massage helps release deep-seated tightness and improve circulation. It is extremely effective for relieving back pain, neck and shoulder tension, headaches, and stiffness caused by sitting or travel and helps correct posture issues like 'phone neck.'",
+    "Thai massage leaves you feeling refreshed and energised. It reduces stress, clears mental fog, and helps you feel more open and aligned - whether you are a Madrid resident dealing with daily tension or a visitor who has spent days on their feet."
+   ],
+   "faq": [
+    [
+     "What is a Thai massage?",
+     "Traditional Thai massage is an ancient, fully clothed, floor-based therapy combining acupressure along energy lines with assisted stretches often described as assisted yoga. The therapist uses their hands, elbows, and knees to compress and stretch the body, enhancing flexibility and energy flow."
+    ],
+    [
+     "Is Thai massage painful?",
+     "Thai massage can involve deep pressure and assisted stretching, which may feel intense in areas of tension. The therapist always works within your comfort level and adjusts on request. Most people describe the sensation as 'pleasantly challenging' rather than painful."
+    ],
+    [
+     "Do I need to wear special clothes for a Thai massage?",
+     "You remain fully clothed throughout the session. We recommend wearing loose, comfortable clothing such as leggings or joggers and a t-shirt. We can also supply you with comfortable loose pants and a top to wear during your session."
+    ],
+    [
+     "What are the benefits of Thai massage?",
+     "Reduces stress and mental fog<br>Relieves muscle tension and increases flexibility<br>Improves circulation and boosts energy levels<br>Alleviates chronic pain in the back, shoulders, and neck<br>Supports posture correction and joint mobility"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "sports-massage": {
+   "about": [
+    "Sports massage in Madrid is a specialised form of soft tissue therapy that supports athletic performance, prevents injury, and enhances muscle recovery. It involves targeted manual techniques such as deep tissue work, stretching, compression, and trigger point therapy to address the specific demands placed on the body through physical activity whether you are a weekend runner, a Madrid Marathon participant, or an elite athlete.",
+    "Pre-competition sports massage is typically performed in the days and hours leading up to an event. The primary goal is to prepare your body for optimal performance by stimulating circulation, increasing muscle elasticity, and improving range of motion without causing fatigue.",
+    "Post-competition sports massage focuses on recovery and is usually carried out within a few hours to a couple of days after intense physical exertion. It aims to reduce muscle soreness, minimise stiffness, and support the removal of metabolic waste products such as lactic acid.",
+    "Maintenance sports massage is used regularly throughout training cycles for injury prevention. Its purpose is to identify and address minor issues before they develop into injuries, improve overall tissue quality, and maintain optimal muscle balance and flexibility."
+   ],
+   "faq": [
+    [
+     "What is a sports massage?",
+     "A specialised form of soft tissue therapy for sports injury prevention, muscle recovery, and performance enhancement using targeted deep tissue work, stretching, compression, and trigger point therapy."
+    ],
+    [
+     "Is sports massage painful?",
+     "Sports massage can involve some mild discomfort, particularly when working on areas of tension or trigger points. The therapist will always work within your tolerance and adjusts pressure on request. Any discomfort should feel productive, not sharp or distressing."
+    ],
+    [
+     "What are the benefits of a sports massage?",
+     "Faster muscle recovery<br>Injury prevention and management<br>Enhanced performance and flexibility<br>Reduced muscle soreness<br>Supports pre-competition preparation and post-event recovery"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend regular weekly or even daily sessions leading up to an event to prepare your muscles, during training to maintain flexibility and after events to boost recovery."
+    ]
+   ]
+  },
+  "lomi-lomi-massage": {
+   "about": [
+    "Lomi Lomi massage is a traditional Hawaiian healing practice that goes far beyond physical relaxation. In ancient Hawaiian culture, this rhythmic massage is considered a sacred ritual of restoration for the body, mind, and spirit. It is performed with the intention of creating harmony, releasing emotional tension, and restoring the natural flow of energy within the body.",
+    "The treatment uses long, flowing strokes that move continuously across the body, often using the forearms as well as the hands. These movements are designed to feel like gentle ocean waves, helping the body enter a deep state of relaxation. At ZenVida, we use warm aromatherapy oils sourced from a traditional producer in Ossa de Montiel. The distinctly Spanish blends including rosemary and thyme, rose and lavender allows smooth, seamless movement that soothes muscles, improves circulation, and encourages deep release.",
+    "This Hawaiian healing massage in Madrid is ideal for anyone seeking more than simple muscle relief. It is perfect for times of stress, emotional overwhelm, or when life feels out of balance. Many people leave feeling lighter, calmer, and deeply renewed as though both body and mind have been gently reset"
+   ],
+   "faq": [
+    [
+     "What is a Lomi Lomi massage?",
+     "A traditional Hawaiian healing practice using long, flowing, rhythmic strokes with the hands and forearms designed to feel like gentle ocean waves. Warm Spanish aromatherapy oils are used throughout to encourage deep physical and emotional restoration."
+    ],
+    [
+     "What are the benefits of Lomi Lomi massage?",
+     "Deep muscle relaxation<br>Improved blood and lymphatic circulation<br>Detoxification and nervous system support<br>Calms the nervous system and reduces stress<br>Enhances deep emotional and physical re-balancing"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "lymphatic-drainage-massage": {
+   "about": [
+    "Lymphatic Drainage Massage is a gentle, rhythmic treatment designed to support your body's natural detoxification process and promote a sense of lightness and wellbeing. Using light, precise manual lymphatic drainage movements, this specialised technique encourages the flow of lymph fluid throughout the body, helping to reduce fluid retention, support immune function, and restore internal balance.",
+    "Unlike deeper massage styles, this MLD massage works on the surface level of the skin with soft, intentional strokes that follow the direction of the lymphatic system supporting the natural elimination of toxins and excess fluid.",
+    "Especially beneficial for individuals experiencing bloating, sluggish circulation, post-travel fatigue, or post-surgery lymphatic drainage recovery (where appropriate and advised by a medical professional). It is also popular for those seeking aesthetic benefits such as reduced puffiness and improved skin tone and clarity.",
+    "Beyond its physical effects, this detox massage in Madrid offers a profound sense of calm and renewal. It is a soothing yet powerful treatment that nurtures wellbeing from the inside out."
+   ],
+   "faq": [
+    [
+     "What is a lymphatic drainage massage?",
+     "A manual lymphatic drainage massage using light, precise movements to encourage the flow of lymph fluid throughout your body, reducing fluid retention, supporting immune function, and restoring internal balance. It is particularly effective for post-op recovery and reducing edema."
+    ],
+    [
+     "What are the benefits of a lymphatic drainage massage?",
+     "Reduces inflammation, swelling and edema (post-surgical or chronic)<br>Flushes out toxins, improving immunity<br>Enhances relaxation and skin rejuvenation<br>Supports post-surgery lymphatic drainage recovery<br>Reduces symptoms of chronic fatigue and pain"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend weekly, bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs. More regular or daily treatment may be required for post-surgery lymphatic drainage."
+    ]
+   ]
+  },
+  "combined-massage": {
+   "about": [
+    "A combination massage at our Madrid Centro studio is a fully personalised treatment created around what your body needs most on the day. Rather than following one fixed technique, it blends the best of Western massage methods with Eastern healing traditions for a deeply relaxing and highly effective treatment.",
+    "Your therapist will use a bespoke blend of East/West massage techniques adapted to suit your tension, energy levels, and areas of discomfort. Flowing Swedish massage for relaxation; deeper pressure to release stubborn knots; Thai-inspired assisted stretching to restore natural movement; and pressure point work to help release deeper tension held in the body. The result is a balanced, personalised massage that treats not just symptoms, but the underlying patterns causing discomfort.",
+    "A Combination Massage is perfect when you are unsure which style of massage your body needs most because it gives you the best of all worlds. This special treatment leaves you feeling restored, rebalanced, and completely renewed."
+   ],
+   "faq": [
+    [
+     "What is a combination massage?",
+     "A combination massage blends East/West techniques including deep tissue, Swedish, and Thai massage to provide a fully customised, holistic treatment tailored to your body on the day."
+    ],
+    [
+     "What are the benefits of a combination massage?",
+     "Superior pain relief for muscle tension and knots<br>Improved flexibility and enhanced circulation<br>Alleviates back pain, neck and shoulder tension, tight hips and tired legs<br>Assists with stress-related fatigue<br>Promotes recovery and relaxation<br>Helps the nervous system fully reset"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend weekly, bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "pregnancy-massage": {
+   "about": [
+    "Pregnancy massage, also known as prenatal massage, is a gentle and nurturing treatment designed to support the body during pregnancy. As the body changes to carry new life, it is common to experience back pain, swollen legs, tired feet, and tension in the hips, shoulders, and lower back. This prenatal massage in Madrid is created specifically to ease those discomforts while providing a calm, safe space for deep rest and relaxation.",
+    "Using soft, supportive techniques, the therapist works with your body's changing needs to improve circulation, reduce swelling, and relieve muscular tension without using unsafe pressure or positioning. Special care is taken to ensure complete comfort, with side-lying positions and supportive cushions that allow both mother and baby to feel safe and relaxed throughout the session.",
+    "This safe massage during pregnancy also helps calm the nervous system and reduce stress. As the body relaxes, breathing deepens, sleep often improves, and feelings of anxiety or overwhelm can soften. It becomes more than physical relief - it is time to reconnect, slow down, and care for both body and mind.",
+    "This maternity massage in Madrid is ideal for expectant mothers who want gentle support and a moment of true restoration during pregnancy."
+   ],
+   "faq": [
+    [
+     "What is a pregnancy massage?",
+     "A prenatal massage using soft, supportive techniques adapted to your body's changing needs during pregnancy. The therapist works to improve circulation, reduce swelling, and relieve muscular tension safely, using side-lying positioning throughout."
+    ],
+    [
+     "What are the benefits of a pregnancy massage?",
+     "Reduces pregnancy-related discomforts including lower back pain, hip tension, headaches, and edema (swelling)<br>Lowers stress and anxiety<br>Improves sleep and overall mood<br>Promotes hormonal regulation (lowering cortisol, increasing dopamine and serotonin)<br>Improves circulation<br>Can contribute to better birth outcomes including reduced labour pain or duration"
+    ],
+    [
+     "How often should I receive treatment?",
+     "Suitable from the second trimester onwards, subject to any high-risk conditions and medical clearance. We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "travel-recovery": {
+   "about": [
+    "The Travel Recovery massage is designed to help you reset after arriving in Madrid, easing the physical and mental fatigue that comes with travel. Whether you have just stepped off a long flight or are still adjusting to a new time zone, this jet lag massage combines a full body aromatherapy massage with restorative foot reflexology to melt away tension and bring your body back into balance so you can make the most of your time in the city.",
+    "Your treatment starts with a soothing full body aromatherapy massage using calming essential oils to relax the nervous system and restore your sense of wellbeing. Special attention is given to the lower back, shoulders, and legs - areas most affected by prolonged sitting and travel strain. Slow, flowing techniques release stiffness, improve circulation, and awaken the body after hours of immobility.",
+    "The experience also includes deeply restorative reflexology - targeted acupressure on your feet and calves to stimulate circulation, reduce heaviness, and encourage full body rebalancing. This is especially effective for jet lag relief, resetting your internal rhythm while promoting deep relaxation and clarity.",
+    "By the end of your session, you will be refreshed, re-energised, and ready to fully enjoy Madrid. This is your essential travel reset - the ideal first stop after a long journey."
+   ],
+   "faq": [
+    [
+     "What is a Travel Recovery massage?",
+     "A combination of a full body aromatherapy massage and foot reflexology is designed for post-flight recovery and travel fatigue relief. It targets the lower back, shoulders, and legs, and uses reflexology to ease jet lag and restore full body balance."
+    ],
+    [
+     "What are the benefits of a Travel Recovery massage?",
+     "Releases stiffness and improves circulation after long flights<br>Awakens the body and reduces travel fatigue<br>Reduces heaviness and encourages full body rebalancing<br>Promotes deep relaxation and mental clarity<br>Effective for jet lag relief and resetting your internal rhythm"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend at least one session upon arriving in Madrid. Additional sessions during your stay can help maintain energy levels and wellbeing throughout your trip."
+    ]
+   ]
+  },
+  "energy-balance": {
+   "about": [
+    "The Energy Balance massage is a restorative holistic massage in Madrid designed to support emotional release, energetic balance, and inner calm. Blending intuitive touch with holistic techniques, this treatment works beyond the physical body to help clear stagnant energy and encourage a natural flow of vitality. It is ideal if you are feeling overwhelmed, disconnected, or simply in need of a deep sense of peace and grounding.",
+    "During the session, gentle massage techniques are combined with meridian work, Reiki massage, and chakra balancing to address both physical tension and energetic blockages. This integrative approach helps to calm and reset your nervous system while supporting the release of stored emotional stress that may manifest as fatigue, heaviness, or restlessness.",
+    "This healing massage is especially supportive during periods of emotional challenge, low mood, or life transition, when clarity and stability can feel out of reach. You will feel lighter, centred, clear, and more emotionally open after your session."
+   ],
+   "faq": [
+    [
+     "What is an Energy Balance massage?",
+     "An energy healing massage combines traditional massage techniques with Reiki, chakra balancing, and meridian work to promote holistic wellness. It supports stress and anxiety relief, pain relief, and the release of emotional blockages helping to clear and restore your sense of inner balance."
+    ],
+    [
+     "What are the benefits of an Energy Balance massage?",
+     "Profound relaxation, and stress and anxiety relief<br>Pain relief and physical healing<br>Emotional balancing to clear, restore and energise you<br>Nervous system reset and improved sleep quality<br>Improved mental clarity, vitality and awareness"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "thai-andaluz": {
+   "about": [
+    "Our Thai Andaluz is ZenVida's signature ritual - a refined fusion of authentic Royal Thai healing traditions and the soulful elegance of Andalucía, created for those seeking a deeper, more meaningful level of restoration. Experience this luxury massage once reserved for the royal court, blending Indian Ayurvedic and Buddhist principles which go back more than 2,500 years.",
+    "Welcome Ceremony: From the very first moment, you are guided into a space where East meets West in perfect harmony. Your journey begins with a traditional welcome tea inspired by Spanish botanicals, followed by a soothing aromatic foot bath designed to ground the body and quiet the mind - a ritual of transition that softens stress and invites stillness before the massage begins.",
+    "The core of this signature massage in Madrid is a deeply restorative full body Thai massage, delivered with expert precision using assisted stretching, rhythmic pressure, and continuous flowing techniques. Herbal compresses are applied to ease deeper areas of tightness, while curated Spanish aromatherapy oils are blended to enhance relaxation, uplift the senses, and restore emotional balance.",
+    "The Thai Andaluz is a holistic wellness ritual in the truest sense - grounding and uplifting in equal measure. You leave feeling lighter, more open, and deeply rebalanced."
+   ],
+   "faq": [
+    [
+     "What is a Thai Andaluz massage?",
+     "ZenVida's signature ritual blending East meets West massage including a welcome tea and aromatic foot bath ceremony, followed by a restorative full body massage combining traditional Thai techniques with relaxing, flowing rhythms, enhanced by herbal compresses and Spanish aromatherapy oils. A complete luxury wellness experience in Madrid."
+    ],
+    [
+     "What are the benefits of a Thai Andaluz massage?",
+     "Release tension, improve circulation and mobility<br>A complete introduction to Thai massage blended with flowing Eastern and Western techniques<br>Whole body, mind and soul restoration and balance<br>A luxury spa ritual unique to ZenVida"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "full-body-reset": {
+   "about": [
+    "The Full Body Reset is ZenVida's most complete wellness experience a deeply indulgent full body treatment in Madrid designed for those who crave complete relaxation and total renewal. This carefully crafted ritual blends multiple therapeutic techniques into one seamless journey, allowing you to fully disconnect from stress and return to a state of balance.",
+    "Your experience starts with a 60 minute full body relaxing Swedish massage, using flowing, soothing techniques to ease muscular tension and quiet the nervous system. This foundational stage works across your whole body, releasing built-up stress and encouraging deep physical and mental calm.",
+    "The treatment continues with 20 minutes of revitalising reflexology - a perfect spa day addition. Focused pressure is applied to key points on your feet, helping to stimulate circulation, restore energetic balance, and support overall wellbeing throughout your body.",
+    "Your wellness ritual finishes with a 20 minute classic facial massage that restores radiance and releases tension held in the face, jaw, and head. The Full Body Reset is a complete massage, reflexology, and facial experience a true reset for your body, mind, and soul."
+   ],
+   "faq": [
+    [
+     "What is a Full Body Reset massage?",
+     "A 60 minute full body massage, 20 minute foot reflexology, and a 20 minute facial massage, combined into one continuous 100 minute ritual. ZenVida's most complete wellness treatment. You will leave feeling completely restored with a sense of lightness and increased wellbeing."
+    ],
+    [
+     "How long does a Full Body Reset take?",
+     "The Full Body Reset is 100 minutes. We recommend arriving 5-10 minutes early to complete a brief consultation before your session begins."
+    ],
+    [
+     "What are the benefits of a Full Body Reset massage?",
+     "Releases chronic muscle tension and reduces stress<br>Restores mobility and improves circulation<br>Boosts your immune system<br>Enhances sleep quality<br>Overall wellbeing and calm clarity"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs."
+    ]
+   ]
+  },
+  "couples-massage": {
+   "about": [
+    "Step away from the outside world and experience a shared sanctuary designed for you both to relax, reconnect, and fully unwind in a tranquil environment. Couples Retreat by ZenVida is the perfect option for romantic partners, close friends, or family members and makes a wonderful gift for anniversaries, birthdays, or any special occasion in Madrid.",
+    "This luxurious full body couples massage will calm the senses and elevate your experience. Flowing, therapeutic techniques will be tailored to each of you, easing muscular tension and encouraging a profound sense of relaxation and harmony. The soothing atmosphere creates an immersive escape for your body and mind to completely relax.",
+    "To enhance your massage, you can choose between a soothing facial massage or deeply restorative reflexology. The facial option gently releases tension held in your face and jaw while promoting a refreshed, radiant glow. Reflexology works through precise pressure points on the feet to support full body balance and grounding. Both options are designed to deepen your relaxation and give an overall sense of wellbeing.",
+    "At the end of your massage, finish with cava and specially blended herbal teas, seasonal fruit and indulgent chocolates for two, allowing you to linger in the feeling of calm connection. This romantic spa experience in Madrid is a shared journey of relaxation, renewal, and reconnection that will leave you both feeling nourished and restored."
+   ],
+   "faq": [
+    [
+     "What is a couples massage?",
+     "A couples massage is a shared wellness experience in which two people receive massages at the same time, in the same room, by two different therapists. Each massage is customised to the individual and includes Spanish aromatherapy, plus your choice of a facial massage or foot reflexology. Cava and refreshments for two are served afterwards."
+    ],
+    [
+     "What is included in a couples massage at ZenVida?",
+     "Your session includes a full body aromatherapy massage for both of you, a choice of facial massage or foot reflexology as an add-on, and cava, herbal teas, seasonal fruit and chocolates for two at the end of the session."
+    ],
+    [
+     "What are the benefits of a couples massage?",
+     "Relieve stress and body tension together<br>Reconnect, relax, and enjoy quality time together<br>Boost mental health and overall wellbeing<br>Ideal for first-time massage guests who feel more comfortable with a partner nearby<br>Makes a perfect gift for anniversaries, birthdays, or any special occasion"
+    ],
+    [
+     "How often should I receive treatment?",
+     "A perfect way to celebrate any special occasion, or simply after a long day exploring Madrid when you want to unwind together."
+    ]
+   ]
+  },
+  "classic-facial-massage": {
+   "about": [
+    "Unlike more intensive sculpting techniques such as Kobido, a classic facial massage focuses on soft, soothing movements to encourage circulation, reduce puffiness, and support natural lymphatic drainage. It is perfect for anyone looking for visible freshness combined with deep relaxation - whether you are a Madrid resident or visiting the city.",
+    "The therapist uses rhythmic strokes across the face, neck, and shoulders to stimulate blood flow and encourage the removal of excess fluid and toxins. This helps reduce swelling, soften tired features, and bring a healthy, natural skin glow. Gentle work around the jaw, temples, and forehead also releases built-up facial tension caused by stress, screen time, or teeth grinding - making it an effective relief for tension headaches too.",
+    "This relaxing face and neck massage is ideal if you want visible results without the intensity of deeper sculpting treatments. You will leave feeling refreshed, lighter, and noticeably more radiant."
+   ],
+   "faq": [
+    [
+     "What is a Classic Facial massage?",
+     "A gentle, relaxing facial massage using light rhythmic strokes to stimulate circulation, reduce puffiness, relieve facial tension, and support lymphatic drainage. It targets the face, neck, and shoulders for a complete sense of renewal."
+    ],
+    [
+     "What are the benefits of a classic facial massage?",
+     "• Reduces muscle tension in the face, neck and jaw<br>• Improved blood and lymph circulation<br>• Natural skin glow and reduced puffiness<br>• Relief from tension headaches<br>• Deep relaxation and stress relief<br>• Improved overall wellbeing<br>• Suitable for post-surgery lymphatic drainage"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs. More regular or daily treatment may be required for post-surgery lymphatic drainage."
+    ]
+   ]
+  },
+  "kobido-facial-massage": {
+   "about": [
+    "Kobido Facial Massage is a traditional Japanese treatment and one of the most effective natural facelift alternatives available today. Known for its powerful lifting, sculpting, and rejuvenating effects, Kobido combines precise facial massage techniques with deep relaxation to improve circulation, release tension, and support the skin's natural vitality. It is both an anti-aging beauty ritual and a therapeutic treatment for the face, neck, and mind.",
+    "Its origins date back to 15th Century Japan, where Kobido was created as an exclusive beauty ritual for the Japanese imperial court developed to preserve youthful skin, graceful facial expression, and inner balance.",
+    "The massage uses fast, rhythmic hand movements, gentle lifting techniques, acupressure, and lymphatic drainage to stimulate collagen production, improve skin tone, reduce puffiness, and relax the muscles that create facial tension. It softens signs of stress, jaw tightness, and headaches while leaving the skin visibly brighterand refreshed.",
+    "Kobido is the ideal natural facelift in Madrid for those seeking visible results without invasive procedures. Many clients leave with a lifted glow, softer features, and a feeling of complete renewal."
+   ],
+   "faq": [
+    [
+     "What is a Kobido Facial massage?",
+     "Often called a natural facelift, Kobido delivers anti-aging benefits by lifting, firming, and toning the skin through collagen stimulation. It enhances lymphatic drainage to reduce puffiness, improves circulation for a radiant complexion, and relieves facial muscle tension while promoting deep relaxation."
+    ],
+    [
+     "Does Kobido really work?",
+     "Yes. Results vary by individual, but most clients notice an immediate lifting effect and improved skin radiance after a single session. With regular treatments, collagen stimulation, improved microcirculation, and reduced muscle tension produce cumulative and visible improvements over time."
+    ],
+    [
+     "What are the benefits of a Kobido facial massage?",
+     "Natural lifting effect and improved facial contours<br>Reduction of wrinkles and expression lines<br>Improved skin elasticity and firmness<br>Reduced puffiness and dark circles<br>Enhanced microcirculation for a healthy, glowing complexion<br>Relief of muscle tension in the face and neck"
+    ],
+    [
+     "How often should I receive treatment?",
+     "We recommend weekly or bi-weekly sessions for the first month to build cumulative results, followed by monthly maintenance sessions. A single session still delivers a visible glow immediately."
+    ]
+   ]
+  },
+  "ritual-levante": {
+   "title": "About this ritual",
+   "about": [
+    "Ritual Levante is ZenVida’s new body exfoliation ritual, made from Mar Menor sea salt, ground olive pit, and cold-pressed almond oil. In a quiet 50 minutes, this all-body scrub lifts away winter skin and leaves you sun-ready, soft, and lightly scented with Spanish orange, lemon, and mint. A stand-alone ritual — no massage required.",
+    "*Also available as a 35 minute upgrade with any full body or facial massage for 49€."
+   ],
+   "faq": []
+  }
+ },
+ "es": {
+  "About this massage": "Sobre este masaje",
+  "Unlike more intensive sculpting techniques such as Kobido, a classic facial massage focuses on soft, soothing movements to encourage circulation, reduce puffiness, and support natural lymphatic drainage. It is perfect for anyone looking for visible freshness combined with deep relaxation &#8211; whether you are a Madrid resident or visiting the city.": "A diferencia de técnicas de modelado más intensivas como Kobido, un masaje facial clásico se centra en movimientos suaves y relajantes para favorecer la circulación, reducir la hinchazón y apoyar el drenaje linfático natural. Es perfecto para quien busca frescura visible combinada con una relajación profunda, tanto si vives en Madrid como si estás de visita en la ciudad.",
+  "The therapist uses rhythmic strokes across the face, neck, and shoulders to stimulate blood flow and encourage the removal of excess fluid and toxins. This helps reduce swelling, soften tired features, and bring a healthy, natural skin glow. Gentle work around the jaw, temples, and forehead also releases built-up facial tension caused by stress, screen time, or teeth grinding &#8211; making it an effective relief for tension headaches too.": "El terapeuta utiliza maniobras rítmicas en el rostro, el cuello y los hombros para estimular el flujo sanguíneo y favorecer la eliminación del exceso de líquidos y toxinas. Esto ayuda a reducir la inflamación, suavizar los rasgos cansados y aportar a la piel un brillo sano y natural. El trabajo suave en la mandíbula, las sienes y la frente también libera la tensión acumulada en el rostro causada por el estrés, el tiempo frente a pantallas o el bruxismo, por lo que también resulta eficaz para aliviar cefaleas tensionales.",
+  "This relaxing face and neck massage is ideal if you want visible results without the intensity of deeper sculpting treatments. You will leave feeling refreshed, lighter, and noticeably more radiant.": "Este relajante masaje de rostro y cuello es ideal si deseas resultados visibles sin la intensidad de los tratamientos de modelado más profundos. Saldrás sintiéndote renovado, más ligero y notablemente más radiante.",
+  "What is a Classic Facial massage?": "¿Qué es un masaje facial clásico?",
+  "A gentle, relaxing facial massage using light rhythmic strokes to stimulate circulation, reduce puffiness, relieve facial tension, and support lymphatic drainage. It targets the face, neck, and shoulders for a complete sense of renewal.": "Un masaje facial suave y relajante que utiliza ligeros movimientos rítmicos para estimular la circulación, reducir la hinchazón, aliviar la tensión facial y favorecer el drenaje linfático. Se centra en el rostro, el cuello y los hombros para proporcionar una sensación de renovación total.",
+  "What are the benefits of a classic facial massage?": "¿Cuáles son los beneficios de un masaje facial clásico?",
+  "• Reduces muscle tension in the face, neck and jaw": "Reduce la tensión muscular en la cara, el cuello y la mandíbula",
+  "• Improved blood and lymph circulation": "Mejora la circulación sanguínea y linfática",
+  "• Natural skin glow and reduced puffiness": "Aporta un brillo natural a la piel y reduce la hinchazón",
+  "• Relief from tension headaches": "Alivia los dolores de cabeza por tensión",
+  "• Deep relaxation and stress relief": "Proporciona una relajación profunda y alivia el estrés",
+  "• Improved overall wellbeing": "Mejora el bienestar general",
+  "• Suitable for post-surgery lymphatic drainage": "Indicado para el drenaje linfático postoperatorio",
+  "How often should I receive treatment?": "¿Con qué frecuencia debo recibir tratamiento?",
+  "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs. More regular or daily treatment may be required for post-surgery lymphatic drainage.": "Recomendamos sesiones quincenales o mensuales para obtener los mejores resultados, aunque esto puede variar en función de tus necesidades particulares. Para el drenaje linfático postoperatorio, puede ser necesario un tratamiento más frecuente o incluso diario.",
+  "Kobido Facial Massage is a traditional Japanese treatment and one of the most effective natural facelift alternatives available today. Known for its powerful lifting, sculpting, and rejuvenating effects, Kobido combines precise facial massage techniques with deep relaxation to improve circulation, release tension, and support the skin&#039;s natural vitality. It is both an anti-aging beauty ritual and a therapeutic treatment for the face, neck, and mind.": "El masaje facial Kobido es un tratamiento tradicional japonés y una de las alternativas de lifting facial natural más efectivas disponibles en la actualidad. Conocido por sus potentes efectos lifting, reafirmantes y rejuvenecedores, Kobido combina técnicas precisas de masaje facial con una profunda relajación para mejorar la circulación, liberar la tensión y potenciar la vitalidad natural de la piel. Es tanto un ritual de belleza antiedad como un tratamiento terapéutico para el rostro, el cuello y la mente.",
+  "Its origins date back to 15th Century Japan, where Kobido was created as an exclusive beauty ritual for the Japanese imperial court developed to preserve youthful skin, graceful facial expression, and inner balance.": "Sus orígenes se remontan al Japón del siglo XV, donde Kobido nació como un exclusivo ritual de belleza para la corte imperial japonesa, desarrollado para preservar la juventud de la piel, la armonía de la expresión facial y el equilibrio interior.",
+  "The massage uses fast, rhythmic hand movements, gentle lifting techniques, acupressure, and lymphatic drainage to stimulate collagen production, improve skin tone, reduce puffiness, and relax the muscles that create facial tension. It softens signs of stress, jaw tightness, and headaches while leaving the skin visibly brighterand refreshed.": "El masaje utiliza movimientos rápidos y rítmicos de las manos, suaves técnicas de lifting, acupresión y drenaje linfático para estimular la producción de colágeno, mejorar el tono de la piel, reducir la hinchazón y relajar los músculos que generan tensión facial. Ayuda a suavizar los signos del estrés, la tensión en la mandíbula y los dolores de cabeza, dejando la piel visiblemente más luminosa y revitalizada.",
+  "Kobido is the ideal natural facelift in Madrid for those seeking visible results without invasive procedures. Many clients leave with a lifted glow, softer features, and a feeling of complete renewal.": "Kobido es el lifting facial natural ideal en Madrid para quienes buscan resultados visibles sin procedimientos invasivos. Nuestros clientes salen con una piel más luminosa, rasgos más suaves y una sensación de renovación total.",
+  "What is a Kobido Facial massage?": "¿Qué es el masaje facial Kobido?",
+  "Often called a natural facelift, Kobido delivers anti-aging benefits by lifting, firming, and toning the skin through collagen stimulation. It enhances lymphatic drainage to reduce puffiness, improves circulation for a radiant complexion, and relieves facial muscle tension while promoting deep relaxation.": "Conocido a menudo como «lifting natural», el Kobido ofrece beneficios antienvejecimiento al levantar, reafirmar y tonificar la piel mediante la estimulación del colágeno. Potencia el drenaje linfático para reducir la hinchazón, mejora la circulación para lograr un cutis radiante y alivia la tensión de los músculos faciales, al tiempo que favorece una relajación profunda.",
+  "Does Kobido really work?": "¿Funciona realmente el Kobido?",
+  "Yes. Results vary by individual, but most clients notice an immediate lifting effect and improved skin radiance after a single session. With regular treatments, collagen stimulation, improved microcirculation, and reduced muscle tension produce cumulative and visible improvements over time.": "Sí. Los resultados varían según cada persona, pero la mayoría de los clientes notan un efecto tensor inmediato y una mayor luminosidad de la piel tras una sola sesión. Con tratamientos regulares, la estimulación del colágeno, la mejora de la microcirculación y la reducción de la tensión muscular producen mejoras acumulativas y visibles con el paso del tiempo.",
+  "What are the benefits of a Kobido facial massage?": "¿Cuáles son los beneficios de un masaje facial Kobido?",
+  "Natural lifting effect and improved facial contours": "Efecto lifting natural y mejora del contorno facial",
+  "Reduction of wrinkles and expression lines": "Reducción de arrugas y líneas de expresión",
+  "Improved skin elasticity and firmness": "Mejora de la elasticidad y la firmeza de la piel",
+  "Reduced puffiness and dark circles": "Reducción de la hinchazón y las ojeras",
+  "Enhanced microcirculation for a healthy, glowing complexion": "Mejora de la microcirculación para lograr un cutis saludable y luminoso",
+  "Relief of muscle tension in the face and neck": "Alivio de la tensión muscular en la cara y el cuello",
+  "We recommend weekly or bi-weekly sessions for the first month to build cumulative results, followed by monthly maintenance sessions. A single session still delivers a visible glow immediately.": "Recomendamos sesiones semanales o quincenales durante el primer mes para obtener resultados acumulativos, seguidas de sesiones de mantenimiento mensuales. Una sola sesión ya proporciona un brillo visible de forma inmediata.",
+  "Our Deluxe Reflexology is a 60 minute signature experience that extends the standard treatment with a Spanish aromatherapy herbal foot spa and a neck, shoulder, and upper back massage giving you a complete upper body release alongside the reflexology.": "Nuestra Reflexología Deluxe es una experiencia exclusiva de 60 minutos que amplía el tratamiento estándar con un spa de pies con aromaterapia herbal española y un masaje de cuello, hombros y espalda alta, ofreciendo una liberación completa de la parte superior del cuerpo junto con la reflexología.",
+  "Foot reflexology focuses on specific pressure points on the feet and calves that correspond to different parts of the body including the head, lungs, stomach, and lower back. By working these reflex zones with precise podal reflexology techniques, we support the body&#039;s natural balance and encourage a deep, whole-body relaxation.": "La reflexología podal se centra en puntos de presión específicos de los pies y las pantorrillas que se corresponden con distintas partes del cuerpo, incluyendo la cabeza, los pulmones, el estómago y la zona lumbar. Al trabajar estas zonas reflejas con técnicas precisas de reflexología podal, ayudamos a favorecer el equilibrio natural del cuerpo y a propiciar una relajación profunda de todo el organismo.",
+  "This ancient zone therapy has been used for thousands of years in China and India. The principle is simple: your body works as one connected system, and when stress or tension builds up, it shows up throughout the body. Foot reflexology uses the feet as a map to identify and release that tension.": "Esta antigua terapia zonal se ha utilizado durante miles de años en China y la India. El principio es sencillo: el cuerpo funciona como un sistema conectado y, cuando se acumulan el estrés o la tensión, eso se manifiesta en todo el cuerpo. La reflexología podal utiliza los pies como un mapa para identificar y liberar esa tensión.",
+  "Reflexology also supports the connection between physical and emotional wellbeing. Working specific pressure points on the feet can reduce tension, ease anxiety and lead to a feeling of calm, relaxation, and mental clarity.": "La reflexología también apoya la conexión entre el bienestar físico y emocional. Trabajar puntos de presión específicos en los pies puede reducir la tensión, aliviar la ansiedad y generar una sensación de calma, relajación y claridad mental.",
+  "For people walking a lot in a city like Madrid, foot reflexology is especially helpful for easing tired feet, reducing soreness in the legs and lower back, and helping with general travel fatigue. Located a five-minute walk from Puerta del Sol, ZenVida is the ideal stop to restore your feet and your energy.": "Para las personas que caminan mucho en una ciudad como Madrid, la reflexología podal es especialmente útil para aliviar los pies cansados, reducir las molestias en las piernas y la zona lumbar, y ayudar a combatir el cansancio general del viaje. Situado a cinco minutos a pie de la Puerta del Sol, ZenVida es el lugar ideal para recuperar tus pies y tu energía.",
+  "What is the difference between reflexology and a foot massage?": "¿Cuál es la diferencia entre la reflexología y un masaje de pies?",
+  "A foot massage focuses on relaxing the muscles and tissues of the foot itself. Reflexology works on specific pressure points that correspond to organs and systems elsewhere in the body, with the goal of promoting systemic balance and wellbeing &#8211; not just local relaxation.": "Un masaje de pies se centra en relajar los músculos y los tejidos del propio pie. La reflexología actúa sobre puntos de presión específicos que se corresponden con órganos y sistemas de otras partes del cuerpo, con el objetivo de favorecer el equilibrio general y el bienestar, y no solo la relajación local.",
+  "What are the benefits of reflexology?": "¿Cuáles son los beneficios de la reflexología?",
+  "Promotes deep relaxation": "Favorece una relajación profunda",
+  "Improves circulation and stimulates the body&#8217;s natural healing": "Mejora la circulación y estimula los procesos naturales de curación del cuerpo",
+  "Reduces tension, stress, and anxiety": "Reduce la tensión, el estrés y la ansiedad",
+  "Alleviates pain such as migraines and arthritis": "Alivia dolores como las migrañas y la artritis",
+  "Enhances sleep quality": "Mejora la calidad del sueño",
+  "Supports immune system health": "Favorece la salud del sistema inmunitario",
+  "Relieves tired feet and travel fatigue": "Alivia el cansancio de los pies y la fatiga del viaje",
+  "We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs.": "Recomendamos sesiones quincenales o mensuales para obtener los mejores resultados, aunque esto puede variar en función de tus necesidades particulares.",
+  "What is foot reflexology?": "¿Qué es la reflexología?",
+  "Foot reflexology in Madrid focuses on specific pressure points on the feet and calves that correspond to different parts of the body including the head, lungs, stomach, and lower back. By working these reflex zones with precise podal reflexology techniques, we support the body&#039;s natural balance and encourage a deep, whole-body relaxation.": "La reflexología podal en Madrid se centra en puntos de presión específicos de los pies y las pantorrillas que corresponden a distintas partes del cuerpo, incluyendo la cabeza, los pulmones, el estómago y la zona lumbar. Al trabajar estas zonas reflejas con técnicas precisas de reflexología podal, apoyamos el equilibrio natural del cuerpo y favorecemos una relajación profunda de todo el organismo.",
+  "A combination massage at our Madrid Centro studio is a fully personalised treatment created around what your body needs most on the day. Rather than following one fixed technique, it blends the best of Western massage methods with Eastern healing traditions for a deeply relaxing and highly effective treatment.": "Un masaje combinado en nuestro estudio de Madrid Centro es un tratamiento totalmente personalizado, creado en función de lo que tu cuerpo necesita más ese día. En lugar de seguir una sola técnica fija, combina lo mejor de los métodos de masaje occidentales con las tradiciones curativas orientales para ofrecer un tratamiento profundamente relajante y muy eficaz.",
+  "Your therapist will use a bespoke blend of East/West massage techniques adapted to suit your tension, energy levels, and areas of discomfort. Flowing Swedish massage for relaxation; deeper pressure to release stubborn knots; Thai-inspired assisted stretching to restore natural movement; and pressure point work to help release deeper tension held in the body. The result is a balanced, personalised massage that treats not just symptoms, but the underlying patterns causing discomfort.": "Tu terapeuta utilizará una combinación a medida de técnicas de masaje oriental y occidental adaptadas a tu tensión, nivel de energía y zonas de molestia. Masaje sueco fluido para relajarte; una presión más profunda para liberar nudos persistentes; estiramientos asistidos de inspiración tailandesa para recuperar el movimiento natural; y trabajo en puntos de presión para ayudar a liberar la tensión más profunda acumulada en el cuerpo. El resultado es un masaje equilibrado y personalizado que no solo trata los síntomas, sino también los patrones subyacentes que causan la molestia.",
+  "A Combination Massage is perfect when you are unsure which style of massage your body needs most because it gives you the best of all worlds. This special treatment leaves you feeling restored, rebalanced, and completely renewed.": "Un masaje combinado es perfecto cuando no estás seguro de qué estilo de masaje necesita más tu cuerpo, porque te ofrece lo mejor de ambos mundos. Este tratamiento especial te deja con una sensación de renovación, equilibrio y descanso completo.",
+  "What is a combination massage?": "¿Qué es un masaje combinado?",
+  "A combination massage blends East/West techniques including deep tissue, Swedish, and Thai massage to provide a fully customised, holistic treatment tailored to your body on the day.": "El masaje combinado fusiona técnicas orientales y occidentales, como el masaje de tejido profundo, el masaje sueco y el masaje tailandés, para ofrecer un tratamiento holístico totalmente personalizado y adaptado a las necesidades de tu cuerpo en ese momento.",
+  "What are the benefits of a combination massage?": "¿Cuáles son los beneficios de un masaje combinado?",
+  "Superior pain relief for muscle tension and knots": "Alivio superior del dolor causado por la tensión muscular y los nudos",
+  "Improved flexibility and enhanced circulation": "Mayor flexibilidad y mejor circulación",
+  "Alleviates back pain, neck and shoulder tension, tight hips and tired legs": "Alivia el dolor de espalda, la tensión en el cuello y los hombros, la rigidez en las caderas y el cansancio en las piernas",
+  "Assists with stress-related fatigue": "Ayuda a combatir la fatiga relacionada con el estrés",
+  "Promotes recovery and relaxation": "Favorece la recuperación y la relajación",
+  "Helps the nervous system fully reset": "Ayuda al sistema nervioso a restablecerse por completo",
+  "We recommend weekly, bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs.": "Recomendamos sesiones semanales, quincenales o mensuales para obtener los mejores resultados, aunque esto puede variar en función de tus necesidades particulares.",
+  "Step away from the outside world and experience a shared sanctuary designed for you both to relax, reconnect, and fully unwind in a tranquil environment. Couples Retreat by ZenVida is the perfect option for romantic partners, close friends, or family members and makes a wonderful gift for anniversaries, birthdays, or any special occasion in Madrid.": "Aléjense del mundo exterior y vivan un santuario compartido, pensado para que ambos se relajen, se reconecten y se desconecten por completo en un entorno tranquilo. Couples Retreat by ZenVida es la opción perfecta para parejas, amigos íntimos o familiares, y resulta un regalo maravilloso para aniversarios, cumpleaños o cualquier ocasión especial en Madrid.",
+  "This luxurious full body couples massage will calm the senses and elevate your experience. Flowing, therapeutic techniques will be tailored to each of you, easing muscular tension and encouraging a profound sense of relaxation and harmony. The soothing atmosphere creates an immersive escape for your body and mind to completely relax.": "Este lujoso masaje corporal completo en pareja calma los sentidos y eleva la experiencia. Las técnicas terapéuticas, envolventes y fluidas, se adaptan a cada persona, ayudando a aliviar la tensión muscular y favoreciendo una profunda sensación de relajación y armonía. El ambiente sereno crea un espacio de evasión inmersivo para que el cuerpo y la mente se relajen por completo.",
+  "To enhance your massage, you can choose between a soothing facial massage or deeply restorative reflexology. The facial option gently releases tension held in your face and jaw while promoting a refreshed, radiant glow. Reflexology works through precise pressure points on the feet to support full body balance and grounding. Both options are designed to deepen your relaxation and give an overall sense of wellbeing.": "Para completar el masaje, pueden elegir entre un relajante masaje facial o una reflexología profundamente reparadora. La opción facial ayuda a liberar suavemente la tensión acumulada en el rostro y la mandíbula, a la vez que favorece un aspecto renovado y luminoso. La reflexología trabaja sobre puntos de presión precisos en los pies para contribuir al equilibrio y al arraigo de todo el cuerpo. Ambas opciones están diseñadas para intensificar la relajación y aportar una sensación general de bienestar.",
+  "At the end of your massage, finish with cava and specially blended herbal teas, seasonal fruit and indulgent chocolates for two, allowing you to linger in the feeling of calm connection. This romantic spa experience in Madrid is a shared journey of relaxation, renewal, and reconnection that will leave you both feeling nourished and restored.": "Al finalizar el masaje, disfruten de cava e infusiones de hierbas especialmente seleccionadas, fruta de temporada y exquisitos bombones para dos, para prolongar esa sensación de calma y conexión. Esta romántica experiencia de spa en Madrid es un recorrido compartido de relajación, renovación y reconexión que dejará a ambos con una sensación de plenitud y bienestar renovado.",
+  "What is a couples massage?": "¿Qué es un masaje para parejas?",
+  "A couples massage is a shared wellness experience in which two people receive massages at the same time, in the same room, by two different therapists. Each massage is customised to the individual and includes Spanish aromatherapy, plus your choice of a facial massage or foot reflexology. Cava and refreshments for two are served afterwards.": "Un masaje para parejas es una experiencia de bienestar compartida en la que dos personas reciben un masaje al mismo tiempo, en la misma sala, a cargo de dos terapeutas diferentes. Cada masaje se adapta a las necesidades de cada persona e incluye aromaterapia española, además de un masaje facial o una reflexología podal, a elegir. Al finalizar, se sirve cava y un refrigerio para dos personas.",
+  "What is included in a couples massage at ZenVida?": "¿Qué incluye un masaje para parejas en ZenVida?",
+  "Your session includes a full body aromatherapy massage for both of you, a choice of facial massage or foot reflexology as an add-on, and cava, herbal teas, seasonal fruit and chocolates for two at the end of the session.": "La sesión incluye un masaje de aromaterapia de cuerpo completo para los dos, la posibilidad de elegir entre un masaje facial o una reflexología podal como complemento, y cava, infusiones, fruta de temporada y bombones para dos al finalizar la sesión.",
+  "What are the benefits of a couples massage?": "¿Cuáles son los beneficios de un masaje en pareja?",
+  "Relieve stress and body tension together": "Aliviar juntos el estrés y la tensión corporal",
+  "Reconnect, relax, and enjoy quality time together": "Reconectar, relajarse y disfrutar de momentos de calidad juntos",
+  "Boost mental health and overall wellbeing": "Mejorar la salud mental y el bienestar general",
+  "Ideal for first-time massage guests who feel more comfortable with a partner nearby": "Ideal para quienes se someten a un masaje por primera vez y se sienten más cómodos con su pareja a su lado",
+  "Makes a perfect gift for anniversaries, birthdays, or any special occasion": "Es un regalo perfecto para aniversarios, cumpleaños o cualquier ocasión especial",
+  "A perfect way to celebrate any special occasion, or simply after a long day exploring Madrid when you want to unwind together.": "Una forma perfecta de celebrar cualquier ocasión especial, o simplemente después de un largo día recorriendo Madrid, cuando queráis relajaros juntos.",
+  "Deep tissue massage in Madrid targets the deeper layers of muscle and connective tissue where chronic tension and pain often build up. Using slow, focused pressure, the therapist works into tight areas to release muscle knots, improve mobility, and restore healthy movement. It is highly effective for ongoing discomfort in the neck, shoulders, back, and hips caused by stress, poor posture, or repetitive strain.": "El masaje de tejido profundo en Madrid actúa sobre las capas más profundas del músculo y del tejido conectivo, donde a menudo se acumulan la tensión crónica y el dolor. Mediante una presión lenta y concentrada, la terapeuta trabaja las zonas más contracturadas para liberar nudos musculares, mejorar la movilidad y restaurar un movimiento saludable. Es muy eficaz para las molestias persistentes en el cuello, los hombros, la espalda y las caderas causadas por el estrés, la mala postura o el esfuerzo repetitivo.",
+  "This treatment includes trigger point therapy, where the therapist applies sustained gentle pressure to release stubborn knots. You may feel some intensity during this process, but it is a sensation that leads to genuine relief as chronic muscle tension is released.": "Este tratamiento incluye terapia de puntos gatillo, en la que la terapeuta aplica una presión suave y sostenida para liberar los nudos más resistentes. Durante este proceso puedes notar cierta intensidad, pero es una sensación que conduce a un alivio real a medida que se libera la tensión muscular crónica.",
+  "Deep tissue massage does not just treat symptoms it addresses the root cause of muscular discomfort, making it a powerful option for anyone dealing with chronic tightness, sports injury recovery, or posture correction. You will feel looser, more mobile, and noticeably relieved.": "El masaje de tejido profundo no se limita a tratar los síntomas: aborda la causa raíz de la molestia muscular, lo que lo convierte en una opción muy potente para quienes sufren rigidez crónica, se recuperan de una lesión deportiva o buscan corregir la postura. Al terminar, te sentirás más suelto, con mayor movilidad y notablemente aliviado.",
+  "What is a deep tissue massage?": "¿Qué es un masaje de tejido profundo?",
+  "A deep tissue massage targets the deeper layers of muscle and connective tissue using slow, focused pressure to release muscle knots, relieve chronic tension, improve mobility, and restore healthy movement.": "El masaje de tejido profundo se centra en las capas más profundas de los músculos y el tejido conectivo mediante una presión lenta y localizada para liberar los nudos musculares, aliviar la tensión crónica, mejorar la movilidad y recuperar un movimiento saludable.",
+  "What are the benefits of deep tissue massage?": "¿Cuáles son los beneficios del masaje de tejido profundo?",
+  "Relieves chronic muscle tension and pain": "Alivia la tensión muscular crónica y el dolor",
+  "Helps reduce inflammation and supports injury recovery": "Ayuda a reducir la inflamación y favorece la recuperación tras una lesión",
+  "Enhances flexibility and movement": "Mejora la flexibilidad y la movilidad",
+  "Supports posture correction": "Favorece la corrección de la postura",
+  "Reduces stress by lowering cortisol levels": "Reduce el estrés al disminuir los niveles de cortisol",
+  "The Energy Balance massage is a restorative holistic massage in Madrid designed to support emotional release, energetic balance, and inner calm. Blending intuitive touch with holistic techniques, this treatment works beyond the physical body to help clear stagnant energy and encourage a natural flow of vitality. It is ideal if you are feeling overwhelmed, disconnected, or simply in need of a deep sense of peace and grounding.": "El masaje Balance energético es un masaje holístico restaurador en Madrid diseñado para favorecer la liberación emocional, el equilibrio energético y la calma interior. Al combinar el tacto intuitivo con técnicas holísticas, este tratamiento va más allá del cuerpo físico para ayudar a liberar la energía estancada y favorecer un flujo natural de vitalidad. Es ideal si te sientes desbordado, desconectado o simplemente necesitas una profunda sensación de paz y enraizamiento.",
+  "During the session, gentle massage techniques are combined with meridian work, Reiki massage, and chakra balancing to address both physical tension and energetic blockages. This integrative approach helps to calm and reset your nervous system while supporting the release of stored emotional stress that may manifest as fatigue, heaviness, or restlessness.": "Durante la sesión, se combinan técnicas suaves de masaje con trabajo de meridianos, masaje Reiki y equilibrio de chakras para tratar tanto la tensión física como los bloqueos energéticos. Este enfoque integrador ayuda a calmar y reiniciar el sistema nervioso, al tiempo que favorece la liberación del estrés emocional acumulado, que puede manifestarse como cansancio, pesadez o inquietud.",
+  "This healing massage is especially supportive during periods of emotional challenge, low mood, or life transition, when clarity and stability can feel out of reach. You will feel lighter, centred, clear, and more emotionally open after your session.": "Este masaje curativo es especialmente beneficioso en periodos de dificultad emocional, bajo estado de ánimo o transición vital, cuando la claridad y la estabilidad pueden parecer inalcanzables. Al terminar la sesión, te sentirás más ligero, centrado, claro y emocionalmente más abierto.",
+  "What is an Energy Balance massage?": "¿Qué es un masaje Balance Energético?",
+  "An energy healing massage combines traditional massage techniques with Reiki, chakra balancing, and meridian work to promote holistic wellness. It supports stress and anxiety relief, pain relief, and the release of emotional blockages helping to clear and restore your sense of inner balance.": "El masaje Balance Energético combina técnicas tradicionales de masaje con Reiki, equilibrio de chakras y trabajo de meridianos para promover el bienestar integral. Ayuda a aliviar el estrés, la ansiedad y el dolor, además de favorecer la liberación de bloqueos emocionales para recuperar el equilibrio interior.",
+  "What are the benefits of an Energy Balance massage?": "¿Cuáles son los beneficios de un masaje Balance Energético?",
+  "Profound relaxation, and stress and anxiety relief": "Relajación profunda y alivio del estrés y la ansiedad",
+  "Pain relief and physical healing": "Alivio del dolor y recuperación física",
+  "Emotional balancing to clear, restore and energise you": "Equilibrio emocional para limpiarte, restaurarte y energizarte",
+  "Nervous system reset and improved sleep quality": "Ayuda a restablecer el sistema nervioso y mejorar la calidad del sueño",
+  "Improved mental clarity, vitality and awareness": "Mejora la claridad mental, la vitalidad y la consciencia",
+  "The Full Body Reset is ZenVida&#039;s most complete wellness experience a deeply indulgent full body treatment in Madrid designed for those who crave complete relaxation and total renewal. This carefully crafted ritual blends multiple therapeutic techniques into one seamless journey, allowing you to fully disconnect from stress and return to a state of balance.": "Full Body Reset es la experiencia de bienestar más completa de ZenVida, un tratamiento de cuerpo completo profundamente indulgente en Madrid diseñado para aquellos que anhelan una relajación total y una renovación total. Este ritual cuidadosamente elaborado combina múltiples técnicas terapéuticas en un viaje perfecto, permitiéndole desconectarse completamente del estrés y regresar a un estado de equilibrio.",
+  "Your experience starts with a 60 minute full body relaxing Swedish massage, using flowing, soothing techniques to ease muscular tension and quiet the nervous system. This foundational stage works across your whole body, releasing built-up stress and encouraging deep physical and mental calm.": "Su experiencia comienza con un masaje sueco relajante de cuerpo completo de 60 minutos, que utiliza técnicas fluidas y relajantes para aliviar la tensión muscular y calmar el sistema nervioso. Esta etapa fundamental actúa en todo el cuerpo, liberando el estrés acumulado y fomentando una profunda calma física y mental.",
+  "The treatment continues with 20 minutes of revitalising reflexology &#8211; a perfect spa day addition. Focused pressure is applied to key points on your feet, helping to stimulate circulation, restore energetic balance, and support overall wellbeing throughout your body.": "El tratamiento continúa con 20 minutos de reflexología revitalizante, un complemento perfecto para un día de spa. Se aplica presión concentrada en puntos clave de los pies, lo que ayuda a estimular la circulación, restaurar el equilibrio energético y respaldar el bienestar general de todo el cuerpo.",
+  "Your wellness ritual finishes with a 20 minute classic facial massage that restores radiance and releases tension held in the face, jaw, and head. The Full Body Reset is a complete massage, reflexology, and facial experience a true reset for your body, mind, and soul.": "Su ritual de bienestar finaliza con un masaje facial clásico de 20 minutos que restaura la luminosidad y libera la tensión en el rostro, la mandíbula y la cabeza. El Full Body Reset es una experiencia completa de masaje, reflexología y facial, un verdadero reinicio para tu cuerpo, mente y alma.",
+  "What is a Full Body Reset massage?": "¿Qué es un Reset Corporal Completo?",
+  "A 60 minute full body massage, 20 minute foot reflexology, and a 20 minute facial massage, combined into one continuous 100 minute ritual. ZenVida&#8217;s most complete wellness treatment. You will leave feeling completely restored with a sense of lightness and increased wellbeing.": "Un masaje corporal completo de 60 minutos, una sesión de reflexología podal de 20 minutos y un masaje facial de 20 minutos, combinados en un ritual continuo de 100 minutos. El tratamiento de bienestar más completo de ZenVida. Saldrás sintiéndote completamente renovado, con una sensación de ligereza y un mayor bienestar.",
+  "How long does a Full Body Reset take?": "¿Cuánto tiempo dura un Reset Corporal Completo?",
+  "The Full Body Reset is 100 minutes. We recommend arriving 5-10 minutes early to complete a brief consultation before your session begins.": "El tratamiento Reset Corporal Completo tiene una duración de 100 minutos. Te recomendamos que llegues entre 5 y 10 minutos antes para realizar una breve consulta antes de que comience la sesión.",
+  "What are the benefits of a Full Body Reset massage?": "¿Cuáles son los beneficios de un Reset Corporal Completo?",
+  "Releases chronic muscle tension and reduces stress": "Alivia la tensión muscular crónica y reduce el estrés",
+  "Restores mobility and improves circulation": "Recupera la movilidad y mejora la circulación",
+  "Boosts your immune system": "Refuerza el sistema inmunitario",
+  "Overall wellbeing and calm clarity": "Bienestar general y serenidad",
+  "Lomi Lomi massage is a traditional Hawaiian healing practice that goes far beyond physical relaxation. In ancient Hawaiian culture, this rhythmic massage is considered a sacred ritual of restoration for the body, mind, and spirit. It is performed with the intention of creating harmony, releasing emotional tension, and restoring the natural flow of energy within the body.": "El masaje Lomi Lomi es una práctica curativa tradicional hawaiana que va mucho más allá de la relajación física. En la antigua cultura hawaiana, este masaje rítmico se considera un ritual sagrado de renovación para el cuerpo, la mente y el espíritu. Se realiza con la intención de crear armonía, liberar la tensión emocional y restaurar el flujo natural de energía en el cuerpo.",
+  "The treatment uses long, flowing strokes that move continuously across the body, often using the forearms as well as the hands. These movements are designed to feel like gentle ocean waves, helping the body enter a deep state of relaxation. At ZenVida, we use warm aromatherapy oils sourced from a traditional producer in Ossa de Montiel. The distinctly Spanish blends including rosemary and thyme, rose and lavender allows smooth, seamless movement that soothes muscles, improves circulation, and encourages deep release.": "El tratamiento utiliza movimientos largos y fluidos que recorren el cuerpo de manera continua, a menudo usando tanto los antebrazos como las manos. Estos movimientos están diseñados para sentirse como suaves olas del océano, ayudando al cuerpo a entrar en un estado profundo de relajación. En ZenVida, utilizamos aceites de aromaterapia templados procedentes de un productor tradicional de Ossa de Montiel. Las mezclas claramente españolas, que incluyen romero y tomillo, así como rosa y lavanda, permiten un movimiento suave y continuo que relaja los músculos, mejora la circulación y favorece una liberación profunda.",
+  "This Hawaiian healing massage in Madrid is ideal for anyone seeking more than simple muscle relief. It is perfect for times of stress, emotional overwhelm, or when life feels out of balance. Many people leave feeling lighter, calmer, and deeply renewed as though both body and mind have been gently reset": "Este masaje curativo hawaiano en Madrid es ideal para quien busca algo más que un simple alivio muscular. Es perfecto para momentos de estrés, saturación emocional o cuando la vida parece estar desequilibrada. Muchas personas se van sintiéndose más ligeras, más calmadas y profundamente renovadas, como si tanto el cuerpo como la mente hubieran sido suavemente reiniciados.",
+  "What is a Lomi Lomi massage?": "¿Qué es un masaje Lomi Lomi?",
+  "A traditional Hawaiian healing practice using long, flowing, rhythmic strokes with the hands and forearms designed to feel like gentle ocean waves. Warm Spanish aromatherapy oils are used throughout to encourage deep physical and emotional restoration.": "Una práctica curativa tradicional hawaiana que consiste en movimientos largos, fluidos y rítmicos con las manos y los antebrazos, diseñados para evocar la suavidad de las olas del mar. Durante todo el tratamiento se utilizan aceites calientes de aromaterapia de origen español para favorecer una profunda recuperación física y emocional.",
+  "What are the benefits of Lomi Lomi massage?": "¿Cuáles son los beneficios del masaje Lomi Lomi?",
+  "Deep muscle relaxation": "Relajación muscular profunda",
+  "Improved blood and lymphatic circulation": "Mejora de la circulación sanguínea y linfática",
+  "Detoxification and nervous system support": "Desintoxicación y apoyo al sistema nervioso",
+  "Calms the nervous system and reduces stress": "Calma el sistema nervioso y reduce el estrés",
+  "Enhances deep emotional and physical re-balancing": "Favorece un reequilibrio emocional y físico profundo",
+  "Lymphatic Drainage Massage is a gentle, rhythmic treatment designed to support your body&#039;s natural detoxification process and promote a sense of lightness and wellbeing. Using light, precise manual lymphatic drainage movements, this specialised technique encourages the flow of lymph fluid throughout the body, helping to reduce fluid retention, support immune function, and restore internal balance.": "El masaje de drenaje linfático es un tratamiento suave y rítmico diseñado para favorecer el proceso natural de desintoxicación del cuerpo y promover una sensación de ligereza y bienestar. Mediante movimientos suaves y precisos de drenaje linfático manual, esta técnica especializada estimula el flujo linfático por todo el cuerpo, ayudando a reducir la retención de líquidos, favorecer el sistema inmunológico y restaurar el equilibrio interno.",
+  "Unlike deeper massage styles, this MLD massage works on the surface level of the skin with soft, intentional strokes that follow the direction of the lymphatic system supporting the natural elimination of toxins and excess fluid.": "A diferencia de los masajes más profundos, este masaje de drenaje linfático manual trabaja sobre la superficie de la piel con suaves y precisas caricias que siguen el recorrido del sistema linfático, favoreciendo la eliminación natural de toxinas y exceso de líquidos.",
+  "Especially beneficial for individuals experiencing bloating, sluggish circulation, post-travel fatigue, or post-surgery lymphatic drainage recovery (where appropriate and advised by a medical professional). It is also popular for those seeking aesthetic benefits such as reduced puffiness and improved skin tone and clarity.": "Es especialmente beneficioso para personas que experimentan hinchazón, circulación lenta, fatiga después de viajar o recuperación postoperatoria mediante drenaje linfático (siempre que sea apropiado y recomendado por un profesional médico). También es muy popular entre quienes buscan beneficios estéticos, como reducir la hinchazón y mejorar el tono y la luminosidad de la piel.",
+  "Beyond its physical effects, this detox massage in Madrid offers a profound sense of calm and renewal. It is a soothing yet powerful treatment that nurtures wellbeing from the inside out.": "Más allá de sus beneficios físicos, este masaje detox en Madrid proporciona una profunda sensación de calma y renovación. Es un tratamiento relajante pero potente que favorece el bienestar desde el interior hacia el exterior.",
+  "What is a lymphatic drainage massage?": "¿Qué es un masaje de drenaje linfático?",
+  "A manual lymphatic drainage massage using light, precise movements to encourage the flow of lymph fluid throughout your body, reducing fluid retention, supporting immune function, and restoring internal balance. It is particularly effective for post-op recovery and reducing edema.": "Un masaje de drenaje linfático manual que utiliza movimientos suaves y precisos para estimular el flujo de la linfa por todo el cuerpo, reduciendo la retención de líquidos, reforzando la función inmunitaria y restableciendo el equilibrio interno. Resulta especialmente eficaz para la recuperación postoperatoria y para reducir el edema.",
+  "What are the benefits of a lymphatic drainage massage?": "¿Cuáles son los beneficios de un masaje de drenaje linfático?",
+  "Reduces inflammation, swelling and edema (post-surgical or chronic)": "Reduce la inflamación, la hinchazón y el edema (postquirúrgico o crónico)",
+  "Flushes out toxins, improving immunity": "Elimina toxinas, mejorando la inmunidad",
+  "Enhances relaxation and skin rejuvenation": "Favorece la relajación y el rejuvenecimiento de la piel",
+  "Supports post-surgery lymphatic drainage recovery": "Favorece la recuperación del drenaje linfático tras una intervención quirúrgica",
+  "Reduces symptoms of chronic fatigue and pain": "Alivia los síntomas de fatiga crónica y dolor",
+  "We recommend weekly, bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs. More regular or daily treatment may be required for post-surgery lymphatic drainage.": "Recomendamos sesiones semanales, quincenales o mensuales para obtener los mejores resultados, aunque esto puede variar en función de tus necesidades particulares. Para el drenaje linfático postoperatorio, puede ser necesario un tratamiento más frecuente o diario.",
+  "Pregnancy massage, also known as prenatal massage, is a gentle and nurturing treatment designed to support the body during pregnancy. As the body changes to carry new life, it is common to experience back pain, swollen legs, tired feet, and tension in the hips, shoulders, and lower back. This prenatal massage in Madrid is created specifically to ease those discomforts while providing a calm, safe space for deep rest and relaxation.": "El masaje para embarazadas, también conocido como masaje prenatal, es un tratamiento suave y acogedor diseñado para acompañar al cuerpo durante el embarazo. A medida que el cuerpo cambia para albergar una nueva vida, es habitual experimentar dolor de espalda, piernas hinchadas, pies cansados y tensión en las caderas, los hombros y la zona lumbar. Este masaje prenatal en Madrid está creado específicamente para aliviar esas molestias, a la vez que proporciona un espacio tranquilo y seguro para un descanso y una relajación profundos.",
+  "Using soft, supportive techniques, the therapist works with your body&#039;s changing needs to improve circulation, reduce swelling, and relieve muscular tension without using unsafe pressure or positioning. Special care is taken to ensure complete comfort, with side-lying positions and supportive cushions that allow both mother and baby to feel safe and relaxed throughout the session.": "Mediante técnicas suaves y de apoyo, la terapeuta se adapta a las necesidades cambiantes del cuerpo para mejorar la circulación, reducir la hinchazón y aliviar la tensión muscular sin aplicar presión ni adoptar posturas inseguras. Se presta especial atención a garantizar una comodidad total, con posiciones de lado y cojines de apoyo que permiten que tanto la madre como el bebé se sientan seguros y relajados durante toda la sesión.",
+  "This safe massage during pregnancy also helps calm the nervous system and reduce stress. As the body relaxes, breathing deepens, sleep often improves, and feelings of anxiety or overwhelm can soften. It becomes more than physical relief &#8211; it is time to reconnect, slow down, and care for both body and mind.": "Este masaje seguro durante el embarazo también ayuda a calmar el sistema nervioso y a reducir el estrés. A medida que el cuerpo se relaja, la respiración se profundiza, el sueño suele mejorar y las sensaciones de ansiedad o agobio pueden suavizarse. Se convierte en algo más que un alivio físico: es un momento para reconectar, bajar el ritmo y cuidar tanto el cuerpo como la mente.",
+  "This maternity massage in Madrid is ideal for expectant mothers who want gentle support and a moment of true restoration during pregnancy.": "Este masaje para embarazadas en Madrid es ideal para futuras madres que buscan un apoyo suave y un momento de verdadera restauración durante el embarazo.",
+  "What is a pregnancy massage?": "¿Qué es un masaje prenatal?",
+  "A prenatal massage using soft, supportive techniques adapted to your body&#8217;s changing needs during pregnancy. The therapist works to improve circulation, reduce swelling, and relieve muscular tension safely, using side-lying positioning throughout.": "Un masaje prenatal que utiliza técnicas suaves y de apoyo, adaptadas a las necesidades cambiantes de tu cuerpo durante el embarazo. El terapeuta trabaja para mejorar la circulación, reducir la hinchazón y aliviar la tensión muscular de forma segura, manteniendo la posición de lado durante toda la sesión.",
+  "What are the benefits of a pregnancy massage?": "¿Cuáles son los beneficios de un masaje para embarazadas?",
+  "Reduces pregnancy-related discomforts including lower back pain, hip tension, headaches, and edema (swelling)": "Alivia las molestias relacionadas con el embarazo, como el dolor lumbar, la tensión en las caderas, los dolores de cabeza y el edema (hinchazón)",
+  "Lowers stress and anxiety": "Reduce el estrés y la ansiedad",
+  "Improves sleep and overall mood": "Mejora el sueño y el estado de ánimo general",
+  "Promotes hormonal regulation (lowering cortisol, increasing dopamine and serotonin)": "Favorece la regulación hormonal (reduciendo el cortisol y aumentando la dopamina y la serotonina)",
+  "Improves circulation": "Mejora la circulación",
+  "Can contribute to better birth outcomes including reduced labour pain or duration": "Puede contribuir a mejorar el resultado del parto, por ejemplo, reduciendo el dolor o la duración del parto",
+  "Suitable from the second trimester onwards, subject to any high-risk conditions and medical clearance. We recommend bi-weekly or monthly sessions for best results, although this may vary depending on your individual needs.": "Apto a partir del segundo trimestre, siempre que no existan condiciones de alto riesgo y se cuente con la autorización médica correspondiente. Recomendamos sesiones quincenales o mensuales para obtener los mejores resultados, aunque esto puede variar en función de tus necesidades individuales.",
+  "Sports massage in Madrid is a specialised form of soft tissue therapy that supports athletic performance, prevents injury, and enhances muscle recovery. It involves targeted manual techniques such as deep tissue work, stretching, compression, and trigger point therapy to address the specific demands placed on the body through physical activity whether you are a weekend runner, a Madrid Marathon participant, or an elite athlete.": "El masaje deportivo en Madrid es una forma especializada de terapia de tejidos blandos que favorece el rendimiento atlético, previene lesiones y mejora la recuperación muscular. Incluye técnicas manuales específicas como el trabajo de tejido profundo, estiramientos, compresión y terapia de puntos gatillo para atender las demandas concretas que la actividad física impone al cuerpo, tanto si eres un corredor de fin de semana, un participante de la Maratón de Madrid o un atleta de élite.",
+  "Pre-competition sports massage is typically performed in the days and hours leading up to an event. The primary goal is to prepare your body for optimal performance by stimulating circulation, increasing muscle elasticity, and improving range of motion without causing fatigue.": "El masaje deportivo precompetición suele realizarse en los días y horas previos a un evento. Su objetivo principal es preparar el cuerpo para ofrecer el máximo rendimiento, estimulando la circulación, aumentando la elasticidad muscular y mejorando la amplitud de movimiento sin causar fatiga.",
+  "Post-competition sports massage focuses on recovery and is usually carried out within a few hours to a couple of days after intense physical exertion. It aims to reduce muscle soreness, minimise stiffness, and support the removal of metabolic waste products such as lactic acid.": "El masaje deportivo postcompetición se centra en la recuperación y normalmente se realiza desde unas horas hasta un par de días después de un esfuerzo físico intenso. Su finalidad es reducir el dolor muscular, minimizar la rigidez y favorecer la eliminación de desechos metabólicos como el ácido láctico.",
+  "Maintenance sports massage is used regularly throughout training cycles for injury prevention. Its purpose is to identify and address minor issues before they develop into injuries, improve overall tissue quality, and maintain optimal muscle balance and flexibility.": "El masaje deportivo de mantenimiento se utiliza de forma regular a lo largo de los ciclos de entrenamiento para prevenir lesiones. Su propósito es identificar y tratar pequeños problemas antes de que se conviertan en lesiones, mejorar la calidad general de los tejidos y mantener un equilibrio muscular y una flexibilidad óptimos.",
+  "What is a sports massage?": "¿Qué es un masaje deportivo?",
+  "A specialised form of soft tissue therapy for sports injury prevention, muscle recovery, and performance enhancement using targeted deep tissue work, stretching, compression, and trigger point therapy.": "Una forma especializada de terapia de tejidos blandos para la prevención de lesiones deportivas, la recuperación muscular y la mejora del rendimiento, que utiliza técnicas específicas de trabajo profundo de los tejidos, estiramientos, compresión y terapia de puntos gatillo.",
+  "Is sports massage painful?": "¿Duele el masaje deportivo?",
+  "Sports massage can involve some mild discomfort, particularly when working on areas of tension or trigger points. The therapist will always work within your tolerance and adjusts pressure on request. Any discomfort should feel productive, not sharp or distressing.": "El masaje deportivo puede provocar una ligera molestia, sobre todo al trabajar en zonas de tensión o puntos gatillo. El terapeuta siempre se adaptará a tu nivel de tolerancia y ajustará la presión si se lo pides. Cualquier molestia debe ser agradable, no aguda ni dolorosa.",
+  "What are the benefits of a sports massage?": "¿Cuáles son los beneficios de un masaje deportivo?",
+  "Faster muscle recovery": "Recuperación muscular más rápida",
+  "Injury prevention and management": "Prevención y tratamiento de lesiones",
+  "Enhanced performance and flexibility": "Mejora del rendimiento y la flexibilidad",
+  "Reduced muscle soreness": "Reducción del dolor muscular",
+  "Supports pre-competition preparation and post-event recovery": "Favorece la preparación previa a la competición y la recuperación tras la misma",
+  "We recommend regular weekly or even daily sessions leading up to an event to prepare your muscles, during training to maintain flexibility and after events to boost recovery.": "Recomendamos realizar sesiones semanales o incluso diarias en los días previos a una prueba para preparar los músculos, durante el entrenamiento para mantener la flexibilidad y después de las pruebas para favorecer la recuperación.",
+  "Swedish massage is one of the most popular relaxation massages in Madrid and worldwide designed to help you unwind, relieve stress, and feel completely restored. It uses smooth, flowing strokes combined with gentle kneading to release surface tension in the muscles, making it an ideal choice if you are feeling stressed, tired, or simply in need of a calm, soothing experience.": "El masaje relajante es uno de los masajes más populares en Madrid y en todo el mundo, diseñado para ayudarte a desconectar, aliviar el estrés y sentirte completamente renovado. Utiliza movimientos suaves y fluidos combinados con amasamientos delicados para liberar la tensión superficial de los músculos, lo que lo convierte en una opción ideal si te sientes estresado, cansado o simplemente necesitas una experiencia calma y reconfortante.",
+  "The technique focuses on improving circulation and easing muscle tightness without using intense pressure. Therapists use long gliding strokes, circular movements, and light stretching to help the body relax. At ZenVida, we use warm aromatherapy oils sourced from a traditional producer in Ossa de Montiel with distinctly Spanish blends that nourish the skin and deepens the sense of calm.": "La técnica se centra en mejorar la circulación y aliviar la rigidez muscular sin ejercer una presión intensa. Las terapeutas utilizan movimientos largos y deslizantes, movimientos circulares y estiramientos suaves para ayudar al cuerpo a relajarse. En ZenVida, utilizamos aceites de aromaterapia templados procedentes de un productor tradicional de Ossa de Montiel, con mezclas claramente españolas que nutren la piel y profundizan la sensación de calma.",
+  "Swedish massage is especially effective as a stress relief massage. As your body relaxes, your breathing slows, your mind quiets, and tension begins to melt away. Many people find it helps to improve sleep, reduce anxiety, and create a deep sense of overall wellbeing.": "Masaje relajante es especialmente eficaz como masaje para aliviar el estrés. A medida que el cuerpo se relaja, la respiración se ralentiza, la mente se aquieta y la tensión empieza a desvanecerse. Muchas personas notan que ayuda a mejorar el sueño, reducir la ansiedad y crear una profunda sensación de bienestar general.",
+  "Whether you have had a busy week, are dealing with everyday stress, or are visiting Madrid and want to fully unwind, a Swedish massage offers a peaceful full body relaxation experience that leaves you feeling lighter, calmer, and completely refreshed.": "Tanto si has tenido una semana ajetreada, como si estás lidiando con el estrés diario o visitas Madrid y quieres desconectar por completo, un masaje relajante ofrece una experiencia de relajación de cuerpo completo que te deja más ligero, más tranquilo y completamente renovado.",
+  "What is Swedish massage?": "¿Qué es el masaje sueco?",
+  "A classic relaxation massage using long, flowing strokes, gentle kneading, and warm aromatherapy oils to ease muscle tightness, improve circulation, and promote deep calm without intense pressure.": "Un masaje relajante clásico que utiliza movimientos largos y fluidos, suaves amasamientos y aceites aromáticos calientes para aliviar la tensión muscular, mejorar la circulación y favorecer una profunda sensación de calma sin ejercer una presión intensa.",
+  "What are the benefits of Swedish massage?": "¿Cuáles son los beneficios del masaje sueco?",
+  "Reduces stress and anxiety": "Reduce el estrés y la ansiedad",
+  "Improves circulation and immune function": "Mejora la circulación y la función inmunitaria",
+  "Enhances mood and improves sleep quality": "Mejora el estado de ánimo y la calidad del sueño",
+  "Full body relaxation from a single session": "Relajación de todo el cuerpo con una sola sesión",
+  "Our Thai Andaluz is ZenVida&#039;s signature ritual &#8211; a refined fusion of authentic Royal Thai healing traditions and the soulful elegance of Andalucía, created for those seeking a deeper, more meaningful level of restoration. Experience this luxury massage once reserved for the royal court, blending Indian Ayurvedic and Buddhist principles which go back more than 2,500 years.": "Nuestro Masaje Tailandés Andaluz es el ritual estrella de ZenVida: una refinada fusión de las auténticas tradiciones curativas de la realeza tailandesa y la profunda elegancia de Andalucía, creado para quienes buscan una restauración más profunda y significativa. Disfrute de este lujoso masaje, antaño reservado a la corte real, que combina principios ayurvédicos indios y budistas con más de 2500 años de historia.",
+  "Welcome Ceremony: From the very first moment, you are guided into a space where East meets West in perfect harmony. Your journey begins with a traditional welcome tea inspired by Spanish botanicals, followed by a soothing aromatic foot bath designed to ground the body and quiet the mind &#8211; a ritual of transition that softens stress and invites stillness before the massage begins.": "Ceremonia de Bienvenida: Desde el primer momento, le guiaremos a un espacio donde Oriente y Occidente se encuentran en perfecta armonía. Su experiencia comienza con un té de bienvenida tradicional inspirado en la botánica española, seguido de un relajante baño aromático de pies diseñado para conectar el cuerpo y calmar la mente: un ritual de transición que alivia el estrés e invita a la serenidad antes de que comience el masaje.",
+  "The core of this signature massage in Madrid is a deeply restorative full body Thai massage, delivered with expert precision using assisted stretching, rhythmic pressure, and continuous flowing techniques. Herbal compresses are applied to ease deeper areas of tightness, while curated Spanish aromatherapy oils are blended to enhance relaxation, uplift the senses, and restore emotional balance.": "La esencia de este exclusivo masaje en Madrid es un masaje tailandés de cuerpo completo profundamente reparador, realizado con precisión experta mediante estiramientos asistidos, presión rítmica y técnicas de flujo continuo. Se aplican compresas de hierbas para aliviar las zonas de mayor tensión, mientras que una cuidada selección de aceites de aromaterapia españoles se combina para potenciar la relajación, estimular los sentidos y restaurar el equilibrio emocional.",
+  "The Thai Andaluz is a holistic wellness ritual in the truest sense &#8211; grounding and uplifting in equal measure. You leave feeling lighter, more open, and deeply rebalanced.": "El Thai Andaluz es un ritual de bienestar holístico en el sentido más puro de la palabra: reconfortante y revitalizante a partes iguales. Sales sintiéndote más ligero, más abierto y profundamente reequilibrado.",
+  "What is a Thai Andaluz massage?": "¿Qué es un masaje tailandés andaluz?",
+  "ZenVida&#8217;s signature ritual blending East meets West massage including a welcome tea and aromatic foot bath ceremony, followed by a restorative full body massage combining traditional Thai techniques with relaxing, flowing rhythms, enhanced by herbal compresses and Spanish aromatherapy oils. A complete luxury wellness experience in Madrid.": "El ritual insignia de ZenVida, que fusiona el masaje «East meets West» (Oriente y Occidente), incluye una ceremonia de bienvenida con té y un baño aromático de pies, seguida de un masaje restaurador de cuerpo completo que combina técnicas tradicionales tailandesas con ritmos relajantes y fluidos, realzados por compresas de hierbas y aceites de aromaterapia españoles. Una experiencia de bienestar de lujo completa en Madrid.",
+  "What are the benefits of a Thai Andaluz massage?": "¿Cuáles son los beneficios de un masaje tailandés andaluz?",
+  "Release tension, improve circulation and mobility": "Alivia la tensión, mejora la circulación y la movilidad",
+  "A complete introduction to Thai massage blended with flowing Eastern and Western techniques": "Una introducción completa al masaje tailandés, combinando técnicas orientales y occidentales",
+  "Whole body, mind and soul restoration and balance": "Equilibrio y renovación integral del cuerpo, la mente y el alma",
+  "A luxury spa ritual unique to ZenVida": "Un ritual de spa de lujo exclusivo de ZenVida",
+  "Many common aches like stiff necks, tight hips, and back pain are the result of modern habits like sitting too long and spending hours on screens. Over time, the body adapts to these positions, leading to poor posture, tension, and reduced mobility. Traditional Thai massage in Madrid helps reverse these effects by gently guiding the body back to a more natural, flexible state.": "Muchas molestias comunes, como la rigidez de cuello, la tensión en las caderas y el dolor de espalda, son el resultado de hábitos modernos como pasar demasiado tiempo sentado y permanecer horas frente a pantallas. Con el tiempo, el cuerpo se adapta a estas posturas, lo que provoca mala postura, tensión y menor movilidad. El masaje tradicional tailandés en Madrid ayuda a revertir estos efectos guiando suavemente al cuerpo de vuelta a un estado más natural y flexible.",
+  "Unlike other massage styles, Thai bodywork is performed fully clothed on a mat with no oils. The therapist uses hands, elbows, and knees to apply acupressure and move your body through deep assisted stretches often described as assisted yoga. It focuses less on passive relaxation and more on improving movement, releasing tension, and restoring balance.": "A diferencia de otros estilos de masaje, el trabajo corporal tailandés se realiza completamente vestido, sobre una esterilla y sin aceites. La terapeuta utiliza las manos, los codos y las rodillas para aplicar acupresión y mover el cuerpo a través de estiramientos profundos asistidos, a menudo descritos como yoga asistido. Se centra menos en la relajación pasiva y más en mejorar el movimiento, liberar la tensión y restaurar el equilibrio.",
+  "By working along your body&#039;s energy lines, a Thai bodywork massage helps release deep-seated tightness and improve circulation. It is extremely effective for relieving back pain, neck and shoulder tension, headaches, and stiffness caused by sitting or travel and helps correct posture issues like &#039;phone neck.&#039;": "Al trabajar a lo largo de las líneas energéticas del cuerpo, un masaje de trabajo corporal tailandés ayuda a liberar la rigidez profunda y a mejorar la circulación. Es muy eficaz para aliviar el dolor de espalda, la tensión en cuello y hombros, los dolores de cabeza y la rigidez causada por estar sentado o viajar, además de ayudar a corregir problemas posturales como el “cuello de móvil”.",
+  "Thai massage leaves you feeling refreshed and energised. It reduces stress, clears mental fog, and helps you feel more open and aligned &#8211; whether you are a Madrid resident dealing with daily tension or a visitor who has spent days on their feet.": "El masaje tailandés deja una sensación de frescor y energía renovada. Reduce el estrés, aclara la mente y ayuda a sentirse más abierto y alineado, tanto si se vive en Madrid y se sufre tensión diaria como si se está de visita y se han pasado varios días de pie.",
+  "What is a Thai massage?": "¿Qué es un masaje tailandés?",
+  "Traditional Thai massage is an ancient, fully clothed, floor-based therapy combining acupressure along energy lines with assisted stretches often described as assisted yoga. The therapist uses their hands, elbows, and knees to compress and stretch the body, enhancing flexibility and energy flow.": "El masaje tailandés tradicional es una terapia ancestral que se realiza en el suelo, sin necesidad de desnudarse, y que combina la acupresión a lo largo de las líneas de energía con estiramientos asistidos, a menudo descritos como «yoga asistido». El terapeuta utiliza las manos, los codos y las rodillas para presionar y estirar el cuerpo, mejorando así la flexibilidad y el flujo de energía.",
+  "Is Thai massage painful?": "¿Duele el masaje tailandés?",
+  "Thai massage can involve deep pressure and assisted stretching, which may feel intense in areas of tension. The therapist always works within your comfort level and adjusts on request. Most people describe the sensation as &#8216;pleasantly challenging&#8217; rather than painful.": "El masaje tailandés puede incluir presiones profundas y estiramientos asistidos, lo que puede resultar intenso en las zonas tensas. El terapeuta siempre se adapta a tu nivel de comodidad y realiza los ajustes necesarios si se lo solicitas. La mayoría de las personas describen la sensación como «agradablemente estimulante» más que como dolorosa.",
+  "Do I need to wear special clothes for a Thai massage?": "¿Tengo que llevar ropa especial para un masaje tailandés?",
+  "You remain fully clothed throughout the session. We recommend wearing loose, comfortable clothing such as leggings or joggers and a t-shirt. We can also supply you with comfortable loose pants and a top to wear during your session.": "Durante toda la sesión permanecerás completamente vestido. Te recomendamos que lleves ropa holgada y cómoda, como leggings o pantalones de chándal y una camiseta. También podemos proporcionarte unos pantalones holgados y cómodos y una camiseta para que te los pongas durante la sesión.",
+  "What are the benefits of Thai massage?": "¿Cuáles son los beneficios del masaje tailandés?",
+  "Reduces stress and mental fog": "Reduce el estrés y la confusión mental",
+  "Relieves muscle tension and increases flexibility": "Alivia la tensión muscular y aumenta la flexibilidad",
+  "Improves circulation and boosts energy levels": "Mejora la circulación y aumenta los niveles de energía",
+  "Alleviates chronic pain in the back, shoulders, and neck": "Alivia el dolor crónico de espalda, hombros y cuello",
+  "Supports posture correction and joint mobility": "Favorece la corrección de la postura y la movilidad articular",
+  "The Travel Recovery massage is designed to help you reset after arriving in Madrid, easing the physical and mental fatigue that comes with travel. Whether you have just stepped off a long flight or are still adjusting to a new time zone, this jet lag massage combines a full body aromatherapy massage with restorative foot reflexology to melt away tension and bring your body back into balance so you can make the most of your time in the city.": "El masaje Recuperación Postviaje está diseñado para ayudarte a reiniciarte después de llegar a Madrid, aliviando la fatiga física y mental que conlleva viajar. Tanto si acabas de bajarte de un vuelo largo como si aún te estás adaptando a una nueva zona horaria, este masaje para el jet lag combina un masaje aromaterapéutico de cuerpo completo con reflexología reparadora de pies para disolver la tensión y devolver el equilibrio a tu cuerpo, para que puedas aprovechar al máximo tu tiempo en la ciudad.",
+  "Your treatment starts with a soothing full body aromatherapy massage using calming essential oils to relax the nervous system and restore your sense of wellbeing. Special attention is given to the lower back, shoulders, and legs &#8211; areas most affected by prolonged sitting and travel strain. Slow, flowing techniques release stiffness, improve circulation, and awaken the body after hours of immobility.": "Tu tratamiento comienza con un relajante masaje aromaterapéutico de cuerpo completo utilizando aceites esenciales calmantes para relajar el sistema nervioso y restaurar tu sensación de bienestar. Se presta especial atención a la zona lumbar, los hombros y las piernas, áreas especialmente afectadas por permanecer sentado durante mucho tiempo y por el esfuerzo del viaje. Las técnicas lentas y fluidas liberan la rigidez, mejoran la circulación y despiertan el cuerpo después de horas de inmovilidad.",
+  "The experience also includes deeply restorative reflexology &#8211; targeted acupressure on your feet and calves to stimulate circulation, reduce heaviness, and encourage full body rebalancing. This is especially effective for jet lag relief, resetting your internal rhythm while promoting deep relaxation and clarity.": "La experiencia también incluye una reflexología profundamente reparadora: acupresión localizada en los pies y las pantorrillas para estimular la circulación, reducir la sensación de pesadez y favorecer el reequilibrio de todo el cuerpo. Esto es especialmente eficaz para aliviar el jet lag, restablecer tu ritmo interno y promover una profunda relajación y claridad.",
+  "By the end of your session, you will be refreshed, re-energised, and ready to fully enjoy Madrid. This is your essential travel reset &#8211; the ideal first stop after a long journey.": "Al final de la sesión, te sentirás renovado, con más energía y listo para disfrutar plenamente de Madrid. Este es tu reinicio esencial tras el viaje: la parada ideal después de un largo trayecto.",
+  "What is a Travel Recovery massage?": "¿Qué es un masaje de recuperación de viaje?",
+  "A combination of a full body aromatherapy massage and foot reflexology is designed for post-flight recovery and travel fatigue relief. It targets the lower back, shoulders, and legs, and uses reflexology to ease jet lag and restore full body balance.": "Esta combinación de masaje de aromaterapia de cuerpo completo y reflexología podal está pensada para la recuperación tras un vuelo y para aliviar el cansancio del viaje. Se centra en la zona lumbar, los hombros y las piernas, y utiliza la reflexología para mitigar el jet lag y restablecer el equilibrio corporal.",
+  "What are the benefits of a Travel Recovery massage?": "¿Cuáles son los beneficios de un masaje de recuperación de viaje?",
+  "Releases stiffness and improves circulation after long flights": "Alivia la rigidez y mejora la circulación tras vuelos largos",
+  "Awakens the body and reduces travel fatigue": "Despierta el cuerpo y reduce el cansancio del viaje",
+  "Reduces heaviness and encourages full body rebalancing": "Alivia la sensación de pesadez y favorece el reequilibrio de todo el cuerpo",
+  "Promotes deep relaxation and mental clarity": "Favorece una relajación profunda y la claridad mental",
+  "Effective for jet lag relief and resetting your internal rhythm": "Eficaz para aliviar el jet lag y restablecer el ritmo biológico",
+  "We recommend at least one session upon arriving in Madrid. Additional sessions during your stay can help maintain energy levels and wellbeing throughout your trip.": "Te recomendamos que realices al menos una sesión al llegar a Madrid. Realizar sesiones adicionales durante tu estancia puede ayudarte a mantener los niveles de energía y el bienestar a lo largo de todo el viaje.",
+  "Foot reflexology plus calves, Aromatherapy foot spa with neck, shoulder &amp; back massage.": "Reflexología podal y de gemelos, baño de pies con aromaterapia y masaje de cuello, hombros y espalda.",
+  "Our most indulgent head-to-toe massage experience is a ritual of relaxation &amp; renewal.": "Nuestra experiencia de masaje más completa, de la cabeza a los pies: un ritual de relajación y renovación.",
+  "A gentle full-body massage, meridian work, Reiki &amp; chakra balancing.": "Un masaje suave de cuerpo entero, trabajo de meridianos, Reiki y equilibrio de chakras.",
+  "Foot reflexology plus the calves. Quick relief for tired feet and legs.": "Reflexología podal y de gemelos. Alivio rápido para pies y piernas cansados.",
+  "Combines focussed pressure, stretching &amp; natural movements for overall wellbeing.": "Combina presión focalizada, estiramientos y movimientos naturales para el bienestar general.",
+  "A soothing treatment to stimulate your body’s natural cleansing system &amp; reduce swelling.": "Un tratamiento suave que estimula el sistema natural de depuración del cuerpo y reduce la hinchazón.",
+  "A rhythmic Japanese massage that tones facial muscles for a natural lift.": "Un masaje japonés rítmico que tonifica los músculos del rostro para un efecto lifting natural.",
+  "Relieves face and neck tension, reduces stress &amp; improves circulation.": "Alivia la tensión de rostro y cuello, reduce el estrés y mejora la circulación.",
+  "Ritual Levante is ZenVida’s new body exfoliation ritual, made from Mar Menor sea salt, ground olive pit, and cold-pressed almond oil. In a quiet 50 minutes, this all-body scrub lifts away winter skin and leaves you sun-ready, soft, and lightly scented with Spanish orange, lemon, and mint. A stand-alone ritual — no massage required.": "Ritual Levante es el nuevo ritual de exfoliación corporal de ZenVida, elaborado con sal marina del Mar Menor, hueso de aceituna molido y aceite de almendra prensado en frío. En 50 minutos de calma, este exfoliante de cuerpo completo retira la piel del invierno y le deja lista para el sol, suave y con un ligero aroma a naranja, limón y menta españoles. Un ritual independiente que no requiere masaje.",
+  "*Also available as a 35 minute upgrade with any full body or facial massage for 49€.": "*También disponible como ampliación de 35 minutos con cualquier masaje corporal completo o facial por 49€."
+ }
+}

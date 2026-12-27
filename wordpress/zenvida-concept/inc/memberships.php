@@ -122,19 +122,20 @@ function zv_render_mship_benefits( $a, $content ) {
 	wp_enqueue_script( 'zv-memberships', get_template_directory_uri() . '/assets/js/memberships.js', array(), ZV_VERSION . '.' . filemtime( $f ), true );
 	$n    = substr_count( $content, 'class="mship-benefit"' );
 	$all  = zv__( 'All {n} benefits, and which club includes each.', array( 'n' => $n ) );
-	$tabs = '<button type="button" aria-pressed="true" data-club="all" data-count="' . esc_attr( $all ) . '">' . esc_html( zv__( 'All' ) ) . '</button>';
+	$tabs = '';
 	foreach ( zv_mship_names() as $key => $label ) {
 		$has   = preg_match_all( '/data-clubs="[^"]*\b' . $key . '\b/', $content );
 		$full  = 'barefoot' === $key ? 'Barefoot Club' : 'Siesta Club ' . $label;
 		$count = zv__( '{n} benefits come with {club}.', array( 'n' => $has, 'club' => $full ) );
 		$tabs .= '<button type="button" aria-pressed="false" data-club="' . $key . '" data-count="' . esc_attr( $count ) . '">' . esc_html( $label ) . '</button>';
 	}
+	$tabs .= '<button type="button" aria-pressed="true" data-club="all" data-count="' . esc_attr( $all ) . '">' . esc_html( zv__( 'All' ) ) . '</button>'; // "All" comes last, and is what the page opens with
 	// The filter's texts are translated here, so TranslatePress leaves them alone when they change.
 	return '<div class="mship-benefits" data-club-benefits><div class="mship-benefits-head"><div>'
 		. ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' ) . ( $a['title'] ? zv_heading( zv_k( $a['title'] ) ) : '' ) . '</div>'
 		. '<div class="mship-filter" role="group" aria-label="' . esc_attr( zv__( 'Show benefits for' ) ) . '" data-no-translation>' . $tabs . '</div></div>'
 		. '<noscript><style>.mship-filter{display:none!important}</style></noscript>'
-		. '<p class="mship-count" aria-live="polite" data-no-translation>' . esc_html( $all ) . '</p>'
+		. '<p class="mship-count screen-reader-text" aria-live="polite" data-no-translation>' . esc_html( $all ) . '</p>'
 		. '<div class="mship-benefits-list">' . $content . '</div></div>';
 }
 
@@ -233,7 +234,7 @@ function zv_memberships_blocks() {
 			$benefit( 'star', 'Founding extras', 'For the first forty: your founding rate at renewal, a holiday pause, a welcome kit and new rituals first.', $siesta ),
 		) ) ) ),
 		zv_sec( array( 'anchor' => 'compare' ), array( zv_b( 'zv/mship-table', array(
-			'eyebrow' => 'Side by side', 'title' => 'Which club is for you?',
+			'eyebrow' => 'Side by side', 'title' => 'Which membership is for you?',
 			'clubs'   => "Barefoot Club | Everyday wellness\nSiesta Club Gold | Unlimited body, midweek\nSiesta Club Platinum | Unlimited everything, any hour",
 			'rows'    => implode( "\n", array(
 				'Price | <b>€58</b> a month | <b>€1,494</b> six months // <b>€2,529</b> twelve months | <b>€2,529</b> six months // <b>€4,553</b> twelve months',

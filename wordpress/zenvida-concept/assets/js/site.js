@@ -30,6 +30,20 @@ if (mbtn && mnav) {
   };
   mbtn.addEventListener('click', () => setMenu(mnav.hidden));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mnav.hidden) { setMenu(false); mbtn.focus(); } });
+
+  // The menu stays on one line. If it does not fit beside the logo and the buttons, the menu button takes over.
+  const bar = hdr && hdr.querySelector('.nav'), list = bar && bar.querySelector(':scope > ul');
+  if (list) {
+    const fit = () => {
+      hdr.classList.remove('nav-fold');
+      if (getComputedStyle(list).display !== 'none' && bar.scrollWidth > bar.clientWidth + 1) hdr.classList.add('nav-fold');
+      if (!mnav.hidden && getComputedStyle(mbtn).display === 'none') setMenu(false);
+    };
+    fit();
+    addEventListener('resize', fit);
+    addEventListener('load', fit);
+    document.fonts?.ready.then(fit);
+  }
 }
 
 // Menu dropdowns: the arrow button opens a parent's sub-items (hover also works on desktop)
@@ -149,6 +163,39 @@ $$('form[data-newsletter]').forEach(f => {
       const j = await r.json();
       if (!j.success) throw new Error((j.data && j.data.message) || '');
       ok.textContent = j.data.message; ok.hidden = false; input.value = '';
+    } catch (err) {
+      zvToast(err.message || T('Sorry, something went wrong. Please try again.'));
+    }
+    busy = false; btn.disabled = false;
+  });
+});
+
+// Journal signup: the full form. Email goes to Mailchimp, the rest to the team's Messages (inc/newsletter.php)
+$$('form[data-subscribe]').forEach(f => {
+  let busy = false;
+  const loaded = Date.now();
+  const q = n => f.querySelector('[name=' + n + ']'), ok = f.querySelector('[data-nok]'), btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy) return;
+    const bad = (el, msg) => { zvToast(T(msg)); el.focus(); };
+    if (!q('name').value.trim()) return bad(q('name'), 'Please add your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q('email').value.trim())) return bad(q('email'), 'Please enter a valid email address.');
+    if (!/^\+?[\d\s]{8,20}$/.test(q('phone').value.trim())) return bad(q('phone'), 'Please enter a valid WhatsApp number.');
+    if (!q('source').value) return bad(q('source'), 'Please tell us how you heard about us.');
+    if (!q('consent').checked) return bad(q('consent'), 'Please tick the box to accept the privacy policy.');
+    const fd = new FormData();
+    fd.append('action', 'zv_newsletter'); fd.append('full', '1'); fd.append('consent', '1');
+    ['name', 'email', 'phone', 'source', 'website'].forEach(n => fd.append(n, q(n).value.trim()));
+    fd.append('nlang', (f.querySelector('[name=nlang]:checked') || {}).value || '');
+    fd.append('ts', loaded); fd.append('page', location.href); fd.append('lang', (window.ZV_SITE || {}).lang || 'en');
+    busy = true; btn.disabled = true; ok.hidden = true;
+    try {
+      const r = await fetch((window.ZV_SITE || {}).ajax, { method: 'POST', body: fd, credentials: 'same-origin' });
+      const j = await r.json();
+      if (!j.success) throw new Error((j.data && j.data.message) || '');
+      ok.textContent = j.data.message; ok.hidden = false;
+      ['name', 'email', 'phone', 'source'].forEach(n => { q(n).value = ''; }); q('consent').checked = false;
     } catch (err) {
       zvToast(err.message || T('Sorry, something went wrong. Please try again.'));
     }
