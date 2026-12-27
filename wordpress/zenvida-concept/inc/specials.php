@@ -343,11 +343,18 @@ function zv_giveaway_import_page() {
 	<?php
 }
 
-/** Rows of a CSV file as arrays keyed by the lowercased column names. Comma or semicolon. */
+/** Rows of a CSV file as arrays keyed by the lowercased column names. Comma, semicolon or tab; UTF-8 or UTF-16. */
 function zv_csv_rows( $path ) {
 	$text = (string) file_get_contents( $path ); // phpcs:ignore
-	$text = preg_replace( '/^\xEF\xBB\xBF/', '', $text );
-	$sep  = substr_count( strtok( $text, "\n" ), ';' ) > substr_count( strtok( $text, "\n" ), ',' ) ? ';' : ',';
+	foreach ( array( "\xFF\xFE" => 'UTF-16LE', "\xFE\xFF" => 'UTF-16BE' ) as $bom => $enc ) {
+		if ( 0 === strpos( $text, $bom ) ) {
+			$text = function_exists( 'mb_convert_encoding' ) ? mb_convert_encoding( substr( $text, 2 ), 'UTF-8', $enc ) : (string) iconv( $enc, 'UTF-8//IGNORE', substr( $text, 2 ) );
+		}
+	}
+	$text  = preg_replace( '/^\xEF\xBB\xBF/', '', $text );
+	$first = (string) strtok( $text, "\n" );
+	$sep   = substr_count( $first, ';' ) > substr_count( $first, ',' ) ? ';' : ',';
+	$sep   = substr_count( $first, "\t" ) > substr_count( $first, $sep ) ? "\t" : $sep;
 	$h    = fopen( 'php://temp', 'r+' ); // phpcs:ignore
 	fwrite( $h, $text ); // phpcs:ignore
 	rewind( $h );

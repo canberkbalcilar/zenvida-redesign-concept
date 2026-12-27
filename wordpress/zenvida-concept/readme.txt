@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.16 =
+* New: Contacts. The people list of the business inside WordPress: search, open, change, delete, download as CSV. "Import contacts" takes the contact list of the old website or the submissions of one of its forms; a person who is already there is not added twice. Editors and administrators only.
+* New: Events → Import guests. A guest list exported on the old website becomes bookings of an event, so the people show under Guests with their ticket, what they paid and whether they were checked in. No emails, no payments; a file can be loaded twice.
+
 = 1.36.15 =
 * Events page with no events: the "Nothing planned right now" texts are now also in Spanish.
 * Removed the Memberships design demo (/?zv_demo=memberships); the chosen design is the Memberships page itself.

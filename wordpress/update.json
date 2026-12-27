@@ -1,10 +1,17 @@
 {
-  "version": "1.36.15",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.15",
+  "version": "1.36.16",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.16",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.16",
+      "items": [
+        "New: Contacts. The people list of the business inside WordPress: search, open, change, delete, download as CSV. \"Import contacts\" takes the contact list of the old website or the submissions of one of its forms; a person who is already there is not added twice. Editors and administrators only.",
+        "New: Events → Import guests. A guest list exported on the old website becomes bookings of an event, so the people show under Guests with their ticket, what they paid and whether they were checked in. No emails, no payments; a file can be loaded twice."
+      ]
+    },
     {
       "version": "1.36.15",
       "items": [
@@ -59,17 +66,6 @@
         "New: Messages → Import giveaway entries. Takes the export file (CSV) of the entries collected on the old website and saves each one as a giveaway entry with its own date, so the list is whole and nobody enters twice. No emails are sent and Mailchimp is not touched. The file is read and not kept.",
         "Journal: a \"Subscribe\" button and a short intro under the heading (text under Site settings → Journal: text above the Subscribe button). The button goes to the signup form at the bottom of the page.",
         "Journal list and posts: the signup form now asks for full name, email, WhatsApp, the language of the newsletter and how they heard about ZenVida, with a box to accept the terms and the privacy policy. The email goes to Mailchimp with the name and the chosen language; every signup is also kept under Messages with the WhatsApp number and the answer. The home page keeps its short form."
-      ]
-    },
-    {
-      "version": "1.36.10",
-      "items": [
-        "Prices inside texts follow the prices: a text can hold a price code, for example \"60 minutes for {price swedish-massage 60}\", and the website shows the current price there. Codes: {price ritual minutes}, {price ritual} (its lowest price), {price-from category}, {price-from} (lowest of all rituals).",
-        "The prices in the starter texts became codes by themselves: ritual intros, highlights, comparison boxes, the home page tiles, the promo bar, Google titles and descriptions. A price typed as a number stays as typed.",
-        "Spanish: a text with a new price keeps its translation, with the new number.",
-        "Rituals → Change prices: \"Prices inside texts\" explains the codes, lists all of them to copy and warns about a code that matches no price. The ritual form shows the ritual's own codes.",
-        "Translations: changing the English promo bar text keeps its price code.",
-        "Not included: the neck and shoulders add-on, deposit amounts, pack and membership prices."
       ]
     }
   ]
