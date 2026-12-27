@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.14 =
+* Offers & Packs: the search title reads "Massage Packs in Madrid | ZenVida" (Spanish: "Bonos de masaje en Madrid | ZenVida"), now that the membership has its own page. A title the team already changed is left alone.
+
 = 1.36.13 =
 * Holiday Prices (card on the Offers page and the bar at the top): the text now also says "Rituals reduced 15-25% off regular prices (discount already applied)." A special whose text the team already changed is left alone.
 

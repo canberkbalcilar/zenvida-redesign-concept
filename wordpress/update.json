@@ -1,10 +1,16 @@
 {
-  "version": "1.36.13",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.13",
+  "version": "1.36.14",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.14",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.14",
+      "items": [
+        "Offers & Packs: the search title reads \"Massage Packs in Madrid | ZenVida\" (Spanish: \"Bonos de masaje en Madrid | ZenVida\"), now that the membership has its own page. A title the team already changed is left alone."
+      ]
+    },
     {
       "version": "1.36.13",
       "items": [
@@ -68,15 +74,6 @@
         "If the booking system does not answer, prices stay as they are and the menu read earlier is kept.",
         "Site settings → Online booking: \"Prices from the booking system\" switches this on or off (on by default).",
         "Not included: prices written inside a text (a page text, a Google title, the promo bar) are not changed."
-      ]
-    },
-    {
-      "version": "1.36.8",
-      "items": [
-        "Map links: every Google Maps link on the site (Get directions, the address in the footer and on the contact and About pages, Open in Maps on events, Directions in the ticket email, search engine data) now opens the ZenVida business listing, not the street address.",
-        "Contact page: \"Google Maps\" and \"Open the route\" still open the route, now with the ZenVida listing as the destination.",
-        "Sites already set up switch to the new link by themselves. A link the team changed under Site settings is left as it is.",
-        "Site settings: the \"Google Maps link\" field now says what to paste there."
       ]
     }
   ]

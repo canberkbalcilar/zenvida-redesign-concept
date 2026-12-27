@@ -534,3 +534,28 @@ function zv_review_offers_texts() {
 	}
 	return array_values( array_unique( array_filter( $out ) ) );
 }
+
+/**
+ * One-time (1.36.14): the membership left the Offers page, so its search title no longer
+ * says "Monthly Plans". A title the team already changed is left alone.
+ */
+add_action( 'init', function () {
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || '1' === get_option( 'zv_offers_title_v' ) ) {
+		return;
+	}
+	update_option( 'zv_offers_title_v', '1' );
+	$new    = 'Massage Packs in Madrid | ZenVida';
+	$offers = get_page_by_path( 'offers' );
+	if ( $offers && 'Massage Packs & Monthly Plans in Madrid | ZenVida' === (string) get_post_meta( $offers->ID, 'rank_math_title', true ) ) {
+		update_post_meta( $offers->ID, 'rank_math_title', $new );
+	}
+	$file = get_template_directory() . '/inc/data/es.json';
+	$json = file_exists( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore
+	if ( function_exists( 'zv_es_ready' ) && zv_es_ready() && isset( $json[ $new ] ) && '' === (string) ( zv_tr_dictionary()[ $new ] ?? '' ) ) {
+		$write = array();
+		foreach ( zv_tx_insert( array( $new ) ) as $id ) {
+			$write[ $id ] = (string) $json[ $new ];
+		}
+		zv_tx_write( $write );
+	}
+}, 41 );
