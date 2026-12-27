@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.13 =
+* Holiday Prices (card on the Offers page and the bar at the top): the text now also says "Rituals reduced 15-25% off regular prices (discount already applied)." A special whose text the team already changed is left alone.
+
 = 1.36.12 =
 * Seasonal specials: a special can also show in the dark bar at the top of every page, with its title, text, last day and button ("Holiday Prices · Same massage, now for less. · Until 31 December"). Tick "Also show it in the dark bar" under Packs → Seasonal specials. The bar goes with its card: hidden, deleted or past its last day means no bar. "Holiday Prices" starts with it ticked. On phones the bar shows the title, the last day and the button.
 

@@ -1,10 +1,16 @@
 {
-  "version": "1.36.12",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.12",
+  "version": "1.36.13",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.13",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.13",
+      "items": [
+        "Holiday Prices (card on the Offers page and the bar at the top): the text now also says \"Rituals reduced 15-25% off regular prices (discount already applied).\" A special whose text the team already changed is left alone."
+      ]
+    },
     {
       "version": "1.36.12",
       "items": [
@@ -71,12 +77,6 @@
         "Contact page: \"Google Maps\" and \"Open the route\" still open the route, now with the ZenVida listing as the destination.",
         "Sites already set up switch to the new link by themselves. A link the team changed under Site settings is left as it is.",
         "Site settings: the \"Google Maps link\" field now says what to paste there."
-      ]
-    },
-    {
-      "version": "1.36.7",
-      "items": [
-        "Home page on phones: less empty space above the hero text (56 px in place of 120 px), so the text sits higher and more of the booking box shows on the first screen. Desktop is unchanged."
       ]
     }
   ]

@@ -26,7 +26,7 @@ function zv_seasonal_defaults() {
 		'eyebrow' => 'Seasonal specials',
 		'title'   => 'This season at ZenVida',
 		'items'   => array(
-			array( 'title' => 'Holiday Prices', 'text' => 'Same massage, now for less.', 'end' => '2026-12-31', 'btn' => 'See rituals and prices', 'link' => '/rituals/', 'on' => true, 'bar' => true ),
+			array( 'title' => 'Holiday Prices', 'text' => 'Same massage, now for less. Rituals reduced 15-25% off regular prices (discount already applied).', 'end' => '2026-12-31', 'btn' => 'See rituals and prices', 'link' => '/rituals/', 'on' => true, 'bar' => true ),
 			array( 'title' => 'Win a Year of Massages', 'text' => '12 massages. 12 months. Free to enter.', 'end' => '2027-01-30', 'btn' => 'Enter now', 'link' => '/' . ZV_GIVEAWAY_SLUG . '/', 'on' => true ),
 		),
 	);
@@ -280,7 +280,7 @@ function zv_seed_giveaway_pages() {
 function zv_specials_texts() {
 	$d = zv_seasonal_defaults();
 	return array(
-		$d['eyebrow'], $d['title'], 'Holiday Prices', 'Same massage, now for less.', 'See rituals and prices', 'Massage Specials',
+		$d['eyebrow'], $d['title'], 'Holiday Prices', 'Same massage, now for less.', $d['items'][0]['text'], 'See rituals and prices', 'Massage Specials',
 		'Win a Year of Massages',
 		'12 massages. 12 months. Free to enter.',
 		'Enter now',
@@ -434,3 +434,39 @@ add_action( 'admin_post_zv_giveaway_import', function () {
 	wp_safe_redirect( admin_url( 'edit.php?post_type=zv_message&page=zv-giveaway-import' ) );
 	exit;
 } );
+
+/**
+ * One-time (1.36.13): the Holiday Prices special also says how much the rituals are reduced.
+ * A saved special that still has the first text gets the new one; an edited one is left alone.
+ * The Spanish of the new text is added to the site's dictionary.
+ */
+add_action( 'init', function () {
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || '1' === get_option( 'zv_holiday_note_v' ) ) {
+		return;
+	}
+	update_option( 'zv_holiday_note_v', '1' );
+	$new = zv_seasonal_defaults()['items'][0]['text'];
+	$d   = get_option( 'zv_seasonal' );
+	if ( is_array( $d ) && ! empty( $d['items'] ) ) {
+		$changed = false;
+		foreach ( $d['items'] as $k => $i ) {
+			if ( is_array( $i ) && 'Holiday Prices' === ( $i['title'] ?? '' ) && 'Same massage, now for less.' === ( $i['text'] ?? '' ) ) {
+				$d['items'][ $k ]['text'] = $new;
+				$changed                  = true;
+			}
+		}
+		if ( $changed ) {
+			update_option( 'zv_seasonal', $d );
+		}
+	}
+	$file = get_template_directory() . '/inc/data/es.json';
+	$json = file_exists( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore
+	$en   = esc_html( $new );
+	if ( function_exists( 'zv_es_ready' ) && zv_es_ready() && isset( $json[ $en ] ) && '' === (string) ( zv_tr_dictionary()[ $en ] ?? '' ) ) {
+		$write = array();
+		foreach ( zv_tx_insert( array( $en ) ) as $id ) {
+			$write[ $id ] = (string) $json[ $en ];
+		}
+		zv_tx_write( $write );
+	}
+}, 41 );
