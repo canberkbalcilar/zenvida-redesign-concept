@@ -1,10 +1,16 @@
 {
-  "version": "1.36.11",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.11",
+  "version": "1.36.12",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.12",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.12",
+      "items": [
+        "Seasonal specials: a special can also show in the dark bar at the top of every page, with its title, text, last day and button (\"Holiday Prices · Same massage, now for less. · Until 31 December\"). Tick \"Also show it in the dark bar\" under Packs → Seasonal specials. The bar goes with its card: hidden, deleted or past its last day means no bar. \"Holiday Prices\" starts with it ticked. On phones the bar shows the title, the last day and the button."
+      ]
+    },
     {
       "version": "1.36.11",
       "items": [
@@ -71,15 +77,6 @@
       "version": "1.36.7",
       "items": [
         "Home page on phones: less empty space above the hero text (56 px in place of 120 px), so the text sits higher and more of the booking box shows on the first screen. Desktop is unchanged."
-      ]
-    },
-    {
-      "version": "1.36.6",
-      "items": [
-        "Home page on phones: the body map is replaced by a short text version. Eight need buttons (Tired feet, Stress & sleep, Back & neck…) open the Rituals page with that need already chosen, followed by the three most booked rituals as slim rows. The section is about half as long. Desktop and tablet keep the body map.",
-        "Home page on phones: the \"Or start from how you feel\" row further down is hidden, because it repeated the same buttons.",
-        "Rituals page: when it opens with a need chosen, the chosen button is scrolled into view (on a phone it could sit off screen).",
-        "The new texts are in English and Spanish and can be changed under Translations, group \"Body map\"."
       ]
     }
   ]

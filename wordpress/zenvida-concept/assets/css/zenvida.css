@@ -38,6 +38,11 @@ h2{font-size:clamp(34px,4.4vw,50px);line-height:1.05}
 .concept b{color:#1B1B1B}.concept a{color:#777674;font-weight:600}
 .promo{background:var(--ink);color:#E8E7E1;font-size:13.5px;text-align:center;padding:9px 44px;position:relative}
 .promo a{color:#fff;font-weight:600}
+.promo-season b{color:#fff;font-weight:700;letter-spacing:.02em}
+.promo-season .promo-until{color:#fff;font-weight:600}
+.promo-season .promo-sep{opacity:.5;margin:0 2px}
+.promo-season a{margin-left:8px;white-space:nowrap}
+@media (max-width:560px){.promo-season .promo-text{display:none}}
 .promo button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#B6B5B1;cursor:pointer;font-size:18px;padding:6px}
 header.site{position:sticky;top:0;z-index:40;background:rgba(255,254,248,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
 header.site.scrolled{border-bottom-color:var(--line)}

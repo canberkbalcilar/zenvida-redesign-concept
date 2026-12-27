@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.12 =
+* Seasonal specials: a special can also show in the dark bar at the top of every page, with its title, text, last day and button ("Holiday Prices · Same massage, now for less. · Until 31 December"). Tick "Also show it in the dark bar" under Packs → Seasonal specials. The bar goes with its card: hidden, deleted or past its last day means no bar. "Holiday Prices" starts with it ticked. On phones the bar shows the title, the last day and the button.
+
 = 1.36.11 =
 * Header menu: every label stays on one line. On narrower desktop screens the menu gets a little tighter (text from 14.5 to 13.5 px) so the spacing between items is always equal; if a menu still does not fit, the menu button takes over.
 * Main menu labels: "About us" reads "About" and "Memberships" reads "Membership" (Spanish: "Sobre nosotros", "Membresía"). Changed once on a site that has them.
