@@ -1,10 +1,17 @@
 {
-  "version": "1.36.14",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.14",
+  "version": "1.36.15",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.15",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.15",
+      "items": [
+        "Events page with no events: the \"Nothing planned right now\" texts are now also in Spanish.",
+        "Removed the Memberships design demo (/?zv_demo=memberships); the chosen design is the Memberships page itself."
+      ]
+    },
     {
       "version": "1.36.14",
       "items": [
@@ -63,17 +70,6 @@
         "Rituals → Change prices: \"Prices inside texts\" explains the codes, lists all of them to copy and warns about a code that matches no price. The ritual form shows the ritual's own codes.",
         "Translations: changing the English promo bar text keeps its price code.",
         "Not included: the neck and shoulders add-on, deposit amounts, pack and membership prices."
-      ]
-    },
-    {
-      "version": "1.36.9",
-      "items": [
-        "Prices follow the booking system: a ritual duration that is connected to a service in ZenVida's booking system takes its price from it. The site reads the booking system every hour, so a new price shows on the website within the hour (ritual page, rituals list, home page, search engine data, English and Spanish).",
-        "Rituals → Change prices: a new box shows how many prices follow the booking system, when it was last checked, a \"Check now\" button and the list of prices it changed. A note on the Rituals screen tells the team when prices changed.",
-        "Ritual form: prices that come from the booking system are read-only and marked \"From the booking system\". The bulk price tool changes only the prices typed in the panel.",
-        "If the booking system does not answer, prices stay as they are and the menu read earlier is kept.",
-        "Site settings → Online booking: \"Prices from the booking system\" switches this on or off (on by default).",
-        "Not included: prices written inside a text (a page text, a Google title, the promo bar) are not changed."
       ]
     }
   ]

@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.15 =
+* Events page with no events: the "Nothing planned right now" texts are now also in Spanish.
+* Removed the Memberships design demo (/?zv_demo=memberships); the chosen design is the Memberships page itself.
+
 = 1.36.14 =
 * Offers & Packs: the search title reads "Massage Packs in Madrid | ZenVida" (Spanish: "Bonos de masaje en Madrid | ZenVida"), now that the membership has its own page. A title the team already changed is left alone.
 

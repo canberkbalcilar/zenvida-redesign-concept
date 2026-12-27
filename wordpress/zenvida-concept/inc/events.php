@@ -369,3 +369,33 @@ add_action( 'pre_get_posts', function ( $q ) {
 		$q->set( 'orderby', array( 'zv_start' => 'DESC', 'date' => 'DESC' ) );
 	}
 } );
+
+/**
+ * One-time (1.36.15): Spanish for the "no events" texts on an existing site
+ * (they were never seen while the sample events were online).
+ */
+add_action( 'init', function () {
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || '1' === get_option( 'zv_events_empty_v' ) ) {
+		return;
+	}
+	update_option( 'zv_events_empty_v', '1' );
+	if ( ! function_exists( 'zv_es_ready' ) || ! zv_es_ready() ) {
+		return;
+	}
+	$file = get_template_directory() . '/inc/data/es.json';
+	$json = file_exists( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore
+	$have = zv_tr_dictionary();
+	$need = array();
+	foreach ( array( 'Nothing planned right now', 'New events are coming soon. Follow us on Instagram or sign up to the newsletter to hear first.', 'New events are coming soon. Follow us on Instagram to hear first.' ) as $en ) {
+		if ( isset( $json[ $en ] ) && '' === (string) ( $have[ $en ] ?? '' ) ) {
+			$need[] = $en;
+		}
+	}
+	if ( $need ) {
+		$write = array();
+		foreach ( zv_tx_insert( $need ) as $en => $id ) {
+			$write[ $id ] = (string) $json[ $en ];
+		}
+		zv_tx_write( $write );
+	}
+}, 41 );
