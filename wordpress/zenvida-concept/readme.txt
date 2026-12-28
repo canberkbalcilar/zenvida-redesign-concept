@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.22 =
+* New: four Terms & Conditions pages from the old site, at their old addresses: Black Friday, the Christmas gift card promotion, the Give Away draw and the Siesta Club membership. Each page holds the English and the Spanish text as two groups ("English version" and "Spanish version" in the editor's list view); visitors see the one for their language. Pages that already exist are not touched.
+* New: the old Spanish addresses of the Black Friday, Christmas promotion and Year of Massages terms now lead to the Spanish version of those pages.
+
 = 1.36.21 =
 * New: the footer has a "Cookie settings" link next to the policy links. It reopens the cookie choices, so visitors can change or withdraw their consent at any time. With the link in place Cookiebot's round button no longer shows; on phones it sat on top of the WhatsApp button in the bottom bar. Without Cookiebot the link is not shown.
 * Fix: on the booking page, a tap on a "Most booked" ritual now moves the screen to the booking widget.

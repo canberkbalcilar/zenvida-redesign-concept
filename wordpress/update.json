@@ -1,10 +1,17 @@
 {
-  "version": "1.36.21",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.21",
+  "version": "1.36.22",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.22",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.22",
+      "items": [
+        "New: four Terms & Conditions pages from the old site, at their old addresses: Black Friday, the Christmas gift card promotion, the Give Away draw and the Siesta Club membership. Each page holds the English and the Spanish text as two groups (\"English version\" and \"Spanish version\" in the editor's list view); visitors see the one for their language. Pages that already exist are not touched.",
+        "New: the old Spanish addresses of the Black Friday, Christmas promotion and Year of Massages terms now lead to the Spanish version of those pages."
+      ]
+    },
     {
       "version": "1.36.21",
       "items": [
@@ -40,13 +47,6 @@
       "items": [
         "Fix: Import contacts now understands a ticked newsletter box of a form (\"Checked\") as subscribed, also for Spanish forms. An answer that is not a clear yes or no (\"Unchecked\", \"Never subscribed\") is kept as it is under \"From the import\". \"Unsubscribed\" in a file always wins and a later form file does not undo it.",
         "Change: the Contacts list shows the date alone in \"Added\"; clearer result lines after an import."
-      ]
-    },
-    {
-      "version": "1.36.16",
-      "items": [
-        "New: Contacts. The people list of the business inside WordPress: search, open, change, delete, download as CSV. \"Import contacts\" takes the contact list of the old website or the submissions of one of its forms; a person who is already there is not added twice. Editors and administrators only.",
-        "New: Events → Import guests. A guest list exported on the old website becomes bookings of an event, so the people show under Guests with their ticket, what they paid and whether they were checked in. No emails, no payments; a file can be loaded twice."
       ]
     }
   ]
