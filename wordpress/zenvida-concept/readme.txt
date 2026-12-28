@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.23 =
+* Change: eight policy and terms pages now hold the old site's own English and Spanish texts, word for word, in place of the wording this theme first shipped with: Privacy Policy, Cookies Policy, Website Terms of Use, Code of Conduct, Reservations Policy, Spa Rules & Customer Information, Referral Rewards terms and Win a Year of Massages terms. Their titles are the old site's titles. The previous version of each page is kept under Revisions in the page editor.
+
 = 1.36.22 =
 * New: four Terms & Conditions pages from the old site, at their old addresses: Black Friday, the Christmas gift card promotion, the Give Away draw and the Siesta Club membership. Each page holds the English and the Spanish text as two groups ("English version" and "Spanish version" in the editor's list view); visitors see the one for their language. Pages that already exist are not touched.
 * New: the old Spanish addresses of the Black Friday, Christmas promotion and Year of Massages terms now lead to the Spanish version of those pages.

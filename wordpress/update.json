@@ -1,10 +1,16 @@
 {
-  "version": "1.36.22",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.22",
+  "version": "1.36.23",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.23",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.23",
+      "items": [
+        "Change: eight policy and terms pages now hold the old site's own English and Spanish texts, word for word, in place of the wording this theme first shipped with: Privacy Policy, Cookies Policy, Website Terms of Use, Code of Conduct, Reservations Policy, Spa Rules & Customer Information, Referral Rewards terms and Win a Year of Massages terms. Their titles are the old site's titles. The previous version of each page is kept under Revisions in the page editor."
+      ]
+    },
     {
       "version": "1.36.22",
       "items": [
@@ -40,13 +46,6 @@
       "items": [
         "New: Site settings → \"Tracking & search engines\". Meta (Facebook) Pixel ID: counts page views for Facebook and Instagram ads and only starts after a visitor accepts marketing cookies in Cookiebot. Google Search Console code and Bing Webmaster code: paste the code or the whole meta tag and the site stays verified.",
         "Change: the Google Tag Manager ID field moved from \"Online booking\" to the new section."
-      ]
-    },
-    {
-      "version": "1.36.17",
-      "items": [
-        "Fix: Import contacts now understands a ticked newsletter box of a form (\"Checked\") as subscribed, also for Spanish forms. An answer that is not a clear yes or no (\"Unchecked\", \"Never subscribed\") is kept as it is under \"From the import\". \"Unsubscribed\" in a file always wins and a later form file does not undo it.",
-        "Change: the Contacts list shows the date alone in \"Added\"; clearer result lines after an import."
       ]
     }
   ]

@@ -1,7 +1,11 @@
 <?php
 /**
- * Terms & Conditions pages carried over from the old site: Black Friday, the Christmas gift card
- * promotion, the Give Away draw and the Siesta Club membership.
+ * Terms and policy pages carried over from the old site, word for word: Black Friday, the Christmas
+ * gift card promotion, the Give Away draw, the Siesta Club membership, and the eight pages this theme
+ * first shipped with its own wording (privacy, cookies, terms of use, code of conduct, reservations,
+ * spa rules, referral rewards, Win a Year of Massages). Those eight are marked "replace" in the data:
+ * a page that still holds the theme's wording gets the old site's text (WordPress keeps the previous
+ * version under Revisions).
  *
  * Their English and Spanish texts are separate legal documents (the Spanish one is not a line by line
  * translation), so each page holds both: a group "English version" and a group "Spanish version".
@@ -48,18 +52,29 @@ function zv_terms_blocks( $parts ) {
 	return $out;
 }
 
-/** Create the pages that do not exist yet. A page that is already there is left as it is. */
+/**
+ * Create the pages that do not exist yet. A page that is already there is left as it is, except the
+ * ones marked "replace" that do not hold the two language groups yet: they get the old site's text and title.
+ */
 function zv_seed_terms_pages() {
 	$ids = array();
 	foreach ( zv_terms_docs() as $slug => $doc ) {
 		$have = get_page_by_path( $slug );
-		if ( $have ) {
+		$swap = $have && ! empty( $doc['replace'] ) && false === strpos( (string) $have->post_content, 'zv-only-en' );
+		if ( $have && ! $swap ) {
 			$ids[ $slug ] = (int) $have->ID;
 			continue;
 		}
 		$blocks = array( zv_lang_group( 'en', zv_terms_blocks( $doc['en'] ?? array() ) ), zv_lang_group( 'es', zv_terms_blocks( $doc['es'] ?? array() ) ) );
+		$post   = array( 'post_title' => wp_slash( (string) $doc['title'] ), 'post_content' => wp_slash( serialize_blocks( $blocks ) ) );
+		if ( $swap ) { // keep the page as it was: a revision, or a hidden copy where revisions are off
+			$kept = function_exists( '_wp_put_post_revision' ) && wp_revisions_enabled( $have ) ? _wp_put_post_revision( $have ) : 0;
+			if ( ! $kept || is_wp_error( $kept ) ) {
+				update_post_meta( (int) $have->ID, '_zv_before_old_site_text', wp_slash( $have->post_title . "\n\n" . $have->post_content ) );
+			}
+		}
 		kses_remove_filters();
-		$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => (string) $doc['title'], 'post_name' => $slug, 'post_content' => wp_slash( serialize_blocks( $blocks ) ) ) );
+		$id = $swap ? wp_update_post( array_merge( array( 'ID' => (int) $have->ID ), $post ) ) : wp_insert_post( array_merge( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug ), $post ) );
 		kses_init();
 		if ( $id && ! is_wp_error( $id ) ) {
 			$ids[ $slug ] = (int) $id;
@@ -73,13 +88,14 @@ add_action( 'init', function () {
 	if ( wp_installing() || ! get_option( 'zv_seeded' ) ) {
 		return;
 	}
-	if ( '1' !== get_option( 'zv_terms_pages_v' ) ) {
-		update_option( 'zv_terms_pages_v', '1' );
+	if ( '2' !== get_option( 'zv_terms_pages_v' ) ) {
+		update_option( 'zv_terms_pages_v', '2' );
 		zv_seed_terms_pages();
 	}
-	if ( '1' !== get_option( 'zv_terms_titles_v' ) && function_exists( 'zv_es_ready' ) && zv_es_ready() ) {
-		update_option( 'zv_terms_titles_v', '1' );
-		$es = array();
+	if ( '2' !== get_option( 'zv_terms_titles_v' ) && function_exists( 'zv_es_ready' ) && zv_es_ready() ) {
+		update_option( 'zv_terms_titles_v', '2' );
+		$es    = array();
+		$force = array(); // titles of the replaced pages: the old site's Spanish title, also over the theme's earlier one
 		foreach ( zv_terms_docs() as $doc ) {
 			foreach ( zv_tx_forms( (string) $doc['title'] ) as $form ) {
 				$es[ $form ] = (string) $doc['title_es'];
@@ -87,11 +103,14 @@ add_action( 'init', function () {
 			foreach ( zv_tx_forms( $doc['title'] . ' | ZenVida' ) as $form ) {
 				$es[ $form ] = $doc['title_es'] . ' | ZenVida';
 			}
+			if ( ! empty( $doc['replace'] ) ) {
+				$force = array_merge( $force, zv_tx_forms( (string) $doc['title'] ) );
+			}
 		}
 		$have  = zv_tr_dictionary();
 		$write = array();
 		foreach ( zv_tx_insert( array_keys( $es ) ) as $en => $id ) {
-			if ( '' === (string) ( $have[ $en ] ?? '' ) ) { // a title the team already translated stays
+			if ( '' === (string) ( $have[ $en ] ?? '' ) || in_array( $en, $force, true ) ) { // other titles the team already translated stay
 				$write[ $id ] = $es[ $en ];
 			}
 		}
