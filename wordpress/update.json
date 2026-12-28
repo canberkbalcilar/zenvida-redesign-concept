@@ -1,10 +1,17 @@
 {
-  "version": "1.36.17",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.17",
+  "version": "1.36.18",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.18",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.18",
+      "items": [
+        "New: Site settings → \"Tracking & search engines\". Meta (Facebook) Pixel ID: counts page views for Facebook and Instagram ads and only starts after a visitor accepts marketing cookies in Cookiebot. Google Search Console code and Bing Webmaster code: paste the code or the whole meta tag and the site stays verified.",
+        "Change: the Google Tag Manager ID field moved from \"Online booking\" to the new section."
+      ]
+    },
     {
       "version": "1.36.17",
       "items": [
@@ -36,12 +43,6 @@
       "version": "1.36.13",
       "items": [
         "Holiday Prices (card on the Offers page and the bar at the top): the text now also says \"Rituals reduced 15-25% off regular prices (discount already applied).\" A special whose text the team already changed is left alone."
-      ]
-    },
-    {
-      "version": "1.36.12",
-      "items": [
-        "Seasonal specials: a special can also show in the dark bar at the top of every page, with its title, text, last day and button (\"Holiday Prices · Same massage, now for less. · Until 31 December\"). Tick \"Also show it in the dark bar\" under Packs → Seasonal specials. The bar goes with its card: hidden, deleted or past its last day means no bar. \"Holiday Prices\" starts with it ticked. On phones the bar shows the title, the last day and the button."
       ]
     }
   ]

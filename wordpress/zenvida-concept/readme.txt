@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.18 =
+* New: Site settings → "Tracking & search engines". Meta (Facebook) Pixel ID: counts page views for Facebook and Instagram ads and only starts after a visitor accepts marketing cookies in Cookiebot. Google Search Console code and Bing Webmaster code: paste the code or the whole meta tag and the site stays verified.
+* Change: the Google Tag Manager ID field moved from "Online booking" to the new section.
+
 = 1.36.17 =
 * Fix: Import contacts now understands a ticked newsletter box of a form ("Checked") as subscribed, also for Spanish forms. An answer that is not a clear yes or no ("Unchecked", "Never subscribed") is kept as it is under "From the import". "Unsubscribed" in a file always wins and a later form file does not undo it.
 * Change: the Contacts list shows the date alone in "Added"; clearer result lines after an import.

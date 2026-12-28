@@ -96,6 +96,9 @@ function zv_defaults() {
 		'widget_js'    => 'https://storage.googleapis.com/zenvida-widget-staging/zenvida-widget.js',
 		'widget_api'   => 'https://zenvida-api-gateway-daa7d74i.ew.gateway.dev',
 		'gtm_id'       => '',
+		'fb_pixel'     => '', // Meta Pixel ID, see zv_fb_pixel_id() in inc/booking.php
+		'verify_google' => '',
+		'verify_bing'  => '',
 		'snow'         => '1', // only falls from 1 December to 6 January, see zv_snow_on()
 		'rituals_page' => '',
 		'club_left'    => '',
@@ -276,6 +279,20 @@ add_action( 'admin_init', function () {
 					if ( '' !== $v && '' === $out[ $k ] ) {
 						add_settings_error( 'zv_settings', 'zv_gtm', 'The Google Tag Manager ID was not saved: it looks like GTM-XXXXXXX. Your other changes were saved.' );
 					}
+				} elseif ( 'fb_pixel' === $k ) {
+					$v         = preg_replace( '/\s+/', '', sanitize_text_field( $in[ $k ] ?? '' ) );
+					$out[ $k ] = preg_match( '/^\d{10,20}$/', $v ) ? $v : '';
+					if ( '' !== $v && '' === $out[ $k ] ) {
+						add_settings_error( 'zv_settings', 'zv_fb_pixel', 'The Meta Pixel ID was not saved: it is a number of about 15 digits. Your other changes were saved.' );
+					}
+				} elseif ( 'verify_google' === $k || 'verify_bing' === $k ) {
+					// The bare code, or the whole <meta … content="code"> tag as the search engine shows it.
+					$v         = trim( wp_unslash( (string) ( $in[ $k ] ?? '' ) ) );
+					$v         = preg_match( '/content\s*=\s*["\']([^"\']+)["\']/i', $v, $m ) ? $m[1] : $v;
+					$out[ $k ] = preg_match( '/^[A-Za-z0-9_-]{16,100}$/', $v ) ? $v : '';
+					if ( '' !== $v && '' === $out[ $k ] ) {
+						add_settings_error( 'zv_settings', 'zv_' . $k, 'The ' . ( 'verify_google' === $k ? 'Google' : 'Bing' ) . ' verification code was not saved: paste the code or the whole meta tag. Your other changes were saved.' );
+					}
 				} elseif ( 'club_left' === $k ) {
 					$v         = trim( (string) ( $in[ $k ] ?? '' ) );
 					$out[ $k ] = '' === $v ? '' : (string) absint( $v );
@@ -375,9 +392,18 @@ function zv_settings_page() {
 				<?php
 				$row( 'widget_on', 'Booking widget', 'Show the booking widget. Switched off: ritual pages show the price and a WhatsApp button instead.', 'checkbox' );
 				$row( 'price_sync', 'Prices from the booking system', 'Ritual prices follow the booking system: when a price changes there, the website changes by itself within an hour. Switched off: the website shows the prices typed in each ritual.', 'checkbox' );
-				$row( 'gtm_id', 'Google Tag Manager ID', 'e.g. GTM-TG8CFXX9. The widget reports bookings to it (Google Ads, Analytics, Meta). Add it together with a cookie banner.' );
 				$row( 'widget_js', 'Widget script address', 'Only change this if ZenVida\'s developer gives you a new address.' );
 				$row( 'widget_api', 'Booking system address', 'Used to list the services in the ritual form. Only change this if the developer asks.' );
+				?>
+			</table>
+			<h2 class="title">Tracking &amp; search engines</h2>
+			<p>Codes from Google, Meta and Bing. Paste a code, save, done. Leave a field empty to switch that tool off.</p>
+			<table class="form-table" role="presentation">
+				<?php
+				$row( 'gtm_id', 'Google Tag Manager ID', 'e.g. GTM-TG8CFXX9. The booking widget reports bookings to it (Google Analytics, Google Ads). Use it together with a cookie banner.' );
+				$row( 'fb_pixel', 'Meta (Facebook) Pixel ID', 'Numbers only, e.g. 123456789012345. Counts page views for Facebook and Instagram ads. It only starts after a visitor accepts marketing cookies in the cookie banner (Cookiebot).' );
+				$row( 'verify_google', 'Google Search Console code', 'Keeps the site verified in Search Console. Paste the code, or the whole meta tag from Search Console: Settings, Ownership verification, HTML tag.' );
+				$row( 'verify_bing', 'Bing Webmaster code', 'Paste the code, or the whole meta tag from Bing Webmaster Tools.' );
 				?>
 			</table>
 			<h2 class="title">Booking card on ritual pages</h2>

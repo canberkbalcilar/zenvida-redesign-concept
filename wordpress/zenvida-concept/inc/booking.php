@@ -299,7 +299,7 @@ add_action( 'init', function () {
 
 /* -------------------------------------------------------------- tracking */
 
-/** Google Tag Manager (Site settings → Online booking). The widget reports bookings to it. */
+/** Google Tag Manager (Site settings → Tracking & search engines). The widget reports bookings to it. */
 function zv_gtm_id() {
 	$id = strtoupper( trim( (string) zv_opt( 'gtm_id' ) ) );
 	return ( preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $id ) && ! zv_demo() ) ? $id : '';
@@ -316,6 +316,42 @@ add_action( 'wp_body_open', function () {
 		echo '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . esc_attr( $id ) . '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' . "\n";
 	}
 } );
+
+/** Ownership codes for Google Search Console and Bing Webmaster Tools (Site settings → Tracking & search engines). */
+add_action( 'wp_head', function () {
+	if ( zv_demo() ) {
+		return;
+	}
+	foreach ( array( 'verify_google' => 'google-site-verification', 'verify_bing' => 'msvalidate.01' ) as $key => $name ) {
+		$code = trim( (string) zv_opt( $key ) );
+		if ( preg_match( '/^[A-Za-z0-9_-]{16,100}$/', $code ) ) {
+			echo '<meta name="' . esc_attr( $name ) . '" content="' . esc_attr( $code ) . '">' . "\n";
+		}
+	}
+}, 1 );
+
+/**
+ * Meta (Facebook) Pixel. Nothing is loaded from Meta until the visitor has accepted marketing cookies
+ * in Cookiebot; without Cookiebot on the page it never starts. Withdrawing consent stops it.
+ */
+function zv_fb_pixel_id() {
+	$id = trim( (string) zv_opt( 'fb_pixel' ) );
+	return ( preg_match( '/^\d{10,20}$/', $id ) && ! zv_demo() ) ? $id : '';
+}
+add_action( 'wp_head', function () {
+	$id = zv_fb_pixel_id();
+	if ( ! $id ) {
+		return;
+	}
+	// data-cookieconsent="ignore": Cookiebot leaves this script alone, it waits for consent by itself.
+	echo '<script data-cookieconsent="ignore">(function(w,d,id){var on=0;'
+		. "function load(){if(on){w.fbq('consent','grant');return;}on=1;"
+		. "!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');"
+		. "w.fbq('init',id);w.fbq('track','PageView');}"
+		. "function check(){var c=w.Cookiebot;if(c&&c.consent&&c.consent.marketing){load();}else if(on){w.fbq('consent','revoke');}}"
+		. "['CookiebotOnConsentReady','CookiebotOnAccept','CookiebotOnDecline'].forEach(function(e){w.addEventListener(e,check);});check();"
+		. "})(window,document,'" . esc_js( $id ) . "');</script>\n";
+}, 2 );
 
 // TranslatePress: the widget translates itself.
 add_filter( 'trp_skip_selectors_from_dynamic_translation', fn( $sel ) => array_merge( (array) $sel, array( 'zenvida-widget', '.zvw-frame' ) ) );
