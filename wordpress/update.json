@@ -1,10 +1,17 @@
 {
-  "version": "1.36.20",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.20",
+  "version": "1.36.21",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.21",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.21",
+      "items": [
+        "New: the footer has a \"Cookie settings\" link next to the policy links. It reopens the cookie choices, so visitors can change or withdraw their consent at any time. With the link in place Cookiebot's round button no longer shows; on phones it sat on top of the WhatsApp button in the bottom bar. Without Cookiebot the link is not shown.",
+        "Fix: on the booking page, a tap on a \"Most booked\" ritual now moves the screen to the booking widget."
+      ]
+    },
     {
       "version": "1.36.20",
       "items": [
@@ -40,13 +47,6 @@
       "items": [
         "New: Contacts. The people list of the business inside WordPress: search, open, change, delete, download as CSV. \"Import contacts\" takes the contact list of the old website or the submissions of one of its forms; a person who is already there is not added twice. Editors and administrators only.",
         "New: Events → Import guests. A guest list exported on the old website becomes bookings of an event, so the people show under Guests with their ticket, what they paid and whether they were checked in. No emails, no payments; a file can be loaded twice."
-      ]
-    },
-    {
-      "version": "1.36.15",
-      "items": [
-        "Events page with no events: the \"Nothing planned right now\" texts are now also in Spanish.",
-        "Removed the Memberships design demo (/?zv_demo=memberships); the chosen design is the Memberships page itself."
       ]
     }
   ]

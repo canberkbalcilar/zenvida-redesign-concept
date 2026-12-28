@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.21 =
+* New: the footer has a "Cookie settings" link next to the policy links. It reopens the cookie choices, so visitors can change or withdraw their consent at any time. With the link in place Cookiebot's round button no longer shows; on phones it sat on top of the WhatsApp button in the bottom bar. Without Cookiebot the link is not shown.
+* Fix: on the booking page, a tap on a "Most booked" ritual now moves the screen to the booking widget.
+
 = 1.36.20 =
 * New: the bar at the bottom of phone screens has three buttons: a small WhatsApp button, "Prices" and "Book now". "Book now" opens the booking page from every page. The bar is there from the start of each page, and the round green WhatsApp button no longer shows on phones on pages with the bar.
 * New: "Prices" opens the full price list: every ritual with its lengths and prices. A tap on a ritual opens its booking card. Any link to #prices opens the same list.

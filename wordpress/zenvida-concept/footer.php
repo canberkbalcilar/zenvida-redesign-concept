@@ -24,7 +24,16 @@ $zv_col = function ( $loc ) {
     </div>
     <div class="fbottom">
       <span>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . zv_opt( 'copyright' ) ); ?></span>
-      <?php if ( has_nav_menu( 'legal' ) ) { wp_nav_menu( array( 'theme_location' => 'legal', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); } ?>
+      <?php
+      // "Cookie settings" reopens the cookie choices (Cookiebot). It shows only when Cookiebot is on the page,
+      // and then Cookiebot's own round button is hidden (assets/js/site.js).
+      $zv_cookie = '<button type="button" class="cookie-set" data-cookie-settings data-no-translation>' . esc_html( zv__( 'Cookie settings' ) ) . '</button>';
+      if ( has_nav_menu( 'legal' ) ) {
+      	wp_nav_menu( array( 'theme_location' => 'legal', 'container' => false, 'depth' => 1, 'fallback_cb' => false, 'items_wrap' => '<ul id="%1$s" class="%2$s">%3$s<li data-cookie-wrap hidden>' . $zv_cookie . '</li></ul>' ) );
+      } else {
+      	echo '<span data-cookie-wrap hidden>' . $zv_cookie . '</span>'; // phpcs:ignore
+      }
+      ?>
     </div>
   </div>
 </footer>

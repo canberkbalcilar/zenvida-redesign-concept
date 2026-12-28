@@ -2217,6 +2217,7 @@ header.site.nav-fold .menu-btn{display:block}
 .mbar .mb-prices{flex:0 0 auto;padding:13px 18px;border-color:var(--ink)}
 @media (max-width:760px){
   html:has(.mbar) .wa-float{display:none}   /* on phones WhatsApp sits in the bar, not in a second round button */
+  html:has(.mbar.show) #CookiebotWidget{bottom:calc(88px + env(safe-area-inset-bottom))!important}   /* Cookiebot's round button: above the bar, not on top of its WhatsApp button */
 }
 /* Booking page on phones: the three most booked rituals above the widget */
 .zvw-most{display:none}
@@ -2250,3 +2251,8 @@ html:has(dialog.zv-prices[open]){overflow:hidden}
 @media (max-width:760px){
   dialog.zv-prices{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
 }
+
+/* Footer "Cookie settings" link; with it Cookiebot's round button is hidden */
+.cookie-set{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.cookie-set:hover{text-decoration:underline;text-underline-offset:3px}
+html.zv-cookie-link #CookiebotWidget{display:none!important}

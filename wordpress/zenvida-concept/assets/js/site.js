@@ -135,6 +135,21 @@ $$('form[data-quick-book]').forEach(f => f.addEventListener('submit', e => {
   if (url) location.href = url;
 }));
 
+// Cookie settings: the footer link reopens Cookiebot's choices, so Cookiebot's round button is not needed.
+// Without Cookiebot on the page the link stays hidden; if this fails, the round button stays.
+(() => {
+  const btn = $('[data-cookie-settings]');
+  if (!btn) return;
+  const ready = () => {
+    if (!window.Cookiebot || typeof window.Cookiebot.renew !== 'function') return;
+    (btn.closest('[data-cookie-wrap]') || btn).hidden = false;
+    document.documentElement.classList.add('zv-cookie-link');
+  };
+  btn.addEventListener('click', () => { if (window.Cookiebot && window.Cookiebot.renew) window.Cookiebot.renew(); });
+  ready();
+  ['CookiebotOnLoad', 'CookiebotOnDialogInit', 'load'].forEach(e => addEventListener(e, ready));
+})();
+
 // Price list: any link to #prices opens it (the phone bar's "Prices" button). A row goes to that ritual's booking card.
 const prices = $('#prices');
 if (prices && prices.showModal) {
@@ -158,7 +173,7 @@ $$('.zvw-most').forEach(box => {
     e.preventDefault();
     widget.setAttribute('service-id', a.dataset.service);
     box.querySelectorAll('a').forEach(x => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
-    widget.closest('.zvw-frame').scrollIntoView({ block: 'start' });
+    widget.closest('.zvw-frame').scrollIntoView({ behavior: 'instant', block: 'start' });   // a smooth scroll stops when the widget redraws
   });
 });
 
