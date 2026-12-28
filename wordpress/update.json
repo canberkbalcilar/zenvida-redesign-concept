@@ -1,10 +1,17 @@
 {
-  "version": "1.36.23",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.23",
+  "version": "1.36.24",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.24",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.24",
+      "items": [
+        "New: the eight events of the old site are added once, word for word, in English and Spanish: The Soul of Flamenco (five dates), New Moon in Sagittarius and How Do We Digest What Life Brings Us? (two dates). Finished ones show under \"Past events\". Each event holds its English and its Spanish description as two groups; visitors see the one for their language. Their photos are copied into the media library in the background, one at a time. Events that already exist are not touched.",
+        "New: 295 addresses of the old site that do not exist here are sent for good (301) to the page that holds the same content now, old event addresses to the event's own page. The table is inc/data/old-addresses.json. It is only looked at when an address is not found; ad and campaign tags in the address travel along."
+      ]
+    },
     {
       "version": "1.36.23",
       "items": [
@@ -39,13 +46,6 @@
       "version": "1.36.19",
       "items": [
         "Fix: Google Tag Manager now always loads, also when a visitor declines cookies, as on the old site. Cookiebot's automatic blocking no longer holds it back; Analytics, Ads and the other tags inside it follow the visitor's choice through Google Consent Mode."
-      ]
-    },
-    {
-      "version": "1.36.18",
-      "items": [
-        "New: Site settings → \"Tracking & search engines\". Meta (Facebook) Pixel ID: counts page views for Facebook and Instagram ads and only starts after a visitor accepts marketing cookies in Cookiebot. Google Search Console code and Bing Webmaster code: paste the code or the whole meta tag and the site stays verified.",
-        "Change: the Google Tag Manager ID field moved from \"Online booking\" to the new section."
       ]
     }
   ]

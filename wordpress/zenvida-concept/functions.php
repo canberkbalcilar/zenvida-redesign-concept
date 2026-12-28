@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.36.23' );
+define( 'ZV_VERSION', '1.36.24' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -63,6 +63,8 @@ require_once __DIR__ . '/inc/press.php';
 require_once __DIR__ . '/inc/about.php';
 require_once __DIR__ . '/inc/memberships.php';
 require_once __DIR__ . '/inc/packs.php';
+require_once __DIR__ . '/inc/wix-events.php';
+require_once __DIR__ . '/inc/old-addresses.php';
 
 /* -------------------------------------------------------------------------
  * Theme setup

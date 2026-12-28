@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.24 =
+* New: the eight events of the old site are added once, word for word, in English and Spanish: The Soul of Flamenco (five dates), New Moon in Sagittarius and How Do We Digest What Life Brings Us? (two dates). Finished ones show under "Past events". Each event holds its English and its Spanish description as two groups; visitors see the one for their language. Their photos are copied into the media library in the background, one at a time. Events that already exist are not touched.
+* New: 295 addresses of the old site that do not exist here are sent for good (301) to the page that holds the same content now, old event addresses to the event's own page. The table is inc/data/old-addresses.json. It is only looked at when an address is not found; ad and campaign tags in the address travel along.
+
 = 1.36.23 =
 * Change: eight policy and terms pages now hold the old site's own English and Spanish texts, word for word, in place of the wording this theme first shipped with: Privacy Policy, Cookies Policy, Website Terms of Use, Code of Conduct, Reservations Policy, Spa Rules & Customer Information, Referral Rewards terms and Win a Year of Massages terms. Their titles are the old site's titles. The previous version of each page is kept under Revisions in the page editor.
 
