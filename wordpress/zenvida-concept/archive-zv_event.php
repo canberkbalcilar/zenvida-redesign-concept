@@ -4,7 +4,7 @@
  * Title and intro: Site settings → Events page.
  */
 $zv_up   = zv_events( 'upcoming' );
-$zv_past = zv_events( 'past', 9 );
+$zv_past = zv_events( 'past', 24 );
 get_header();
 ?>
 <main id="main">

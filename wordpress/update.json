@@ -1,10 +1,18 @@
 {
-  "version": "1.36.24",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.24",
+  "version": "1.36.25",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.25",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.25",
+      "items": [
+        "Fix: three of the old site's events were not shown, because the site already held an empty, switched-off record for each of them from the guest list import. Those records are now filled with the old site's text, end time, price and photo and switched on; their guests and ticket settings stay as they are. Each event date has one event, at its old address name. Events that already have a description are not touched.",
+        "Fix: an old event or journal address is no longer matched to a photo that happens to carry the same name.",
+        "Change: the Events page lists up to 24 past events (was 9)."
+      ]
+    },
     {
       "version": "1.36.24",
       "items": [
@@ -40,12 +48,6 @@
         "New: on phones the booking page shows the three most booked rituals above the booking widget. A tap chooses that ritual in the widget.",
         "New: Rituals → edit a ritual → \"Extra words in short lists\". They show in brackets after the name in the \"Most booked\" lists and the price list, for example \"Swedish Massage (for Relaxing)\". The ritual's own page keeps its name.",
         "Fix: a \"Book\" link to a ritual now always opens the page on the booking card. On a slow connection the page could stay at the top."
-      ]
-    },
-    {
-      "version": "1.36.19",
-      "items": [
-        "Fix: Google Tag Manager now always loads, also when a visitor declines cookies, as on the old site. Cookiebot's automatic blocking no longer holds it back; Analytics, Ads and the other tags inside it follow the visitor's choice through Google Consent Mode."
       ]
     }
   ]

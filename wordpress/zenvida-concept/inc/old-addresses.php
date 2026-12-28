@@ -46,7 +46,7 @@ function zv_old_address_target( $path ) {
 	// An old event or journal address that is not in the table, when the same event or post exists here.
 	if ( preg_match( '~^(es/)?(event-details|post)/([a-z0-9-]+)$~', $path, $m ) ) {
 		$post = get_page_by_path( $m[3], OBJECT, 'post' === $m[2] ? 'post' : 'zv_event' );
-		if ( $post && 'publish' === $post->post_status ) {
+		if ( $post && $post->post_type === ( 'post' === $m[2] ? 'post' : 'zv_event' ) && 'publish' === $post->post_status ) { // not a photo with the same name
 			return $m[1] . ( 'post' === $m[2] ? '' : 'events/' ) . $m[3] . '/';
 		}
 	}

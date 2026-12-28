@@ -9,6 +9,9 @@
  * both: a group for English and a group for Spanish. Visitors see the one for their language.
  * Name and short summary get their Spanish through the Translations screen, like every other text.
  * Photos are copied into the media library in the background, one at a time.
+ *
+ * Events made earlier by "Import guests" (name and date only, switched off) are the same events:
+ * they are filled in and switched on, not added a second time (zv_sync_wix_events).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,33 +39,97 @@ function zv_wix_event_blocks( $parts ) {
 	return $out;
 }
 
-/** Create the events that do not exist yet. An event that is already there is left as it is. */
-function zv_seed_wix_events() {
-	foreach ( zv_wix_events() as $ev ) {
-		if ( get_page_by_path( $ev['slug'], OBJECT, 'zv_event' ) ) {
+/** The event with this address name, or null (a photo in the media library can carry the same name). */
+function zv_wix_event_post( $slug ) {
+	$post = get_page_by_path( $slug, OBJECT, 'zv_event' );
+	return $post && 'zv_event' === $post->post_type ? $post : null;
+}
+
+/**
+ * Bring the old site's events in line with the data: one event per date, at its old address name.
+ *
+ * - An event with the same name and start that is already here is kept. One that has no description yet
+ *   (made by "Import guests" to hold a guest list) gets the old site's text, end time, photo and price,
+ *   and is switched on. Its guests, tickets and other settings stay as they are.
+ * - If such a guest-list event and a copy this theme added share a date, the guest-list event is the
+ *   one that stays for that date; the copy is used for a date that has no event yet.
+ * - A date with no event gets a new one.
+ * Events with a description are never rewritten, so the team's edits stay.
+ */
+function zv_sync_wix_events() {
+	$data   = zv_wix_events();
+	$titles = array_unique( array_column( $data, 'title' ) );
+	$pool   = array(); // events here that carry one of the old site's event names
+	foreach ( get_posts( array( 'post_type' => 'zv_event', 'post_status' => array( 'publish', 'draft', 'private', 'future' ), 'numberposts' => 300, 'orderby' => 'ID', 'order' => 'ASC' ) ) as $p ) {
+		if ( in_array( html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ), $titles, true ) ) {
+			$pool[ $p->ID ] = $p;
+		}
+	}
+	$empty = fn( $p ) => '' === trim( (string) $p->post_content );
+	global $wpdb;
+	$booked = fn( $id ) => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = 'zv_order_event' AND meta_value = %d", $id ) ); // phpcs:ignore
+	$ours   = fn( $p ) => false !== strpos( (string) $p->post_content, 'zv-only-en' ) && ! $booked( $p->ID ); // a copy this theme added, nobody booked on it
+	$use   = array(); // old address name => event here
+	foreach ( $data as $ev ) { // same name and start: the guest-list event first, then the oldest
+		$match = array_filter( $pool, fn( $p ) => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ) === $ev['title'] && zv_event( $p->ID )['start'] === $ev['start'] );
+		usort( $match, fn( $a, $b ) => array( $empty( $b ), $a->ID ) <=> array( $empty( $a ), $b->ID ) );
+		if ( $match ) {
+			$use[ $ev['slug'] ] = $match[0];
+			unset( $pool[ $match[0]->ID ] );
+		}
+	}
+	$starts = array_column( $data, 'start' );
+	$spare  = array_values( array_filter( $pool, fn( $p ) => $ours( $p ) && in_array( zv_event( $p->ID )['start'], $starts, true ) ) ); // second copies of a date
+	$fresh  = array(); // events to (re)write in full
+	foreach ( $data as $ev ) {
+		if ( isset( $use[ $ev['slug'] ] ) ) {
 			continue;
+		}
+		$post = array_shift( $spare );
+		if ( ! $post ) {
+			$id   = wp_insert_post( wp_slash( array( 'post_type' => 'zv_event', 'post_status' => 'publish', 'post_title' => (string) $ev['title'], 'post_name' => 'zv-new-' . wp_generate_password( 8, false ) ) ) );
+			$post = $id && ! is_wp_error( $id ) ? get_post( $id ) : null;
+		}
+		if ( $post ) {
+			$use[ $ev['slug'] ]  = $post;
+			$fresh[ $post->ID ] = true;
+		}
+	}
+	// Address names: first out of each other's way, then the final ones.
+	$move = array_filter( $use, fn( $p, $slug ) => $p->post_name !== $slug, ARRAY_FILTER_USE_BOTH );
+	foreach ( $move as $slug => $p ) {
+		$wpdb->update( $wpdb->posts, array( 'post_name' => 'zv-moving-' . $p->ID ), array( 'ID' => $p->ID ) );
+		clean_post_cache( $p->ID );
+	}
+	foreach ( $move as $slug => $p ) {
+		$taken = zv_wix_event_post( $slug );
+		if ( $taken && $taken->ID !== $p->ID ) { // another event of the team uses the name: leave it there
+			$slug = wp_unique_post_slug( $slug, $p->ID, $p->post_status, 'zv_event', 0 );
+		}
+		$wpdb->update( $wpdb->posts, array( 'post_name' => $slug ), array( 'ID' => $p->ID ) );
+		clean_post_cache( $p->ID );
+	}
+	foreach ( $data as $ev ) {
+		$post = isset( $use[ $ev['slug'] ] ) ? get_post( $use[ $ev['slug'] ]->ID ) : null;
+		if ( ! $post || ( ! $empty( $post ) && empty( $fresh[ $post->ID ] ) ) ) {
+			continue; // has a description: leave it as it is
 		}
 		$blocks = array( zv_lang_group( 'en', zv_wix_event_blocks( $ev['en'] ) ), zv_lang_group( 'es', zv_wix_event_blocks( $ev['es'] ) ) );
 		kses_remove_filters();
-		$id = wp_insert_post( array(
-			'post_type'    => 'zv_event',
-			'post_status'  => 'publish',
-			'post_name'    => $ev['slug'],
-			'post_title'   => wp_slash( (string) $ev['title'] ),
-			'post_content' => wp_slash( serialize_blocks( $blocks ) ),
-		) );
+		wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_status' => 'publish', 'post_content' => serialize_blocks( $blocks ) ) ) );
 		kses_init();
-		if ( ! $id || is_wp_error( $id ) ) {
-			continue;
+		$old  = get_post_meta( $post->ID, 'zv_event', true );
+		$old  = is_array( $old ) ? $old : array();
+		$full = ! empty( $fresh[ $post->ID ] );
+		$set  = array( 'start' => $ev['start'], 'end' => $ev['end'], 'price' => $ev['price'], 'summary' => $ev['summary'], 'image' => $ev['image'] ? zv_img( $ev['image'], 1200, 750 ) : '' );
+		foreach ( $set as $k => $v ) {
+			if ( ! $full && '' !== (string) ( $old[ $k ] ?? '' ) ) {
+				unset( $set[ $k ] ); // a guest-list event keeps what it already has
+			}
 		}
-		update_post_meta( $id, 'zv_event', wp_slash( array_merge( zv_event_defaults(), array(
-			'start'   => $ev['start'],
-			'end'     => $ev['end'],
-			'price'   => $ev['price'],
-			'summary' => $ev['summary'],
-			'image'   => $ev['image'] ? zv_img( $ev['image'], 1200, 750 ) : '',
-		) ) ) );
-		update_post_meta( $id, 'zv_event_start', zv_popup_time( $ev['start'] ) );
+		update_post_meta( $post->ID, 'zv_event', wp_slash( array_merge( zv_event_defaults(), $old, $set ) ) );
+		update_post_meta( $post->ID, 'zv_event_start', zv_popup_time( $ev['start'] ) );
+		update_post_meta( $post->ID, 'zv_hidden', '' );
 	}
 }
 
@@ -91,15 +158,17 @@ add_action( 'init', function () {
 	if ( wp_installing() || ! get_option( 'zv_seeded' ) ) {
 		return;
 	}
-	if ( '1' !== get_option( 'zv_wix_events_v' ) ) {
-		update_option( 'zv_wix_events_v', '1' );
-		zv_seed_wix_events();
+	if ( '2' !== get_option( 'zv_wix_events_v' ) ) {
+		update_option( 'zv_wix_events_v', '2' );
+		zv_sync_wix_events();
+		delete_option( 'zv_wix_events_img_done' ); // photos of events filled in now
+		delete_option( 'zv_wix_events_img_tries' );
 	}
 	if ( '1' !== get_option( 'zv_wix_events_es_v' ) && function_exists( 'zv_es_ready' ) && zv_es_ready() ) {
 		update_option( 'zv_wix_events_es_v', '1' );
 		zv_wix_events_spanish();
 	}
-	if ( '1' === get_option( 'zv_wix_events_v' ) && ! get_option( 'zv_wix_events_img_done' ) && ! wp_next_scheduled( 'zv_wix_events_img' ) ) {
+	if ( ! get_option( 'zv_wix_events_img_done' ) && ! wp_next_scheduled( 'zv_wix_events_img' ) ) {
 		wp_schedule_single_event( time() + 20, 'zv_wix_events_img' );
 	}
 }, 38 );
@@ -125,7 +194,7 @@ add_action( 'zv_wix_events_img', function () {
 		return (string) zv_localize_image( $wix );
 	};
 	foreach ( zv_wix_events() as $ev ) {
-		$post = get_page_by_path( $ev['slug'], OBJECT, 'zv_event' );
+		$post = zv_wix_event_post( $ev['slug'] );
 		if ( ! $post ) {
 			continue;
 		}
