@@ -26,6 +26,9 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.19 =
+* Fix: Google Tag Manager now always loads, also when a visitor declines cookies, as on the old site. Cookiebot's automatic blocking no longer holds it back; Analytics, Ads and the other tags inside it follow the visitor's choice through Google Consent Mode.
+
 = 1.36.18 =
 * New: Site settings → "Tracking & search engines". Meta (Facebook) Pixel ID: counts page views for Facebook and Instagram ads and only starts after a visitor accepts marketing cookies in Cookiebot. Google Search Console code and Bing Webmaster code: paste the code or the whole meta tag and the site stays verified.
 * Change: the Google Tag Manager ID field moved from "Online booking" to the new section.

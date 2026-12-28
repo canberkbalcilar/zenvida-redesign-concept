@@ -1,10 +1,16 @@
 {
-  "version": "1.36.18",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.18",
+  "version": "1.36.19",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.19",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.19",
+      "items": [
+        "Fix: Google Tag Manager now always loads, also when a visitor declines cookies, as on the old site. Cookiebot's automatic blocking no longer holds it back; Analytics, Ads and the other tags inside it follow the visitor's choice through Google Consent Mode."
+      ]
+    },
     {
       "version": "1.36.18",
       "items": [
@@ -37,12 +43,6 @@
       "version": "1.36.14",
       "items": [
         "Offers & Packs: the search title reads \"Massage Packs in Madrid | ZenVida\" (Spanish: \"Bonos de masaje en Madrid | ZenVida\"), now that the membership has its own page. A title the team already changed is left alone."
-      ]
-    },
-    {
-      "version": "1.36.13",
-      "items": [
-        "Holiday Prices (card on the Offers page and the bar at the top): the text now also says \"Rituals reduced 15-25% off regular prices (discount already applied).\" A special whose text the team already changed is left alone."
       ]
     }
   ]

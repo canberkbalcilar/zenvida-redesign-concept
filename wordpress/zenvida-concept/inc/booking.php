@@ -299,7 +299,13 @@ add_action( 'init', function () {
 
 /* -------------------------------------------------------------- tracking */
 
-/** Google Tag Manager (Site settings → Tracking & search engines). The widget reports bookings to it. */
+/**
+ * Google Tag Manager (Site settings → Tracking & search engines). The widget reports bookings to it.
+ * It always loads, also before and without cookie consent: the tags inside it follow Google Consent Mode,
+ * which the cookie banner sets. So Cookiebot's automatic blocking is told to leave the script alone
+ * (data-cookieconsent="ignore"), and it is printed between Cookiebot's consent defaults (-9998) and
+ * Cookiebot itself (-9996), the order Cookiebot asks for.
+ */
 function zv_gtm_id() {
 	$id = strtoupper( trim( (string) zv_opt( 'gtm_id' ) ) );
 	return ( preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $id ) && ! zv_demo() ) ? $id : '';
@@ -307,9 +313,9 @@ function zv_gtm_id() {
 add_action( 'wp_head', function () {
 	$id = zv_gtm_id();
 	if ( $id ) {
-		echo "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" . esc_js( $id ) . "');</script>\n";
+		echo "<script data-cookieconsent=\"ignore\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" . esc_js( $id ) . "');</script>\n";
 	}
-}, 1 );
+}, -9997 );
 add_action( 'wp_body_open', function () {
 	$id = zv_gtm_id();
 	if ( $id ) {
