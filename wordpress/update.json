@@ -1,10 +1,17 @@
 {
-  "version": "1.36.16",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.16",
+  "version": "1.36.17",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.36.17",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.36.17",
+      "items": [
+        "Fix: Import contacts now understands a ticked newsletter box of a form (\"Checked\") as subscribed, also for Spanish forms. An answer that is not a clear yes or no (\"Unchecked\", \"Never subscribed\") is kept as it is under \"From the import\". \"Unsubscribed\" in a file always wins and a later form file does not undo it.",
+        "Change: the Contacts list shows the date alone in \"Added\"; clearer result lines after an import."
+      ]
+    },
     {
       "version": "1.36.16",
       "items": [
@@ -35,37 +42,6 @@
       "version": "1.36.12",
       "items": [
         "Seasonal specials: a special can also show in the dark bar at the top of every page, with its title, text, last day and button (\"Holiday Prices · Same massage, now for less. · Until 31 December\"). Tick \"Also show it in the dark bar\" under Packs → Seasonal specials. The bar goes with its card: hidden, deleted or past its last day means no bar. \"Holiday Prices\" starts with it ticked. On phones the bar shows the title, the last day and the button."
-      ]
-    },
-    {
-      "version": "1.36.11",
-      "items": [
-        "Header menu: every label stays on one line. On narrower desktop screens the menu gets a little tighter (text from 14.5 to 13.5 px) so the spacing between items is always equal; if a menu still does not fit, the menu button takes over.",
-        "Main menu labels: \"About us\" reads \"About\" and \"Memberships\" reads \"Membership\" (Spanish: \"Sobre nosotros\", \"Membresía\"). Changed once on a site that has them.",
-        "Home photo: the headline \"Relax. Recover. Revive.\" stands on one line, left aligned (it still breaks by itself on phones). On desktop the booking bar and its three notes now sit inside the photo.",
-        "Home texts: \"Walk in, or book online in under a minute.\" and, under the booking bar, \"Confirm ritual online with a deposit\" in place of \"€25 deposit, rest after your ritual\". These are the starting texts; a text the team already changed on the page stays.",
-        "Home headings: the body map section reads \"Body Map: Where do you feel it today?\" in one sentence (the small \"Body map\" label above it is gone) and \"Or choose by area\" reads \"Choose by area\". Changed once on a site where they still read as at the start.",
-        "The link beside a section heading (\"See all rituals with prices\", \"All events\", \"All stories\") is a little larger: 18 px, was 16.",
-        "Section head with a button (home \"Signature rituals\", Work with us): the button stands beside the heading and the intro sentence runs the full width below it, on one line on desktop. On a dark section the button (\"Full menu\") is white with dark text.",
-        "Home \"Why ZenVida\": the text in the small box on the photo (\"3 min from Puerta del Sol…\") stays inside the box.",
-        "Membership price is €58 a month on the home page and the Offers page (was €55), also in the Offers search description.",
-        "Ritual pages: the street name is no longer in the intro under the title. The labels read \"Solo, or groups up to 8\" (was \"groups via our team\") and a new label \"Book online / Walk in\" follows it. The new label can be changed or emptied in Site settings, Booking card on ritual pages.",
-        "Twelve rituals get the photo they have on the current site instead of sharing their area's photo: Reflexology, Swedish, Deep Tissue, Thai, Sports, Lomi Lomi, Lymphatic Drainage, Combined, Pregnancy, Classic Facial, Kobido and Ritual Levante. On a live site the photos are copied into the media library one by one while someone uses wp-admin; a ritual whose photo you already changed keeps yours.",
-        "Ritual pages now carry the full description from the current zenvida.es: an \"About this massage\" section first, and the ritual's questions (what it is, benefits, how often) at the top of the page's questions. 17 rituals plus Ritual Levante (\"About this ritual\"), in English and Spanish, copied as they are. They are ordinary blocks: edit or remove them like any other text.",
-        "Foot Massage is no longer on the site (it is an in-store promotion): its page is a draft (publish it again to bring it back), the promo bar that advertised it is switched off, and the boxes on the Reflexology and Deluxe Reflexology pages that pointed to it are gone. The promo bar no longer shows when its text is empty.",
-        "Card texts in Sara's wording for Deluxe Reflexology, Reflexology, Full Body Reset, Thai Massage, Lymphatic Drainage, Energy Balance, Kobido and Classic Facial (changed where the card still had the old text).",
-        "Couples Massage is now called Couples Retreat (page title, cards, lists and our texts); the page keeps its address and its search title, and the Spanish name stays \"Masaje para parejas\". The intro ends with what the 120-minute option includes and what the 60-minute option is.",
-        "Ritual Levante: its own photo and its description from the current site.",
-        "Membership page: the Barefoot, Gold, Platinum and All buttons sit under \"What members get\" (All is last), and the line that counted the benefits is gone. The table heading is \"Which membership is for you?\". In the header menu, \"Refer a Friend\" opens under Membership.",
-        "Offers & Packs page: memberships are no longer on it (the section, its shortcut and its question), since they have their own page; links that pointed there now open the Membership page. New line under the title, the shortcuts are on the left under it, and the small headings \"Packs\", \"Massage specials\" and \"Loyalty card\" are larger. The packs heading is \"Come back for less\".",
-        "Offers & Packs page: the three classic packs under the packs are replaced by massage specials, \"Popular combinations, just for you\": Back to Rhythm, Deep Relief Ritual and Zen Balance, one card each with its time, price, regular price and what is included, and a button to WhatsApp. Edit them under ZenVida → Packs → Massage specials: each one has a text above its list, the list (a name and a description on one line, with a | between them) and a text under it. Replaced only where the three classic packs were still as we set them.",
-        "Header menu: Packs, Massage Specials and Loyalty Card open under Offers & Packs and go to that part of the page.",
-        "New: seasonal specials at the top of the Offers page, for things that run for a while (holiday prices, a competition). Each is a card with a title, a text, a last day and a button. A card is on the site while it is switched on and its last day has not passed; with no card to show, the section and its shortcut are not on the page. It starts with \"Holiday Prices\" (until 31 December) and \"Win a Year of Massages\" (until 30 January). Edit them under ZenVida → Packs → Seasonal specials.",
-        "New page \"Win a Year of Massages\" with the text of the current site, an entry form (first and last name, email, WhatsApp, post code, lives in Madrid, consent) and its terms page. An entry is saved under Messages as \"Giveaway entry\", emailed like the other forms, and added to Mailchimp with the newsletter tag and the tag \"Win a Year of Massages\". One entry per email. The form closes by itself after the last day to enter (ZenVida → Settings: last day, Mailchimp tag and thank-you text).",
-        "Small screens: on 320 px phones the membership plan names, the job badge, the booking box head and long Spanish titles stay inside the page; the Spanish ritual filters go on two lines between 1101 and 1239 px; the membership terms heading fits on narrow laptops.",
-        "New: Messages → Import giveaway entries. Takes the export file (CSV) of the entries collected on the old website and saves each one as a giveaway entry with its own date, so the list is whole and nobody enters twice. No emails are sent and Mailchimp is not touched. The file is read and not kept.",
-        "Journal: a \"Subscribe\" button and a short intro under the heading (text under Site settings → Journal: text above the Subscribe button). The button goes to the signup form at the bottom of the page.",
-        "Journal list and posts: the signup form now asks for full name, email, WhatsApp, the language of the newsletter and how they heard about ZenVida, with a box to accept the terms and the privacy policy. The email goes to Mailchimp with the name and the chosen language; every signup is also kept under Messages with the WhatsApp number and the answer. The home page keeps its short form."
       ]
     }
   ]

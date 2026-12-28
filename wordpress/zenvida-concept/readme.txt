@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.17 =
+* Fix: Import contacts now understands a ticked newsletter box of a form ("Checked") as subscribed, also for Spanish forms. An answer that is not a clear yes or no ("Unchecked", "Never subscribed") is kept as it is under "From the import". "Unsubscribed" in a file always wins and a later form file does not undo it.
+* Change: the Contacts list shows the date alone in "Added"; clearer result lines after an import.
+
 = 1.36.16 =
 * New: Contacts. The people list of the business inside WordPress: search, open, change, delete, download as CSV. "Import contacts" takes the contact list of the old website or the submissions of one of its forms; a person who is already there is not added twice. Editors and administrators only.
 * New: Events → Import guests. A guest list exported on the old website becomes bookings of an event, so the people show under Guests with their ticket, what they paid and whether they were checked in. No emails, no payments; a file can be loaded twice.

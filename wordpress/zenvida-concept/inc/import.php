@@ -268,5 +268,5 @@ add_action( 'admin_post_zv_tk_import', function () {
 		@set_time_limit( 300 ); // phpcs:ignore
 	}
 	$r = zv_tk_import_guests( $id, $rows );
-	$back( sprintf( 'Added <b>%d guests</b> in %d bookings to <b>%s</b>. Skipped: %d already here, %d not paid or without a name.', $r['guests'], $r['orders'], esc_html( get_the_title( $id ) ), $r['dupes'], $r['bad'] ), false, $id );
+	$back( sprintf( 'Guests added to <b>%3$s</b>: <b>%1$d</b> (bookings: %2$d). Skipped: %4$d already here, %5$d not paid or without a name.', $r['guests'], $r['orders'], esc_html( get_the_title( $id ) ), $r['dupes'], $r['bad'] ), false, $id );
 } );

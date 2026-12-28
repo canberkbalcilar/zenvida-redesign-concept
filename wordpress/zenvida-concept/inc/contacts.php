@@ -143,6 +143,7 @@ add_action( 'restrict_manage_posts', function ( $type ) {
 	echo '</select>';
 } );
 
+add_filter( 'post_date_column_status', fn( $status, $post ) => 'zv_contact' === $post->post_type ? '' : $status, 10, 2 ); // just the date, not "Published"
 add_filter( 'months_dropdown_results', fn( $m, $type ) => 'zv_contact' === $type ? array() : $m, 10, 2 );
 add_filter( 'post_row_actions', function ( $actions, $post ) {
 	if ( 'zv_contact' === $post->post_type ) {
@@ -233,7 +234,7 @@ function zv_contact_import_page() {
 	<div class="wrap zv-settings">
 		<h1>Import contacts</h1>
 		<?php if ( is_array( $r ) ) : ?>
-			<div class="notice <?php echo empty( $r['error'] ) ? 'notice-success' : 'notice-error'; ?>"><p><?php echo esc_html( $r['error'] ?? sprintf( 'Added %d new contacts. %d were already here and got their missing details and the label. Skipped %d rows without an email or phone.', $r['added'], $r['updated'], $r['bad'] ) ); ?> <?php if ( empty( $r['error'] ) ) : ?><a href="<?php echo esc_url( admin_url( 'edit.php?post_type=zv_contact' ) ); ?>">See the contacts</a><?php endif; ?></p></div>
+			<div class="notice <?php echo empty( $r['error'] ) ? 'notice-success' : 'notice-error'; ?>"><p><?php echo esc_html( $r['error'] ?? sprintf( 'Added: %d new. Already here: %d (they got their missing details and the label). Skipped: %d without an email or phone.', $r['added'], $r['updated'], $r['bad'] ) ); ?> <?php if ( empty( $r['error'] ) ) : ?><a href="<?php echo esc_url( admin_url( 'edit.php?post_type=zv_contact' ) ); ?>">See the contacts</a><?php endif; ?></p></div>
 		<?php endif; ?>
 		<p style="max-width:720px">For the people list of the old website. Export the contact list there (or the submissions of a form) as a CSV file and choose that file here. Each row becomes a contact.</p>
 		<p style="max-width:720px">Someone who is already here (same email, or same phone when there is no email) is not added twice: missing details are filled in and the label is added. No emails are sent and nothing is added to Mailchimp.</p>
@@ -264,7 +265,8 @@ function zv_contact_index() {
 /** One row of a file. 'added', 'updated' or 'bad'. $index is kept up to date. */
 function zv_contact_import_row( $row, $label, $subscribed, &$index ) {
 	$used = array();
-	$pick = function ( $names, $not = array() ) use ( $row, &$used ) {
+	$last = ''; // the column the last pick came from
+	$pick = function ( $names, $not = array() ) use ( $row, &$used, &$last ) {
 		foreach ( $row as $col => $value ) {
 			foreach ( $names as $n ) {
 				if ( $col !== $n && false === strpos( $col, $n ) ) {
@@ -280,6 +282,7 @@ function zv_contact_import_row( $row, $label, $subscribed, &$index ) {
 					continue 2;
 				}
 				$used[ $col ] = true;
+				$last         = $col;
 				return trim( (string) $value );
 			}
 		}
@@ -296,7 +299,12 @@ function zv_contact_import_row( $row, $label, $subscribed, &$index ) {
 	}
 	$phone = zv_import_phone( $pick( array( 'phone', 'whatsapp', 'mobile', 'tel', 'móvil', 'movil' ), array( 'status', 'subscri' ) ) );
 	$tags  = $pick( array( 'label', 'etiqueta', 'tag' ) );
-	$news  = strtolower( $pick( array( 'email subscriber status', 'subscriber status', 'subscri', 'newsletter' ), array( 'sms', 'phone' ) ) );
+	$news  = strtolower( $pick( array( 'email subscriber status', 'subscriber status', 'subscri', 'suscri', 'newsletter', 'mailing list', 'boletín', 'boletin' ), array( 'sms', 'phone' ) ) );
+	// What the file says about the newsletter: a status word, or a ticked box of a form.
+	$told = preg_match( '/unsub/', $news ) ? 'no' : ( preg_match( '/^(sub|yes|true|checked|1$|s[ií]$)/', $news ) ? 'yes' : '' );
+	if ( '' !== $news && '' === $told ) {
+		unset( $used[ $last ] ); // not a clear yes or no ("Unchecked", "Never subscribed"): kept as it is under "From the import"
+	}
 	$lang  = $pick( array( 'language', 'idioma' ) );
 	$when  = zv_import_time( $pick( array( 'created', 'submission', 'submitted', 'date', 'fecha' ), array( 'update', 'birth', 'activity', 'login' ) ) );
 	$from  = $pick( array( 'source' ), array( 'referral' ) );
@@ -318,7 +326,7 @@ function zv_contact_import_row( $row, $label, $subscribed, &$index ) {
 	if ( '' !== $label ) {
 		$labels[] = $label;
 	}
-	$state = $subscribed ? 'yes' : ( preg_match( '/unsub|never|not sub|pending|bounce/', $news ) ? ( false !== strpos( $news, 'unsub' ) ? 'no' : '' ) : ( preg_match( '/^(sub|yes|true|1)/', $news ) ? 'yes' : '' ) );
+	$state = 'no' === $told ? 'no' : ( $subscribed ? 'yes' : $told ); // "unsubscribed" in the file always wins
 	$id    = '' !== $email && isset( $index['e'][ $email ] ) ? $index['e'][ $email ] : ( '' === $email && isset( $index['p'][ $digits ] ) ? $index['p'][ $digits ] : 0 );
 	if ( $id ) {
 		$c = zv_contact( $id );
@@ -326,7 +334,7 @@ function zv_contact_import_row( $row, $label, $subscribed, &$index ) {
 			$c[ $k ] = '' !== $c[ $k ] ? $c[ $k ] : sanitize_text_field( $v );
 		}
 		$c['labels'] = array_merge( $c['labels'], $labels );
-		$c['news']   = 'yes' === $state && 'no' !== $c['news'] ? 'yes' : ( '' === $c['news'] ? $state : $c['news'] );
+		$c['news']   = 'no' === $state || 'no' === $c['news'] ? 'no' : ( 'yes' === $state ? 'yes' : $c['news'] ); // once unsubscribed, a form file does not undo it
 		$c['extra']  = $c['extra'] + $extra;
 		zv_contact_save( $id, $c );
 		if ( $digits ) {
