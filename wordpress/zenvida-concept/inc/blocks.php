@@ -220,7 +220,7 @@ function zv_render_quick_book( $a ) {
 	foreach ( array_slice( $rituals, 0, 3 ) as $r ) {
 		$o     = $r['opts'];
 		$price = null === $o[0][1] ? zv__( 'Price at studio' ) : ( count( $o ) > 1 ? zv__( 'from €{n}', array( 'n' => $o[0][1] ) ) : $o[0][0] . ' min · ' . zv__( '€{n}', array( 'n' => $o[0][1] ) ) );
-		$opts .= '<option data-no-translation value="' . esc_url( $r['url'] . '#book' ) . '">' . esc_html( zv_tr( $r['name'] ) . ' · ' . $price ) . '</option>'; // name and price in the page's language (as one text it has no translation)
+		$opts .= '<option data-no-translation value="' . esc_url( $r['url'] . '#book' ) . '">' . esc_html( zv_list_name( $r ) . ' · ' . $price ) . '</option>'; // name and price in the page's language (as one text it has no translation)
 	}
 	$areas = '';
 	foreach ( zv_areas() as $slug => $ar ) {

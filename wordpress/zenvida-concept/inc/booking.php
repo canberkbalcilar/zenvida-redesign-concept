@@ -123,6 +123,99 @@ function zv_book_url() {
 	return $p ? get_permalink( $p ) : zv_rituals_url();
 }
 
+/** Where the phone bar's "Book now" goes: the page with the booking widget, from every page. */
+function zv_bar_book_url() {
+	$p = zv_widget_on() ? zv_booking_page() : null;
+	return $p ? get_permalink( $p ) : ( zv_opt( 'header_url' ) ?: zv_rituals_url() );
+}
+
+function zv_is_booking_page() {
+	$p = zv_booking_page();
+	return $p && is_page( $p->ID );
+}
+
+/** " (for Relaxing)": a ritual's extra words for short lists. In Spanish only when they have a translation. */
+function zv_list_hint( $hint ) {
+	$hint = trim( (string) $hint );
+	if ( '' === $hint ) {
+		return '';
+	}
+	$t = zv_tr( $hint );
+	if ( 'es' === zv_lang() && $t === $hint ) {
+		return '';
+	}
+	return ' (' . $t . ')';
+}
+
+/** A ritual's name for short lists, e.g. "Swedish Massage (for Relaxing)". */
+function zv_list_name( $r ) {
+	return zv_tr( $r['name'] ) . zv_list_hint( $r['hint'] ?? '' );
+}
+
+/** The most booked rituals, best first (rituals for two aside, as in the quick booking card). */
+function zv_most_booked( $n = 3 ) {
+	$rituals = array_filter( zv_all_rituals(), fn( $r ) => ! in_array( 'two', $r['flags'], true ) );
+	usort( $rituals, fn( $x, $y ) => $y['pop'] <=> $x['pop'] );
+	return array_slice( $rituals, 0, $n );
+}
+
+/** "60 min · €50" or "from €70". */
+function zv_list_price( $r ) {
+	$o = $r['opts'];
+	if ( null === $o[0][1] ) {
+		return zv__( 'Price at studio' );
+	}
+	return count( $o ) > 1 ? zv__( 'from €{n}', array( 'n' => $o[0][1] ) ) : $o[0][0] . ' min · ' . zv__( '€{n}', array( 'n' => $o[0][1] ) );
+}
+
+/** Phone bar, left part: a small WhatsApp button and "Prices" (opens the price list). */
+function zv_mbar_start() {
+	$label = zv__( 'Chat with us on WhatsApp' );
+	return '<a class="mb-wa" href="' . esc_url( zv_wa_chat_url() ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $label ) . '" data-no-translation>' . zv_wa_svg() . '</a>'
+		. '<a class="btn btn-ghost mb-prices" href="' . esc_url( zv_rituals_url() . '#prices' ) . '" data-no-translation>' . esc_html( zv__( 'Prices' ) ) . '</a>';
+}
+
+/**
+ * The price list: every ritual with its lengths and prices, grouped by area. Each row opens that
+ * ritual's booking card. A link to #prices anywhere on the site opens it (the phone bar's "Prices").
+ */
+function zv_prices_sheet() {
+	$by = array();
+	foreach ( zv_all_rituals() as $r ) {
+		$by[ $r['area'] ][] = $r;
+	}
+	$groups = array();
+	foreach ( zv_areas() as $slug => $ar ) {
+		if ( ! empty( $by[ $slug ] ) ) {
+			$groups[] = array( zv_tr( html_entity_decode( $ar['name'], ENT_QUOTES, 'UTF-8' ) ), $by[ $slug ] );
+			unset( $by[ $slug ] );
+		}
+	}
+	$rest = $by ? array_merge( ...array_values( $by ) ) : array();
+	if ( $rest ) {
+		$groups[] = array( zv__( 'More rituals' ), $rest );
+	}
+	if ( ! $groups ) {
+		return;
+	}
+	$html = '';
+	foreach ( $groups as $g ) {
+		$html .= '<h3>' . esc_html( $g[0] ) . '</h3><ul>';
+		foreach ( $g[1] as $r ) {
+			$opts = '';
+			foreach ( $r['opts'] as $o ) {
+				$opts .= '<span>' . (int) $o[0] . ' min <b>' . esc_html( null === $o[1] ? zv__( 'Price at studio' ) : zv__( '€{n}', array( 'n' => $o[1] ) ) ) . '</b></span>';
+			}
+			$html .= '<li><a href="' . esc_url( $r['url'] . '#book' ) . '"><span class="n">' . esc_html( zv_list_name( $r ) ) . '</span><span class="o">' . $opts . '</span></a></li>';
+		}
+		$html .= '</ul>';
+	}
+	echo '<dialog class="zv-prices" id="prices" aria-labelledby="zvPricesTitle" data-no-translation>'
+		. '<div class="zp-head"><div><h2 id="zvPricesTitle">' . esc_html( zv__( 'Prices' ) ) . '</h2><p>' . esc_html( zv__( 'Tap a ritual to book it.' ) ) . '</p></div>'
+		. '<button type="button" class="zp-x" data-prices-close aria-label="' . esc_attr( zv__( 'Close' ) ) . '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+		. '<div class="zp-body">' . $html . '</div></dialog>' . "\n"; // phpcs:ignore
+}
+
 function zv_widget_enqueue() {
 	$src = (string) ( zv_opt( 'widget_js' ) ?: ZV_WIDGET_JS );
 	if ( ! wp_script_is( 'zv-widget', 'registered' ) ) {
@@ -183,7 +276,15 @@ function zv_render_booking_widget( $a ) {
 	} else {
 		$body = zv_widget_tag( array( 'service' => $a['service'], 'category' => $a['category'], 'group' => $a['group'], 'welcome' => $a['welcome'] ) );
 	}
-	return '<section class="zvw-page" id="book"><div class="wrap">' . $head . '<div class="zvw-frame">' . $body . '</div></div></section>';
+	// Phones: the three most booked rituals above the widget. A tap chooses that ritual in the widget.
+	$most = '';
+	if ( zv_widget_on() && ! $a['service'] && ! $a['category'] && ! $a['group'] ) {
+		foreach ( zv_most_booked() as $r ) {
+			$most .= '<a href="' . esc_url( $r['url'] . '#book' ) . '" data-service="' . esc_attr( zv_widget_slug( $r['id'], $r['opts'][0][0] ) ) . '"><b>' . esc_html( zv_list_name( $r ) ) . '</b><span>' . esc_html( zv_list_price( $r ) ) . '</span></a>';
+		}
+		$most = $most ? '<div class="zvw-most" data-no-translation><h2>' . esc_html( zv__( 'Most booked' ) ) . '</h2><div class="zvw-most-rows">' . $most . '</div></div>' : '';
+	}
+	return '<section class="zvw-page" id="book"><div class="wrap">' . $head . $most . '<div class="zvw-frame">' . $body . '</div></div></section>';
 }
 
 // Editor: the list of services and categories for the block's sidebar.

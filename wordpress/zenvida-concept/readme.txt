@@ -26,6 +26,13 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.36.20 =
+* New: the bar at the bottom of phone screens has three buttons: a small WhatsApp button, "Prices" and "Book now". "Book now" opens the booking page from every page. The bar is there from the start of each page, and the round green WhatsApp button no longer shows on phones on pages with the bar.
+* New: "Prices" opens the full price list: every ritual with its lengths and prices. A tap on a ritual opens its booking card. Any link to #prices opens the same list.
+* New: on phones the booking page shows the three most booked rituals above the booking widget. A tap chooses that ritual in the widget.
+* New: Rituals → edit a ritual → "Extra words in short lists". They show in brackets after the name in the "Most booked" lists and the price list, for example "Swedish Massage (for Relaxing)". The ritual's own page keeps its name.
+* Fix: a "Book" link to a ritual now always opens the page on the booking card. On a slow connection the page could stay at the top.
+
 = 1.36.19 =
 * Fix: Google Tag Manager now always loads, also when a visitor declines cookies, as on the old site. Cookiebot's automatic blocking no longer holds it back; Analytics, Ads and the other tags inside it follow the visitor's choice through Google Consent Mode.
 

@@ -181,8 +181,8 @@ get_header();
 </main>
 
 <div class="mbar" id="mbar">
-  <div class="p"><b><?php echo esc_html( zv_eur( $zv_o[1] ) ); ?></b><small><?php echo (int) $zv_o[0]; ?> min · €<?php echo (int) zv_deposit( $zv_o[1], $zv_r['deposit'] ); ?> deposit</small></div>
-  <a class="btn btn-dark" href="<?php echo 'contact' === $zv_mode ? esc_url( $zv_wa_msg ) : '#book'; ?>"<?php echo 'contact' === $zv_mode ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo 'contact' === $zv_mode ? 'Book on WhatsApp' : 'Book a time'; ?></a>
+  <?php echo zv_mbar_start(); // phpcs:ignore ?>
+  <a class="btn btn-dark" href="<?php echo 'contact' === $zv_mode ? esc_url( $zv_wa_msg ) : '#book'; ?>"<?php echo 'contact' === $zv_mode ? ' target="_blank" rel="noopener"' : ''; ?> data-no-translation><?php echo esc_html( 'contact' === $zv_mode ? zv__( 'Book on WhatsApp' ) : ( null === $zv_o[1] ? zv__( 'Book' ) : zv__( 'Book · €{n}', array( 'n' => $zv_o[1] ) ) ) ); ?></a>
 </div>
 <?php
 get_footer();

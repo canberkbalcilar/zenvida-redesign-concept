@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.36.19' );
+define( 'ZV_VERSION', '1.36.20' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -706,6 +706,7 @@ function zv_ritual_data( $post ) {
 		'needs'    => ( $needs && ! is_wp_error( $needs ) ) ? wp_list_pluck( $needs, 'slug' ) : array(),
 		'flags'    => $flags,
 		'pop'      => (int) get_post_meta( $post->ID, 'zv_popularity', true ),
+		'hint'     => (string) get_post_meta( $post->ID, 'zv_list_hint', true ), // extra words for short lists, e.g. "for Relaxing"
 		'deposit'  => '' !== (string) get_post_meta( $post->ID, 'zv_deposit', true ) ? (int) get_post_meta( $post->ID, 'zv_deposit', true ) : null, // null = standard rule
 		'baths'    => (bool) get_post_meta( $post->ID, 'zv_baths', true ),
 		'hidden'   => (bool) get_post_meta( $post->ID, 'zv_hidden', true ),

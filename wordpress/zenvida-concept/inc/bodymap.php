@@ -86,6 +86,7 @@ function zv_render_body_map( $a ) {
 			'mins'  => count( $mins ) > 1 ? min( $mins ) . '–' . max( $mins ) : (string) $mins[0],
 			'two'   => in_array( 'two', $r['flags'], true ),
 			'pop'   => $r['pop'],
+			'hint'  => $r['hint'],
 			'zones' => array_values( $zones ),
 		);
 	}
@@ -140,7 +141,7 @@ function zv_body_map_phone( $rituals ) {
 	}
 	$rows = '';
 	foreach ( zv_tr_rows( array_slice( $rituals, 0, 3 ), array( 'name', 'area' ) ) as $r ) {
-		$rows .= '<a href="' . esc_url( $r['url'] ) . '"><span><b>' . esc_html( $r['name'] ) . '</b><small>' . esc_html( $r['area'] . ' · ' . $r['mins'] . ' min' ) . '</small></span>'
+		$rows .= '<a href="' . esc_url( $r['url'] ) . '"><span><b>' . esc_html( $r['name'] . zv_list_hint( $r['hint'] ?? '' ) ) . '</b><small>' . esc_html( $r['area'] . ' · ' . $r['mins'] . ' min' ) . '</small></span>'
 			. '<em>' . ( null !== $r['from'] ? esc_html( zv__( 'from €{n}', array( 'n' => $r['from'] ) ) ) : '' ) . zv_icon( 'arrow' ) . '</em></a>';
 	}
 	return '<div class="bm-phone" data-no-translation>'

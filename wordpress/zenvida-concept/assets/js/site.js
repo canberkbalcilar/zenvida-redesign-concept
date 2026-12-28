@@ -65,7 +65,7 @@ document.addEventListener('click', e => {
   $$('.nav li.open').forEach(li => { if (!li.contains(e.target)) { li.classList.remove('open'); li.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false'); } });
 });
 
-// Mobile bar: hidden while an anchor (quick book / booking card / filters) is on screen
+// Mobile bar: shown on every page, hidden only while an anchor (quick book / booking card / filters) is on screen
 const mbar = $('#mbar');
 const anchors = $$('[data-mbar-anchor]');
 const onScroll = () => {
@@ -75,7 +75,7 @@ const onScroll = () => {
   if (anchors.length) {
     const a = anchors[0].getBoundingClientRect();
     show = a.bottom < 0 || a.top > innerHeight;
-  } else show = scrollY > 500;
+  } else show = true;   // always there: people press the bar, they do not scroll
   mbar.classList.toggle('show', show);
 };
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
@@ -134,6 +134,51 @@ $$('form[data-quick-book]').forEach(f => f.addEventListener('submit', e => {
   const url = f.querySelector('[data-qb-what]').value;
   if (url) location.href = url;
 }));
+
+// Price list: any link to #prices opens it (the phone bar's "Prices" button). A row goes to that ritual's booking card.
+const prices = $('#prices');
+if (prices && prices.showModal) {
+  const open = () => { if (!prices.open) { prices.showModal(); const b = prices.querySelector('.zp-body'); if (b) b.scrollTop = 0; } };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href$="#prices"]');
+    if (a) { e.preventDefault(); open(); return; }
+    if (!prices.open) return;
+    if (e.target === prices || e.target.closest('[data-prices-close]') || e.target.closest('.zp-body a')) prices.close();
+  });
+  if (location.hash === '#prices') open();
+}
+
+// Booking page: "Most booked" rows choose that ritual inside the widget, without leaving the page
+$$('.zvw-most').forEach(box => {
+  const widget = box.parentElement.querySelector('zenvida-widget');
+  if (!widget) return;
+  box.addEventListener('click', e => {
+    const a = e.target.closest('a[data-service]');
+    if (!a || !a.dataset.service) return;   // no online service: the link opens the ritual page
+    e.preventDefault();
+    widget.setAttribute('service-id', a.dataset.service);
+    box.querySelectorAll('a').forEach(x => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+    widget.closest('.zvw-frame').scrollIntoView({ block: 'start' });
+  });
+});
+
+// Arriving with #book: make sure the page really ends up on the booking card. On a slow load
+// (photos, the booking widget) the browser's own jump can stop half way and leave the page at the top.
+(() => {
+  if (location.hash !== '#book') return;
+  const el = document.getElementById('book');
+  if (!el) return;
+  let touched = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => addEventListener(t, () => { touched = true; }, { passive: true, once: true }));
+  const go = () => {
+    if (touched) return;
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (Math.abs(el.getBoundingClientRect().top - pad) > 40) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  [0, 400, 1200, 2500].forEach(ms => setTimeout(go, ms));
+  addEventListener('load', () => { go(); setTimeout(go, 600); });
+  if (window.customElements) customElements.whenDefined('zenvida-widget').then(() => setTimeout(go, 300));
+})();
 
 // Newsletter: email goes to Mailchimp, WhatsApp to the team's Messages (inc/newsletter.php)
 $$('form[data-newsletter]').forEach(f => {

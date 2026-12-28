@@ -175,6 +175,9 @@ function zv_details_box( $post ) {
 			</label>
 		</p>
 		<p class="description">Popular rituals are listed first in "Recommended" and on the homepage.</p>
+		<p><label class="zv-label" for="zv_list_hint">Extra words in short lists</label>
+			<input type="text" id="zv_list_hint" name="zv_list_hint" class="regular-text" value="<?php echo esc_attr( $m( 'zv_list_hint' ) ); ?>" placeholder="e.g. for Relaxing"></p>
+		<p class="description">Shown in brackets after the name in the "Most booked" lists and the price list, for example "Swedish Massage (for Relaxing)". The ritual's own page keeps its name. Leave empty for none.</p>
 		<span class="zv-label">Good for (the "how do you feel" filters)</span>
 		<p class="zv-checks">
 			<?php foreach ( zv_terms_ordered( 'need' ) as $t ) : ?>
@@ -222,6 +225,7 @@ add_action( 'save_post_ritual', function ( $post_id ) {
 	update_post_meta( $post_id, 'zv_desc', sanitize_textarea_field( $in['zv_desc'] ?? '' ) );
 	update_post_meta( $post_id, 'zv_lead', sanitize_textarea_field( $in['zv_lead'] ?? '' ) );
 	update_post_meta( $post_id, 'zv_h1', sanitize_text_field( $in['zv_h1'] ?? '' ) );
+	update_post_meta( $post_id, 'zv_list_hint', sanitize_text_field( $in['zv_list_hint'] ?? '' ) );
 	foreach ( array( 'zv_image', 'zv_gallery_1', 'zv_gallery_2' ) as $k ) {
 		update_post_meta( $post_id, $k, esc_url_raw( $in[ $k ] ?? '' ) );
 	}
