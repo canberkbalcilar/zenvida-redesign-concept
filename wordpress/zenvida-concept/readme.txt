@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.37.0 =
+* Change: the dark bar at the top of every page is managed in one place, Site settings → Promo bar. It has a title in bold (optional), a text, a last day (optional: the bar shows "Until 31 December" and goes away by itself after that day) and a link. The tick "Also show it in the dark bar" under Packs → Seasonal specials is gone; a special that was showing in the bar is moved to Site settings once, so the bar on the site stays as it is.
+* New: the last day of the bar is also checked in the visitor's browser, so a page kept by a page cache drops the bar on time.
+* New: saving Site settings, Packs, Seasonal specials, Jobs, button texts or prices asks the host's page cache (LiteSpeed Cache) to forget its pages, so the change shows at once.
+
 = 1.36.25 =
 * Fix: three of the old site's events were not shown, because the site already held an empty, switched-off record for each of them from the guest list import. Those records are now filled with the old site's text, end time, price and photo and switched on; their guests and ticket settings stay as they are. Each event date has one event, at its old address name. Events that already have a description are not touched.
 * Fix: an old event or journal address is no longer matched to a photo that happens to carry the same name.

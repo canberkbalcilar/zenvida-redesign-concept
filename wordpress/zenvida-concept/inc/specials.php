@@ -26,7 +26,7 @@ function zv_seasonal_defaults() {
 		'eyebrow' => 'Seasonal specials',
 		'title'   => 'This season at ZenVida',
 		'items'   => array(
-			array( 'title' => 'Holiday Prices', 'text' => 'Same massage, now for less. Rituals reduced 15-25% off regular prices (discount already applied).', 'end' => '2026-12-31', 'btn' => 'See rituals and prices', 'link' => '/rituals/', 'on' => true, 'bar' => true ),
+			array( 'title' => 'Holiday Prices', 'text' => 'Same massage, now for less. Rituals reduced 15-25% off regular prices (discount already applied).', 'end' => '2026-12-31', 'btn' => 'See rituals and prices', 'link' => '/rituals/', 'on' => true, 'bar' => true ), // bar: only read once, by the move to Site settings (inc/settings.php)
 			array( 'title' => 'Win a Year of Massages', 'text' => '12 massages. 12 months. Free to enter.', 'end' => '2027-01-30', 'btn' => 'Enter now', 'link' => '/' . ZV_GIVEAWAY_SLUG . '/', 'on' => true ),
 		),
 	);
@@ -50,27 +50,6 @@ function zv_seasonal_active() {
 }
 
 /** "Until 31 December", in the page's language. */
-/**
- * The dark bar above the header for the first special on the site that asks for it:
- * "Holiday Prices · Same massage, now for less. · Until 31 December  See rituals and prices →".
- * It goes with its card: hidden, deleted or past its last day means no bar.
- */
-function zv_seasonal_bar() {
-	foreach ( zv_seasonal_active() as $i ) {
-		if ( empty( $i['bar'] ) ) {
-			continue;
-		}
-		$url   = 0 === strpos( (string) $i['link'], '/' ) ? home_url( $i['link'] ) : (string) $i['link'];
-		$until = $i['end'] ? zv_seasonal_until( $i['end'] ) : '';
-		return '<div class="promo promo-season"><b>' . zv_e( $i['title'] ) . '</b>'
-			. ( $i['text'] ? ' <span class="promo-text"><span class="promo-sep" aria-hidden="true">·</span> <span>' . zv_e( $i['text'] ) . '</span></span>' : '' )
-			. ( $until ? ' <span class="promo-sep" aria-hidden="true">·</span> <span class="promo-until" data-no-translation>' . esc_html( $until ) . '</span>' : '' )
-			. ( $url && $i['btn'] ? ' <a href="' . esc_url( $url ) . '"><span>' . zv_e( $i['btn'] ) . '</span> <span aria-hidden="true">→</span></a>' : '' )
-			. '<button aria-label="Dismiss" onclick="this.parentElement.remove()">×</button></div>';
-	}
-	return '';
-}
-
 function zv_seasonal_until( $end ) {
 	$t = strtotime( $end . ' 12:00:00' );
 	return $t ? zv__( 'Until {date}', array( 'date' => wp_date( 'es' === zv_lang() ? 'j \d\e F' : 'j F', $t ) ) ) : '';
@@ -116,7 +95,7 @@ function zv_seasonal_box() {
 	?>
 	<div class="zvpk-old zvpk-season" id="zvSeason">
 		<div class="zvpk-old-top">
-			<div><h2>Seasonal specials</h2><p>Cards at the top of the Offers page for things that run for a while: holiday prices, a competition. A card is on the site while <b>Show</b> is ticked and its last day has not passed. When no card is showing, the section is not on the page at all.</p></div>
+			<div><h2>Seasonal specials</h2><p>Cards at the top of the Offers page for things that run for a while: holiday prices, a competition. A card is on the site while <b>Show</b> is ticked and its last day has not passed. When no card is showing, the section is not on the page at all. The dark bar at the top of every page is set in <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-settings' ) ); ?>">Site settings</a>, under Promo bar.</p></div>
 		</div>
 		<?php foreach ( $items as $i => $it ) : $n = fn( $k ) => esc_attr( 'seasonal[items][' . $i . '][' . $k . ']' ); $new = '' === $it['title']; ?>
 		<div class="zvpk-old-edit">
@@ -133,7 +112,6 @@ function zv_seasonal_box() {
 				<label class="zvj-field"><span>Where the button goes</span><input type="text" name="<?php echo $n( 'link' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $it['link'] ); ?>" placeholder="/rituals/ or a full link"></label>
 			</div>
 			<label class="zvpk-tick"><input type="checkbox" name="<?php echo $n( 'on' ); // phpcs:ignore ?>" value="1"<?php checked( ! empty( $it['on'] ) ); ?>> Show on the website</label>
-			<label class="zvpk-tick"><input type="checkbox" name="<?php echo $n( 'bar' ); // phpcs:ignore ?>" value="1"<?php checked( ! empty( $it['bar'] ) ); ?>> Also show it in the dark bar at the top of every page (title, text and last day)</label>
 			<?php if ( ! $new ) : ?><label class="zvpk-tick"><input type="checkbox" name="<?php echo $n( 'del' ); // phpcs:ignore ?>" value="1"> Delete this special when I save</label><?php endif; ?>
 		</div>
 		<?php endforeach; ?>
@@ -166,7 +144,6 @@ function zv_seasonal_save( $in ) {
 			'btn'   => sanitize_text_field( (string) ( $row['btn'] ?? '' ) ),
 			'link'  => 0 === strpos( $link, '/' ) ? '/' . ltrim( sanitize_text_field( $link ), '/' ) : esc_url_raw( $link, array( 'http', 'https' ) ),
 			'on'    => ! empty( $row['on'] ),
-			'bar'   => ! empty( $row['bar'] ),
 		);
 	}
 	update_option( 'zv_seasonal', $out );

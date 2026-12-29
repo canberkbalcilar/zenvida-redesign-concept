@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 const ZV_TX_CAP = 'edit_others_posts'; // Editors and administrators
 
 /** Site settings whose English can be changed on this screen. */
-const ZV_TX_OPTS = array( 'header_label', 'promo_text', 'promo_link_label', 'footer_about' );
+const ZV_TX_OPTS = array( 'header_label', 'promo_title', 'promo_text', 'promo_link_label', 'footer_about' );
 
 add_action( 'admin_menu', function () {
 	add_menu_page( 'Translations', 'Translations', ZV_TX_CAP, 'zv-translations', 'zv_tx_page', 'dashicons-translation', 4 );

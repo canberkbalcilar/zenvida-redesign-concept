@@ -10,7 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 function zv_defaults() {
 	return array(
 		'promo_show'   => '0',
+		'promo_title'  => '',
 		'promo_text'   => '',
+		'promo_end'    => '',
 		'promo_link_label' => 'Book now',
 		'promo_link_url' => '',
 		'header_label' => 'Book now',
@@ -196,6 +198,93 @@ add_filter( 'wp_robots', function ( $robots ) {
 } );
 add_filter( 'show_admin_bar', fn( $show ) => zv_demo() ? false : $show );
 
+/* ------------------------------------------------------------------ promo bar */
+
+/**
+ * The dark bar above the header (Site settings → Promo bar):
+ * "Holiday Prices · Same massage, now for less. · Until 31 December  See rituals and prices →".
+ * It shows while it is switched on, has a title or a text, and its last day has not passed.
+ * The last day is checked again in the browser, so a page kept by a cache drops the bar on time too.
+ */
+function zv_promo_bar() {
+	$title = trim( (string) zv_opt( 'promo_title' ) );
+	$text  = trim( (string) zv_opt( 'promo_text' ) );
+	$end   = (string) zv_opt( 'promo_end' );
+	if ( '1' !== (string) zv_opt( 'promo_show' ) || ( '' === $title && '' === $text ) || ! zv_seasonal_open( $end ) ) {
+		return '';
+	}
+	$sep   = '<span class="promo-sep" aria-hidden="true">·</span>';
+	$until = '' !== $end ? zv_seasonal_until( $end ) : '';
+	$label = trim( (string) zv_opt( 'promo_link_label' ) );
+	$url   = zv_opt( 'promo_link_url' ) ?: zv_rituals_url();
+	$rich  = '' !== $title || '' !== $until; // bold title, "Until …" and the separators
+	$html  = '' !== $title ? '<b>' . zv_e( $title ) . '</b>' : '';
+	if ( '' !== $text ) {
+		// With a title, phones keep the title and drop the text (assets/css/zenvida.css).
+		$html .= '' !== $title ? ' <span class="promo-text">' . $sep . ' <span>' . zv_e( $text ) . '</span></span>' : ( $rich ? '<span>' . zv_e( $text ) . '</span>' : zv_e( $text ) );
+	}
+	if ( '' !== $until ) {
+		$html .= ' ' . $sep . ' <span class="promo-until" data-no-translation>' . esc_html( $until ) . '</span>';
+	}
+	if ( '' !== $label ) {
+		$html .= $rich
+			? ' <a href="' . esc_url( $url ) . '"><span>' . zv_e( $label ) . '</span> <span aria-hidden="true">→</span></a>'
+			: "\n  " . ' <a href="' . esc_url( $url ) . '">' . zv_e( $label ) . ' →</a>';
+	}
+	$out = '<div class="promo' . ( $rich ? ' promo-season' : '' ) . '"' . ( '' !== $end ? ' data-end="' . esc_attr( $end ) . '"' : '' ) . '>' . $html
+		. '<button aria-label="Dismiss" onclick="this.parentElement.remove()">×</button></div>';
+	if ( '' !== $end ) {
+		$out .= '<script data-cookieconsent="ignore">(function(b){try{if(b&&b.dataset.end&&new Date().toLocaleDateString("en-CA",{timeZone:' . wp_json_encode( wp_timezone_string() ) . '})>b.dataset.end)b.remove()}catch(e){}})(document.currentScript.previousElementSibling)</script>';
+	}
+	return $out . "\n";
+}
+
+// 1.37.0: the dark bar has one home, Site settings → Promo bar. A seasonal special that was
+// showing in the bar (the old tick under Packs → Seasonal specials) moves there once, so the
+// bar on the site stays as it is.
+add_action( 'init', function () {
+	if ( get_option( 'zv_promo_bar_v' ) ) {
+		return;
+	}
+	update_option( 'zv_promo_bar_v', '1', false );
+	foreach ( zv_seasonal_active() as $i ) {
+		if ( empty( $i['bar'] ) ) {
+			continue;
+		}
+		$o    = get_option( 'zv_settings', array() );
+		$o    = is_array( $o ) ? $o : array();
+		$link = (string) $i['link'];
+		$o['promo_show']       = '1';
+		$o['promo_title']      = (string) $i['title'];
+		$o['promo_text']       = (string) $i['text'];
+		$o['promo_end']        = (string) $i['end'];
+		$o['promo_link_label'] = (string) $i['btn'];
+		$o['promo_link_url']   = 0 === strpos( $link, '/' ) ? untrailingslashit( (string) get_option( 'home' ) ) . $link : $link;
+		update_option( 'zv_settings', $o );
+		break;
+	}
+}, 30 );
+
+/* ------------------------------------------------------------------ page cache */
+
+// A host may keep whole pages for days (LiteSpeed Cache on Hostinger). What is saved on the theme's
+// own screens (Site settings, Packs and Seasonal specials, Jobs, changed button texts, prices) lives
+// in options, which such a cache does not watch: ask it to forget its pages, once per request.
+// Without that plugin nothing listens and nothing happens.
+function zv_cache_forget( $option ) {
+	static $asked = false;
+	$watch = array( 'zv_settings', 'zv_seasonal', 'zv_packs', 'zv_jobs', 'zv_ui_texts', 'zv_price_changes', 'zv_price_sync_log' );
+	if ( $asked || ! in_array( $option, $watch, true ) ) {
+		return;
+	}
+	$asked = true;
+	add_action( 'shutdown', function () {
+		do_action( 'litespeed_purge_all' );
+	}, 0 );
+}
+add_action( 'updated_option', 'zv_cache_forget' );
+add_action( 'added_option', 'zv_cache_forget' );
+
 /* ------------------------------------------------------------------ admin */
 
 add_action( 'admin_menu', function () {
@@ -251,6 +340,9 @@ add_action( 'admin_init', function () {
 					$out['baths'] = $rows;
 				} elseif ( in_array( $k, array( 'promo_show', 'demo_mode', 'wa_float', 'widget_on', 'price_sync', 'snow' ), true ) ) {
 					$out[ $k ] = empty( $in[ $k ] ) ? '0' : '1';
+				} elseif ( 'promo_end' === $k ) {
+					$v         = trim( (string) ( $in[ $k ] ?? '' ) );
+					$out[ $k ] = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ? $v : '';
 				} elseif ( 'contact_to' === $k ) {
 					$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
 				} elseif ( in_array( $k, array( 'header_url', 'maps_url', 'promo_link_url', 'gift_url', 'widget_js', 'widget_api' ), true ) ) {
@@ -326,6 +418,8 @@ function zv_settings_page() {
 		echo '<tr><th scope="row"><label for="zv_' . esc_attr( $k ) . '">' . esc_html( $label ) . '</label></th><td>';
 		if ( 'checkbox' === $type ) {
 			echo '<label><input type="checkbox" id="zv_' . esc_attr( $k ) . '" name="zv_settings[' . esc_attr( $k ) . ']" value="1" ' . checked( '1', (string) $o[ $k ], false ) . '> ' . esc_html( $help ) . '</label>';
+		} elseif ( 'date' === $type ) {
+			echo '<input type="date" id="zv_' . esc_attr( $k ) . '" name="zv_settings[' . esc_attr( $k ) . ']" value="' . esc_attr( $o[ $k ] ) . '">' . ( $help ? '<p class="description">' . esc_html( $help ) . '</p>' : '' );
 		} elseif ( 'textarea' === $type ) {
 			echo '<textarea class="large-text" rows="2" id="zv_' . esc_attr( $k ) . '" name="zv_settings[' . esc_attr( $k ) . ']">' . esc_textarea( $o[ $k ] ) . '</textarea>' . ( $help ? '<p class="description">' . esc_html( $help ) . '</p>' : '' );
 		} else {
@@ -345,7 +439,9 @@ function zv_settings_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				$row( 'promo_show', 'Promo bar', 'Show the dark bar above the header', 'checkbox' );
+				$row( 'promo_title', 'Promo title (optional)', 'Shown in bold before the text, e.g. Holiday Prices. On phones a bar with a title shows the title, the last day and the link, without the text.' );
 				$row( 'promo_text', 'Promo text', 'A price code such as {price reflexology} shows the current price of that ritual. All codes: Rituals → Change prices.' );
+				$row( 'promo_end', 'Last day (optional)', 'The bar shows "Until 31 December" and goes away by itself after this day. Empty = no last day.', 'date' );
 				$row( 'promo_link_label', 'Promo link text', 'Leave empty for no link.' );
 				$row( 'promo_link_url', 'Promo link goes to', 'Copy the address of a page from your browser, e.g. ' . home_url( '/rituals/' ) . '. Empty = rituals page' );
 				$row( 'header_label', 'Header button label' );

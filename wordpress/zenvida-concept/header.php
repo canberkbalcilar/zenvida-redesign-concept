@@ -20,14 +20,7 @@ $zv_menu     = function ( $loc, $fallback_cls = '' ) {
 <?php if ( zv_demo() ) : ?>
 <div class="concept"><b>Redesign concept</b> · Running on WordPress · <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>">Edit pages</a> · <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=ritual' ) ); ?>">Edit rituals</a> · <?php if ( current_user_can( 'edit_theme_options' ) ) : ?><a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-settings' ) ); ?>">Settings</a> · <?php endif; ?><a href="<?php echo esc_url( ZV_CONCEPTS_URL ); ?>" target="_blank" rel="noopener">All concepts</a></div>
 <?php endif; ?>
-<?php $zv_season_bar = zv_seasonal_bar(); // a seasonal special that asks for the bar goes first (Packs → Seasonal specials) ?>
-<?php if ( $zv_season_bar ) : ?>
-<?php echo $zv_season_bar; // phpcs:ignore ?>
-<?php elseif ( '1' === (string) zv_opt( 'promo_show' ) && '' !== trim( (string) zv_opt( 'promo_text' ) ) ) : ?>
-<div class="promo"><?php echo zv_e( zv_opt( 'promo_text' ) ); ?>
-  <?php if ( zv_opt( 'promo_link_label' ) ) : ?> <a href="<?php echo esc_url( zv_opt( 'promo_link_url' ) ?: zv_rituals_url() ); ?>"><?php echo zv_e( zv_opt( 'promo_link_label' ) ); ?> →</a><?php endif; ?>
-  <button aria-label="Dismiss" onclick="this.parentElement.remove()">×</button></div>
-<?php endif; ?>
+<?php echo zv_promo_bar(); // phpcs:ignore -- the dark bar: Site settings → Promo bar ?>
 
 <header class="site" id="hdr">
   <div class="wrap nav">
