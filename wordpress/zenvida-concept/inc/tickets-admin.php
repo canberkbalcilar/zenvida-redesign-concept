@@ -4,7 +4,8 @@
  * - the event editor's "Price and booking" section (sell tickets here, or a button),
  * - Events → Guests (who is coming, check-in, refunds, CSV, email everyone, add a guest),
  * - Events → Event codes (discount codes),
- * - Events → Ticket settings (Stripe, invoice details, team email, Mailchimp, cancellations).
+ * - Events → Ticket settings (Stripe, invoice details, team email, cancellations).
+ *   Mailchimp: Site settings → Newsletter (inc/newsletter.php).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -602,14 +603,7 @@ function zv_tk_setup_page() {
 			<label class="zvj-field"><span>Spanish</span><textarea name="policy_es" rows="2"><?php echo esc_textarea( $p['policy_es'] ); ?></textarea></label>
 		</section>
 
-		<section class="zvj-card">
-			<h2><span class="zvj-step">5</span> Mailchimp (newsletter)</h2>
-			<p class="zvt-status <?php echo zv_mc_ready() ? 'is-ok' : ''; ?>"><?php echo zv_mc_ready() ? 'Connected. New signups go to your audience.' : 'Not connected yet. Newsletter signups are kept under Messages until you connect it.'; ?></p>
-			<p class="zvj-help">Two things are sent to your Mailchimp audience: people who sign up to the newsletter on the website (home page and Journal), and event guests who tick "Email me about new events". Event guests get a tag with the event name and date, for example "New Moon circle 1/3/27, 7:00 PM". In Mailchimp: Profile → Extras → API keys, and Audience → Settings → Audience ID.</p>
-			<label class="zvj-field"><span>API key</span><?php if ( $p['mc_key'] ) : ?><small>Saved: <?php echo esc_html( zv_tk_mask( $p['mc_key'] ) ); ?>. Leave empty to keep it.</small><?php endif; ?><input type="password" name="mc_key" autocomplete="off" spellcheck="false"></label>
-			<label class="zvj-field"><span>Audience ID</span><input type="text" name="mc_list" value="<?php echo esc_attr( $p['mc_list'] ); ?>"></label>
-			<label class="zvj-field"><span>Tag for newsletter signups</span><small>Your welcome email in Mailchimp is sent to new subscribers with this tag. Empty = Respiro Homepage.</small><input type="text" name="mc_tag" value="<?php echo esc_attr( $p['mc_tag'] ); ?>" placeholder="Respiro Homepage"></label>
-		</section>
+		<p class="zvj-help">Looking for Mailchimp? It is under <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-newsletter' ) ); ?>">Site settings → Newsletter</a>. Event guests who tick "Email me about new events" still go to your audience, with a tag of the event name and date.</p>
 
 		<p><button class="button button-primary button-hero">Save settings</button></p>
 	</form>
@@ -621,7 +615,7 @@ add_action( 'admin_post_zv_tk_setup', function () {
 	$in  = zv_tk_admin_check( 'manage_options' );
 	$p   = zv_tk_pay();
 	$key = fn( $k ) => trim( preg_replace( '/\s+/', '', (string) ( $in[ $k ] ?? '' ) ) );
-	foreach ( array( 'sk', 'whsec', 'mc_key' ) as $k ) {
+	foreach ( array( 'sk', 'whsec' ) as $k ) {
 		if ( '' !== $key( $k ) ) {
 			$p[ $k ] = sanitize_text_field( $key( $k ) );
 		}
@@ -635,7 +629,7 @@ add_action( 'admin_post_zv_tk_setup', function () {
 		$err     = 'That does not look like a Stripe secret key (it starts with sk_live_ or sk_test_). It was not saved.';
 		$p['sk'] = zv_tk_pay()['sk'];
 	}
-	foreach ( array( 'legal_name', 'nif', 'mc_list', 'mc_tag' ) as $k ) {
+	foreach ( array( 'legal_name', 'nif' ) as $k ) {
 		$p[ $k ] = sanitize_text_field( $in[ $k ] ?? '' );
 	}
 	foreach ( array( 'legal_address', 'policy_en', 'policy_es' ) as $k ) {

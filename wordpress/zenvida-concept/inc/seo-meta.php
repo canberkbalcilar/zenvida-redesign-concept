@@ -8,7 +8,8 @@
  *
  *  - Pages, rituals, events, posts: "Google search" box under the editor.
  *  - Areas (Feet & Legs, Massage…): Rituals → Areas → edit.
- *  - Rituals page and Events page: Appearance → ZenVida settings → Google.
+ *  - Home page: the box on the home page's own edit screen.
+ *  - Rituals list: Site settings → Google. Events list: Events → Events page.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,6 +39,13 @@ function zv_seo_meta( $what ) {
 		return trim( (string) zv_opt( 'title' === $what ? 'seo_events_title' : 'seo_events_desc' ) );
 	}
 	return '';
+}
+
+/** The home page's Google title or description: its own "Google search" box; the starter wording while that is empty. */
+function zv_seo_home( $what ) {
+	$id = (int) get_option( 'page_on_front' );
+	$v  = $id ? trim( (string) get_post_meta( $id, 'title' === $what ? 'rank_math_title' : 'rank_math_description', true ) ) : '';
+	return '' !== $v ? $v : (string) zv_opt( 'title' === $what ? 'seo_home' : 'seo_home_desc' );
 }
 
 // The whole title as written ("Thai Massage in Madrid Centro, from €90 | ZenVida"), in the visitor's language.
@@ -82,6 +90,11 @@ function zv_seo_fields( $title, $desc, $name_t, $name_d ) {
 function zv_seo_box( $post ) {
 	wp_nonce_field( 'zv_seo', 'zv_seo_nonce' );
 	zv_seo_fields( get_post_meta( $post->ID, 'rank_math_title', true ), get_post_meta( $post->ID, 'rank_math_description', true ), 'zv_seo_title', 'zv_seo_desc' );
+	if ( 'ritual' === $post->post_type ) {
+		echo '<p class="description">Empty title on a ritual = the ritual name followed by "' . esc_html( zv_opt( 'seo_ritual_suffix' ) ) . '".</p>';
+	} elseif ( (int) get_option( 'page_on_front' ) === (int) $post->ID ) {
+		echo '<p class="description">This is the home page: its Google title and description are set only here.</p>';
+	}
 }
 
 add_action( 'save_post', function ( $post_id ) {
@@ -174,3 +187,21 @@ add_action( 'init', function () {
 	}
 	update_option( 'zv_settings', $opts );
 }, 34 );
+
+/**
+ * Once: the home page title and description typed under Site settings → Google move into
+ * the home page's own box when that box is empty, so they are set in one place.
+ */
+add_action( 'init', function () {
+	$front = (int) get_option( 'page_on_front' );
+	if ( wp_installing() || ! get_option( 'zv_seeded' ) || ! $front || get_option( 'zv_seo_home_v' ) ) {
+		return;
+	}
+	update_option( 'zv_seo_home_v', '1', false );
+	foreach ( array( 'rank_math_title' => 'seo_home', 'rank_math_description' => 'seo_home_desc' ) as $meta => $opt ) {
+		$now = trim( (string) zv_opt( $opt ) );
+		if ( '' !== $now && '' === trim( (string) get_post_meta( $front, $meta, true ) ) ) {
+			update_post_meta( $front, $meta, wp_slash( $now ) );
+		}
+	}
+}, 11 );

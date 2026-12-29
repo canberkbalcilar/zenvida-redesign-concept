@@ -5,12 +5,12 @@
  * Seasonal specials: cards at the top of the Offers page for things that run for a while
  * (holiday prices, a competition). A card shows while it is switched on and its last day has
  * not passed (Madrid time). With no card to show, the section and its shortcut are not on the
- * page. Edited under ZenVida → Packs → Seasonal specials.
+ * page. Edited under Offers → Seasonal specials.
  *
  * Giveaway: the page "Win a Year of Massages" with its entry form and its terms page. An entry
  * is saved in Messages as "Giveaway entry", emailed like the other forms and added to the
  * Mailchimp audience with a tag. The form closes by itself after the last day to enter
- * (ZenVida → Settings → Forms).
+ * (Offers → Giveaway).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -88,7 +88,7 @@ function zv_render_seasonal() {
 		. '</div></div><div class="season-cards">' . $cards . '</div></div></section>';
 }
 
-/** The box on the Packs screen. */
+/** The box on the Offers screen. */
 function zv_seasonal_box() {
 	$d     = zv_seasonal_data();
 	$items = array_merge( $d['items'], array( array( 'title' => '', 'text' => '', 'end' => '', 'btn' => '', 'link' => '', 'on' => true ) ) );
@@ -123,7 +123,41 @@ function zv_seasonal_box() {
 	<?php
 }
 
-/** Save the box (called when the Packs screen is saved). */
+/** The Giveaway box on the Offers screen: last day, Mailchimp tag, thank-you text (kept with the site settings). */
+function zv_giveaway_box() {
+	$end  = (string) zv_opt( 'giveaway_end' );
+	$page = get_page_by_path( ZV_GIVEAWAY_SLUG );
+	$day  = $end ? wp_date( 'j F Y', strtotime( $end . ' 12:00:00' ) ) : '';
+	?>
+	<div class="zvpk-old zvpk-season" id="zvGiveaway">
+		<div class="zvpk-old-top">
+			<div><h2>Giveaway</h2><p>The entry form on the page<?php if ( $page ) : ?> <a href="<?php echo esc_url( get_permalink( $page ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $page->post_title ); ?> ↗</a><?php else : ?> Win a Year of Massages<?php endif; ?>. Entries are kept under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=zv_message' ) ); ?>">Messages</a>. The card that leads to the form is a seasonal special, above; the texts of the page itself are changed on that page.</p></div>
+		</div>
+		<div class="zvpk-old-edit">
+			<p class="zvpk-season-state"><b>Entry form</b> <span><?php echo esc_html( '' === $end ? 'Always open' : ( zv_seasonal_open( $end ) ? 'Open until ' . $day : 'Closed: the last day (' . $day . ') has passed' ) ); ?></span></p>
+			<div class="zvpk-2">
+				<label class="zvj-field"><span>Last day to enter</span><small>After this day the form closes by itself. Empty = always open.</small><input type="date" name="giveaway[end]" value="<?php echo esc_attr( $end ); ?>"></label>
+				<label class="zvj-field"><span>Mailchimp tag</span><small>Every entry goes to your Mailchimp audience with the newsletter tag and this tag.</small><input type="text" name="giveaway[tag]" value="<?php echo esc_attr( zv_opt( 'giveaway_tag' ) ); ?>" maxlength="80"></label>
+			</div>
+			<label class="zvj-field"><span>Thank-you text</span><small>Shown after someone enters.</small><textarea rows="2" name="giveaway[success]"><?php echo esc_textarea( zv_opt( 'giveaway_success' ) ); ?></textarea></label>
+		</div>
+	</div>
+	<?php
+}
+
+function zv_giveaway_save( $in ) {
+	if ( ! is_array( $in ) ) {
+		return;
+	}
+	$end = (string) ( $in['end'] ?? '' );
+	zv_settings_put( array(
+		'giveaway_end'     => preg_match( '/^\d{4}-\d{2}-\d{2}$/', $end ) ? $end : '',
+		'giveaway_tag'     => (string) ( $in['tag'] ?? '' ),
+		'giveaway_success' => (string) ( $in['success'] ?? '' ),
+	) );
+}
+
+/** Save the box (called when the Offers screen is saved). */
 function zv_seasonal_save( $in ) {
 	if ( ! is_array( $in ) ) {
 		return;

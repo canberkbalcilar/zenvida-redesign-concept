@@ -26,6 +26,17 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.38.0 =
+* Change: every setting is now on the screen it belongs to, in one place only. Nothing on the website changes and every saved value is kept.
+* Change: the Packs menu is called Offers. It holds the packs, the seasonal specials and a new Giveaway box (last day to enter, Mailchimp tag, thank-you text).
+* New: Site settings → Newsletter holds the Mailchimp connection (moved from Events → Ticket settings) and the Journal's signup text.
+* New: Events → Events page holds the title, intro and Google texts of the list of all events.
+* Change: the thank-you text after a job application is on the Jobs screen.
+* Change: the Siesta Club places counter is in the block "The first forty" on the Siesta Club page ("Siesta Club plans" on the older layout). The numbers typed in Site settings move there once.
+* Change: the rating and rating count typed by hand are on Site settings → Google reviews, as the numbers shown while Google is not connected.
+* Change: the home page's Google title and description are set only in the "Google search" box of the home page (the texts from Site settings move there once if the box is empty). A ritual with an empty box keeps "name + in Madrid Centro" by itself.
+* Site settings ends with a list of where each moved setting is now.
+
 = 1.37.0 =
 * Change: the dark bar at the top of every page is managed in one place, Site settings → Promo bar. It has a title in bold (optional), a text, a last day (optional: the bar shows "Until 31 December" and goes away by itself after that day) and a link. The tick "Also show it in the dark bar" under Packs → Seasonal specials is gone; a special that was showing in the bar is moved to Site settings once, so the bar on the site stays as it is.
 * New: the last day of the bar is also checked in the visitor's browser, so a page kept by a page cache drops the bar on time.

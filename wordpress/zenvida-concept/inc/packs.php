@@ -383,7 +383,7 @@ add_action( 'init', function () {
 /* ----------------------------------------------------------------- admin screen */
 
 add_action( 'admin_menu', function () {
-	add_menu_page( 'Packs', 'Packs', ZV_PACKS_CAP, 'zv-packs', 'zv_packs_page', 'dashicons-tickets-alt', 27 );
+	add_menu_page( 'Offers', 'Offers', ZV_PACKS_CAP, 'zv-packs', 'zv_packs_page', 'dashicons-tickets-alt', 27 ); // packs, seasonal specials, giveaway
 } );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
@@ -467,6 +467,7 @@ add_action( 'admin_post_zv_packs', function () {
 	update_option( 'zv_packs', $data );
 	update_option( 'zv_packs_setup', '2' );
 	zv_seasonal_save( $in['seasonal'] ?? null );
+	zv_giveaway_save( $in['giveaway'] ?? null );
 	wp_safe_redirect( admin_url( 'admin.php?page=zv-packs&saved=1' . ( $held ? '&held=' . $held : '' ) ) );
 	exit;
 } );
@@ -480,8 +481,9 @@ function zv_packs_page() {
 	<div class="wrap zvpk">
 		<div class="zvpk-top">
 			<div>
-				<h1>Packs</h1>
-				<p>The packs on the Offers page. Type a new price in the box, or press <b>Edit</b> to change everything else.</p>
+				<h1>Offers</h1>
+				<p>Everything on the Offers page, in three parts: <a href="#zvpkList">Packs</a> · <a href="#zvSeason">Seasonal specials</a> · <a href="#zvGiveaway">Giveaway</a>. One <b>Save changes</b> button at the bottom saves all of them.</p>
+				<p><b>Packs.</b> Type a new price in the box, or press <b>Edit</b> to change everything else.</p>
 			</div>
 			<button type="button" class="button button-primary button-hero" id="zvpkAdd"><span aria-hidden="true">+</span> Add a pack</button>
 		</div>
@@ -504,6 +506,7 @@ function zv_packs_page() {
 			<template id="zvpkNew"><?php zv_packs_box( '__i__', array_merge( zv_packs_empty(), array( 'n' => '', 'price' => '' ) ) ); ?></template>
 			<?php zv_packs_classic_box( $d['classic'] ); ?>
 			<?php zv_seasonal_box(); ?>
+			<?php zv_giveaway_box(); ?>
 			<?php if ( function_exists( 'zv_es_ready' ) && zv_es_ready() ) : ?>
 				<p class="zvj-help zvj-es"><span class="dashicons dashicons-translation" aria-hidden="true"></span> Prices, sessions and buttons are shown in Spanish by themselves. Texts you write yourself (a label, a name, a list) need a Spanish text: after saving, open <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-translations' ) ); ?>">Translations</a>.</p>
 			<?php endif; ?>

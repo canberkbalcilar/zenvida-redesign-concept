@@ -2,7 +2,7 @@
 /**
  * Newsletter signup (home page, Journal list and every Journal post) → Mailchimp.
  *
- * - Email signups go to the Mailchimp audience set under Events → Ticket settings, as
+ * - Email signups go to the Mailchimp audience set under Site settings → Newsletter, as
  *   subscribed contacts with the newsletter tag. In ZenVida's Mailchimp the welcome
  *   flow starts for new subscribers with the tag "Respiro Homepage".
  * - WhatsApp signups, and email signups while Mailchimp is not connected or does not
@@ -210,3 +210,62 @@ function zv_journal_subscribe( $intro = true ) {
 function zv_journal_texts() {
 	return array( 'Full name', 'Subscribe to Respiro Newsletter', zv_defaults()['journal_intro'], 'Subscribe', 'How did you hear about us?', 'Google Search', 'Google Ad', 'Friend', 'I accept the terms and conditions and the privacy policy.' );
 }
+
+/* --------------------------------------------- Site settings → Newsletter (admin) */
+
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'zv-settings', 'Newsletter', 'Newsletter', 'manage_options', 'zv-newsletter', 'zv_news_page' );
+}, 15 );
+
+/** Mailchimp connection (kept with the payment keys, never shown in full) and the Journal's signup text. */
+function zv_news_page() {
+	$p = zv_tk_pay();
+	echo '<div class="wrap zvt zvj"><h1>Newsletter</h1>';
+	zv_tk_admin_notice();
+	?>
+	<p class="zvj-intro">Where newsletter signups go, and the text next to the signup form in the Journal.</p>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php wp_nonce_field( 'zv_newsletter' ); ?><input type="hidden" name="action" value="zv_newsletter">
+
+		<section class="zvj-card">
+			<h2><span class="zvj-step">1</span> Mailchimp</h2>
+			<p class="zvt-status <?php echo zv_mc_ready() ? 'is-ok' : ''; ?>"><?php echo zv_mc_ready() ? 'Connected. New signups go to your audience.' : 'Not connected yet. Newsletter signups are kept under Messages until you connect it.'; ?></p>
+			<p class="zvj-help">These people are sent to your Mailchimp audience: everyone who signs up to the newsletter on the website (home page and Journal), event guests who tick "Email me about new events" (with a tag of the event name and date, for example "New Moon circle 1/3/27, 7:00 PM"), and giveaway entries (their tag: <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-packs#zvGiveaway' ) ); ?>">Offers → Giveaway</a>). In Mailchimp: Profile → Extras → API keys, and Audience → Settings → Audience ID.</p>
+			<label class="zvj-field"><span>API key</span><?php if ( $p['mc_key'] ) : ?><small>Saved: <?php echo esc_html( zv_tk_mask( $p['mc_key'] ) ); ?>. Leave empty to keep it.</small><?php endif; ?><input type="password" name="mc_key" autocomplete="off" spellcheck="false"></label>
+			<label class="zvj-field"><span>Audience ID</span><input type="text" name="mc_list" value="<?php echo esc_attr( $p['mc_list'] ); ?>"></label>
+			<label class="zvj-field"><span>Tag for newsletter signups</span><small>Your welcome email in Mailchimp is sent to new subscribers with this tag. Empty = Respiro Homepage.</small><input type="text" name="mc_tag" value="<?php echo esc_attr( $p['mc_tag'] ); ?>" placeholder="Respiro Homepage"></label>
+		</section>
+
+		<section class="zvj-card">
+			<h2><span class="zvj-step">2</span> Journal</h2>
+			<label class="zvj-field"><span>Text above the Subscribe button</span><small>Shown under the Journal heading, and next to the signup form on every post. Leave it empty to show nothing.</small><textarea name="journal_intro" rows="3"><?php echo esc_textarea( zv_opt( 'journal_intro' ) ); ?></textarea></label>
+		</section>
+
+		<p><button class="button button-primary button-hero">Save changes</button></p>
+	</form>
+	</div>
+	<?php
+}
+
+add_action( 'admin_post_zv_newsletter', function () {
+	check_admin_referer( 'zv_newsletter' );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	$in  = wp_unslash( $_POST ); // phpcs:ignore
+	$p   = zv_tk_pay();
+	$key = trim( preg_replace( '/\s+/', '', (string) ( $in['mc_key'] ?? '' ) ) );
+	if ( '' !== $key ) { // empty = keep the saved key
+		$p['mc_key'] = sanitize_text_field( $key );
+	}
+	foreach ( array( 'mc_list', 'mc_tag' ) as $k ) {
+		$p[ $k ] = sanitize_text_field( $in[ $k ] ?? '' );
+	}
+	update_option( 'zv_pay', $p, false );
+	if ( isset( $in['journal_intro'] ) ) {
+		zv_settings_put( array( 'journal_intro' => (string) $in['journal_intro'] ) );
+	}
+	set_transient( 'zv_tk_admin_msg_' . get_current_user_id(), array( 'Saved.', false ), 60 );
+	wp_safe_redirect( admin_url( 'admin.php?page=zv-newsletter' ) );
+	exit;
+} );

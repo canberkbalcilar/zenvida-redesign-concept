@@ -231,7 +231,7 @@ function zv_tx_sections() {
 	}
 	foreach ( array( 'ritual' => 'Rituals', 'zv_event' => 'Events', 'post' => 'Journal' ) as $type => $group ) {
 		if ( 'zv_event' === $type ) {
-			$add( 'events', $group, 'All events page', get_post_type_archive_link( 'zv_event' ), '', $opts, array( 'Google title' => zv_opt( 'seo_events_title' ), 'Google description' => zv_opt( 'seo_events_desc' ) ) );
+			$add( 'events', $group, 'All events page', get_post_type_archive_link( 'zv_event' ), admin_url( 'edit.php?post_type=zv_event&page=zv-events-page' ), $opts, array( 'Google title' => zv_opt( 'seo_events_title' ), 'Google description' => zv_opt( 'seo_events_desc' ) ) );
 		}
 		foreach ( get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $p ) {
 			$h = array( 'Name' => get_the_title( $p ) ) + ( 'ritual' === $type ? array( 'Short description' => (string) get_post_meta( $p->ID, 'zv_desc', true ) ) : array() ) + $seo( $p->ID, 'get_post_meta' );

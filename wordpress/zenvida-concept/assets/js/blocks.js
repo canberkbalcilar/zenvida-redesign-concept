@@ -74,7 +74,7 @@
         F.text(p, 'btn1Url', 'Button 1 link'), F.select(p, 'btn1Style', 'Button 1 style', BTN),
         F.text(p, 'btn2Url', 'Button 2 link', 'Empty = rituals page'), F.select(p, 'btn2Style', 'Button 2 style', BTN),
         F.toggle(p, 'showRating', 'Show rating'), F.toggle(p, 'showOpen', 'Show "open now"'),
-        F.note('Rating, address and opening hours come from Appearance → ZenVida settings.')),
+        F.note('Address and opening hours come from Site settings. The rating comes from Site settings → Google reviews.')),
       h('section', bp,
         h('img', { src: a.image || E.img.hero, alt: '' }),
         h('div', { className: 'wrap' },
@@ -261,11 +261,11 @@
   });
   // Packs are edited under Packs in wp-admin.
   const PacksLink = () => h('div', { className: 'zv-jobs-link' },
-    h('span', null, 'To change a price, or to add, hide or delete a pack, use the Packs page in the left menu.'),
-    h('a', { className: 'components-button is-primary', href: E.packsUrl }, 'Open Packs'));
+    h('span', null, 'To change a price, or to add, hide or delete a pack, use Offers in the left menu.'),
+    h('a', { className: 'components-button is-primary', href: E.packsUrl }, 'Open Offers'));
   reg('ritual-packs', function () {
     return h(Fragment, null,
-      Side('Packs', F.note('The packs are changed under Packs in the left menu.'), h('p', null, h('a', { className: 'components-button is-primary', href: E.packsUrl }, 'Open Packs'))),
+      Side('Packs', F.note('The packs are changed under Offers in the left menu.'), h('p', null, h('a', { className: 'components-button is-primary', href: E.packsUrl }, 'Open Offers'))),
       h('div', useBlockProps(), PacksLink(), h(SSR, { block: 'zv/ritual-packs', attributes: {} })));
   });
   // Jobs are edited under Jobs in wp-admin; the page shows a preview and a button to go there.
@@ -410,7 +410,11 @@
   });
 
   /* ---------- Siesta Club (inc/siesta.php). Lists: one item per line, fields separated with "|". ---------- */
-  const PLACES = 'Places left: Appearance → ZenVida settings → Siesta Club.';
+  const PLACES = 'Places left: the Siesta Club plans block on this page, under "Founding places left".';
+  const PLACES_F = p => [
+    F.text(p, 'placesLeft', 'Founding places left', 'Shown on this page ("12 of 40 founding places remain"). Change it when a place is sold, then press Save. Empty = "Only 40 founding places", without a count.'),
+    F.text(p, 'placesTotal', 'Founding places in total', 'Usually 40.'),
+  ];
   ssrBlock('club-hero', 'Siesta Club hero', p => [
     F.text(p, 'eyebrow', 'Eyebrow'), F.area(p, 'title', 'Title', 'Use <em>…</em> for the light-coloured words.'), F.area(p, 'text', 'Text'),
     F.img(p, 'image', 'Photo'), F.text(p, 'badge', 'Label on the photo'), F.text(p, 'placesNote', 'Next to the places count'),
@@ -420,6 +424,7 @@
   ], PLACES);
   ssrBlock('club-facts', 'Siesta Club facts', p => [F.area(p, 'items', 'Facts', 'One per line: number | text')]);
   ssrBlock('club-plans', 'Siesta Club plans', p => [
+    ...PLACES_F(p),
     F.text(p, 'discount', 'Discount when paid in full (%)'),
     F.text(p, 'p1Name', 'Plan 1 name'), F.text(p, 'p1Tag', 'Plan 1 label'), F.text(p, 'p1Lead', 'Plan 1 one-liner'),
     F.text(p, 'p1Price6', 'Plan 1 price, 6 months (€, numbers only)'), F.text(p, 'p1Price12', 'Plan 1 price, 12 months (€, numbers only)'),
@@ -473,15 +478,16 @@
   ]);
   ssrBlock('club-pause', 'Full-width photo', p => [F.img(p, 'image', 'Photo'), F.text(p, 'caption', 'Caption')]);
   ssrBlock('club-forty', 'The first forty', p => [
+    ...PLACES_F(p),
     F.text(p, 'chapter', 'Chapter number'), F.text(p, 'lead', 'Italic line'), F.area(p, 'items', 'Perks', 'One per line: title | text'),
-  ], 'The large number is the total of founding places in Site settings → Siesta Club.');
+  ], 'The large number is "Founding places in total". "Founding places left" is the count shown next to the form at the bottom of the page.');
   ssrBlock('club-terms', 'Terms, briefly', p => [F.text(p, 'chapter', 'Chapter number'), F.text(p, 'title', 'Title'), F.area(p, 'items', 'Terms', 'One per line: bold start | rest of the sentence')]);
   ssrBlock('club-reserve', 'Reserve a place', p => [
     F.text(p, 'chapter', 'Chapter number'), F.area(p, 'title', 'Title'), F.img(p, 'image', 'Photo'),
     F.text(p, 'discount', 'Discount when paid at once (%)'), F.text(p, 'two', 'Two payments (%)', 'e.g. 40, 60'), F.text(p, 'three', 'Three payments (%)', 'e.g. 40, 30, 30'),
     F.text(p, 'twoLimit', 'Note for two payments'), F.text(p, 'threeLimit', 'Note for three payments'),
     F.text(p, 'btnLabel', 'Button'), F.text(p, 'fine', 'Under the button'), F.text(p, 'termsLabel', 'Terms link text'), F.text(p, 'termsUrl', 'Terms link'),
-  ], 'Memberships and prices come from the Membership blocks on this page. Places left: Appearance → ZenVida settings → Siesta Club.');
+  ], 'Memberships and prices come from the Membership blocks on this page. Places left: the block "The first forty" on this page.');
 
   /* ---------- Space Rental (inc/space.php) ---------- */
   ssrBlock('facts', 'Facts bar', p => [F.area(p, 'items', 'Facts', 'One per line: large text | small text')]);

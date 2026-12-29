@@ -394,7 +394,7 @@ function zv_g_page() {
 		<?php if ( isset( $_GET['zv_g'] ) ) : // phpcs:ignore ?>
 			<div class="notice notice-<?php echo 'ok' === $_GET['zv_g'] ? 'success' : 'error'; // phpcs:ignore ?> is-dismissible"><p><?php echo esc_html( 'ok' === $_GET['zv_g'] ? 'Done.' : ( zv_g( 'last_error' ) ?: 'Something went wrong. Try again.' ) ); // phpcs:ignore ?></p></div>
 		<?php endif; ?>
-		<p>Shows ZenVida's real Google reviews, the average rating and the number of reviews on the website. They are fetched once a day. Until this is connected, the reviews typed in the editor are shown.</p>
+		<p>Shows ZenVida's real Google reviews, the average rating and the number of reviews on the website. They are fetched once a day. Until this is connected, the reviews typed in the editor and the numbers at the bottom of this screen are shown.</p>
 
 		<h2 class="title">1. Google Cloud OAuth client</h2>
 		<p>In the Google Cloud project with Business Profile API access: <b>Google Auth Platform → Clients → Create client → Web application</b>, and add this address under <b>Authorized redirect URIs</b>:</p>
@@ -437,9 +437,32 @@ function zv_g_page() {
 				<?php endforeach; ?>
 			<?php endif; ?>
 		<?php endif; ?>
+
+		<?php $typed = (array) get_option( 'zv_settings', array() ); $start = zv_defaults(); ?>
+		<h2 class="title">3. Numbers shown while Google is not connected</h2>
+		<p><?php echo $d ? 'Google is connected, so the website shows the live numbers. These two are used again if the connection ever stops.' : 'Google is not connected, so the website shows these two numbers next to the stars.'; ?></p>
+		<form method="post" action="<?php echo esc_url( $post ); ?>">
+			<?php wp_nonce_field( 'zv_google_numbers' ); ?>
+			<input type="hidden" name="action" value="zv_google_numbers">
+			<table class="form-table" role="presentation">
+				<tr><th scope="row"><label for="zv_g_rating">Average rating</label></th><td><input class="small-text" id="zv_g_rating" name="rating" value="<?php echo esc_attr( $typed['rating'] ?? $start['rating'] ); ?>"><p class="description">For example 5.0</p></td></tr>
+				<tr><th scope="row"><label for="zv_g_count">Rating count</label></th><td><input class="regular-text" id="zv_g_count" name="rating_count" value="<?php echo esc_attr( $typed['rating_count'] ?? $start['rating_count'] ); ?>"><p class="description">For example 450+ guests</p></td></tr>
+			</table>
+			<?php submit_button( 'Save numbers', 'secondary', 'submit', false ); ?>
+		</form>
 	</div>
 	<?php
 }
+
+add_action( 'admin_post_zv_google_numbers', function () {
+	check_admin_referer( 'zv_google_numbers' );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	$in = wp_unslash( $_POST ); // phpcs:ignore
+	zv_settings_put( array( 'rating' => (string) ( $in['rating'] ?? '' ), 'rating_count' => (string) ( $in['rating_count'] ?? '' ) ) ); // kept with the site settings
+	zv_g_back( true );
+} );
 
 function zv_g_back( $ok ) {
 	wp_safe_redirect( admin_url( 'admin.php?page=zv-google&zv_g=' . ( $ok ? 'ok' : 'err' ) ) );

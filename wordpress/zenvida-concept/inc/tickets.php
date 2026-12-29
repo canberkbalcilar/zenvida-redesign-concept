@@ -49,7 +49,7 @@ function zv_tk_cfg( $event_id ) {
 	return wp_parse_args( is_array( $c ) ? $c : array(), zv_tk_defaults() );
 }
 
-/** Events → Ticket settings: Stripe, invoice details, Mailchimp, team email, refund rules. */
+/** Events → Ticket settings: Stripe, invoice details, team email, refund rules. The Mailchimp keys (Site settings → Newsletter) are kept here too. */
 function zv_tk_pay() {
 	return wp_parse_args( (array) get_option( 'zv_pay', array() ), array(
 		'sk'            => '',

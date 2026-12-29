@@ -107,6 +107,8 @@ add_action( 'init', function () {
 		'chapter' => 'IV',
 		'lead'    => 'For the first forty, a few things more.',
 		'items'   => "Your founding rate | Today’s price for your first renewal, when you renew at least fourteen days before your plan ends.\nA holiday pause | Two weeks on a six-month plan, four weeks on a twelve-month plan.\nA welcome kit | A ZenVida gift and your numbered Founding Member card.\nYour preferences, remembered | Therapist, pressure, oils and tea, ready every time you arrive.\nNew rituals first | New rituals and products, before anyone else.\nLast-minute seats | Unsold workshop places, free to members forty-eight hours before.",
+		'placesLeft'  => '',
+		'placesTotal' => '40',
 	), 'zv_render_club_forty' );
 
 	zv_register( 'club-terms', 'Siesta Club: terms', 'media-text', array(
@@ -194,7 +196,7 @@ function zv_render_club_pause( $a ) {
 }
 
 function zv_render_club_forty( $a ) {
-	list( , $total ) = zv_club_places();
+	list( , $total ) = zv_club_places( $a );
 	$roman = array( 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x' );
 	$items = '';
 	foreach ( zv_club_lines( $a['items'], 2 ) as $i => $r ) {

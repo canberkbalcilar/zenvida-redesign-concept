@@ -1,6 +1,6 @@
 <?php
 /**
- * Appearance → ZenVida settings: site-wide details used by the header, footer and blocks.
+ * Site settings: site-wide details used by the header, footer and blocks.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -103,8 +103,6 @@ function zv_defaults() {
 		'verify_bing'  => '',
 		'snow'         => '1', // only falls from 1 December to 6 January, see zv_snow_on()
 		'rituals_page' => '',
-		'club_left'    => '',
-		'club_total'   => '40',
 	);
 }
 
@@ -295,122 +293,149 @@ add_action( 'admin_menu', function () {
 add_filter( 'option_page_capability_zv_settings', fn() => 'edit_theme_options' );
 
 add_action( 'admin_init', function () {
-	register_setting( 'zv_settings', 'zv_settings', array(
-		'type'              => 'array',
-		'sanitize_callback' => function ( $in ) {
-			$out = get_option( 'zv_settings', array() );
-			$out = is_array( $out ) ? $out : array();
-			foreach ( zv_defaults() as $k => $d ) {
-				if ( 'quiz' === $k ) {
-					$qs = array();
-					foreach ( (array) ( $in['quiz'] ?? array() ) as $q ) {
-						// Saved by code (starter content) rather than the form: [ 'q' => …, 'a' => [ [label, text, filter], … ] ].
-						if ( isset( $q['a'] ) && is_array( $q['a'] ) ) {
-							$q = array( 'q' => $q['q'] ?? '', 'label' => array_column( $q['a'], 0 ), 'text' => array_column( $q['a'], 1 ), 'action' => array_column( $q['a'], 2 ) );
-						}
-						$text = sanitize_text_field( $q['q'] ?? '' );
-						$ans  = array();
-						foreach ( (array) ( $q['label'] ?? array() ) as $i => $label ) {
-							$label = sanitize_text_field( $label );
-							if ( '' !== $label ) {
-								$act   = sanitize_text_field( $q['action'][ $i ] ?? '' );
-								$ans[] = array( $label, sanitize_text_field( $q['text'][ $i ] ?? '' ), preg_match( '/^(need|time):[a-z0-9_-]+$/', $act ) ? $act : '' );
-							}
-						}
-						$qs[] = array( 'q' => $text, 'a' => $ans );
+	register_setting( 'zv_settings', 'zv_settings', array( 'type' => 'array', 'sanitize_callback' => 'zv_settings_sanitize' ) );
+} );
+
+/**
+ * Settings that are edited on another screen, next to what they belong to (saved there with
+ * zv_settings_put()): the Site settings form does not send them and must leave them alone.
+ */
+function zv_settings_elsewhere() {
+	return array(
+		'rating', 'rating_count',                                  // Site settings → Google reviews
+		'job_success',                                             // Jobs
+		'giveaway_success', 'giveaway_end', 'giveaway_tag',        // Offers → Giveaway
+		'journal_intro',                                           // Site settings → Newsletter
+		'events_title', 'events_intro', 'events_empty', 'seo_events_title', 'seo_events_desc', // Events → Events page
+		'seo_home', 'seo_home_desc', 'seo_ritual_suffix',          // the "Google search" box of the home page and of each ritual
+	);
+}
+
+/** Save a few settings from another screen, cleaned the same way as on the Site settings form. */
+function zv_settings_put( array $part ) {
+	$saved = get_option( 'zv_settings', array() );
+	$clean = zv_settings_sanitize( array_merge( zv_defaults(), is_array( $saved ) ? $saved : array(), $part ) );
+	$twice = has_filter( 'sanitize_option_zv_settings', 'zv_settings_sanitize' ); // set by register_setting() in the admin
+	if ( false !== $twice ) {
+		remove_filter( 'sanitize_option_zv_settings', 'zv_settings_sanitize', $twice );
+	}
+	update_option( 'zv_settings', $clean );
+	if ( false !== $twice ) {
+		add_filter( 'sanitize_option_zv_settings', 'zv_settings_sanitize', $twice );
+	}
+}
+
+function zv_settings_sanitize( $in ) {
+	$in = is_array( $in ) ? $in : array();
+	$out = get_option( 'zv_settings', array() );
+	$out = is_array( $out ) ? $out : array();
+	foreach ( zv_defaults() as $k => $d ) {
+		if ( ! array_key_exists( $k, $in ) && in_array( $k, zv_settings_elsewhere(), true ) ) {
+			continue; // edited on another screen: keeps its value
+		}
+		if ( 'quiz' === $k ) {
+			$qs = array();
+			foreach ( (array) ( $in['quiz'] ?? array() ) as $q ) {
+				// Saved by code (starter content) rather than the form: [ 'q' => …, 'a' => [ [label, text, filter], … ] ].
+				if ( isset( $q['a'] ) && is_array( $q['a'] ) ) {
+					$q = array( 'q' => $q['q'] ?? '', 'label' => array_column( $q['a'], 0 ), 'text' => array_column( $q['a'], 1 ), 'action' => array_column( $q['a'], 2 ) );
+				}
+				$text = sanitize_text_field( $q['q'] ?? '' );
+				$ans  = array();
+				foreach ( (array) ( $q['label'] ?? array() ) as $i => $label ) {
+					$label = sanitize_text_field( $label );
+					if ( '' !== $label ) {
+						$act   = sanitize_text_field( $q['action'][ $i ] ?? '' );
+						$ans[] = array( $label, sanitize_text_field( $q['text'][ $i ] ?? '' ), preg_match( '/^(need|time):[a-z0-9_-]+$/', $act ) ? $act : '' );
 					}
-					$out['quiz'] = $qs;
-				} elseif ( 'baths' === $k ) {
-					// Saved by code (starter content): a list of [ name, text, price, color ] rows → the form's shape.
-					if ( isset( $in['baths'][0] ) && is_array( $in['baths'][0] ) ) {
-						$in['baths'] = array( 'name' => array_column( $in['baths'], 'name' ), 'text' => array_column( $in['baths'], 'text' ), 'price' => array_column( $in['baths'], 'price' ), 'color' => array_column( $in['baths'], 'color' ) );
-					}
-					$rows = array();
-					foreach ( (array) ( $in['baths']['name'] ?? array() ) as $i => $name ) {
-						$name = sanitize_text_field( $name );
-						if ( '' !== $name ) {
-							$rows[] = array(
-								'name'  => $name,
-								'text'  => sanitize_text_field( $in['baths']['text'][ $i ] ?? '' ),
-								'price' => (string) absint( $in['baths']['price'][ $i ] ?? 0 ),
-								'color' => sanitize_hex_color( $in['baths']['color'][ $i ] ?? '' ) ?: '#B0956A',
-							);
-						}
-					}
-					$out['baths'] = $rows;
-				} elseif ( in_array( $k, array( 'promo_show', 'demo_mode', 'wa_float', 'widget_on', 'price_sync', 'snow' ), true ) ) {
-					$out[ $k ] = empty( $in[ $k ] ) ? '0' : '1';
-				} elseif ( 'promo_end' === $k ) {
-					$v         = trim( (string) ( $in[ $k ] ?? '' ) );
-					$out[ $k ] = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ? $v : '';
-				} elseif ( 'contact_to' === $k ) {
-					$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
-				} elseif ( in_array( $k, array( 'header_url', 'maps_url', 'promo_link_url', 'gift_url', 'widget_js', 'widget_api' ), true ) ) {
-					$out[ $k ] = esc_url_raw( $in[ $k ] ?? '' );
-				} elseif ( 0 === strpos( $k, 'hours_' ) ) {
-					$raw    = sanitize_text_field( $in[ $k ] ?? '' );
-					$parsed = zv_parse_hours( $raw );
-					if ( null === $parsed ) {
-						$out[ $k ] = $out[ $k ] ?? zv_defaults()[ $k ];
-						add_settings_error( 'zv_settings', 'zv_' . $k, sprintf( 'Opening hours for %s were not changed: "%s" is not a time range. Write it like 11:30-20:30, or Closed. Your other changes were saved.', array( 'mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday' )[ substr( $k, 6 ) ] ?? $k, $raw ) );
-					} else {
-						$fmt       = fn( $m ) => sprintf( '%02d:%02d', intdiv( $m % 1440, 60 ), $m % 60 );
-						$out[ $k ] = array( 0, 0 ) === $parsed ? 'Closed' : $fmt( $parsed[0] ) . '-' . $fmt( $parsed[1] );
-					}
-				} elseif ( 'giftup_id' === $k ) {
-					$v         = strtolower( trim( (string) ( $in[ $k ] ?? '' ) ) );
-					$out[ $k ] = preg_match( '/' . ZV_UUID . '/', $v, $m ) ? $m[0] : ''; // also from their whole installation code
-					if ( '' !== $v && '' === $out[ $k ] ) {
-						add_settings_error( 'zv_settings', 'zv_giftup', 'The Gift Up ID was not saved: it looks like 12345678-90ab-cdef-1234-567890abcdef. Your other changes were saved.' );
-					}
-				} elseif ( 'giftup_items' === $k ) {
-					$out[ $k ] = trim( sanitize_textarea_field( $in[ $k ] ?? '' ) ) ?: $d;
-				} elseif ( 'gtm_id' === $k ) {
-					$v         = strtoupper( sanitize_text_field( $in[ $k ] ?? '' ) );
-					$out[ $k ] = preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $v ) ? $v : '';
-					if ( '' !== $v && '' === $out[ $k ] ) {
-						add_settings_error( 'zv_settings', 'zv_gtm', 'The Google Tag Manager ID was not saved: it looks like GTM-XXXXXXX. Your other changes were saved.' );
-					}
-				} elseif ( 'fb_pixel' === $k ) {
-					$v         = preg_replace( '/\s+/', '', sanitize_text_field( $in[ $k ] ?? '' ) );
-					$out[ $k ] = preg_match( '/^\d{10,20}$/', $v ) ? $v : '';
-					if ( '' !== $v && '' === $out[ $k ] ) {
-						add_settings_error( 'zv_settings', 'zv_fb_pixel', 'The Meta Pixel ID was not saved: it is a number of about 15 digits. Your other changes were saved.' );
-					}
-				} elseif ( 'verify_google' === $k || 'verify_bing' === $k ) {
-					// The bare code, or the whole <meta … content="code"> tag as the search engine shows it.
-					$v         = trim( wp_unslash( (string) ( $in[ $k ] ?? '' ) ) );
-					$v         = preg_match( '/content\s*=\s*["\']([^"\']+)["\']/i', $v, $m ) ? $m[1] : $v;
-					$out[ $k ] = preg_match( '/^[A-Za-z0-9_-]{16,100}$/', $v ) ? $v : '';
-					if ( '' !== $v && '' === $out[ $k ] ) {
-						add_settings_error( 'zv_settings', 'zv_' . $k, 'The ' . ( 'verify_google' === $k ? 'Google' : 'Bing' ) . ' verification code was not saved: paste the code or the whole meta tag. Your other changes were saved.' );
-					}
-				} elseif ( 'club_left' === $k ) {
-					$v         = trim( (string) ( $in[ $k ] ?? '' ) );
-					$out[ $k ] = '' === $v ? '' : (string) absint( $v );
-				} elseif ( 'club_total' === $k ) {
-					$out[ $k ] = (string) ( absint( $in[ $k ] ?? 40 ) ?: 40 );
-				} elseif ( 'social' === $k ) {
-					$lines     = array_filter( array_map( fn( $l ) => esc_url_raw( trim( $l ) ), preg_split( '/[\r\n]+/', (string) ( $in[ $k ] ?? '' ) ) ) );
-					$out[ $k ] = implode( "\n", $lines );
-				} elseif ( 'geo' === $k ) {
-					$v         = sanitize_text_field( $in[ $k ] ?? '' );
-					$out[ $k ] = preg_match( '/^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/', $v, $m ) ? $m[1] . ', ' . $m[2] : '';
-					if ( '' !== trim( $v ) && '' === $out[ $k ] ) {
-						add_settings_error( 'zv_settings', 'zv_geo', 'The map coordinates were not saved: write them like 40.41520, -3.70210. Your other changes were saved.' );
-					}
-				} elseif ( 'rituals_page' === $k ) {
-					$out[ $k ] = isset( $in[ $k ] ) ? (string) absint( $in[ $k ] ) : ( $out[ $k ] ?? '' );
-				} elseif ( ! isset( $in[ $k ] ) && ! array_key_exists( $k, $out ) && is_string( $d ) ) {
-					$out[ $k ] = $d; // a text added by a later version, while the settings are saved by code: its starter wording
-				} else {
-					$out[ $k ] = sanitize_text_field( $in[ $k ] ?? '' );
+				}
+				$qs[] = array( 'q' => $text, 'a' => $ans );
+			}
+			$out['quiz'] = $qs;
+		} elseif ( 'baths' === $k ) {
+			// Saved by code (starter content): a list of [ name, text, price, color ] rows → the form's shape.
+			if ( isset( $in['baths'][0] ) && is_array( $in['baths'][0] ) ) {
+				$in['baths'] = array( 'name' => array_column( $in['baths'], 'name' ), 'text' => array_column( $in['baths'], 'text' ), 'price' => array_column( $in['baths'], 'price' ), 'color' => array_column( $in['baths'], 'color' ) );
+			}
+			$rows = array();
+			foreach ( (array) ( $in['baths']['name'] ?? array() ) as $i => $name ) {
+				$name = sanitize_text_field( $name );
+				if ( '' !== $name ) {
+					$rows[] = array(
+						'name'  => $name,
+						'text'  => sanitize_text_field( $in['baths']['text'][ $i ] ?? '' ),
+						'price' => (string) absint( $in['baths']['price'][ $i ] ?? 0 ),
+						'color' => sanitize_hex_color( $in['baths']['color'][ $i ] ?? '' ) ?: '#B0956A',
+					);
 				}
 			}
-			return $out;
-		},
-	) );
-} );
+			$out['baths'] = $rows;
+		} elseif ( in_array( $k, array( 'promo_show', 'demo_mode', 'wa_float', 'widget_on', 'price_sync', 'snow' ), true ) ) {
+			$out[ $k ] = empty( $in[ $k ] ) ? '0' : '1';
+		} elseif ( 'promo_end' === $k ) {
+			$v         = trim( (string) ( $in[ $k ] ?? '' ) );
+			$out[ $k ] = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ? $v : '';
+		} elseif ( 'contact_to' === $k ) {
+			$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
+		} elseif ( in_array( $k, array( 'header_url', 'maps_url', 'promo_link_url', 'gift_url', 'widget_js', 'widget_api' ), true ) ) {
+			$out[ $k ] = esc_url_raw( $in[ $k ] ?? '' );
+		} elseif ( 0 === strpos( $k, 'hours_' ) ) {
+			$raw    = sanitize_text_field( $in[ $k ] ?? '' );
+			$parsed = zv_parse_hours( $raw );
+			if ( null === $parsed ) {
+				$out[ $k ] = $out[ $k ] ?? zv_defaults()[ $k ];
+				add_settings_error( 'zv_settings', 'zv_' . $k, sprintf( 'Opening hours for %s were not changed: "%s" is not a time range. Write it like 11:30-20:30, or Closed. Your other changes were saved.', array( 'mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday' )[ substr( $k, 6 ) ] ?? $k, $raw ) );
+			} else {
+				$fmt       = fn( $m ) => sprintf( '%02d:%02d', intdiv( $m % 1440, 60 ), $m % 60 );
+				$out[ $k ] = array( 0, 0 ) === $parsed ? 'Closed' : $fmt( $parsed[0] ) . '-' . $fmt( $parsed[1] );
+			}
+		} elseif ( 'giftup_id' === $k ) {
+			$v         = strtolower( trim( (string) ( $in[ $k ] ?? '' ) ) );
+			$out[ $k ] = preg_match( '/' . ZV_UUID . '/', $v, $m ) ? $m[0] : ''; // also from their whole installation code
+			if ( '' !== $v && '' === $out[ $k ] ) {
+				add_settings_error( 'zv_settings', 'zv_giftup', 'The Gift Up ID was not saved: it looks like 12345678-90ab-cdef-1234-567890abcdef. Your other changes were saved.' );
+			}
+		} elseif ( 'giftup_items' === $k ) {
+			$out[ $k ] = trim( sanitize_textarea_field( $in[ $k ] ?? '' ) ) ?: $d;
+		} elseif ( 'gtm_id' === $k ) {
+			$v         = strtoupper( sanitize_text_field( $in[ $k ] ?? '' ) );
+			$out[ $k ] = preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $v ) ? $v : '';
+			if ( '' !== $v && '' === $out[ $k ] ) {
+				add_settings_error( 'zv_settings', 'zv_gtm', 'The Google Tag Manager ID was not saved: it looks like GTM-XXXXXXX. Your other changes were saved.' );
+			}
+		} elseif ( 'fb_pixel' === $k ) {
+			$v         = preg_replace( '/\s+/', '', sanitize_text_field( $in[ $k ] ?? '' ) );
+			$out[ $k ] = preg_match( '/^\d{10,20}$/', $v ) ? $v : '';
+			if ( '' !== $v && '' === $out[ $k ] ) {
+				add_settings_error( 'zv_settings', 'zv_fb_pixel', 'The Meta Pixel ID was not saved: it is a number of about 15 digits. Your other changes were saved.' );
+			}
+		} elseif ( 'verify_google' === $k || 'verify_bing' === $k ) {
+			// The bare code, or the whole <meta … content="code"> tag as the search engine shows it.
+			$v         = trim( wp_unslash( (string) ( $in[ $k ] ?? '' ) ) );
+			$v         = preg_match( '/content\s*=\s*["\']([^"\']+)["\']/i', $v, $m ) ? $m[1] : $v;
+			$out[ $k ] = preg_match( '/^[A-Za-z0-9_-]{16,100}$/', $v ) ? $v : '';
+			if ( '' !== $v && '' === $out[ $k ] ) {
+				add_settings_error( 'zv_settings', 'zv_' . $k, 'The ' . ( 'verify_google' === $k ? 'Google' : 'Bing' ) . ' verification code was not saved: paste the code or the whole meta tag. Your other changes were saved.' );
+			}
+		} elseif ( 'social' === $k ) {
+			$lines     = array_filter( array_map( fn( $l ) => esc_url_raw( trim( $l ) ), preg_split( '/[\r\n]+/', (string) ( $in[ $k ] ?? '' ) ) ) );
+			$out[ $k ] = implode( "\n", $lines );
+		} elseif ( 'geo' === $k ) {
+			$v         = sanitize_text_field( $in[ $k ] ?? '' );
+			$out[ $k ] = preg_match( '/^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/', $v, $m ) ? $m[1] . ', ' . $m[2] : '';
+			if ( '' !== trim( $v ) && '' === $out[ $k ] ) {
+				add_settings_error( 'zv_settings', 'zv_geo', 'The map coordinates were not saved: write them like 40.41520, -3.70210. Your other changes were saved.' );
+			}
+		} elseif ( 'rituals_page' === $k ) {
+			$out[ $k ] = isset( $in[ $k ] ) ? (string) absint( $in[ $k ] ) : ( $out[ $k ] ?? '' );
+		} elseif ( ! isset( $in[ $k ] ) && ! array_key_exists( $k, $out ) && is_string( $d ) ) {
+			$out[ $k ] = $d; // a text added by a later version, while the settings are saved by code: its starter wording
+		} else {
+			$out[ $k ] = sanitize_text_field( $in[ $k ] ?? '' );
+		}
+	}
+	return $out;
+}
 
 function zv_settings_page() {
 	$o   = wp_parse_args( (array) get_option( 'zv_settings', array() ), zv_defaults() );
@@ -473,11 +498,9 @@ function zv_settings_page() {
 				}
 				?>
 			</table>
-			<h2 class="title">Reviews &amp; footer</h2>
+			<h2 class="title">Footer</h2>
 			<table class="form-table" role="presentation">
 				<?php
-				$row( 'rating', 'Average rating' );
-				$row( 'rating_count', 'Rating count', 'e.g. 450+ guests. Both are replaced by the live Google numbers once Google reviews are connected.' );
 				$row( 'footer_about', 'Footer text', '', 'textarea' );
 				$row( 'copyright', 'Copyright line', 'The year is added automatically.' );
 				?>
@@ -538,31 +561,10 @@ function zv_settings_page() {
 				$row( 'contact_to', 'Send messages to', 'Email address. Empty = the email in Contact above.' );
 				$row( 'contact_success', 'Thank-you text (contact form)', '', 'textarea' );
 				$row( 'gift_success', 'Thank-you text (gift card request)', '', 'textarea' );
-				$row( 'job_success', 'Thank-you text (job application)', '', 'textarea' );
 				$row( 'referral_success', 'Thank-you text (refer a friend)', '', 'textarea' );
-				$row( 'giveaway_success', 'Thank-you text (giveaway entry)', '', 'textarea' );
-				$row( 'giveaway_end', 'Giveaway: last day to enter', 'As year-month-day, for example 2027-01-30. After this day the entry form closes by itself. Empty = always open.' );
-				$row( 'journal_intro', 'Journal: text above the Subscribe button', 'Shown under the Journal heading, and next to the signup form on every post.', 'textarea' );
-				$row( 'giveaway_tag', 'Giveaway: Mailchimp tag', 'Every entry is added to your Mailchimp audience with the newsletter tag and this tag.' );
 				$row( 'giftup_id', 'Gift Up ID', 'Sells gift cards online on the Gift Cards page. In Gift Up: Checkout code/link → All other websites → the code after data-site-id. Empty = visitors send a request and you reply with a payment link.' );
 				$row( 'giftup_items', 'Gift cards in Gift Up', 'One per line: amount | item ID in English | item ID in Spanish. "other" is the item with a free amount, used for every amount without its own line. Empty = the list this theme came with.', 'textarea' );
 				$row( 'gift_url', 'Gift card payment page (optional)', 'If your booking system sells gift cards online, paste its link: visitors see a "Continue to payment" button after sending the request.' );
-				?>
-			</table>
-			<h2 class="title">Siesta Club</h2>
-			<table class="form-table" role="presentation">
-				<?php
-				$row( 'club_left', 'Founding places left', 'Shown on the Siesta Club page ("12 of 40 founding places left"). Update it when a place is sold. Empty = "Only 40 founding places", without a count.' );
-				$row( 'club_total', 'Founding places in total', 'Usually 40.' );
-				?>
-			</table>
-			<h2 class="title">Events page</h2>
-			<p>The top of <a href="<?php echo esc_url( get_post_type_archive_link( 'zv_event' ) ); ?>" target="_blank">/events/</a>. The events themselves are added under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=zv_event' ) ); ?>">Events</a>.</p>
-			<table class="form-table" role="presentation">
-				<?php
-				$row( 'events_title', 'Title' );
-				$row( 'events_intro', 'Intro', '', 'textarea' );
-				$row( 'events_empty', 'Text when nothing is planned', '', 'textarea' );
 				?>
 			</table>
 			<h2 class="title">"Help me choose" quiz</h2>
@@ -599,17 +601,12 @@ function zv_settings_page() {
 			</div>
 			<?php endfor; ?>
 			<h2 class="title">Google</h2>
-			<p>How the pages appear in Google search results. (If you install Yoast SEO or Rank Math, these titles and descriptions are ignored and the plugin takes over.)<br>
+			<p>How the list of all rituals appears in Google search results: it has no edit screen of its own. Every other page has a box called <b>Google search: title &amp; description</b> at the bottom of its edit screen: the home page and other pages, each ritual, journal post and event. The events list: Events → Events page. (If you install Yoast SEO or Rank Math, these titles and descriptions are ignored and the plugin takes over.)<br>
 			Structured data for Google (the studio, rituals and prices, rating and reviews, events, FAQ) is always written by the theme from your content; the SEO plugin's own schema is switched off so there is only one.</p>
 			<table class="form-table" role="presentation">
 				<?php
-				$row( 'seo_home', 'Homepage title' );
-				$row( 'seo_home_desc', 'Homepage description', '', 'textarea' );
 				$row( 'seo_rituals', 'Rituals page title', 'The whole title as Google shows it, up to 60 characters, e.g. "Massages in Madrid: Every Ritual & Price | ZenVida".' );
 				$row( 'seo_rituals_desc', 'Rituals page description', '150 to 160 characters.', 'textarea' );
-				$row( 'seo_events_title', 'Events page title', 'The whole title as Google shows it. Empty = the events page heading.' );
-				$row( 'seo_events_desc', 'Events page description', '150 to 160 characters.', 'textarea' );
-				$row( 'seo_ritual_suffix', 'Added after each ritual name', 'e.g. "Deluxe Reflexology in Madrid Centro"' );
 				?>
 			</table>
 			<h2 class="title">Demo mode</h2>
@@ -618,6 +615,17 @@ function zv_settings_page() {
 			</table>
 			<?php submit_button(); ?>
 		</form>
+		<h2 class="title">Looking for something else?</h2>
+		<p>Each of these is set on the screen it belongs to:</p>
+		<ul class="ul-disc">
+			<li>Newsletter and Mailchimp, the Journal's signup text: <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-newsletter' ) ); ?>">Site settings → Newsletter</a></li>
+			<li>Rating and number of reviews: <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-google' ) ); ?>">Site settings → Google reviews</a></li>
+			<li>Packs, seasonal specials and the giveaway: <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-packs' ) ); ?>">Offers</a></li>
+			<li>Thank-you text after a job application: <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-jobs' ) ); ?>">Jobs</a></li>
+			<li>Title and texts of the events list: <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=zv_event&page=zv-events-page' ) ); ?>">Events → Events page</a></li>
+			<li>Siesta Club places left: on the Siesta Club page, click the block <b>The first forty</b> (the large 40) and look in the panel on the right</li>
+			<li>Google title and description of the home page and of a ritual: the <b>Google search</b> box at the bottom of that page's edit screen</li>
+		</ul>
 	</div>
 	<?php
 }

@@ -364,7 +364,7 @@ function zv_sd_business( $with_catalog ) {
 		'url'                 => zv_sd_url( home_url( '/' ) ),
 		'logo'                => zv_sd_logo(),
 		'image'               => array( zv_img( 'b84849_1f76460dcaab4a9d9b293ecf6b206bf4~mv2.jpg', 1600, 1000 ), zv_img( 'b84849_f89b8ba73adb4a0f9025817ccebf6178~mv2.jpg', 1600, 1000 ) ),
-		'description'         => zv_sd_text( zv_opt( 'seo_home_desc' ) ?: zv_opt( 'footer_about' ) ),
+		'description'         => zv_sd_text( zv_seo_home( 'description' ) ?: zv_opt( 'footer_about' ) ),
 		'telephone'           => zv_opt( 'phone' ),
 		'email'               => zv_opt( 'email' ),
 		'address'             => zv_sd_address(),
@@ -475,7 +475,7 @@ function zv_sd_graph() {
 	);
 	// Name: the page's own name in the visitor's language (SEO titles are not translated on the free TranslatePress).
 	$trail        = zv_sd_trail();
-	$page['name'] = is_front_page() ? zv_sd_text( zv_opt( 'seo_home' ) ) : ( $trail ? zv_sd_text( end( $trail )[1] ) : '' );
+	$page['name'] = is_front_page() ? zv_sd_text( zv_seo_home( 'title' ) ) : ( $trail ? zv_sd_text( end( $trail )[1] ) : '' );
 	if ( '' === $page['name'] ) {
 		$page['name'] = zv_sd_text( wp_get_document_title() );
 	}
@@ -484,7 +484,7 @@ function zv_sd_graph() {
 	}
 	$desc = '';
 	if ( is_front_page() ) {
-		$desc = zv_opt( 'seo_home_desc' );
+		$desc = zv_seo_home( 'description' );
 	} elseif ( is_post_type_archive( 'ritual' ) ) {
 		$desc = zv_opt( 'seo_rituals_desc' );
 	} elseif ( is_tax( 'area' ) ) {

@@ -162,6 +162,9 @@ add_action( 'admin_post_zv_jobs', function () {
 	}
 	update_option( 'zv_jobs', $data );
 	update_option( 'zv_jobs_setup', '1' );
+	if ( isset( $in['job_success'] ) ) {
+		zv_settings_put( array( 'job_success' => (string) $in['job_success'] ) ); // kept with the site settings
+	}
 	wp_safe_redirect( admin_url( 'admin.php?page=zv-jobs&saved=1' ) );
 	exit;
 } );
@@ -216,6 +219,11 @@ function zv_jobs_page() {
 				<h2><span class="zvj-step">3</span> Rules for every applicant</h2>
 				<label class="zvj-field"><span>Requirements line</span><small>Shown above the jobs. Leave it empty to hide it.</small><input type="text" name="requirements" value="<?php echo esc_attr( $d['requirements'] ); ?>"></label>
 				<label class="zvj-field"><span>Tick box on the application form</span><small>People must tick this box before they can send their application. Leave it empty to remove the box.</small><textarea name="confirmLabel" rows="2"><?php echo esc_textarea( $d['confirmLabel'] ); ?></textarea></label>
+			</section>
+
+			<section class="zvj-card">
+				<h2><span class="zvj-step">4</span> After someone applies</h2>
+				<label class="zvj-field"><span>Thank-you text</span><small>Shown on the page right after an application is sent. Applications are kept under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=zv_message' ) ); ?>">Messages</a>.</small><textarea name="job_success" rows="2"><?php echo esc_textarea( zv_opt( 'job_success' ) ); ?></textarea></label>
 			</section>
 
 			<?php if ( function_exists( 'zv_es_ready' ) && zv_es_ready() ) : ?>

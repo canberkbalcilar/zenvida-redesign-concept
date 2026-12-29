@@ -7,7 +7,7 @@
  *  - plans, "which is right", benefits table, founding perks, rules and payment & dates
  *    sit inside Section blocks.
  * Prices live in the Plans block only; the join calculator reads them from there.
- * Places left: Appearance → ZenVida settings → Siesta Club.
+ * Places left: the block "The first forty" on the page ("Siesta Club plans" on the older layout).
  * Lists are one item per line, fields separated with "|".
  */
 
@@ -37,9 +37,36 @@ function zv_club_eur( $n ) {
 }
 
 /** [left, total]; left is null when the places counter is not set. */
-function zv_club_places() {
-	$total = max( 1, (int) zv_opt( 'club_total' ) ?: 40 );
-	$raw   = trim( (string) zv_opt( 'club_left' ) );
+/** The blocks that hold the places counter: "The first forty" (editorial page), "Siesta Club plans" (older layout). */
+function zv_club_places_blocks() {
+	return array( 'zv/club-forty', 'zv/club-plans' );
+}
+
+/** The saved fields of the first such block on the page; null when the page has none. */
+function zv_club_places_holder( $post = null ) {
+	$post = get_post( $post );
+	$find = function ( $blocks ) use ( &$find ) {
+		foreach ( $blocks as $b ) {
+			if ( in_array( $b['blockName'], zv_club_places_blocks(), true ) ) {
+				return (array) $b['attrs'];
+			}
+			if ( ! empty( $b['innerBlocks'] ) && null !== ( $r = $find( $b['innerBlocks'] ) ) ) {
+				return $r;
+			}
+		}
+		return null;
+	};
+	return $post ? $find( parse_blocks( $post->post_content ) ) : null;
+}
+
+function zv_club_places( $a = null ) {
+	$a = is_array( $a ) && isset( $a['placesTotal'] ) ? $a : zv_club_places_holder(); // $a: the block being drawn, so the editor shows what is typed
+	if ( null === $a ) { // a page without such a block: the numbers typed in Site settings before 1.38
+		$old = (array) get_option( 'zv_settings', array() );
+		$a   = array( 'placesLeft' => $old['club_left'] ?? '', 'placesTotal' => $old['club_total'] ?? '' );
+	}
+	$raw   = trim( (string) ( $a['placesLeft'] ?? '' ) );
+	$total = max( 1, (int) ( $a['placesTotal'] ?? 0 ) ?: 40 );
 	return array( '' === $raw ? null : max( 0, min( $total, (int) $raw ) ), $total );
 }
 
@@ -168,6 +195,8 @@ add_action( 'init', function () {
 		'p2Items'   => "Everything in Gold, plus the 90-minute massages\nDeluxe Reflexology, Classic and Kobido facial massages\nSignature Rituals: Travel Recovery, Combined Massage, Energy Balance, Thai Andaluz, Full Body Reset\nBook any day, any time we are open\nCouples Retreat: your guest gets 15% off their portion\nUp to four rituals of 90 minutes or longer a month",
 		'p2Btn'     => 'Choose Platinum',
 		'note'      => 'Prices include 21% VAT. Not included in either plan: 30-minute Reflexology and Pregnancy Massage. Add-ons at menu price.',
+		'placesLeft'  => '',
+		'placesTotal' => '40',
 	), 'zv_render_club_plans', $in );
 
 	zv_register( 'club-fit', 'Siesta Club: which is right', 'groups', array(
@@ -499,3 +528,59 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 } );
+
+/**
+ * Once: the places counter typed under Site settings → Siesta Club moves into the block
+ * that holds it on each page that has one. Nothing on the page changes.
+ */
+add_action( 'init', function () {
+	if ( wp_installing() || get_option( 'zv_club_places_v' ) ) {
+		return;
+	}
+	update_option( 'zv_club_places_v', '1', false );
+	$old   = (array) get_option( 'zv_settings', array() );
+	$left  = trim( (string) ( $old['club_left'] ?? '' ) );
+	$total = trim( (string) ( $old['club_total'] ?? '' ) );
+	$total = '' === $total ? '40' : $total;
+	if ( '' === $left && '40' === $total ) {
+		return; // the block's own starting values
+	}
+	$hit = 0;
+	$put = function ( array $blocks ) use ( &$put, $left, $total, &$hit ) {
+		foreach ( $blocks as $i => $b ) {
+			if ( $hit ) {
+				break; // only the first one is read
+			}
+			if ( in_array( $b['blockName'] ?? '', zv_club_places_blocks(), true ) ) {
+				$at = (array) ( $b['attrs'] ?? array() );
+				$hit++;
+				if ( ! isset( $at['placesLeft'] ) && ! isset( $at['placesTotal'] ) ) {
+					if ( '' !== $left ) {
+						$at['placesLeft'] = $left;
+					}
+					if ( '40' !== $total ) {
+						$at['placesTotal'] = $total;
+					}
+					$blocks[ $i ]['attrs'] = $at;
+					$hit++;
+				}
+			} elseif ( ! empty( $b['innerBlocks'] ) ) {
+				$blocks[ $i ]['innerBlocks'] = $put( $b['innerBlocks'] );
+			}
+		}
+		return $blocks;
+	};
+	global $wpdb;
+	foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status IN ('publish','draft','private','future','pending') AND ( post_content LIKE '%wp:zv/club-forty%' OR post_content LIKE '%wp:zv/club-plans%' )" ) as $id ) {
+		$p = get_post( $id );
+		if ( ! $p ) {
+			continue;
+		}
+		$hit = 0;
+		$now = $put( parse_blocks( $p->post_content ) );
+		if ( $hit > 1 ) { // found, and its fields were empty
+			$wpdb->update( $wpdb->posts, array( 'post_content' => serialize_blocks( $now ) ), array( 'ID' => $id ) );
+			clean_post_cache( $id );
+		}
+	}
+}, 12 );

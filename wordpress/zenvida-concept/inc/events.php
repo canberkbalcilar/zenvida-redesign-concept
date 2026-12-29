@@ -399,3 +399,60 @@ add_action( 'init', function () {
 		zv_tx_write( $write );
 	}
 }, 41 );
+
+/* ------------------------------------------------- Events → Events page (admin) */
+
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'edit.php?post_type=zv_event', 'Events page', 'Events page', 'edit_others_posts', 'zv-events-page', 'zv_events_page_screen' );
+}, 25 );
+
+/** Title, intro and Google texts of the list of all events (kept with the site settings). */
+function zv_events_page_screen() {
+	$url = get_post_type_archive_link( 'zv_event' );
+	?>
+	<div class="wrap zvt zvj">
+		<h1>Events page</h1>
+		<p class="zvj-intro">The top of the page that lists all events<?php if ( $url ) : ?>: <a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">see the page ↗</a><?php endif; ?>. The events themselves are added under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=zv_event' ) ); ?>">Events</a>.</p>
+		<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore ?>
+			<div class="notice notice-success inline zvj-saved"><p><b>Saved.</b> The events page now shows your changes.</p></div>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="zv_events_page">
+			<?php wp_nonce_field( 'zv_events_page' ); ?>
+			<section class="zvj-card">
+				<h2><span class="zvj-step">1</span> Top of the page</h2>
+				<label class="zvj-field"><span>Title</span><input type="text" name="events_title" value="<?php echo esc_attr( zv_opt( 'events_title' ) ); ?>"></label>
+				<label class="zvj-field"><span>Intro</span><small>One or two sentences under the title. Leave it empty to show nothing.</small><textarea name="events_intro" rows="2"><?php echo esc_textarea( zv_opt( 'events_intro' ) ); ?></textarea></label>
+				<label class="zvj-field"><span>Text when nothing is planned</span><textarea name="events_empty" rows="2"><?php echo esc_textarea( zv_opt( 'events_empty' ) ); ?></textarea></label>
+			</section>
+			<section class="zvj-card">
+				<h2><span class="zvj-step">2</span> In Google</h2>
+				<p class="zvj-help">How this page appears in Google search results. Each event has its own box for this, at the bottom of its edit screen.</p>
+				<label class="zvj-field"><span>Title in Google</span><small>The whole title as Google shows it, up to 60 characters. Empty = the title above, followed by "at ZenVida Madrid".</small><input type="text" name="seo_events_title" value="<?php echo esc_attr( zv_opt( 'seo_events_title' ) ); ?>"></label>
+				<label class="zvj-field"><span>Description in Google</span><small>150 to 160 characters.</small><textarea name="seo_events_desc" rows="3"><?php echo esc_textarea( zv_opt( 'seo_events_desc' ) ); ?></textarea></label>
+			</section>
+			<?php if ( function_exists( 'zv_es_ready' ) && zv_es_ready() ) : ?>
+				<p class="zvj-help zvj-es"><span class="dashicons dashicons-translation" aria-hidden="true"></span> New or changed texts need a Spanish version too: after saving, open <a href="<?php echo esc_url( admin_url( 'admin.php?page=zv-translations' ) ); ?>">Translations</a> and search for them.</p>
+			<?php endif; ?>
+			<p><button type="submit" class="button button-primary button-hero">Save changes</button></p>
+		</form>
+	</div>
+	<?php
+}
+
+add_action( 'admin_post_zv_events_page', function () {
+	check_admin_referer( 'zv_events_page' );
+	if ( ! current_user_can( 'edit_others_posts' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	$in   = wp_unslash( $_POST ); // phpcs:ignore
+	$part = array();
+	foreach ( array( 'events_title', 'events_intro', 'events_empty', 'seo_events_title', 'seo_events_desc' ) as $k ) {
+		if ( isset( $in[ $k ] ) ) {
+			$part[ $k ] = (string) $in[ $k ];
+		}
+	}
+	zv_settings_put( $part );
+	wp_safe_redirect( admin_url( 'edit.php?post_type=zv_event&page=zv-events-page&saved=1' ) );
+	exit;
+} );
