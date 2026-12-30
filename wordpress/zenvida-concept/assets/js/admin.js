@@ -137,24 +137,69 @@ jQuery(function ($) {
   }
 
   /* Promo bar editor: the preview follows what is typed, and warns when the colours are hard to read */
+  /* Promo bar editor: live preview, colour and gradient pickers (WordPress's own), contrast warning */
   const pe = $('[data-zv-promo]');
   if (pe.length) {
-    const pv = pe.find('.zv-promo-pv'), esc = s => $('<i>').text(s).html();
-    const col = k => { const pick = pe.find('input[name="' + k + '_pick"]:checked').val(); return (pick === 'other' ? pe.find('input[name="' + k + '_other"]').val() : pick) || ''; };
-    const lum = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].reduce((a, c, i) => { c /= 255; return a + [0.2126, 0.7152, 0.0722][i] * (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); }, 0); };
-    const check = (bg, fg) => { const a = lum(bg), b = lum(fg); pe.find('[data-zv-contrast]').prop('hidden', (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5); };
-    const draw = () => {
-      const v = n => $.trim(pe.find('[name="' + n + '"]').val() || ''), bits = [];
-      if (v('title')) bits.push('<b>' + esc(v('title')) + '</b>');
-      if (v('text')) bits.push('<span>' + esc(v('text')) + '</span>');
-      if (v('end')) { const d = new Date(v('end') + 'T12:00:00'); if (!isNaN(d)) bits.push('<b>Until ' + d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'long' }) + '</b>'); }
-      const bg = /^#[0-9a-f]{6}$/i.test(col('bg')) ? col('bg') : '#191919', fg = /^#[0-9a-f]{6}$/i.test(col('fg')) ? col('fg') : '#FFFEF8';
-      pv.html((bits.join(' <i>·</i> ') || '<span>Your bar</span>') + (v('btn') ? ' <u>' + esc(v('btn')) + ' →</u>' : '') + '<em>×</em>').css({ background: bg, color: fg });
-      check(bg, fg);
+    const pv = pe.find('.zv-promo-pv'), esc = s => $('<i>').text(s).html(), PAGE = [255, 254, 248];
+    const val = n => $.trim(pe.find('[name="' + n + '"]').val() || '');
+    // '#rgb', '#rrggbb', '#rrggbbaa', 'rgb(…)' or 'rgba(…)' → [r, g, b, opacity]
+    const rgba = c => {
+      let m = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec($.trim(c));
+      if (m) {
+        const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+        return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)).concat(h.length === 8 ? parseInt(h.substr(6, 2), 16) / 255 : 1);
+      }
+      m = /^rgba?\(([^)]+)\)$/i.exec($.trim(c));
+      if (!m) return null;
+      const n = m[1].split(/[\s,\/]+/).filter(Boolean).map((x, i) => /%$/.test(x) ? parseFloat(x) / 100 * (i < 3 ? 255 : 1) : parseFloat(x));
+      return n.length >= 3 && !n.some(isNaN) ? [n[0], n[1], n[2], n.length > 3 ? n[3] : 1] : null;
     };
-    pe.on('input click', 'input[type=color]', function () { $(this).closest('label').find('input[type=radio]').prop('checked', true); });
-    pe.on('input change', 'input', draw);
-    check(col('bg') || '#191919', col('fg') || '#FFFEF8'); // the first preview comes from the server, with price codes filled in
+    const stops = v => (v.match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi) || []).map(rgba).filter(Boolean);
+    const over = (c, b) => [0, 1, 2].map(i => c[i] * c[3] + b[i] * (1 - c[3]));
+    const lum = c => c.reduce((a, x, i) => { x /= 255; return a + [0.2126, 0.7152, 0.0722][i] * (x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); }, 0);
+    // The text on the weakest part of the bar; a see-through colour is mixed with what is behind it.
+    const paint = () => {
+      const bg = val('bg') || '#191919', fg = val('fg') || '#FFFEF8', text = rgba(fg) || [255, 254, 248, 1];
+      let worst = 21;
+      stops(bg).forEach(s => { const b = over(s, PAGE), x = lum(b), y = lum(over(text, b)); worst = Math.min(worst, (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)); });
+      pv.css({ background: bg, color: fg });
+      pe.find('[data-zv-contrast]').prop('hidden', worst >= 4.5);
+    };
+    const draw = () => {
+      const bits = [];
+      if (val('title')) bits.push('<b>' + esc(val('title')) + '</b>');
+      if (val('text')) bits.push('<span>' + esc(val('text')) + '</span>');
+      if (val('end')) { const d = new Date(val('end') + 'T12:00:00'); if (!isNaN(d)) bits.push('<b>Until ' + d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'long' }) + '</b>'); }
+      pv.html((bits.join(' <i>·</i> ') || '<span>Your bar</span>') + (val('btn') ? ' <u>' + esc(val('btn')) + ' →</u>' : '') + '<em>×</em>');
+      paint();
+    };
+    const C = window.wp && wp.components, E = window.wp && wp.element, ready = !!(C && E && C.ColorPicker && C.GradientPicker);
+    const Solid = p => { const [c, set] = E.useState(p.start); return E.createElement(C.ColorPicker, { color: c, enableAlpha: true, onChange: v => { set(v); p.onPick(v); } }); };
+    const Grad = p => { const [g, set] = E.useState(p.start); return E.createElement(C.GradientPicker, { value: g, gradients: [], clearable: false, __experimentalIsRenderedInSidebar: true, onChange: v => { if (v) { set(v); p.onPick(v); } } }); };
+    pe.find('[data-zv-colour]').each(function () {
+      const box = $(this), hid = box.find('input[type=hidden]'), slot = box.find('[data-zv-picker]');
+      const kept = { custom: box.attr('data-solid'), gradient: box.attr('data-grad') };
+      let root = null;
+      const show = first => {
+        const pick = box.find('input[type=radio]:checked').val(), own = pick === 'custom' || pick === 'gradient';
+        slot.prop('hidden', !own);
+        if (!own) { if (!first) { hid.val(pick); paint(); } return; }
+        if (!first) { hid.val(kept[pick]); paint(); }
+        const onPick = v => { kept[pick] = v; hid.val(v); box.find('[data-zv-chip="' + (pick === 'gradient' ? 'grad' : 'solid') + '"]').css('background', v); paint(); };
+        if (!ready) { // the picker did not load: a plain colour box still works
+          slot.html('<input type="color" aria-label="Colour">').find('input').val((kept.custom || '#8a1f2b').slice(0, 7).toLowerCase()).on('input', function () { if (pick === 'custom') onPick(this.value); });
+          return;
+        }
+        const el = E.createElement(pick === 'gradient' ? Grad : Solid, { key: pick, start: kept[pick], onPick: onPick });
+        if (E.createRoot) { root = root || E.createRoot(slot[0]); root.render(el); } else { E.render(el, slot[0]); }
+      };
+      box.on('change', 'input[type=radio]', () => show(false));
+      show(true);
+    });
+    // Enter in the picker's own boxes must not save the whole form.
+    pe.find('form').on('keydown', '[data-zv-picker] input', e => { if (e.key === 'Enter') e.preventDefault(); });
+    pe.on('input change', 'input[type=text], input[type=date]', draw);
+    paint(); // the first preview comes from the server, with price codes filled in
   }
   $(document).on('click', '[data-zv-sure]', function (e) { if (!window.confirm($(this).attr('data-zv-sure'))) e.preventDefault(); });
 });

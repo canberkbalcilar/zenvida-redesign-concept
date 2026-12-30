@@ -26,6 +26,13 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.43.0 =
+* Promo bar: a full colour picker. "Custom colour" opens the colour square with the colour line, the opacity line and the colour code box, for the bar and for the text. The three brand colours stay as quick choices.
+* Promo bar: the bar can be a gradient (one colour that turns into another). Choose "Gradient", click a point to change its colour, and set the type (Linear or Radial) and the angle.
+* The warning about text that is hard to read also counts opacity and every colour of a gradient.
+* Event tickets: a refund made in Stripe itself now reaches the website. When all the money goes back, the booking becomes "Refunded in Stripe", its places are free again, a used discount code gets its use back and the guest receives the refund email. When only a part goes back, the booking and its places stay and the guest list shows the amount.
+* To switch this on, add the event charge.refunded to the webhook in Stripe (Developers → Webhooks → your endpoint → the list of events). Refunds made with the Refund button of the guest list work as before.
+
 = 1.42.0 =
 * New: Site settings → Promo bar. The bar above the header now has its own screen with a list of every bar you make: last Christmas, next Easter, the everyday one. Switch a bar on or off, give it a first and a last day, and it starts and ends by itself. "Run it again" on a bar that has ended moves its days to the next year and switches it on, so nothing is typed twice. When two bars fit the same day, the one that started last is shown.
 * New: each promo bar has its own bar colour and text colour: the three brand colours (Black, Ivory, Narvik) or any other colour. The screen shows the bar as you type and warns when the two colours are hard to read together.

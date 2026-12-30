@@ -8,7 +8,8 @@
  *   (both optional). When two fit, the one that started last wins, so "Christmas, 1 to 31 December"
  *   goes in front of an everyday bar without dates and hands back by itself.
  * - Switching on a bar whose last day has passed moves its days to the next year they fit.
- * - Each bar has its own bar colour and text colour: the three brand colours, or any other.
+ * - Each bar has its own bar colour and text colour: the three brand colours, any colour from the
+ *   picker (with its opacity), and for the bar also a gradient.
  * - The days are checked again in the browser, so a page kept by a cache changes on time too.
  *
  * Stored in the option zv_promos (a list). Before 1.42.0 there was one bar in Site settings:
@@ -28,6 +29,66 @@ function zv_promo_palette() {
 	return array( '#191919' => 'Black', '#FFFEF8' => 'Ivory', '#E8E4DA' => 'Narvik' );
 }
 
+/** A colour from the picker: #RGB, #RRGGBB or #RRGGBBAA (the last two digits are the opacity). '' when it is not one. */
+function zv_promo_colour( $v ) {
+	$v = strtoupper( trim( (string) $v ) );
+	if ( preg_match( '/^#([0-9A-F])([0-9A-F])([0-9A-F])$/', $v, $m ) ) {
+		$v = '#' . $m[1] . $m[1] . $m[2] . $m[2] . $m[3] . $m[3];
+	}
+	if ( ! preg_match( '/^#[0-9A-F]{6}([0-9A-F]{2})?$/', $v ) ) {
+		return '';
+	}
+	return 'FF' === substr( $v, 7 ) ? substr( $v, 0, 7 ) : $v;
+}
+
+/**
+ * A gradient as the picker writes it: linear-gradient(135deg,rgb(25,25,25) 0%,#8a1f2b 100%) or
+ * radial-gradient(…). It goes into a style attribute, so only what a gradient needs gets through:
+ * numbers, colours and a short list of words. '' for anything else.
+ */
+function zv_promo_gradient( $v ) {
+	$v = strtolower( trim( preg_replace( '/\s+/', ' ', (string) $v ) ) );
+	if ( strlen( $v ) > 600 || ! preg_match( '/^(linear|radial)-gradient\([a-z0-9#%.,() -]+\)$/', $v ) ) {
+		return '';
+	}
+	preg_match_all( '/[a-z]+/', preg_replace( '/#[0-9a-f]{3,8}\b/', '', $v ), $m );
+	if ( array_diff( $m[0], array( 'linear', 'radial', 'gradient', 'rgb', 'rgba', 'deg', 'at', 'to', 'circle', 'ellipse', 'center', 'top', 'bottom', 'left', 'right' ) ) ) {
+		return '';
+	}
+	$depth = 0;
+	$last  = strlen( $v ) - 1;
+	for ( $i = 0; $i <= $last; $i++ ) {
+		$depth += '(' === $v[ $i ] ? 1 : ( ')' === $v[ $i ] ? -1 : 0 );
+		if ( $depth > 2 || $depth < 0 || ( 0 === $depth && ')' === $v[ $i ] && $i < $last ) ) {
+			return '';
+		}
+	}
+	return 0 === $depth && zv_promo_colours( $v ) ? $v : '';
+}
+
+/** One colour as array( r, g, b, opacity 0 to 1 ), or null. Reads #hex and rgb()/rgba(). */
+function zv_promo_rgba( $c ) {
+	$c = trim( (string) $c );
+	if ( preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $c, $m ) ) {
+		$h = 3 === strlen( $m[1] ) ? $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2] : $m[1];
+		return array( hexdec( substr( $h, 0, 2 ) ), hexdec( substr( $h, 2, 2 ) ), hexdec( substr( $h, 4, 2 ) ), 8 === strlen( $h ) ? hexdec( substr( $h, 6, 2 ) ) / 255 : 1.0 );
+	}
+	if ( preg_match( '/^rgba?\(([^)]+)\)$/i', $c, $m ) ) {
+		$n = preg_split( '/[\s,\/]+/', trim( $m[1] ), -1, PREG_SPLIT_NO_EMPTY );
+		if ( count( $n ) >= 3 ) {
+			$num = fn( $x, $full ) => '%' === substr( $x, -1 ) ? (float) $x / 100 * $full : (float) $x;
+			return array( min( 255, $num( $n[0], 255 ) ), min( 255, $num( $n[1], 255 ) ), min( 255, $num( $n[2], 255 ) ), isset( $n[3] ) ? max( 0, min( 1, $num( $n[3], 1 ) ) ) : 1.0 );
+		}
+	}
+	return null;
+}
+
+/** Every colour in a bar colour: the one colour, or each stop of a gradient. */
+function zv_promo_colours( $v ) {
+	preg_match_all( '/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/i', (string) $v, $m );
+	return array_values( array_filter( array_map( 'zv_promo_rgba', $m[0] ) ) );
+}
+
 function zv_promo_clean( $p ) {
 	$p   = is_array( $p ) ? $p : array();
 	$day = fn( $k ) => preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $p[ $k ] ?? '' ) ) ? (string) $p[ $k ] : '';
@@ -40,8 +101,8 @@ function zv_promo_clean( $p ) {
 		'end'   => $day( 'end' ),
 		'btn'   => sanitize_text_field( (string) ( $p['btn'] ?? '' ) ),
 		'url'   => esc_url_raw( trim( (string) ( $p['url'] ?? '' ) ) ),
-		'bg'    => strtoupper( sanitize_hex_color( (string) ( $p['bg'] ?? '' ) ) ?: ZV_PROMO_BG ),
-		'fg'    => strtoupper( sanitize_hex_color( (string) ( $p['fg'] ?? '' ) ) ?: ZV_PROMO_FG ),
+		'bg'    => zv_promo_gradient( $p['bg'] ?? '' ) ?: ( zv_promo_colour( $p['bg'] ?? '' ) ?: ZV_PROMO_BG ),
+		'fg'    => zv_promo_colour( $p['fg'] ?? '' ) ?: ZV_PROMO_FG,
 		'on'    => empty( $p['on'] ) ? '' : '1',
 	);
 	if ( '' !== $out['start'] && '' !== $out['end'] && $out['start'] > $out['end'] ) { // typed the wrong way round
@@ -130,21 +191,30 @@ function zv_promo_now() {
 	return null;
 }
 
-/** WCAG contrast of two colours, 1 (the same) to 21 (black on white). */
-function zv_promo_contrast( $a, $b ) {
-	$lum = function ( $hex ) {
-		$hex = ltrim( (string) $hex, '#' );
-		$hex = 3 === strlen( $hex ) ? $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2] : str_pad( $hex, 6, '0' );
-		$l   = 0;
+/**
+ * How well the text reads on the bar: WCAG contrast, 1 (the same) to 21 (black on white).
+ * A see-through colour is mixed with what is behind it (the page behind the bar, the bar behind
+ * the text). For a gradient this is its weakest stop.
+ */
+function zv_promo_contrast( $bg, $fg ) {
+	$over = fn( $c, $b ) => array( $c[0] * $c[3] + $b[0] * ( 1 - $c[3] ), $c[1] * $c[3] + $b[1] * ( 1 - $c[3] ), $c[2] * $c[3] + $b[2] * ( 1 - $c[3] ) );
+	$lum  = function ( $c ) {
+		$l = 0;
 		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $w ) {
-			$c  = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
-			$l += $w * ( $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 ) );
+			$x  = $c[ $i ] / 255;
+			$l += $w * ( $x <= 0.03928 ? $x / 12.92 : pow( ( $x + 0.055 ) / 1.055, 2.4 ) );
 		}
 		return $l;
 	};
-	$x = $lum( $a );
-	$y = $lum( $b );
-	return ( max( $x, $y ) + 0.05 ) / ( min( $x, $y ) + 0.05 );
+	$text  = zv_promo_rgba( $fg ) ?: array( 255, 254, 248, 1.0 );
+	$worst = 21;
+	foreach ( zv_promo_colours( $bg ) ?: array( array( 25, 25, 25, 1.0 ) ) as $stop ) {
+		$b     = $over( $stop, array( 255, 254, 248 ) ); // the page is ivory
+		$x     = $lum( $b );
+		$y     = $lum( $over( $text, $b ) );
+		$worst = min( $worst, ( max( $x, $y ) + 0.05 ) / ( min( $x, $y ) + 0.05 ) );
+	}
+	return $worst;
 }
 
 /** The bar's own colours as CSS variables; nothing for the standard black bar, which keeps its look. */
@@ -224,6 +294,19 @@ add_action( 'init', 'zv_promos', 30 ); // the one bar of Site settings moves int
 add_action( 'admin_menu', function () {
 	add_submenu_page( 'zv-settings', 'Promo bar', 'Promo bar', ZV_PROMO_CAP, 'zv-promos', 'zv_promos_screen' );
 }, 11 );
+
+// The colour picker of the editor is WordPress's own (the one of the page editor).
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( false === strpos( (string) $hook, 'zv-promos' ) || ! isset( $_GET['edit'] ) ) { // phpcs:ignore
+		return;
+	}
+	wp_enqueue_script( 'wp-components' );
+	wp_enqueue_style( 'wp-components' );
+	$admin = wp_scripts()->query( 'zv-admin' );
+	if ( $admin ) {
+		$admin->deps = array_values( array_unique( array_merge( $admin->deps, array( 'wp-element', 'wp-components' ) ) ) );
+	}
+}, 20 );
 
 function zv_promos_url( array $args = array() ) {
 	return add_query_arg( array_merge( array( 'page' => 'zv-promos' ), $args ), admin_url( 'admin.php' ) );
@@ -351,15 +434,24 @@ function zv_promo_editor( $id ) {
 		$p['name'] = '';
 	}
 	$palette = zv_promo_palette();
-	$colour  = function ( $key, $label, $help ) use ( $p, $palette ) {
+	// The brand colours, then "Custom colour" and (for the bar) "Gradient": both open the picker below (assets/js/admin.js).
+	$colour = function ( $key, $label, $help, $gradient ) use ( $p, $palette ) {
 		$val   = $p[ $key ];
-		$other = ! isset( $palette[ $val ] );
-		echo '<div class="zvj-field zv-promo-colour" data-zv-colour="' . esc_attr( $key ) . '"><span>' . esc_html( $label ) . '</span><small>' . esc_html( $help ) . '</small><div class="zv-promo-swatches">';
+		$grad  = $gradient ? zv_promo_gradient( $val ) : '';
+		$brand = isset( $palette[ $val ] );
+		$pick  = $grad ? 'gradient' : ( $brand ? $val : 'custom' );
+		$solid = ! $grad && ! $brand ? $val : '#8A1F2B';
+		$grad  = $grad ?: 'linear-gradient(135deg,rgb(25,25,25) 0%,rgb(138,31,43) 100%)';
+		echo '<div class="zvj-field zv-promo-colour" data-zv-colour="' . esc_attr( $key ) . '" data-solid="' . esc_attr( $solid ) . '"' . ( $gradient ? ' data-grad="' . esc_attr( $grad ) . '"' : '' ) . '><span>' . esc_html( $label ) . '</span><small>' . esc_html( $help ) . '</small>';
+		echo '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $val ) . '"><div class="zv-promo-swatches">';
 		foreach ( $palette as $hex => $name ) {
-			echo '<label><input type="radio" name="' . esc_attr( $key ) . '_pick" value="' . esc_attr( $hex ) . '"' . checked( $val, $hex, false ) . '><i style="background:' . esc_attr( $hex ) . '"></i><b>' . esc_html( $name ) . '</b></label>';
+			echo '<label><input type="radio" name="' . esc_attr( $key ) . '_pick" value="' . esc_attr( $hex ) . '"' . checked( $pick, $hex, false ) . '><i style="background:' . esc_attr( $hex ) . '"></i><b>' . esc_html( $name ) . '</b></label>';
 		}
-		echo '<label class="zv-promo-other"><input type="radio" name="' . esc_attr( $key ) . '_pick" value="other"' . checked( $other, true, false ) . '><input type="color" name="' . esc_attr( $key ) . '_other" value="' . esc_attr( strtolower( $other ? $val : '#8A1F2B' ) ) . '" aria-label="' . esc_attr( $label ) . ': another colour"><b>Another colour</b></label>';
-		echo '</div></div>';
+		echo '<label><input type="radio" name="' . esc_attr( $key ) . '_pick" value="custom"' . checked( $pick, 'custom', false ) . '><i data-zv-chip="solid" style="background:' . esc_attr( $solid ) . '"></i><b>Custom colour</b></label>';
+		if ( $gradient ) {
+			echo '<label><input type="radio" name="' . esc_attr( $key ) . '_pick" value="gradient"' . checked( $pick, 'gradient', false ) . '><i data-zv-chip="grad" style="background:' . esc_attr( $grad ) . '"></i><b>Gradient</b></label>';
+		}
+		echo '</div><div class="zv-promo-picker" data-zv-picker hidden></div></div>';
 	};
 	?>
 	<div class="wrap zvt zvj zv-promos" data-zv-promo>
@@ -368,7 +460,7 @@ function zv_promo_editor( $id ) {
 		<div class="zv-promo-sticky">
 			<p class="zvj-help">This is how it will look:</p>
 			<?php echo zv_promo_preview( $p ); // phpcs:ignore ?>
-			<p class="zv-promo-warn" data-zv-contrast hidden>These two colours are hard to read together. Choose a lighter or a darker text colour.</p>
+			<p class="zv-promo-warn" data-zv-contrast hidden>The text is hard to read on this bar. Choose a lighter or a darker text colour.</p>
 		</div>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="zv_promo_save"><input type="hidden" name="id" value="<?php echo esc_attr( $p['id'] ); ?>">
@@ -385,8 +477,8 @@ function zv_promo_editor( $id ) {
 			<section class="zvj-card">
 				<h2><span class="zvj-step">2</span> Colours</h2>
 				<?php
-				$colour( 'bg', 'Bar colour', 'The three brand colours, or any other colour.' );
-				$colour( 'fg', 'Text colour', 'The text, the link and the × use this colour.' );
+				$colour( 'bg', 'Bar colour', 'A brand colour, your own colour, or a gradient (one colour that turns into another).', true );
+				$colour( 'fg', 'Text colour', 'The text, the link and the × use this colour.', false );
 				?>
 			</section>
 			<section class="zvj-card">
@@ -426,7 +518,7 @@ add_action( 'admin_post_zv_promo_save', function () {
 	}
 	foreach ( array( 'bg', 'fg' ) as $k ) {
 		$pick      = (string) ( $in[ $k . '_pick' ] ?? '' );
-		$row[ $k ] = 'other' === $pick ? (string) ( $in[ $k . '_other' ] ?? '' ) : $pick;
+		$row[ $k ] = isset( zv_promo_palette()[ $pick ] ) ? $pick : (string) ( $in[ $k ] ?? '' ); // a brand colour, or what the picker wrote
 	}
 	$row = zv_promo_clean( $row );
 	$all = zv_promos();

@@ -477,7 +477,13 @@ form:not(.is-hiring) .zvj-open{opacity:.55}
 .zv-promo-swatches input[type=radio]{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
 .zv-promo-swatches i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:0 0 auto}
 .zv-promo-swatches b{font-weight:500}
-.zv-promo-swatches input[type=color]{width:34px;height:30px;padding:0;border:0;background:none;position:relative;z-index:1;cursor:pointer}
+.zv-promo-swatches i[data-zv-chip]{background-color:#fff}
+.zv-promo-picker{margin-top:14px;padding:16px;border:1px solid #c3c4c7;border-radius:8px;background:#fff;width:312px;max-width:100%;box-sizing:border-box}
+.zv-promo-picker[hidden]{display:none}
+.zv-promo-picker input[type=color]{width:64px;height:40px;padding:0;border:0;background:none;cursor:pointer}
+.zv-promo-picker .components-color-picker{width:100%}
+.zv-promo-picker .react-colorful{width:100%!important}
+.zv-promo-pv{background-clip:padding-box}
 .zv-promo-swatches label:has(input[type=radio]:checked){border-color:#2271b1;box-shadow:0 0 0 2px #2271b1}
 .zv-promo-swatches label:has(input[type=radio]:focus-visible){outline:2px solid #2271b1;outline-offset:3px}
 .zv-promo-onoff{display:flex;align-items:center;gap:10px;font-size:14px}

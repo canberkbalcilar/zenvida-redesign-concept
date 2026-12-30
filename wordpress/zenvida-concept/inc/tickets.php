@@ -793,6 +793,88 @@ function zv_tk_refund( $id, $notify = true ) {
 	return true;
 }
 
+/** The paid order that belongs to a Stripe payment (pi_…), or null. */
+function zv_tk_order_by_pi( $pi ) {
+	global $wpdb;
+	if ( ! preg_match( '/^pi_[A-Za-z0-9]+$/', (string) $pi ) ) {
+		return null;
+	}
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'zv_order' AND meta_value LIKE %s LIMIT 5", '%' . $wpdb->esc_like( '"' . $pi . '"' ) . '%' ) );
+	foreach ( (array) $ids as $id ) {
+		$o = zv_tk_order( $id );
+		if ( $o && (string) $o['pi'] === (string) $pi ) {
+			return $o;
+		}
+	}
+	return null;
+}
+
+/**
+ * Stripe says money went back on a payment (charge.refunded).
+ *
+ * Refunds the site makes itself (the Refund button, a cancelled event, a payment that came too
+ * late or twice) arrive here too and change nothing: they carry the site's mark and the site has
+ * already done its part. A refund made in Stripe itself:
+ * - all of the money: the booking becomes "refunded", its places are free again, the discount
+ *   code gets its use back and the guest receives the refund email;
+ * - a part of the money: the booking and its places stay, and the guest list shows the amount.
+ */
+function zv_tk_stripe_refunded( array $ch ) {
+	$pi = (string) ( $ch['payment_intent'] ?? '' );
+	$o  = zv_tk_order( (int) ( $ch['metadata']['order'] ?? 0 ) );
+	if ( ! $o || (string) $o['pi'] !== $pi ) { // a second payment of the same booking, or a payment without the mark
+		$o = zv_tk_order_by_pi( $pi );
+	}
+	if ( ! $o || 'paid' !== $o['status'] ) {
+		return true; // not a ticket of this site, or already refunded
+	}
+	$list = zv_tk_stripe( 'GET', 'refunds', array( 'payment_intent' => $pi, 'limit' => 50 ) );
+	if ( is_wp_error( $list ) ) {
+		return $list;
+	}
+	$back  = 0;
+	$other = false; // a refund that was not made by this site
+	foreach ( (array) ( $list['data'] ?? array() ) as $r ) {
+		if ( in_array( (string) ( $r['status'] ?? '' ), array( 'failed', 'canceled' ), true ) ) {
+			continue;
+		}
+		$back += (int) ( $r['amount'] ?? 0 );
+		$other = $other || empty( $r['metadata']['order'] );
+	}
+	if ( ! $other || $back <= 0 ) {
+		return true;
+	}
+	if ( ! zv_tk_lock( 'pay' ) ) {
+		return new WP_Error( 'busy', 'Busy, try again.' );
+	}
+	$o = zv_tk_order_fresh( $o['id'] );
+	if ( ! $o || 'paid' !== $o['status'] ) {
+		zv_tk_unlock( 'pay' );
+		return true;
+	}
+	$paid = max( (int) $o['total'], (int) ( $ch['amount'] ?? 0 ) );
+	if ( ! empty( $ch['refunded'] ) || $back >= $paid ) {
+		$o['status']     = 'refunded';
+		$o['refund_via'] = 'stripe';
+		unset( $o['part_refunded'] );
+		zv_tk_log( $o, 'Refunded in Stripe · ' . zv_tk_money( $back, 'en' ) );
+		zv_tk_save_order( $o );
+		zv_tk_unlock( 'pay' );
+		if ( $o['code'] ) {
+			zv_tk_code_used( $o['code'], -1 );
+		}
+		zv_tk_send_refund( zv_tk_order( $o['id'] ) );
+		return true;
+	}
+	if ( (int) ( $o['part_refunded'] ?? 0 ) !== $back ) {
+		$o['part_refunded'] = $back;
+		zv_tk_log( $o, 'Part refunded in Stripe · ' . zv_tk_money( $back, 'en' ) . ' of ' . zv_tk_money( $paid, 'en' ) . ' · the booking stays' );
+		zv_tk_save_order( $o );
+	}
+	zv_tk_unlock( 'pay' );
+	return true;
+}
+
 /* ------------------------------------------------------- Stripe webhook */
 
 add_action( 'rest_api_init', function () {
@@ -843,6 +925,12 @@ function zv_tk_webhook( WP_REST_Request $req ) {
 	if ( in_array( $type, array( 'checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.expired' ), true ) && ! empty( $obj['id'] ) && ! empty( $obj['metadata']['order'] ) ) { // only our ticket payments
 		$r = zv_tk_sync_session( (string) $obj['id'] );
 		if ( is_wp_error( $r ) && 'order' !== $r->get_error_code() ) {
+			return new WP_REST_Response( array( 'error' => $r->get_error_message() ), 500 ); // Stripe tries again later
+		}
+	}
+	if ( 'charge.refunded' === $type && ! empty( $obj['payment_intent'] ) ) {
+		$r = zv_tk_stripe_refunded( $obj );
+		if ( is_wp_error( $r ) ) {
 			return new WP_REST_Response( array( 'error' => $r->get_error_message() ), 500 ); // Stripe tries again later
 		}
 	}
