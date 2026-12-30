@@ -20,6 +20,11 @@
         ? h('img', { src: p.attributes[k] || fallback, className: cls, alt: '', onClick: open, title: 'Click to change the image', style: { cursor: 'pointer' } })
         : h(Button, { variant: 'secondary', onClick: open, className: 'zv-img-btn' }, 'Choose image') }));
 
+  // A colour choice in the side panel: the brand colours, two reds, and "Custom" for any other colour.
+  const OFFER_COLOURS = [{ name: 'Black', color: '#191919' }, { name: 'Ivory', color: '#FFFEF8' }, { name: 'Narvik', color: '#E8E4DA' }, { name: 'Cream', color: '#F6F4EC' }, { name: 'Dark red', color: '#8A1F2B' }, { name: 'Red', color: '#E5383B' }, { name: 'Green', color: '#2F6B4F' }];
+  const offerColour = (p, k, label, help) => h(wp.components.BaseControl, { key: k, label, help, __nextHasNoMarginBottom: true },
+    h(wp.components.ColorPalette, { colors: OFFER_COLOURS, value: p.attributes[k] || undefined, enableAlpha: true, clearable: true, onChange: v => p.setAttributes({ [k]: v || '' }) }));
+
   const F = {
     text: (p, k, label, help) => h(TextControl, { key: k, label, help, value: p.attributes[k] || '', onChange: upd(p, k) }),
     area: (p, k, label, help) => h(TextareaControl, { key: k, label, help, value: p.attributes[k] || '', onChange: upd(p, k) }),
@@ -224,6 +229,14 @@
   ssrBlock('gift-builder', 'Gift card builder', p => [
     F.text(p, 'eyebrow', 'Small line above the title'), F.text(p, 'title', 'Title', 'Put <em> and </em> around a word for italics.'), F.area(p, 'text', 'Intro text'),
     F.text(p, 'amounts', 'Amounts (€)', 'Comma separated, e.g. 50, 100, 150'), F.text(p, 'btnLabel', 'Button text'), F.area(p, 'note', 'Small print under the button'),
+    h('hr', { key: 'offer-hr' }), h('p', { key: 'offer-h', style: { fontWeight: 600, margin: '0 0 8px' } }, 'Offer note under the amounts'),
+    F.area(p, 'offerText', 'Text', 'Shown in colour under the amounts. Write {pay} where the price after the discount goes, e.g. A 30% discount coupon will be applied automatically at checkout. You will pay {pay}. Leave empty for no note.'),
+    F.area(p, 'offerTextEs', 'The same text in Spanish', 'For visitors on the Spanish site. Empty = they see the English text.'),
+    h(TextControl, { key: 'offerPct', type: 'number', min: 0, max: 95, label: 'Discount (%)', help: 'Used for {pay}: with 30, a €50 card shows €35.', value: p.attributes.offerPct || '', onChange: upd(p, 'offerPct') }),
+    h(TextControl, { key: 'offerEnd', type: 'datetime-local', label: 'Offer ends', help: 'Madrid time. The note disappears by itself after this moment. Leave empty to keep it until you delete the text.', value: p.attributes.offerEnd || '', onChange: upd(p, 'offerEnd') }),
+    offerColour(p, 'offerColor', 'Text colour', 'No colour chosen = dark red.'),
+    offerColour(p, 'offerBg', 'Background colour', 'No colour chosen = light cream.'),
+    h('hr', { key: 'offer-hr2' }),
     F.area(p, 'points', 'Good to know, under the card', 'One per line: title | text')], 'Rituals and prices come from Rituals automatically. Requests arrive under Messages. With a Gift Up ID (Site settings → Contact form & gift cards) visitors choose an amount and pay online instead.');
   reg('packs', function (p) {
     const a = p.attributes, plans = a.layout === 'plans';

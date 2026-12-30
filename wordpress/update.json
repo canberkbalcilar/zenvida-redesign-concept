@@ -1,10 +1,19 @@
 {
-  "version": "1.44.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.44.0",
+  "version": "1.45.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.45.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.45.0",
+      "items": [
+        "Gift Cards page: an offer note under the amounts, for example \"A 30% discount coupon will be applied automatically at checkout. You will pay €35.\" Write {pay} in the text and the price follows the amount the visitor picks.",
+        "You manage it on the Gift Cards page: click the gift card builder and look in the panel on the right, under \"Offer note under the amounts\". There you set the text, the same text in Spanish, the discount in % and when the offer ends (Madrid time). After that moment the note disappears by itself.",
+        "The text colour and the background colour of the note can be chosen in the same panel: the brand colours, two reds, a green, or any other colour.",
+        "The note only informs the visitor. The discount itself is still set in Gift Up."
+      ]
+    },
     {
       "version": "1.44.0",
       "items": [
@@ -51,14 +60,6 @@
         "New: the same screen decides what else the \"What\" box lists (the areas, \"Help me choose\") and which ritual the photo at the top of the Rituals page names as \"Most booked\".",
         "Until the screen is saved, every list shows what it showed before.",
         "Change: the \"Featured ritual\" field of the Rituals hero block is replaced by a note that points to the new screen."
-      ]
-    },
-    {
-      "version": "1.39.0",
-      "items": [
-        "New: the panel tells you when the booking system has a service the website does not show yet. A box on the Dashboard and on the Rituals screens lists services with no ritual page and durations a ritual does not list.",
-        "New: \"Create a draft page\" makes a draft ritual with the name, durations, prices and booking connection of that service. Nobody sees it until it is published. \"Add N min to the ritual\" adds a missing duration. \"Not needed\" hides a line; the service stays bookable in the booking widget.",
-        "Fix: service names with a price in cents (e.g. \"49.50€\") are shown without the price in the panel."
       ]
     }
   ]

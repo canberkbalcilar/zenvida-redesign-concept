@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.45.0 =
+* Gift Cards page: an offer note under the amounts, for example "A 30% discount coupon will be applied automatically at checkout. You will pay €35." Write {pay} in the text and the price follows the amount the visitor picks.
+* You manage it on the Gift Cards page: click the gift card builder and look in the panel on the right, under "Offer note under the amounts". There you set the text, the same text in Spanish, the discount in % and when the offer ends (Madrid time). After that moment the note disappears by itself.
+* The text colour and the background colour of the note can be chosen in the same panel: the brand colours, two reds, a green, or any other colour.
+* The note only informs the visitor. The discount itself is still set in Gift Up.
+
 = 1.44.0 =
 * Popups: Spanish next to the English. The popup screen has a new box "In Spanish" with the small line, the title, the text and the button text. Visitors on the Spanish site see these; a field left empty shows its English text.
 * The screen warns when a popup has no Spanish yet, and a new button "Preview in Spanish" shows the saved popup on the Spanish site.

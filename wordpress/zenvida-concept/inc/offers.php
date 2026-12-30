@@ -39,6 +39,13 @@ add_action( 'init', function () {
 		'amounts'   => '50, 100, 150, 200, 250, 300',
 		'btnLabel'  => 'Request my gift card',
 		'note'      => 'We email you a secure payment link within the hour (10:00–21:00).',
+		// A line under the amounts while an offer runs. {pay} = the chosen amount less the discount.
+		'offerText'   => '',
+		'offerTextEs' => '',
+		'offerPct'    => '',
+		'offerEnd'    => '', // "2027-01-02T23:59", Madrid time; empty = until the text is removed
+		'offerColor'  => '', // text colour and background of the line; empty = the theme's own
+		'offerBg'     => '',
 		'points'    => "Good for 6 months | From the day it is sent. The date is printed on the card.\nAny ritual they like | They can change to a different ritual of the same value, or pay the difference.\nPrefer a printed card? | Pick one up at reception, in a ZenVida envelope. Calle de la Cruz, 16.",
 	), 'zv_render_gift_builder', $in_section );
 }, 20 );
@@ -104,6 +111,32 @@ function zv_pack_price( $price ) {
 	return '<b>' . zv_e( $price ) . '</b>';
 }
 
+/**
+ * The offer line under the amounts of the gift card builder ("A 30% discount coupon … You will pay €35.").
+ * The studio writes it on the Gift Cards page; {pay} follows the amount the visitor picks (assets/js/forms.js).
+ * After the end date it is gone: here when the page is built, and in the visitor's browser on a cached page.
+ */
+function zv_gift_offer( $a, $amount ) {
+	$en   = trim( (string) ( $a['offerText'] ?? '' ) );
+	$es   = trim( (string) ( $a['offerTextEs'] ?? '' ) );
+	$text = ( 'es' === zv_lang() && '' !== $es ) ? $es : $en;
+	if ( '' === $text ) {
+		return '';
+	}
+	$pct    = max( 0, min( 95, (int) preg_replace( '/\D/', '', (string) ( $a['offerPct'] ?? '' ) ) ) );
+	$end    = zv_popup_time( (string) ( $a['offerEnd'] ?? '' ) );
+	$editor = defined( 'REST_REQUEST' ) && REST_REQUEST; // the preview inside the page editor
+	if ( $end && $end < time() ) {
+		return $editor ? '<p class="gift-offer ended">This offer note ended on ' . esc_html( wp_date( 'j F Y, H:i', $end ) ) . '. Visitors no longer see it.</p>' : '';
+	}
+	$pay   = zv_tk_money( (int) round( $amount * ( 100 - $pct ) ), null, true );
+	$fg    = zv_promo_colour( $a['offerColor'] ?? '' ); // '' for anything that is not a colour code
+	$bg    = zv_promo_colour( $a['offerBg'] ?? '' );
+	$style = ( $fg ? '--go-fg:' . $fg . ';' : '' ) . ( $bg ? '--go-bg:' . $bg . ';' : '' );
+	return '<p class="gift-offer"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . ' data-gift-offer data-no-translation data-pct="' . $pct . '" data-end="' . ( $end * 1000 ) . '" data-text="' . esc_attr( $text ) . '">'
+		. esc_html( str_replace( '{pay}', $pay, $text ) ) . '</p>';
+}
+
 function zv_render_gift_builder( $a ) {
 	zv_forms_script();
 	$online  = (bool) zv_giftup_id(); // paid on the page through Gift Up, see inc/giftup.php
@@ -141,6 +174,7 @@ function zv_render_gift_builder( $a ) {
 		}
 		$options .= '</optgroup>';
 	}
+	$offer = zv_gift_offer( $a, $first );
 	$chips = implode( '', array_map( fn( $v ) => '<button type="button" class="chip" data-amount="' . (int) $v . '" aria-pressed="' . ( $v === $first ? 'true' : 'false' ) . '">€' . (int) $v . '</button>', $amounts ) );
 
 	$head = ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
@@ -167,7 +201,7 @@ function zv_render_gift_builder( $a ) {
 		. '<form class="zform gift-form" data-zv-form="gift" novalidate>'
 		. '<fieldset><legend><span>1</span>What would you like to give?</legend>'
 		. ( $online ? '' : '<div class="seg gift-type" role="radiogroup"><button type="button" role="radio" aria-checked="true" data-type="amount">An amount</button><button type="button" role="radio" aria-checked="false" data-type="ritual">A ritual</button></div>' )
-		. '<div class="gift-amount"><div class="chips">' . $chips . '<label class="gift-other">Other €<input type="number" min="10" max="1000" step="5" inputmode="numeric" aria-label="Other amount in euros"></label></div></div>'
+		. '<div class="gift-amount"><div class="chips">' . $chips . '<label class="gift-other">Other €<input type="number" min="10" max="1000" step="5" inputmode="numeric" aria-label="Other amount in euros"></label></div>' . $offer . '</div>'
 		. ( $online ? '' : '<label class="gift-ritual" hidden>Ritual<select>' . $options . '</select></label>' )
 		. '</fieldset>'
 		. '<fieldset><legend><span>2</span>Make it personal</legend>'

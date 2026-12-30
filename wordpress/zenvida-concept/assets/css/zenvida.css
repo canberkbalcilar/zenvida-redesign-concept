@@ -1162,6 +1162,8 @@ img{height:auto}
 .gift .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .gift-other{display:flex!important;align-items:center;gap:8px!important;margin-left:4px;font-weight:600}
 .gift-other input{width:84px!important;min-height:46px}
+.gift-offer{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--go-fg,#8A1F2B);border-radius:0 10px 10px 0;background:var(--go-bg,#F6F4EC);color:var(--go-fg,#8A1F2B);font:600 14.5px/1.45 var(--sans)}
+.gift-offer.ended{border-color:var(--line);color:var(--muted);font-weight:400}
 .gift-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-top:22px;border-top:1px solid var(--line)}
 .gift-total{display:flex;align-items:baseline;gap:12px;margin:0}
 .gift-total span{color:var(--muted);font-weight:600;font-size:14px}

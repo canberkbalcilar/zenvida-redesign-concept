@@ -96,6 +96,14 @@
       if (!root) return;
       const v = value();
       $('[data-gift-total]').textContent = eur(v || 0);
+      const offer = $('[data-gift-offer]');   // the studio's offer line: {pay} follows the amount (inc/offers.php)
+      if (offer) {
+        const end = +offer.dataset.end, pay = Math.round(v * (100 - +offer.dataset.pct)) / 100;
+        const es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+        const n = pay % 1 ? pay.toFixed(2).replace('.', es ? ',' : '.') : String(pay);
+        offer.hidden = !(v > 0) || (end > 0 && Date.now() > end);
+        offer.textContent = offer.dataset.text.replace('{pay}', eur(n));
+      }
       $('[data-gp="what"]').textContent = what() || T('Choose a gift');
       $('[data-gp="what"]').classList.toggle('long', gift.type === 'ritual');
       $('[data-gp="to"]').textContent = detail('To') || '…';
