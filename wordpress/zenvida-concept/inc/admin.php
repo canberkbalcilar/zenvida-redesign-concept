@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$screen = get_current_screen();
 	$ours   = ( $screen && ( in_array( $screen->post_type, array( 'ritual', 'zv_popup', 'zv_event', 'zv_message', 'zv_booking', 'zv_press' ), true ) || in_array( $screen->taxonomy, array( 'area', 'need' ), true ) ) )
-		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-most' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-packs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || false !== strpos( $hook, 'zv-newsletter' ) || 'index.php' === $hook;
+		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-most' ) || false !== strpos( $hook, 'zv-promos' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-packs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || false !== strpos( $hook, 'zv-newsletter' ) || 'index.php' === $hook;
 	if ( ! $ours ) {
 		return;
 	}
@@ -464,7 +464,8 @@ function zv_dashboard_guide() {
 		array( 'tickets-alt', 'Change the packs, a seasonal special or the giveaway', 'Type a new price in the list, add or delete a pack, or hide one with its switch. Seasonal specials and the giveaway are on the same screen.', admin_url( 'admin.php?page=zv-packs' ), 'Offers' ),
 		array( 'id', 'Add, change or remove a job, or say you are not hiring', 'One page: choose "hiring" or "not hiring", then fill in simple boxes and Save.', admin_url( 'admin.php?page=zv-jobs' ), 'Jobs' ),
 		array( 'megaphone', 'Create a popup for an event', 'Photo, title, button, start and end date. It switches on and off by itself.', admin_url( 'post-new.php?post_type=zv_popup' ), 'Add popup' ),
-		array( 'clock', 'Opening hours, phone, address, promo bar', 'One page for everything that appears on every page.', admin_url( 'admin.php?page=zv-settings' ), 'Site settings' ),
+		array( 'megaphone', 'Change the bar at the very top of the site (promo bar)', 'Every promotion stays in one list. Switch one on or off, set its days and its colours.', admin_url( 'admin.php?page=zv-promos' ), 'Promo bar' ),
+		array( 'clock', 'Opening hours, phone, address', 'One page for everything that appears on every page.', admin_url( 'admin.php?page=zv-settings' ), 'Site settings' ),
 		array( 'menu', 'Change the menu', 'Add, remove or drag menu items.', admin_url( 'nav-menus.php' ), 'Menus' ),
 		array( 'format-image', 'Change the logo', 'Upload your logo under "Site Identity".', admin_url( 'customize.php?autofocus[section]=title_tagline' ), 'Logo' ),
 	);

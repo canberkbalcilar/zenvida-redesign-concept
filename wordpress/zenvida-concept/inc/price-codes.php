@@ -401,6 +401,9 @@ function zv_price_codes_used() {
 	foreach ( (array) get_option( 'zv_settings', array() ) as $v ) {
 		$find( $v, 'Site settings', admin_url( 'admin.php?page=zv-settings' ) );
 	}
+	foreach ( zv_promos() as $p ) {
+		$find( $p['title'] . ' ' . $p['text'] . ' ' . $p['btn'], 'Promo bar: ' . $p['name'], admin_url( 'admin.php?page=zv-promos&edit=' . $p['id'] ) );
+	}
 	return $out;
 }
 

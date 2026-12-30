@@ -135,4 +135,26 @@ jQuery(function ($) {
   } else if (list.length) {
     $('.zv-handle').addClass('off').attr('title', 'Clear filters and sorting to reorder');
   }
+
+  /* Promo bar editor: the preview follows what is typed, and warns when the colours are hard to read */
+  const pe = $('[data-zv-promo]');
+  if (pe.length) {
+    const pv = pe.find('.zv-promo-pv'), esc = s => $('<i>').text(s).html();
+    const col = k => { const pick = pe.find('input[name="' + k + '_pick"]:checked').val(); return (pick === 'other' ? pe.find('input[name="' + k + '_other"]').val() : pick) || ''; };
+    const lum = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].reduce((a, c, i) => { c /= 255; return a + [0.2126, 0.7152, 0.0722][i] * (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); }, 0); };
+    const check = (bg, fg) => { const a = lum(bg), b = lum(fg); pe.find('[data-zv-contrast]').prop('hidden', (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5); };
+    const draw = () => {
+      const v = n => $.trim(pe.find('[name="' + n + '"]').val() || ''), bits = [];
+      if (v('title')) bits.push('<b>' + esc(v('title')) + '</b>');
+      if (v('text')) bits.push('<span>' + esc(v('text')) + '</span>');
+      if (v('end')) { const d = new Date(v('end') + 'T12:00:00'); if (!isNaN(d)) bits.push('<b>Until ' + d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'long' }) + '</b>'); }
+      const bg = /^#[0-9a-f]{6}$/i.test(col('bg')) ? col('bg') : '#191919', fg = /^#[0-9a-f]{6}$/i.test(col('fg')) ? col('fg') : '#FFFEF8';
+      pv.html((bits.join(' <i>·</i> ') || '<span>Your bar</span>') + (v('btn') ? ' <u>' + esc(v('btn')) + ' →</u>' : '') + '<em>×</em>').css({ background: bg, color: fg });
+      check(bg, fg);
+    };
+    pe.on('input click', 'input[type=color]', function () { $(this).closest('label').find('input[type=radio]').prop('checked', true); });
+    pe.on('input change', 'input', draw);
+    check(col('bg') || '#191919', col('fg') || '#FFFEF8'); // the first preview comes from the server, with price codes filled in
+  }
+  $(document).on('click', '[data-zv-sure]', function (e) { if (!window.confirm($(this).attr('data-zv-sure'))) e.preventDefault(); });
 });

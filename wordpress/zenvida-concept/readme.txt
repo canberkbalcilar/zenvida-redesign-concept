@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.42.0 =
+* New: Site settings → Promo bar. The bar above the header now has its own screen with a list of every bar you make: last Christmas, next Easter, the everyday one. Switch a bar on or off, give it a first and a last day, and it starts and ends by itself. "Run it again" on a bar that has ended moves its days to the next year and switches it on, so nothing is typed twice. When two bars fit the same day, the one that started last is shown.
+* New: each promo bar has its own bar colour and text colour: the three brand colours (Black, Ivory, Narvik) or any other colour. The screen shows the bar as you type and warns when the two colours are hard to read together.
+* The bar that was in Site settings moves into the new list by itself and looks the same on the website.
+* New: folders in the media library. Media → Library has a row of folders: add one, click it to see its files. Files uploaded while a folder is chosen go into that folder. To move files, click Bulk select, tick them and choose "Move to folder", or change the Folder box of one file. Every "choose a photo" window has a "Filter by folder" box. A folder is a label: files keep their address, and deleting a folder does not delete its files.
+
 = 1.41.0 =
 * New: Bookings (menu under Messages). When a guest finishes a booking in the booking widget, the website writes a line: guest, email and phone, ritual and length, appointment time, what was paid online, total. New lines carry a "New" label and a count in the menu; the Dashboard has a shortcut. The website only listens to what the widget tells the page: it asks the booking system nothing and the widget is not changed. The booking system stays the real record: bookings by phone or WhatsApp, changes and cancellations are not shown, and a line can be missing when the guest closed the page too early.
 * Faster: photos. Photo addresses saved without "www" were not found in the media library, so phones downloaded the full file. They are found again: every photo is sent in a size that fits the screen, with its width and height.

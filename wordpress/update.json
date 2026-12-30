@@ -1,10 +1,19 @@
 {
-  "version": "1.41.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.41.0",
+  "version": "1.42.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.42.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.42.0",
+      "items": [
+        "New: Site settings → Promo bar. The bar above the header now has its own screen with a list of every bar you make: last Christmas, next Easter, the everyday one. Switch a bar on or off, give it a first and a last day, and it starts and ends by itself. \"Run it again\" on a bar that has ended moves its days to the next year and switches it on, so nothing is typed twice. When two bars fit the same day, the one that started last is shown.",
+        "New: each promo bar has its own bar colour and text colour: the three brand colours (Black, Ivory, Narvik) or any other colour. The screen shows the bar as you type and warns when the two colours are hard to read together.",
+        "The bar that was in Site settings moves into the new list by itself and looks the same on the website.",
+        "New: folders in the media library. Media → Library has a row of folders: add one, click it to see its files. Files uploaded while a folder is chosen go into that folder. To move files, click Bulk select, tick them and choose \"Move to folder\", or change the Folder box of one file. Every \"choose a photo\" window has a \"Filter by folder\" box. A folder is a label: files keep their address, and deleting a folder does not delete its files."
+      ]
+    },
     {
       "version": "1.41.0",
       "items": [
@@ -54,14 +63,6 @@
         "Change: the dark bar at the top of every page is managed in one place, Site settings → Promo bar. It has a title in bold (optional), a text, a last day (optional: the bar shows \"Until 31 December\" and goes away by itself after that day) and a link. The tick \"Also show it in the dark bar\" under Packs → Seasonal specials is gone; a special that was showing in the bar is moved to Site settings once, so the bar on the site stays as it is.",
         "New: the last day of the bar is also checked in the visitor's browser, so a page kept by a page cache drops the bar on time.",
         "New: saving Site settings, Packs, Seasonal specials, Jobs, button texts or prices asks the host's page cache (LiteSpeed Cache) to forget its pages, so the change shows at once."
-      ]
-    },
-    {
-      "version": "1.36.25",
-      "items": [
-        "Fix: three of the old site's events were not shown, because the site already held an empty, switched-off record for each of them from the guest list import. Those records are now filled with the old site's text, end time, price and photo and switched on; their guests and ticket settings stay as they are. Each event date has one event, at its old address name. Events that already have a description are not touched.",
-        "Fix: an old event or journal address is no longer matched to a photo that happens to carry the same name.",
-        "Change: the Events page lists up to 24 past events (was 9)."
       ]
     }
   ]

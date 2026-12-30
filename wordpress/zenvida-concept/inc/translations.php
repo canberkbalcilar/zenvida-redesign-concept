@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 const ZV_TX_CAP = 'edit_others_posts'; // Editors and administrators
 
 /** Site settings whose English can be changed on this screen. */
-const ZV_TX_OPTS = array( 'header_label', 'promo_title', 'promo_text', 'promo_link_label', 'footer_about' );
+const ZV_TX_OPTS = array( 'header_label', 'footer_about' );
 
 add_action( 'admin_menu', function () {
 	add_menu_page( 'Translations', 'Translations', ZV_TX_CAP, 'zv-translations', 'zv_tx_page', 'dashicons-translation', 4 );
@@ -268,6 +268,11 @@ function zv_tx_sources() {
 	}
 	foreach ( ZV_TX_OPTS as $k ) {
 		$out[ zv_tr_norm( zv_prices_fill( (string) zv_opt( $k ) ) ) ]['opt'][] = $k;
+	}
+	foreach ( zv_promos() as $p ) { // Site settings → Promo bar
+		foreach ( array( 'title', 'text', 'btn' ) as $k ) {
+			$out[ zv_tr_norm( zv_prices_fill( $p[ $k ] ) ) ]['promo'][] = array( $p['id'], $k );
+		}
 	}
 	unset( $out[''] );
 	return $out;
@@ -608,6 +613,17 @@ add_action( 'wp_ajax_zv_tx_save', function () {
 					$o[ $k ] = zv_prices_keep( (string) zv_opt( $k ), $en ); // a price code in the text stays a code
 				}
 				zv_tx_save_settings( $o );
+			}
+			if ( ! empty( $src['promo'] ) ) {
+				$bars = zv_promos();
+				foreach ( $bars as $i => $p ) {
+					foreach ( $src['promo'] as $hit ) {
+						if ( $p['id'] === $hit[0] ) {
+							$bars[ $i ][ $hit[1] ] = zv_prices_keep( $p[ $hit[1] ], $en ); // a price code in the text stays a code
+						}
+					}
+				}
+				zv_promos_save( $bars );
 			}
 			if ( ! empty( $src['menu'] ) ) {
 				update_option( 'zv_tx_menus_v', (string) microtime( true ), false );
