@@ -204,7 +204,7 @@ function zv_render_hero( $a ) {
 			$trust .= '<span>' . zv_e( $a[ $k ] ) . '</span>';
 		}
 	}
-	return '<section class="hero">' . zv_image( $img, array( 'eager' => true ) ) . '<div class="wrap">'
+	return '<section class="hero">' . zv_image( $img, array( 'eager' => true, 'sizes' => '(max-width: 760px) 115vw, 100vw' ) ) . '<div class="wrap">'
 		. ( $a['eyebrow'] ? '<span class="eyebrow">' . zv_e( $a['eyebrow'] ) . '</span>' : '' )
 		. '<h1>' . zv_k( $a['title'] ) . '</h1>'
 		. ( $a['text'] ? '<p>' . zv_k( $a['text'] ) . '</p>' : '' )

@@ -12,17 +12,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * An address of this site's own uploads, written with the host the site uses now. Addresses saved
+ * while the site answered under another form of its name (zenvida.es / www.zenvida.es, http) would
+ * otherwise not be found in the media library and would load from a second host.
+ */
+function zv_image_here( $url ) {
+	static $base = null;
+	$url = (string) $url;
+	if ( null === $base ) {
+		$up   = wp_upload_dir( null, false );
+		$base = wp_parse_url( $up['baseurl'] ) ?: array();
+	}
+	if ( empty( $base['host'] ) || ! preg_match( '#^https?://([^/:]+)(?::\d+)?(/.*)$#i', $url, $m ) ) {
+		return $url;
+	}
+	$bare = fn( $h ) => preg_replace( '/^www\./', '', strtolower( $h ) );
+	if ( $bare( $m[1] ) !== $bare( $base['host'] ) || false === strpos( $m[2], '/wp-content/' ) ) {
+		return $url;
+	}
+	return ( $base['scheme'] ?? 'https' ) . '://' . $base['host'] . ( empty( $base['port'] ) ? '' : ':' . $base['port'] ) . $m[2];
+}
+
 /** Media library ID for an image address (any size variant), or 0. */
 function zv_image_id( $url ) {
 	static $cache = array();
-	$url = (string) $url;
+	$url = zv_image_here( $url );
 	if ( '' === $url || false !== strpos( $url, 'wixstatic.com' ) ) {
 		return 0;
 	}
 	if ( isset( $cache[ $url ] ) ) {
 		return $cache[ $url ];
 	}
-	$hit = wp_cache_get( md5( $url ), 'zv_image_id' );
+	$hit = wp_cache_get( md5( $url ), 'zv_image_ids' );
 	if ( false === $hit ) {
 		$hit = attachment_url_to_postid( $url );
 		if ( ! $hit && preg_match( '/^(.+)-\d+x\d+(\.[a-z0-9]+)$/i', $url, $m ) ) { // a size variant, e.g. photo-1024x640.jpg
@@ -31,14 +53,14 @@ function zv_image_id( $url ) {
 		if ( ! $hit && preg_match( '/^(.+)(\.[a-z0-9]+)$/i', $url, $m ) ) { // large originals are stored as photo-scaled.jpg
 			$hit = attachment_url_to_postid( $m[1] . '-scaled' . $m[2] );
 		}
-		wp_cache_set( md5( $url ), (int) $hit, 'zv_image_id', HOUR_IN_SECONDS );
+		wp_cache_set( md5( $url ), (int) $hit, 'zv_image_ids', HOUR_IN_SECONDS );
 	}
 	return $cache[ $url ] = (int) $hit;
 }
 
 /** [src, srcset] for an image address. */
 function zv_image_set( $url ) {
-	$url = (string) $url;
+	$url = zv_image_here( $url );
 	$id  = zv_image_id( $url );
 	if ( $id ) {
 		return array( wp_get_attachment_image_url( $id, 'large' ) ?: $url, (string) wp_get_attachment_image_srcset( $id, 'full' ) );
@@ -75,6 +97,9 @@ function zv_image( $url, $args = array() ) {
 		$alt = $a['alt'];
 	}
 	list( $src, $srcset ) = zv_image_set( $url );
+	if ( $id && '' === $srcset && function_exists( 'zv_webp_url' ) ) {
+		$src = zv_webp_url( $src ); // a small picture with one size only: its lighter copy
+	}
 	$dims = '';
 	if ( $id ) {
 		$meta = wp_get_attachment_metadata( $id );
@@ -89,7 +114,7 @@ function zv_image( $url, $args = array() ) {
 		. ( $a['class'] ? ' class="' . esc_attr( $a['class'] ) . '"' : '' )
 		. ( $a['eager'] ? ' fetchpriority="high"' : ' loading="lazy"' )
 		. ' decoding="async"'
-		. ( $id ? '' : ' onerror="this.remove()"' )
+		. ( $id ? ( false !== strpos( $srcset, '.webp' ) ? ' onerror="' . ZV_WEBP_FALLBACK . '"' : '' ) : ' onerror="this.remove()"' )
 		. ( $a['extra'] ? ' ' . $a['extra'] : '' ) . '>';
 }
 
@@ -98,6 +123,9 @@ function zv_thumb_url( $url ) {
 	$id = zv_image_id( $url );
 	return $id ? ( wp_get_attachment_image_url( $id, 'thumbnail' ) ?: $url ) : $url;
 }
+
+// A browser too old for WebP (before 2020) drops the list of sizes and shows the plain file named in src.
+define( 'ZV_WEBP_FALLBACK', "this.onerror=null;this.removeAttribute('srcset')" );
 
 // Common widths, used as "sizes" hints for the browser.
 define( 'ZV_SIZES_CARD', '(max-width: 760px) calc(100vw - 32px), (max-width: 1040px) 50vw, 380px' );

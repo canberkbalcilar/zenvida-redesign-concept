@@ -89,8 +89,16 @@ function zv_brand_font_css() {
 			$css .= "@font-face{font-family:'Riccione';src:url('" . esc_url( $f['riccione'] ) . "') format('woff2');font-weight:400 700;font-style:$style;font-display:swap;size-adjust:91%}";
 		}
 	}
-	$vars = ( $f['averta'] ? "--sans:'Averta PE',Figtree,system-ui,-apple-system,sans-serif;" : '' )
-		. ( $f['riccione'] ? "--serif:'Riccione',Georgia,serif;" : '' );
+	// While a brand font is still on its way the text shows in a font of the device. These stand-ins are
+	// that font, sized to take the same room, so lines do not jump when the brand font arrives.
+	if ( $f['averta'] ) {
+		$css .= "@font-face{font-family:'Averta Stand-in';src:local('Arial');size-adjust:102.6%}";
+	}
+	if ( $f['riccione'] ) {
+		$css .= "@font-face{font-family:'Riccione Stand-in';src:local('Georgia');size-adjust:89.8%}";
+	}
+	$vars = ( $f['averta'] ? "--sans:'Averta PE','Averta Stand-in',Figtree,system-ui,-apple-system,sans-serif;" : '' )
+		. ( $f['riccione'] ? "--serif:'Riccione','Riccione Stand-in',Georgia,serif;" : '' );
 	return $css . ( $vars ? ':root{' . $vars . '}' : '' );
 }
 

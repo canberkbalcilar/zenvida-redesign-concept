@@ -157,8 +157,8 @@
 .zv-logo-field .zv-alt-tip{display:none}
 
 /* Messages inbox */
-.post-type-zv_message tr.zvm-unread .row-title{font-weight:700}
-.post-type-zv_message tr.zvm-unread{background:#fcf9e8}
+.post-type-zv_message tr.zvm-unread .row-title,.post-type-zv_booking tr.zvm-unread .row-title{font-weight:700}
+.post-type-zv_message tr.zvm-unread,.post-type-zv_booking tr.zvm-unread{background:#fcf9e8}
 .zvm{max-width:760px}
 .zvm-meta{color:#50575e;margin-top:0}
 .zvm-table{border-collapse:collapse;margin:8px 0 16px}
@@ -451,3 +451,5 @@ form:not(.is-hiring) .zvj-open{opacity:.55}
 .zv-most-table select{min-height:36px;font-size:15px}
 .zv-most-now{color:#50575e}
 @media(max-width:782px){.zv-most-table thead{display:none}.zv-most-table td{display:block;border:0;padding:4px 0}.zv-most-table tr{display:block;border-top:1px solid #dcdcde;padding:10px 0}.zv-most-row{flex-wrap:wrap}.zv-most-row select{min-width:0;width:100%}}
+.zv-bk-table th{width:160px;padding:10px 10px 10px 0}
+.zv-bk-table td{padding:10px;font-size:14px}

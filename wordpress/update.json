@@ -1,10 +1,22 @@
 {
-  "version": "1.40.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.40.0",
+  "version": "1.41.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.41.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.41.0",
+      "items": [
+        "New: Bookings (menu under Messages). When a guest finishes a booking in the booking widget, the website writes a line: guest, email and phone, ritual and length, appointment time, what was paid online, total. New lines carry a \"New\" label and a count in the menu; the Dashboard has a shortcut. The website only listens to what the widget tells the page: it asks the booking system nothing and the widget is not changed. The booking system stays the real record: bookings by phone or WhatsApp, changes and cancellations are not shown, and a line can be missing when the guest closed the page too early.",
+        "Faster: photos. Photo addresses saved without \"www\" were not found in the media library, so phones downloaded the full file. They are found again: every photo is sent in a size that fits the screen, with its width and height.",
+        "Faster: every photo in the media library gets a lighter WebP copy beside it, made in the background a few at a time. Pages offer the lighter copy; the original files are not touched.",
+        "Faster: brand fonts start loading with the page, and the text keeps its place while they arrive.",
+        "Faster: pages with the booking widget open the connection to the booking system early.",
+        "Faster: after the page cache was emptied, the site opens its main pages itself, one at a time, so the next visitor gets the saved copy. Each night shortly after midnight (Madrid) the saved pages start fresh, so dates on the site are never old.",
+        "The site's own small services (ticket codes, payment notices, bookings) are never kept by the page cache."
+      ]
+    },
     {
       "version": "1.40.0",
       "items": [
@@ -50,13 +62,6 @@
         "Fix: three of the old site's events were not shown, because the site already held an empty, switched-off record for each of them from the guest list import. Those records are now filled with the old site's text, end time, price and photo and switched on; their guests and ticket settings stay as they are. Each event date has one event, at its old address name. Events that already have a description are not touched.",
         "Fix: an old event or journal address is no longer matched to a photo that happens to carry the same name.",
         "Change: the Events page lists up to 24 past events (was 9)."
-      ]
-    },
-    {
-      "version": "1.36.24",
-      "items": [
-        "New: the eight events of the old site are added once, word for word, in English and Spanish: The Soul of Flamenco (five dates), New Moon in Sagittarius and How Do We Digest What Life Brings Us? (two dates). Finished ones show under \"Past events\". Each event holds its English and its Spanish description as two groups; visitors see the one for their language. Their photos are copied into the media library in the background, one at a time. Events that already exist are not touched.",
-        "New: 295 addresses of the old site that do not exist here are sent for good (301) to the page that holds the same content now, old event addresses to the event's own page. The table is inc/data/old-addresses.json. It is only looked at when an address is not found; ad and campaign tags in the address travel along."
       ]
     }
   ]

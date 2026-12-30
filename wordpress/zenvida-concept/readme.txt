@@ -26,6 +26,15 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.41.0 =
+* New: Bookings (menu under Messages). When a guest finishes a booking in the booking widget, the website writes a line: guest, email and phone, ritual and length, appointment time, what was paid online, total. New lines carry a "New" label and a count in the menu; the Dashboard has a shortcut. The website only listens to what the widget tells the page: it asks the booking system nothing and the widget is not changed. The booking system stays the real record: bookings by phone or WhatsApp, changes and cancellations are not shown, and a line can be missing when the guest closed the page too early.
+* Faster: photos. Photo addresses saved without "www" were not found in the media library, so phones downloaded the full file. They are found again: every photo is sent in a size that fits the screen, with its width and height.
+* Faster: every photo in the media library gets a lighter WebP copy beside it, made in the background a few at a time. Pages offer the lighter copy; the original files are not touched.
+* Faster: brand fonts start loading with the page, and the text keeps its place while they arrive.
+* Faster: pages with the booking widget open the connection to the booking system early.
+* Faster: after the page cache was emptied, the site opens its main pages itself, one at a time, so the next visitor gets the saved copy. Each night shortly after midnight (Madrid) the saved pages start fresh, so dates on the site are never old.
+* The site's own small services (ticket codes, payment notices, bookings) are never kept by the page cache.
+
 = 1.40.0 =
 * New: Rituals → Most booked. One screen for every "Most booked" list: choose the rituals (place 1 to 6, or Automatic = the most popular ritual), and how many each list shows: the "What" box of the home page's booking card, the booking page on a phone, the body map on a computer and "What do you need today?" on a phone.
 * New: the same screen decides what else the "What" box lists (the areas, "Help me choose") and which ritual the photo at the top of the Rituals page names as "Most booked".

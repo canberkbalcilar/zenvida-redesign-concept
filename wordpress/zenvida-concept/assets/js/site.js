@@ -1,6 +1,37 @@
 /* Site-wide behaviour. Settings from the "ZenVida" admin screen arrive in window.ZV_SITE. */
 (() => {
 const S = window.ZV_SITE || {};
+// Bookings made in the booking widget. The widget reports a finished booking to the page
+// (dataLayer, "cb_booking_complete"); pass it on to the panel, where the team sees it under Bookings.
+// It only listens: whatever happens here, the widget, the booking and analytics carry on untouched.
+(function () {
+  try {
+    const url = S.booked;
+    if (!url) return;
+    const sent = {};
+    const take = e => {
+      try {
+        if (!e || e.event !== 'cb_booking_complete' || !e.transaction_id || sent[e.transaction_id]) return;
+        sent[e.transaction_id] = true;
+        const body = JSON.stringify({
+          event: e.event, ref: e.transaction_id, value: e.value, deposit: e.deposit_amount, currency: e.currency, payment_status: e.payment_status,
+          service_id: e.service_id, service_name: e.service_name, duration_min: e.duration_min, when: e.appointment_datetime,
+          first_name: e.first_name, last_name: e.last_name, email: e.email, phone: e.phone, env: e.environment,
+          lang: S.lang, page: location.pathname,
+        });
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+      } catch (err) { /* the booking itself is not affected */ }
+    };
+    const dl = window.dataLayer = window.dataLayer || [];
+    Array.prototype.forEach.call(dl, take);
+    const push = dl.push;
+    dl.push = function () {
+      Array.prototype.forEach.call(arguments, take);
+      return push.apply(this, arguments);
+    };
+  } catch (err) { /* nothing to pass on */ }
+})();
+
 // Language: texts written by the theme's scripts come from ZV_SITE.i18n on the Spanish site.
 const I18N = S.i18n || {};
 window.zvT = (s, v) => { let t = I18N[s] || s; if (v) t = t.replace(/\{(\w+)\}/g, (_, k) => (v[k] != null ? v[k] : '')); return t; };

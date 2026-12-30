@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$screen = get_current_screen();
-	$ours   = ( $screen && ( in_array( $screen->post_type, array( 'ritual', 'zv_popup', 'zv_event', 'zv_message', 'zv_press' ), true ) || in_array( $screen->taxonomy, array( 'area', 'need' ), true ) ) )
+	$ours   = ( $screen && ( in_array( $screen->post_type, array( 'ritual', 'zv_popup', 'zv_event', 'zv_message', 'zv_booking', 'zv_press' ), true ) || in_array( $screen->taxonomy, array( 'area', 'need' ), true ) ) )
 		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-most' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-packs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || false !== strpos( $hook, 'zv-newsletter' ) || 'index.php' === $hook;
 	if ( ! $ours ) {
 		return;
@@ -432,7 +432,7 @@ add_filter( 'register_post_type_args', function ( $args, $type ) {
 
 // Menu order: the things an editor touches most come first.
 add_filter( 'custom_menu_order', '__return_true' );
-add_filter( 'menu_order', fn() => array( 'index.php', 'edit.php?post_type=zv_message', 'zv-settings', 'edit.php?post_type=ritual', 'edit.php?post_type=zv_event', 'edit.php?post_type=zv_press', 'zv-packs', 'zv-jobs', 'edit.php?post_type=zv_popup', 'edit.php?post_type=page', 'edit.php', 'upload.php', 'separator1', 'themes.php' ) );
+add_filter( 'menu_order', fn() => array( 'index.php', 'edit.php?post_type=zv_message', 'edit.php?post_type=zv_booking', 'zv-settings', 'edit.php?post_type=ritual', 'edit.php?post_type=zv_event', 'edit.php?post_type=zv_press', 'zv-packs', 'zv-jobs', 'edit.php?post_type=zv_popup', 'edit.php?post_type=page', 'edit.php', 'upload.php', 'separator1', 'themes.php' ) );
 
 // Dashboard: a quick guide instead of WordPress news.
 add_action( 'wp_dashboard_setup', function () {
@@ -450,6 +450,7 @@ function zv_dashboard_guide() {
 	$deluxe = get_page_by_path( 'deluxe-reflexology', OBJECT, 'ritual' );
 	$tasks = array(
 		array( 'email-alt', 'Read messages and gift card requests', 'Everything sent through the website forms. New ones are counted next to "Messages".', admin_url( 'edit.php?post_type=zv_message' ), 'Messages' ),
+		array( 'calendar-alt', 'See who booked on the website', 'Bookings finished in the booking widget: guest, ritual, time and what was paid online. New ones are counted next to "Bookings".', admin_url( 'edit.php?post_type=zv_booking' ), 'Bookings' ),
 		array( 'money-alt', 'Change a price or a photo of a ritual', 'Open the ritual: the form with prices and photos opens first.', admin_url( 'edit.php?post_type=ritual' ), 'Rituals' ),
 		array( 'visibility', 'Hide or show a ritual', 'Use the switch in the "On website" column.', admin_url( 'edit.php?post_type=ritual' ), 'Rituals' ),
 		array( 'sort', 'Change the order of rituals', 'Drag the ☰ handle in the rituals list.', admin_url( 'edit.php?post_type=ritual' ), 'Rituals' ),
