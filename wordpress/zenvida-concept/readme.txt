@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.44.0 =
+* Popups: Spanish next to the English. The popup screen has a new box "In Spanish" with the small line, the title, the text and the button text. Visitors on the Spanish site see these; a field left empty shows its English text.
+* The screen warns when a popup has no Spanish yet, and a new button "Preview in Spanish" shows the saved popup on the Spanish site.
+* Saving a popup or switching it on or off now empties the page cache, so the change shows straight away.
+
 = 1.43.0 =
 * Promo bar: a full colour picker. "Custom colour" opens the colour square with the colour line, the opacity line and the colour code box, for the bar and for the text. The three brand colours stay as quick choices.
 * Promo bar: the bar can be a gradient (one colour that turns into another). Choose "Gradient", click a point to change its colour, and set the type (Linear or Radial) and the angle.

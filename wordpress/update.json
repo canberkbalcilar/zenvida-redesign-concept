@@ -1,10 +1,18 @@
 {
-  "version": "1.43.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.43.0",
+  "version": "1.44.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.44.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.44.0",
+      "items": [
+        "Popups: Spanish next to the English. The popup screen has a new box \"In Spanish\" with the small line, the title, the text and the button text. Visitors on the Spanish site see these; a field left empty shows its English text.",
+        "The screen warns when a popup has no Spanish yet, and a new button \"Preview in Spanish\" shows the saved popup on the Spanish site.",
+        "Saving a popup or switching it on or off now empties the page cache, so the change shows straight away."
+      ]
+    },
     {
       "version": "1.43.0",
       "items": [
@@ -51,20 +59,6 @@
         "New: the panel tells you when the booking system has a service the website does not show yet. A box on the Dashboard and on the Rituals screens lists services with no ritual page and durations a ritual does not list.",
         "New: \"Create a draft page\" makes a draft ritual with the name, durations, prices and booking connection of that service. Nobody sees it until it is published. \"Add N min to the ritual\" adds a missing duration. \"Not needed\" hides a line; the service stays bookable in the booking widget.",
         "Fix: service names with a price in cents (e.g. \"49.50€\") are shown without the price in the panel."
-      ]
-    },
-    {
-      "version": "1.38.0",
-      "items": [
-        "Change: every setting is now on the screen it belongs to, in one place only. Nothing on the website changes and every saved value is kept.",
-        "Change: the Packs menu is called Offers. It holds the packs, the seasonal specials and a new Giveaway box (last day to enter, Mailchimp tag, thank-you text).",
-        "New: Site settings → Newsletter holds the Mailchimp connection (moved from Events → Ticket settings) and the Journal's signup text.",
-        "New: Events → Events page holds the title, intro and Google texts of the list of all events.",
-        "Change: the thank-you text after a job application is on the Jobs screen.",
-        "Change: the Siesta Club places counter is in the block \"The first forty\" on the Siesta Club page (\"Siesta Club plans\" on the older layout). The numbers typed in Site settings move there once.",
-        "Change: the rating and rating count typed by hand are on Site settings → Google reviews, as the numbers shown while Google is not connected.",
-        "Change: the home page's Google title and description are set only in the \"Google search\" box of the home page (the texts from Site settings move there once if the box is empty). A ritual with an empty box keeps \"name + in Madrid Centro\" by itself.",
-        "Site settings ends with a list of where each moved setting is now."
       ]
     }
   ]

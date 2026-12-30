@@ -109,6 +109,10 @@
 /* Popups */
 .zv-popup-grid{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
 .zv-popup-form .zv-big{font-size:17px;padding:6px 10px}
+.zv-popup-es{margin-top:22px;padding:16px 18px 6px;border:1px solid #c3c4c7;border-left:4px solid #2271b1;border-radius:6px;background:#f6f7f7}
+.zv-popup-es h4{margin:0 0 12px;font-size:15px}
+.zv-popup-es h4 small{font-weight:400;color:#646970;margin-left:6px}
+.zv-popup-es-warn{margin:0 0 14px;padding:8px 12px;border-radius:4px;background:#fcf0cf;color:#6b4e00;font-weight:600}
 .zv-popup-form .zv-inline input[type=text],.zv-popup-form .zv-inline input[type=datetime-local]{margin-left:6px}
 .zv-popup-table th{width:120px;padding-top:18px}
 .zv-popup-table select{min-width:260px;margin-right:8px}

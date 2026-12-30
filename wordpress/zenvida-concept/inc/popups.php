@@ -59,6 +59,11 @@ function zv_popup_defaults() {
 		'text'     => '',
 		'btn'      => '',
 		'url'      => '',
+		// The same four texts in Spanish, for the pages under /es/. Empty = the English text is used there.
+		'es_eyebrow' => '',
+		'es_heading' => '',
+		'es_text'    => '',
+		'es_btn'     => '',
 		'layout'   => 'center',
 		'start'    => '',
 		'end'      => '',
@@ -150,6 +155,26 @@ function zv_popup_box( $post ) {
 					<label>Button goes to <input type="text" name="<?php echo esc_attr( $n( 'url' ) ); ?>" value="<?php echo esc_attr( $p['url'] ); ?>" placeholder="<?php echo esc_attr( home_url( '/rituals/' ) ); ?>" style="min-width:260px"></label>
 				</p>
 				<p class="description">Copy the page address from your browser. Leave the button text empty for no button.</p>
+				<?php
+				$has_en = '' !== trim( $p['eyebrow'] . $p['heading'] . $p['text'] . $p['btn'] );
+				$has_es = '' !== trim( $p['es_eyebrow'] . $p['es_heading'] . $p['es_text'] . $p['es_btn'] );
+				?>
+				<div class="zv-popup-es">
+					<h4>In Spanish <small>for visitors on the Spanish site</small></h4>
+					<?php if ( $has_en && ! $has_es ) : ?>
+						<p class="zv-popup-es-warn">No Spanish yet: Spanish visitors see this popup in English. Fill in the fields below.</p>
+					<?php endif; ?>
+					<p><label class="zv-label">Small line above the title</label>
+						<input type="text" class="widefat" lang="es" name="<?php echo esc_attr( $n( 'es_eyebrow' ) ); ?>" value="<?php echo esc_attr( $p['es_eyebrow'] ); ?>"></p>
+					<p><label class="zv-label">Title</label>
+						<input type="text" class="widefat zv-big" lang="es" name="<?php echo esc_attr( $n( 'es_heading' ) ); ?>" value="<?php echo esc_attr( $p['es_heading'] ); ?>"></p>
+					<p><label class="zv-label">Text</label>
+						<textarea class="widefat" rows="3" lang="es" name="<?php echo esc_attr( $n( 'es_text' ) ); ?>"><?php echo esc_textarea( $p['es_text'] ); ?></textarea></p>
+					<p class="zv-inline">
+						<label>Button text <input type="text" lang="es" name="<?php echo esc_attr( $n( 'es_btn' ) ); ?>" value="<?php echo esc_attr( $p['es_btn'] ); ?>"></label>
+					</p>
+					<p class="description">A field you leave empty shows its English text on the Spanish site. The button goes to the Spanish version of the same page by itself.</p>
+				</div>
 			</div>
 		</div>
 
@@ -197,6 +222,9 @@ function zv_popup_box( $post ) {
 			<p class="description">Click <b>Save Draft</b> (on the right) first; then you can preview it on the website.</p>
 		<?php else : ?>
 			<p><a class="button button-secondary" target="_blank" rel="noopener" href="<?php echo esc_url( add_query_arg( 'zv_popup_preview', $post->ID, zv_popup_preview_url( $p ) ) ); ?>">Preview on the website ↗</a>
+				<?php if ( function_exists( 'zv_es_ready' ) && zv_es_ready() ) : ?>
+					<a class="button button-secondary" target="_blank" rel="noopener" href="<?php echo esc_url( add_query_arg( 'zv_popup_preview', $post->ID, zv_tk_url( zv_popup_preview_url( $p ), 'es' ) ) ); ?>">Preview in Spanish ↗</a>
+				<?php endif; ?>
 				<span class="description">Shows the saved version straight away, only to you. Save first if you changed something.</span></p>
 		<?php endif; ?>
 		<p class="description">When it looks right, click <b>Publish</b> (or <b>Update</b>) on the right.</p>
@@ -233,6 +261,10 @@ add_action( 'save_post_zv_popup', function ( $id ) {
 		'text'    => sanitize_textarea_field( $in['text'] ?? '' ),
 		'btn'     => sanitize_text_field( $in['btn'] ?? '' ),
 		'url'     => esc_url_raw( $in['url'] ?? '' ),
+		'es_eyebrow' => sanitize_text_field( $in['es_eyebrow'] ?? '' ),
+		'es_heading' => sanitize_text_field( $in['es_heading'] ?? '' ),
+		'es_text'    => sanitize_textarea_field( $in['es_text'] ?? '' ),
+		'es_btn'     => sanitize_text_field( $in['es_btn'] ?? '' ),
 		'layout'  => $one( $in['layout'] ?? '', array( 'center', 'corner', 'bar' ), $d['layout'] ),
 		'start'   => $dt( $in['start'] ?? '' ),
 		'end'     => $dt( $in['end'] ?? '' ),
@@ -244,6 +276,7 @@ add_action( 'save_post_zv_popup', function ( $id ) {
 		'freq'    => $one( $in['freq'] ?? '', array( 'once', 'day', 'session', 'always' ), $d['freq'] ),
 		'device'  => $one( $in['device'] ?? '', array( 'all', 'mobile', 'desktop' ), $d['device'] ),
 	) );
+	do_action( 'litespeed_purge_all' ); // a popup sits in the footer of many pages: the host's page cache starts fresh
 } );
 
 // A popup with an end date before its start date: warn.
@@ -297,6 +330,7 @@ add_action( 'wp_ajax_zv_popup_active', function () {
 	}
 	$m['active'] = $on ? '1' : '';
 	update_post_meta( $id, 'zv_popup', $m );
+	do_action( 'litespeed_purge_all' );
 	list( $k, $label ) = zv_popup_status( $id );
 	wp_send_json_success( array( 'status' => $k, 'label' => $label ) );
 } );
@@ -348,20 +382,30 @@ add_action( 'wp_footer', function () {
 			continue;
 		}
 		$id    = 'zvp-' . $post->ID;
+		// On the Spanish site a text with its own Spanish is shown as typed, and TranslatePress leaves it alone.
+		$es  = 'es' === zv_lang();
+		$own = array();
+		foreach ( array( 'eyebrow', 'heading', 'text', 'btn' ) as $k ) {
+			$own[ $k ] = $es && '' !== trim( (string) $p[ 'es_' . $k ] ) ? ' data-no-translation' : '';
+			if ( $own[ $k ] ) {
+				$p[ $k ] = $p[ 'es_' . $k ];
+			}
+		}
 		$tag   = 'center' === $p['layout'] ? 'dialog' : 'div';
 		$img   = ( $p['image'] && 'bar' !== $p['layout'] ) ? '<div class="zvp-img">' . zv_image( $p['image'], array( 'sizes' => '(max-width: 760px) 100vw, 480px' ) ) . '</div>' : '';
-		$btn   = $p['btn'] ? '<a class="btn btn-dark zvp-go" href="' . esc_url( $p['url'] ?: zv_rituals_url() ) . '">' . zv_e( $p['btn'] ) . '</a>' : '';
+		$btn   = $p['btn'] ? '<a class="btn btn-dark zvp-go" href="' . esc_url( $p['url'] ?: zv_rituals_url() ) . '">' . ( $own['btn'] ? '<span data-no-translation>' . zv_e( $p['btn'] ) . '</span>' : zv_e( $p['btn'] ) ) . '</a>' : '';
 		$out[] = sprintf(
-			'<%1$s class="zvp zvp-%2$s" id="%3$s" aria-labelledby="%3$s-t" %4$s hidden>%5$s<div class="zvp-body">%6$s<h2 id="%3$s-t">%7$s</h2>%8$s%9$s</div><button type="button" class="zvp-x" aria-label="Close this offer">×</button></%1$s>',
+			'<%1$s class="zvp zvp-%2$s" id="%3$s" aria-labelledby="%3$s-t" %4$s hidden>%5$s<div class="zvp-body">%6$s<h2 id="%3$s-t"%10$s>%7$s</h2>%8$s%9$s</div><button type="button" class="zvp-x" aria-label="Close this offer">×</button></%1$s>',
 			$tag,
 			esc_attr( $p['layout'] ),
 			esc_attr( $id ),
 			'div' === $tag ? 'role="region" aria-label="' . esc_attr( wp_strip_all_tags( $p['heading'] ) ?: 'Offer' ) . '"' : '',
 			$img,
-			$p['eyebrow'] ? '<span class="eyebrow">' . zv_e( $p['eyebrow'] ) . '</span>' : '',
+			$p['eyebrow'] ? '<span class="eyebrow"' . $own['eyebrow'] . '>' . zv_e( $p['eyebrow'] ) . '</span>' : '',
 			zv_e( $p['heading'] ),
-			$p['text'] ? '<p>' . nl2br( zv_e( $p['text'] ) ) . '</p>' : '',
-			$btn
+			$p['text'] ? '<p' . $own['text'] . '>' . nl2br( zv_e( $p['text'] ) ) . '</p>' : '',
+			$btn,
+			$own['heading']
 		);
 		$cfg[] = array(
 			'el'      => $id,
