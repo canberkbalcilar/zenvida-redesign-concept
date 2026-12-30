@@ -271,7 +271,7 @@ add_action( 'init', function () {
 // Without that plugin nothing listens and nothing happens.
 function zv_cache_forget( $option ) {
 	static $asked = false;
-	$watch = array( 'zv_settings', 'zv_seasonal', 'zv_packs', 'zv_jobs', 'zv_ui_texts', 'zv_price_changes', 'zv_price_sync_log' );
+	$watch = array( 'zv_settings', 'zv_seasonal', 'zv_packs', 'zv_jobs', 'zv_ui_texts', 'zv_price_changes', 'zv_price_sync_log', 'zv_most' );
 	if ( $asked || ! in_array( $option, $watch, true ) ) {
 		return;
 	}

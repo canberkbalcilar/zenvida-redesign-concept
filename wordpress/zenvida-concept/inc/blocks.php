@@ -214,10 +214,9 @@ function zv_render_hero( $a ) {
 }
 
 function zv_render_quick_book( $a ) {
-	$rituals = array_filter( zv_all_rituals(), fn( $r ) => ! in_array( 'two', $r['flags'], true ) );
-	usort( $rituals, fn( $x, $y ) => $y['pop'] <=> $x['pop'] );
+	$most = zv_most_conf(); // Rituals → Most booked: the rituals, and what else the "What" box lists
 	$opts = '';
-	foreach ( array_slice( $rituals, 0, 3 ) as $r ) {
+	foreach ( zv_most_booked( 'what' ) as $r ) {
 		$o     = $r['opts'];
 		$price = null === $o[0][1] ? zv__( 'Price at studio' ) : ( count( $o ) > 1 ? zv__( 'from €{n}', array( 'n' => $o[0][1] ) ) : $o[0][0] . ' min · ' . zv__( '€{n}', array( 'n' => $o[0][1] ) ) );
 		$opts .= '<option data-no-translation value="' . esc_url( $r['url'] . '#book' ) . '">' . esc_html( zv_list_name( $r ) . ' · ' . $price ) . '</option>'; // name and price in the page's language (as one text it has no translation)
@@ -233,7 +232,7 @@ function zv_render_quick_book( $a ) {
 		}
 	}
 	return '<div class="wrap qb-wrap" id="book" data-mbar-anchor><form class="qb" data-quick-book aria-label="Quick booking">'
-		. '<div class="qf"><label for="qbWhat">What</label><select id="qbWhat" data-qb-what><optgroup label="' . esc_attr( zv__( 'Most booked' ) ) . '">' . $opts . '</optgroup><optgroup label="' . esc_attr( zv__( 'Browse by area' ) ) . '">' . $areas . '</optgroup><optgroup label="' . esc_attr( zv__( 'Not sure yet' ) ) . '"><option value="' . esc_url( zv_rituals_url() . '#quiz' ) . '">Help me choose</option></optgroup></select></div>'
+		. '<div class="qf"><label for="qbWhat">What</label><select id="qbWhat" data-qb-what><optgroup label="' . esc_attr( zv__( 'Most booked' ) ) . '">' . $opts . '</optgroup>' . ( $most['areas'] ? '<optgroup label="' . esc_attr( zv__( 'Browse by area' ) ) . '">' . $areas . '</optgroup>' : '' ) . ( $most['help'] ? '<optgroup label="' . esc_attr( zv__( 'Not sure yet' ) ) . '"><option value="' . esc_url( zv_rituals_url() . '#quiz' ) . '">Help me choose</option></optgroup>' : '' ) . '</select></div>'
 		. '<div class="qf"><label for="qbWhen">When</label><select id="qbWhen" data-qb-when><option>Today</option></select></div>'
 		. '<div class="qf"><label for="qbWho">Guests</label><select id="qbWho">' . implode( '', array_map( fn( $n ) => "<option value=\"$n\">$n guest" . ( $n > 1 ? 's' : '' ) . '</option>', range( 1, 6 ) ) ) . '</select></div>'
 		. '<button class="btn btn-dark" type="submit">' . zv_e( $a['buttonLabel'] ) . '</button></form>'
@@ -483,7 +482,7 @@ function zv_hours_rows() {
 
 function zv_render_ritual_hero( $a ) {
 	$img  = $a['image'] ?: zv_img( 'b84849_f89b8ba73adb4a0f9025817ccebf6178~mv2.jpg', 1200, 960 );
-	$feat = $a['featured'] ? get_page_by_path( $a['featured'], OBJECT, 'ritual' ) : null;
+	$feat = zv_most_hero( $a['featured'] ); // Rituals → Most booked, box 4; the block's own field until that screen is saved
 	$f    = $feat ? zv_ritual_data( $feat ) : null;
 	$cnt  = count( zv_all_rituals() );
 	return '<div class="wrap"><section class="hero-split"><div>'

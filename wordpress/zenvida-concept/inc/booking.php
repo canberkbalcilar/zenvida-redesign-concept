@@ -153,13 +153,6 @@ function zv_list_name( $r ) {
 	return zv_tr( $r['name'] ) . zv_list_hint( $r['hint'] ?? '' );
 }
 
-/** The most booked rituals, best first (rituals for two aside, as in the quick booking card). */
-function zv_most_booked( $n = 3 ) {
-	$rituals = array_filter( zv_all_rituals(), fn( $r ) => ! in_array( 'two', $r['flags'], true ) );
-	usort( $rituals, fn( $x, $y ) => $y['pop'] <=> $x['pop'] );
-	return array_slice( $rituals, 0, $n );
-}
-
 /** "60 min · €50" or "from €70". */
 function zv_list_price( $r ) {
 	$o = $r['opts'];
@@ -277,10 +270,10 @@ function zv_render_booking_widget( $a ) {
 	} else {
 		$body = zv_widget_tag( array( 'service' => $a['service'], 'category' => $a['category'], 'group' => $a['group'], 'welcome' => $a['welcome'] ) );
 	}
-	// Phones: the three most booked rituals above the widget. A tap chooses that ritual in the widget.
+	// Phones: the most booked rituals above the widget (Rituals → Most booked). A tap chooses that ritual in the widget.
 	$most = '';
 	if ( zv_widget_on() && ! $a['service'] && ! $a['category'] && ! $a['group'] ) {
-		foreach ( zv_most_booked() as $r ) {
+		foreach ( zv_most_booked( 'book' ) as $r ) {
 			$most .= '<a href="' . esc_url( $r['url'] . '#book' ) . '" data-service="' . esc_attr( zv_widget_slug( $r['id'], $r['opts'][0][0] ) ) . '"><b>' . esc_html( zv_list_name( $r ) ) . '</b><span>' . esc_html( zv_list_price( $r ) ) . '</span></a>';
 		}
 		$most = $most ? '<div class="zvw-most" data-no-translation><h2>' . esc_html( zv__( 'Most booked' ) ) . '</h2><div class="zvw-most-rows">' . $most . '</div></div>' : '';

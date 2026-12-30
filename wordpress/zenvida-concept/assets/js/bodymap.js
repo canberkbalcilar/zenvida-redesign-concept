@@ -19,11 +19,12 @@
       });
       root.classList.toggle('has-zone', !!zone);
       const z = zone && D.zones[zone];
-      const hits = zone ? D.rituals.filter(r => r.zones.includes(zone)) : D.rituals;
+      const most = !zone && D.most; // no area chosen: the "Most booked" list as set in the panel
+      const hits = zone ? D.rituals.filter(r => r.zones.includes(zone)) : (D.most || D.rituals);
       root.querySelector('[data-bm-k]').textContent = zone ? (hits.length === 1 ? T('1 ritual') : T('{n} rituals', { n: hits.length })) : T('Most booked');
       root.querySelector('[data-bm-title]').textContent = zone ? T('For your {zone}', { zone: z.label.toLowerCase() }) : T('Not sure where to start?');
       root.querySelector('[data-bm-hint]').textContent = zone ? z.hint + '.' : T('Tap an area of the body, or choose one of these favourites.');
-      list.innerHTML = hits.slice(0, D.count).map(card).join('') ||
+      list.innerHTML = hits.slice(0, most ? hits.length : D.count).map(card).join('') ||
         '<p class="bm-none">' + T('No ritual is linked to this area yet. Ask us on WhatsApp and we will suggest one.') + '</p>';
       // "Whole body" lights up the whole figure
       root.querySelector('.bm-figure').classList.toggle('whole', zone === 'whole');

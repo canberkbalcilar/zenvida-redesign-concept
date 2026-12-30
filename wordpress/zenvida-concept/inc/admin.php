@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	$screen = get_current_screen();
 	$ours   = ( $screen && ( in_array( $screen->post_type, array( 'ritual', 'zv_popup', 'zv_event', 'zv_message', 'zv_press' ), true ) || in_array( $screen->taxonomy, array( 'area', 'need' ), true ) ) )
-		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-packs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || false !== strpos( $hook, 'zv-newsletter' ) || 'index.php' === $hook;
+		|| false !== strpos( $hook, 'zv-settings' ) || false !== strpos( $hook, 'zv-most' ) || false !== strpos( $hook, 'zv-translations' ) || false !== strpos( $hook, 'zv-jobs' ) || false !== strpos( $hook, 'zv-packs' ) || false !== strpos( $hook, 'zv-guests' ) || false !== strpos( $hook, 'zv-codes' ) || false !== strpos( $hook, 'zv-tickets-setup' ) || false !== strpos( $hook, 'zv-newsletter' ) || 'index.php' === $hook;
 	if ( ! $ours ) {
 		return;
 	}
@@ -175,7 +175,7 @@ function zv_details_box( $post ) {
 				</select>
 			</label>
 		</p>
-		<p class="description">Popular rituals are listed first in "Recommended" and on the homepage.</p>
+		<p class="description">Popular rituals are listed first in "Recommended". The "Most booked" lists use it for their automatic places: <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=ritual&page=zv-most' ) ); ?>">Rituals → Most booked</a>.</p>
 		<p><label class="zv-label" for="zv_list_hint">Extra words in short lists</label>
 			<input type="text" id="zv_list_hint" name="zv_list_hint" class="regular-text" value="<?php echo esc_attr( $m( 'zv_list_hint' ) ); ?>" placeholder="e.g. for Relaxing"></p>
 		<p class="description">Shown in brackets after the name in the "Most booked" lists and the price list, for example "Swedish Massage (for Relaxing)". The ritual's own page keeps its name. Leave empty for none.</p>

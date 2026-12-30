@@ -26,6 +26,12 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.40.0 =
+* New: Rituals → Most booked. One screen for every "Most booked" list: choose the rituals (place 1 to 6, or Automatic = the most popular ritual), and how many each list shows: the "What" box of the home page's booking card, the booking page on a phone, the body map on a computer and "What do you need today?" on a phone.
+* New: the same screen decides what else the "What" box lists (the areas, "Help me choose") and which ritual the photo at the top of the Rituals page names as "Most booked".
+* Until the screen is saved, every list shows what it showed before.
+* Change: the "Featured ritual" field of the Rituals hero block is replaced by a note that points to the new screen.
+
 = 1.39.0 =
 * New: the panel tells you when the booking system has a service the website does not show yet. A box on the Dashboard and on the Rituals screens lists services with no ritual page and durations a ritual does not list.
 * New: "Create a draft page" makes a draft ritual with the name, durations, prices and booking connection of that service. Nobody sees it until it is published. "Add N min to the ritual" adds a missing duration. "Not needed" hides a line; the service stays bookable in the booking widget.

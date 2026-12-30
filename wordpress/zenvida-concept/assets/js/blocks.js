@@ -114,7 +114,7 @@
   reg('ritual-hero', function (p) {
     const a = p.attributes, bp = useBlockProps({ className: 'wrap' });
     return h(Fragment, null,
-      Side('Rituals hero', F.img(p, 'image', 'Image'), F.text(p, 'featured', 'Featured ritual (slug)', 'Shown as "Most booked" on the photo, e.g. deluxe-reflexology'),
+      Side('Rituals hero', F.img(p, 'image', 'Image'), F.note('The ritual shown as "Most booked" on the photo is chosen under Rituals → Most booked.'),
         F.note('"{count}" in a button is replaced by the number of rituals.')),
       h('div', bp, h('section', { className: 'hero-split' },
         h('div', null,
@@ -292,7 +292,7 @@
         h('div', { className: 'route-img' }, a.image ? h('img', { src: a.image, alt: '' }) : h('span', { className: 'route-ph' }, Icon(a.icon)), RT(p, 'time', 'span', 'route-time', 'time', true)),
         h('div', { className: 'route-body' }, RT(p, 'title', 'h3', null, 'Step title', true), RT(p, 'text', 'p', null, 'What to do'))));
   });
-  ssrBlock('body-map', 'Body map', p => [F.text(p, 'prompt', 'Text above the figure'), F.num(p, 'count', 'How many rituals to show', 2, 8)], 'Which rituals appear for each area is set in each ritual: Ritual details → "Where it helps".');
+  ssrBlock('body-map', 'Body map', p => [F.text(p, 'prompt', 'Text above the figure'), F.num(p, 'count', 'How many rituals to show', 2, 8)], 'Which rituals appear for each area is set in each ritual: Ritual details → "Where it helps". The list shown before an area is chosen is set under Rituals → Most booked.');
   ssrBlock('events', 'Upcoming events', p => [F.num(p, 'count', 'How many events', 1, 9), F.area(p, 'empty', 'Text when nothing is planned')], 'Shows the next events from Events in the admin. Past events disappear by themselves.');
   ssrBlock('journal', 'Latest journal posts', p => [F.num(p, 'count', 'How many posts', 1, 9)], 'Shows your latest Posts with their featured image.');
 

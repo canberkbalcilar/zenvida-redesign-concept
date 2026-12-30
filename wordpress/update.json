@@ -1,10 +1,19 @@
 {
-  "version": "1.39.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.39.0",
+  "version": "1.40.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.40.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.40.0",
+      "items": [
+        "New: Rituals → Most booked. One screen for every \"Most booked\" list: choose the rituals (place 1 to 6, or Automatic = the most popular ritual), and how many each list shows: the \"What\" box of the home page's booking card, the booking page on a phone, the body map on a computer and \"What do you need today?\" on a phone.",
+        "New: the same screen decides what else the \"What\" box lists (the areas, \"Help me choose\") and which ritual the photo at the top of the Rituals page names as \"Most booked\".",
+        "Until the screen is saved, every list shows what it showed before.",
+        "Change: the \"Featured ritual\" field of the Rituals hero block is replaced by a note that points to the new screen."
+      ]
+    },
     {
       "version": "1.39.0",
       "items": [
@@ -48,12 +57,6 @@
       "items": [
         "New: the eight events of the old site are added once, word for word, in English and Spanish: The Soul of Flamenco (five dates), New Moon in Sagittarius and How Do We Digest What Life Brings Us? (two dates). Finished ones show under \"Past events\". Each event holds its English and its Spanish description as two groups; visitors see the one for their language. Their photos are copied into the media library in the background, one at a time. Events that already exist are not touched.",
         "New: 295 addresses of the old site that do not exist here are sent for good (301) to the page that holds the same content now, old event addresses to the event's own page. The table is inc/data/old-addresses.json. It is only looked at when an address is not found; ad and campaign tags in the address travel along."
-      ]
-    },
-    {
-      "version": "1.36.23",
-      "items": [
-        "Change: eight policy and terms pages now hold the old site's own English and Spanish texts, word for word, in place of the wording this theme first shipped with: Privacy Policy, Cookies Policy, Website Terms of Use, Code of Conduct, Reservations Policy, Spa Rules & Customer Information, Referral Rewards terms and Win a Year of Massages terms. Their titles are the old site's titles. The previous version of each page is kept under Revisions in the page editor."
       ]
     }
   ]

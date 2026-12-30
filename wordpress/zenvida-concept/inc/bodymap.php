@@ -64,19 +64,20 @@ function zv_image_small( $url, $w = 560 ) {
 	return (string) $url;
 }
 
+/** Is this ritual on the map (Ritual details → "Where it helps")? */
+function zv_bm_has_zones( $r ) {
+	return (bool) (array) get_post_meta( $r['id'], 'zv_zones', true );
+}
+
 function zv_render_body_map( $a ) {
 	$f = get_template_directory() . '/assets/js/bodymap.js';
 	wp_enqueue_script( 'zv-bodymap', get_template_directory_uri() . '/assets/js/bodymap.js', array(), ZV_VERSION . '.' . filemtime( $f ), true );
 
-	$rituals = array();
-	foreach ( zv_all_rituals() as $r ) {
-		$zones = (array) get_post_meta( $r['id'], 'zv_zones', true );
-		if ( ! $zones ) {
-			continue;
-		}
-		$prices    = array_filter( array_column( $r['opts'], 1 ), fn( $p ) => null !== $p );
-		$mins      = array_column( $r['opts'], 0 );
-		$rituals[] = array(
+	$card = function ( $r ) { // one ritual as the map's cards show it
+		$zones  = (array) get_post_meta( $r['id'], 'zv_zones', true );
+		$prices = array_filter( array_column( $r['opts'], 1 ), fn( $p ) => null !== $p );
+		$mins   = array_column( $r['opts'], 0 );
+		return array(
 			'name'  => $r['name'],
 			'area'  => html_entity_decode( $r['areaName'], ENT_QUOTES, 'UTF-8' ),
 			'desc'  => $r['desc'],
@@ -89,11 +90,15 @@ function zv_render_body_map( $a ) {
 			'hint'  => $r['hint'],
 			'zones' => array_values( $zones ),
 		);
-	}
+	};
+	$rituals = array_map( $card, array_values( array_filter( zv_all_rituals(), 'zv_bm_has_zones' ) ) );
 	usort( $rituals, fn( $x, $y ) => $y['pop'] <=> $x['pop'] );
+	// Before an area is chosen the map shows the "Most booked" list (Rituals → Most booked).
+	$most  = array_map( $card, zv_most_booked( 'map', max( 1, (int) $a['count'] ), 'zv_bm_has_zones' ) );
+	$phone = array_map( $card, zv_most_booked( 'phone', null, 'zv_bm_has_zones' ) );
 
 	$zones = zv_body_zones();
-	$data  = array( 'zones' => array_map( fn( $z ) => array( 'label' => zv_tr( $z[0] ), 'hint' => zv_tr( $z[1] ) ), $zones ), 'rituals' => zv_tr_rows( $rituals, array( 'name', 'area', 'desc' ) ), 'count' => max( 1, (int) $a['count'] ), 'all' => zv_rituals_url() );
+	$data  = array( 'zones' => array_map( fn( $z ) => array( 'label' => zv_tr( $z[0] ), 'hint' => zv_tr( $z[1] ) ), $zones ), 'rituals' => zv_tr_rows( $rituals, array( 'name', 'area', 'desc' ) ), 'most' => zv_tr_rows( $most, array( 'name', 'area', 'desc' ) ), 'count' => max( 1, (int) $a['count'] ), 'all' => zv_rituals_url() );
 
 	// The figure: one neutral silhouette; zones are separate shapes so each can light up.
 	$zone = fn( $slug, $shape ) => '<g class="bm-zone" data-zone="' . esc_attr( $slug ) . '" role="button" tabindex="0" aria-label="' . esc_attr( $zones[ $slug ][0] ) . '">' . $shape . '</g>';
@@ -119,7 +124,7 @@ function zv_render_body_map( $a ) {
 		$chips .= '<button type="button" class="bm-chip" data-zone="' . esc_attr( $slug ) . '" aria-pressed="false">' . esc_html( $z[0] ) . '</button>';
 	}
 
-	return zv_body_map_phone( $rituals ) . '<div class="bodymap" data-bodymap>'
+	return zv_body_map_phone( $phone ) . '<div class="bodymap" data-bodymap>'
 		. '<div class="bm-left"><p class="bm-prompt">' . zv_e( $a['prompt'] ) . '</p>' . $svg . '<div class="bm-chips" role="group" aria-label="Choose an area">' . $chips . '</div></div>'
 		. '<div class="bm-right" aria-live="polite"><div class="bm-head"><span class="eyebrow" data-bm-k>Most booked</span><h3 data-bm-title>Not sure where to start?</h3><p data-bm-hint>Tap an area of the body, or choose one of these favourites.</p></div>'
 		. '<div class="bm-list" data-bm-list></div><a class="link bm-all" href="' . esc_url( zv_rituals_url() ) . '">See all rituals and prices</a></div>'
@@ -140,7 +145,7 @@ function zv_body_map_phone( $rituals ) {
 		$needs .= '<a href="' . esc_url( $all . '#' . $slug ) . '"><span>' . esc_html( zv_tr( $name ) ) . '</span>' . zv_icon( 'arrow' ) . '</a>';
 	}
 	$rows = '';
-	foreach ( zv_tr_rows( array_slice( $rituals, 0, 3 ), array( 'name', 'area' ) ) as $r ) {
+	foreach ( zv_tr_rows( $rituals, array( 'name', 'area' ) ) as $r ) {
 		$rows .= '<a href="' . esc_url( $r['url'] ) . '"><span><b>' . esc_html( $r['name'] . zv_list_hint( $r['hint'] ?? '' ) ) . '</b><small>' . esc_html( $r['area'] . ' · ' . $r['mins'] . ' min' ) . '</small></span>'
 			. '<em>' . ( null !== $r['from'] ? esc_html( zv__( 'from €{n}', array( 'n' => $r['from'] ) ) ) : '' ) . zv_icon( 'arrow' ) . '</em></a>';
 	}
