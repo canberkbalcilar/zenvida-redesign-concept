@@ -26,6 +26,11 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.39.0 =
+* New: the panel tells you when the booking system has a service the website does not show yet. A box on the Dashboard and on the Rituals screens lists services with no ritual page and durations a ritual does not list.
+* New: "Create a draft page" makes a draft ritual with the name, durations, prices and booking connection of that service. Nobody sees it until it is published. "Add N min to the ritual" adds a missing duration. "Not needed" hides a line; the service stays bookable in the booking widget.
+* Fix: service names with a price in cents (e.g. "49.50€") are shown without the price in the panel.
+
 = 1.38.0 =
 * Change: every setting is now on the screen it belongs to, in one place only. Nothing on the website changes and every saved value is kept.
 * Change: the Packs menu is called Offers. It holds the packs, the seasonal specials and a new Giveaway box (last day to enter, Mailchimp tag, thank-you text).

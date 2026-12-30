@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZV_VERSION', '1.38.0' );
+define( 'ZV_VERSION', '1.39.0' );
 define( 'ZV_CONCEPTS_URL', 'https://canberkbalcilar.github.io/zenvida-redesign-concept/' );
 
 require_once __DIR__ . '/inc/settings.php';
@@ -48,6 +48,7 @@ require_once __DIR__ . '/inc/contacts.php';
 require_once __DIR__ . '/inc/updater.php';
 require_once __DIR__ . '/inc/booking.php';
 require_once __DIR__ . '/inc/price-sync.php';
+require_once __DIR__ . '/inc/booking-gaps.php';
 require_once __DIR__ . '/inc/price-codes.php';
 require_once __DIR__ . '/inc/greviews.php';
 require_once __DIR__ . '/inc/schema.php';

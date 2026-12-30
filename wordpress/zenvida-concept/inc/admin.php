@@ -96,6 +96,7 @@ function zv_details_box( $post ) {
 	$bs     = zv_price_sync_locked( $post->ID ); // durations whose price comes from the booking system
 	?>
 	<div class="zv-box">
+		<?php do_action( 'zv_ritual_details_top', $post ); // e.g. the note on a draft made from the booking system (inc/booking-gaps.php) ?>
 		<p class="zv-name"><label class="zv-label" for="zv_title_sync">Ritual name</label>
 			<input type="text" id="zv_title_sync" class="widefat" value="<?php echo esc_attr( 'auto-draft' === $post->post_status ? '' : $post->post_title ); ?>" placeholder="e.g. Hot Stone Foot Ritual" autocomplete="off"></p>
 		<div class="zv-visible">

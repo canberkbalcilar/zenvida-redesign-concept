@@ -432,3 +432,13 @@ form:not(.is-hiring) .zvj-open{opacity:.55}
 .zvpk-season .zvpk-old-edit{padding-bottom:16px}
 .zvpk-season-state{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 12px;font-size:14px}
 .zvpk-season-state span{color:#646970}
+.zv-gaps ul{margin:0 0 8px}
+.zv-gaps li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;padding:9px 0;border-top:1px solid #dcdcde;font-size:14px}
+.zv-gaps li>span{flex:1 1 260px;line-height:1.45}
+.zv-gaps li small{color:#646970}
+.zv-gaps-quiet{color:#646970;margin:10px 20px 0 2px}
+.zv-from-widget{background:#f0f6fc;border-left:4px solid #2271b1;padding:10px 14px;margin:0 0 16px}
+.zv-from-widget p{margin:0 0 6px}
+.zv-from-widget ol{margin:0 0 6px 20px}
+.zv-from-widget summary{cursor:pointer;color:#2271b1}
+.zv-from-widget details p{margin:6px 0 0;color:#50575e}

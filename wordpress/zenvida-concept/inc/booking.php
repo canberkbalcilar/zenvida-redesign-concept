@@ -35,7 +35,7 @@ function zv_widget_on() {
 
 /**
  * The booking system's menu, read on the server (no browser restrictions there) and kept for 6 hours.
- * Returns [ 'programs' => [ [id, name], … ], 'services' => [ slug => [name, min, price, program] ], 'bases' => [ base => [slug, …] ] ],
+ * Returns [ 'programs' => [ [id, name], … ], 'services' => [ slug => [name, min, price, program, text] ], 'bases' => [ base => [slug, …] ] ],
  * or null when the booking system can't be reached.
  */
 function zv_widget_services( $fresh = false ) {
@@ -60,6 +60,7 @@ function zv_widget_services( $fresh = false ) {
 				'min'     => (int) ( $s['durationMinutes'] ?? 0 ),
 				'price'   => isset( $s['priceCents'] ) ? (int) $s['priceCents'] / 100 : null,
 				'program' => $pid,
+				'text'    => mb_substr( trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( str_replace( array( '</p>', '<br>', '<br/>', '<br />' ), ' ', (string) ( $s['description'] ?? '' ) ) ) ) ), 0, 700 ), // shown on a draft made from this service
 			);
 			$out['bases'][ preg_replace( '/-\d+$/', '', $slug ) ][] = $slug;
 		}
@@ -80,7 +81,7 @@ function zv_widget_services( $fresh = false ) {
 /** "Deep Tissue Massage 90€ (60 min)" → "Deep Tissue Massage". */
 function zv_widget_clean_name( $name ) {
 	$name = preg_replace( '/\s*\[[^\]]*\]\s*$/u', '', (string) $name );
-	$name = preg_replace( '/\s*\d+\s*€.*$/u', '', $name );
+	$name = preg_replace( '/\s*\d+(?:[.,]\d+)?\s*€.*$/u', '', $name );
 	$name = preg_replace( '/\s*\(\d+\s*min\)\s*$/u', '', $name );
 	return trim( $name );
 }

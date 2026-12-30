@@ -1,10 +1,18 @@
 {
-  "version": "1.38.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.38.0",
+  "version": "1.39.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.39.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.39.0",
+      "items": [
+        "New: the panel tells you when the booking system has a service the website does not show yet. A box on the Dashboard and on the Rituals screens lists services with no ritual page and durations a ritual does not list.",
+        "New: \"Create a draft page\" makes a draft ritual with the name, durations, prices and booking connection of that service. Nobody sees it until it is published. \"Add N min to the ritual\" adds a missing duration. \"Not needed\" hides a line; the service stays bookable in the booking widget.",
+        "Fix: service names with a price in cents (e.g. \"49.50€\") are shown without the price in the panel."
+      ]
+    },
     {
       "version": "1.38.0",
       "items": [
@@ -46,13 +54,6 @@
       "version": "1.36.23",
       "items": [
         "Change: eight policy and terms pages now hold the old site's own English and Spanish texts, word for word, in place of the wording this theme first shipped with: Privacy Policy, Cookies Policy, Website Terms of Use, Code of Conduct, Reservations Policy, Spa Rules & Customer Information, Referral Rewards terms and Win a Year of Massages terms. Their titles are the old site's titles. The previous version of each page is kept under Revisions in the page editor."
-      ]
-    },
-    {
-      "version": "1.36.22",
-      "items": [
-        "New: four Terms & Conditions pages from the old site, at their old addresses: Black Friday, the Christmas gift card promotion, the Give Away draw and the Siesta Club membership. Each page holds the English and the Spanish text as two groups (\"English version\" and \"Spanish version\" in the editor's list view); visitors see the one for their language. Pages that already exist are not touched.",
-        "New: the old Spanish addresses of the Black Friday, Christmas promotion and Year of Massages terms now lead to the Spanish version of those pages."
       ]
     }
   ]
