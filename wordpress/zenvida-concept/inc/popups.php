@@ -64,6 +64,7 @@ function zv_popup_defaults() {
 		'es_heading' => '',
 		'es_text'    => '',
 		'es_btn'     => '',
+		'es_url'     => '', // where the button goes on the Spanish site; empty = the Spanish version of 'url'
 		'layout'   => 'center',
 		'start'    => '',
 		'end'      => '',
@@ -172,8 +173,9 @@ function zv_popup_box( $post ) {
 						<textarea class="widefat" rows="3" lang="es" name="<?php echo esc_attr( $n( 'es_text' ) ); ?>"><?php echo esc_textarea( $p['es_text'] ); ?></textarea></p>
 					<p class="zv-inline">
 						<label>Button text <input type="text" lang="es" name="<?php echo esc_attr( $n( 'es_btn' ) ); ?>" value="<?php echo esc_attr( $p['es_btn'] ); ?>"></label>
+						<label>Button goes to <input type="text" name="<?php echo esc_attr( $n( 'es_url' ) ); ?>" value="<?php echo esc_attr( $p['es_url'] ); ?>" placeholder="<?php echo esc_attr( home_url( '/es/' ) ); ?>" style="min-width:260px"></label>
 					</p>
-					<p class="description">A field you leave empty shows its English text on the Spanish site. The button goes to the Spanish version of the same page by itself.</p>
+					<p class="description">A field you leave empty shows its English text on the Spanish site. Leave "Button goes to" empty and the button goes to the Spanish version of the English page by itself; fill it in to send Spanish visitors to a different page.</p>
 				</div>
 			</div>
 		</div>
@@ -265,6 +267,7 @@ add_action( 'save_post_zv_popup', function ( $id ) {
 		'es_heading' => sanitize_text_field( $in['es_heading'] ?? '' ),
 		'es_text'    => sanitize_textarea_field( $in['es_text'] ?? '' ),
 		'es_btn'     => sanitize_text_field( $in['es_btn'] ?? '' ),
+		'es_url'     => esc_url_raw( trim( (string) ( $in['es_url'] ?? '' ) ) ),
 		'layout'  => $one( $in['layout'] ?? '', array( 'center', 'corner', 'bar' ), $d['layout'] ),
 		'start'   => $dt( $in['start'] ?? '' ),
 		'end'     => $dt( $in['end'] ?? '' ),
@@ -393,7 +396,10 @@ add_action( 'wp_footer', function () {
 		}
 		$tag   = 'center' === $p['layout'] ? 'dialog' : 'div';
 		$img   = ( $p['image'] && 'bar' !== $p['layout'] ) ? '<div class="zvp-img">' . zv_image( $p['image'], array( 'sizes' => '(max-width: 760px) 100vw, 480px' ) ) . '</div>' : '';
-		$btn   = $p['btn'] ? '<a class="btn btn-dark zvp-go" href="' . esc_url( $p['url'] ?: zv_rituals_url() ) . '">' . ( $own['btn'] ? '<span data-no-translation>' . zv_e( $p['btn'] ) . '</span>' : zv_e( $p['btn'] ) ) . '</a>' : '';
+		// A Spanish link of its own replaces the English one on the Spanish site. A link to this site without
+		// /es/ still opens in Spanish: TranslatePress keeps visitors in their language.
+		$own_url = $es && '' !== trim( (string) $p['es_url'] );
+		$btn   = $p['btn'] ? '<a class="btn btn-dark zvp-go" href="' . esc_url( $own_url ? $p['es_url'] : ( $p['url'] ?: zv_rituals_url() ) ) . '">' . ( $own['btn'] ? '<span data-no-translation>' . zv_e( $p['btn'] ) . '</span>' : zv_e( $p['btn'] ) ) . '</a>' : '';
 		$out[] = sprintf(
 			'<%1$s class="zvp zvp-%2$s" id="%3$s" aria-labelledby="%3$s-t" %4$s hidden>%5$s<div class="zvp-body">%6$s<h2 id="%3$s-t"%10$s>%7$s</h2>%8$s%9$s</div><button type="button" class="zvp-x" aria-label="Close this offer">×</button></%1$s>',
 			$tag,

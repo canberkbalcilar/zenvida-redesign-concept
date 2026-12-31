@@ -1,10 +1,17 @@
 {
-  "version": "1.45.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.45.0",
+  "version": "1.46.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.46.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.46.0",
+      "items": [
+        "Popups: the Spanish button can go to its own page. In the box \"In Spanish\" there is a new field \"Button goes to\". Fill it in to send Spanish visitors to a different page than English visitors.",
+        "Leave it empty and nothing changes: the button goes to the Spanish version of the English page by itself."
+      ]
+    },
     {
       "version": "1.45.0",
       "items": [
@@ -51,15 +58,6 @@
         "Faster: pages with the booking widget open the connection to the booking system early.",
         "Faster: after the page cache was emptied, the site opens its main pages itself, one at a time, so the next visitor gets the saved copy. Each night shortly after midnight (Madrid) the saved pages start fresh, so dates on the site are never old.",
         "The site's own small services (ticket codes, payment notices, bookings) are never kept by the page cache."
-      ]
-    },
-    {
-      "version": "1.40.0",
-      "items": [
-        "New: Rituals → Most booked. One screen for every \"Most booked\" list: choose the rituals (place 1 to 6, or Automatic = the most popular ritual), and how many each list shows: the \"What\" box of the home page's booking card, the booking page on a phone, the body map on a computer and \"What do you need today?\" on a phone.",
-        "New: the same screen decides what else the \"What\" box lists (the areas, \"Help me choose\") and which ritual the photo at the top of the Rituals page names as \"Most booked\".",
-        "Until the screen is saved, every list shows what it showed before.",
-        "Change: the \"Featured ritual\" field of the Rituals hero block is replaced by a note that points to the new screen."
       ]
     }
   ]

@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.46.0 =
+* Popups: the Spanish button can go to its own page. In the box "In Spanish" there is a new field "Button goes to". Fill it in to send Spanish visitors to a different page than English visitors.
+* Leave it empty and nothing changes: the button goes to the Spanish version of the English page by itself.
+
 = 1.45.0 =
 * Gift Cards page: an offer note under the amounts, for example "A 30% discount coupon will be applied automatically at checkout. You will pay €35." Write {pay} in the text and the price follows the amount the visitor picks.
 * You manage it on the Gift Cards page: click the gift card builder and look in the panel on the right, under "Offer note under the amounts". There you set the text, the same text in Spanish, the discount in % and when the offer ends (Madrid time). After that moment the note disappears by itself.
