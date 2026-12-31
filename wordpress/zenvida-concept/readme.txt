@@ -26,6 +26,10 @@ Theme for ZenVida Foot & Body, Madrid. Built so that non-technical editors manag
 
 == Changelog ==
 
+= 1.47.0 =
+* Popups: a photo of its own for the Spanish site. In the box "In Spanish" there is a new field "Photo for the Spanish site". Choose a photo there and Spanish visitors see it; English visitors see the photo at the top.
+* Leave it empty and nothing changes: the photo at the top is shown in both languages.
+
 = 1.46.0 =
 * Popups: the Spanish button can go to its own page. In the box "In Spanish" there is a new field "Button goes to". Fill it in to send Spanish visitors to a different page than English visitors.
 * Leave it empty and nothing changes: the button goes to the Spanish version of the English page by itself.

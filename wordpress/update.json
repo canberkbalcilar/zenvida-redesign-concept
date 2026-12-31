@@ -1,10 +1,17 @@
 {
-  "version": "1.46.0",
-  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.46.0",
+  "version": "1.47.0",
+  "package": "https://canberkbalcilar.github.io/zenvida-redesign-concept/wordpress/zenvida-concept.zip?v=1.47.0",
   "requires": "6.4",
   "requires_php": "8.0",
   "tested": "6.9",
   "notes": [
+    {
+      "version": "1.47.0",
+      "items": [
+        "Popups: a photo of its own for the Spanish site. In the box \"In Spanish\" there is a new field \"Photo for the Spanish site\". Choose a photo there and Spanish visitors see it; English visitors see the photo at the top.",
+        "Leave it empty and nothing changes: the photo at the top is shown in both languages."
+      ]
+    },
     {
       "version": "1.46.0",
       "items": [
@@ -46,18 +53,6 @@
         "New: each promo bar has its own bar colour and text colour: the three brand colours (Black, Ivory, Narvik) or any other colour. The screen shows the bar as you type and warns when the two colours are hard to read together.",
         "The bar that was in Site settings moves into the new list by itself and looks the same on the website.",
         "New: folders in the media library. Media → Library has a row of folders: add one, click it to see its files. Files uploaded while a folder is chosen go into that folder. To move files, click Bulk select, tick them and choose \"Move to folder\", or change the Folder box of one file. Every \"choose a photo\" window has a \"Filter by folder\" box. A folder is a label: files keep their address, and deleting a folder does not delete its files."
-      ]
-    },
-    {
-      "version": "1.41.0",
-      "items": [
-        "New: Bookings (menu under Messages). When a guest finishes a booking in the booking widget, the website writes a line: guest, email and phone, ritual and length, appointment time, what was paid online, total. New lines carry a \"New\" label and a count in the menu; the Dashboard has a shortcut. The website only listens to what the widget tells the page: it asks the booking system nothing and the widget is not changed. The booking system stays the real record: bookings by phone or WhatsApp, changes and cancellations are not shown, and a line can be missing when the guest closed the page too early.",
-        "Faster: photos. Photo addresses saved without \"www\" were not found in the media library, so phones downloaded the full file. They are found again: every photo is sent in a size that fits the screen, with its width and height.",
-        "Faster: every photo in the media library gets a lighter WebP copy beside it, made in the background a few at a time. Pages offer the lighter copy; the original files are not touched.",
-        "Faster: brand fonts start loading with the page, and the text keeps its place while they arrive.",
-        "Faster: pages with the booking widget open the connection to the booking system early.",
-        "Faster: after the page cache was emptied, the site opens its main pages itself, one at a time, so the next visitor gets the saved copy. Each night shortly after midnight (Madrid) the saved pages start fresh, so dates on the site are never old.",
-        "The site's own small services (ticket codes, payment notices, bookings) are never kept by the page cache."
       ]
     }
   ]

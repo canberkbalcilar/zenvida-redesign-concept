@@ -64,6 +64,7 @@ function zv_popup_defaults() {
 		'es_heading' => '',
 		'es_text'    => '',
 		'es_btn'     => '',
+		'es_image'   => '', // the photo on the Spanish site; empty = 'image'
 		'es_url'     => '', // where the button goes on the Spanish site; empty = the Spanish version of 'url'
 		'layout'   => 'center',
 		'start'    => '',
@@ -175,6 +176,7 @@ function zv_popup_box( $post ) {
 						<label>Button text <input type="text" lang="es" name="<?php echo esc_attr( $n( 'es_btn' ) ); ?>" value="<?php echo esc_attr( $p['es_btn'] ); ?>"></label>
 						<label>Button goes to <input type="text" name="<?php echo esc_attr( $n( 'es_url' ) ); ?>" value="<?php echo esc_attr( $p['es_url'] ); ?>" placeholder="<?php echo esc_attr( home_url( '/es/' ) ); ?>" style="min-width:260px"></label>
 					</p>
+					<?php zv_media_field( $n( 'es_image' ), $p['es_image'], 'Photo for the Spanish site (optional)', 'For a photo with Spanish words on it. No photo here = the photo above is shown on the Spanish site too.' ); ?>
 					<p class="description">A field you leave empty shows its English text on the Spanish site. Leave "Button goes to" empty and the button goes to the Spanish version of the English page by itself; fill it in to send Spanish visitors to a different page.</p>
 				</div>
 			</div>
@@ -267,6 +269,7 @@ add_action( 'save_post_zv_popup', function ( $id ) {
 		'es_heading' => sanitize_text_field( $in['es_heading'] ?? '' ),
 		'es_text'    => sanitize_textarea_field( $in['es_text'] ?? '' ),
 		'es_btn'     => sanitize_text_field( $in['es_btn'] ?? '' ),
+		'es_image'   => esc_url_raw( $in['es_image'] ?? '' ),
 		'es_url'     => esc_url_raw( trim( (string) ( $in['es_url'] ?? '' ) ) ),
 		'layout'  => $one( $in['layout'] ?? '', array( 'center', 'corner', 'bar' ), $d['layout'] ),
 		'start'   => $dt( $in['start'] ?? '' ),
@@ -395,7 +398,8 @@ add_action( 'wp_footer', function () {
 			}
 		}
 		$tag   = 'center' === $p['layout'] ? 'dialog' : 'div';
-		$img   = ( $p['image'] && 'bar' !== $p['layout'] ) ? '<div class="zvp-img">' . zv_image( $p['image'], array( 'sizes' => '(max-width: 760px) 100vw, 480px' ) ) . '</div>' : '';
+		$photo = ( $es && '' !== trim( (string) $p['es_image'] ) ) ? $p['es_image'] : $p['image'];
+		$img   = ( $photo && 'bar' !== $p['layout'] ) ? '<div class="zvp-img">' . zv_image( $photo, array( 'sizes' => '(max-width: 760px) 100vw, 480px' ) ) . '</div>' : '';
 		// A Spanish link of its own replaces the English one on the Spanish site. A link to this site without
 		// /es/ still opens in Spanish: TranslatePress keeps visitors in their language.
 		$own_url = $es && '' !== trim( (string) $p['es_url'] );
